@@ -1,0 +1,198 @@
+diff --git a/django/contrib/contenttypes/fields.py b/django/contrib/contenttypes/fields.py
+index 5b327b6..1d431eb 100644
+--- a/django/contrib/contenttypes/fields.py
++++ b/django/contrib/contenttypes/fields.py
+@@ -8,6 +8,7 @@ from django.core.exceptions import FieldDoesNotExist, ObjectDoesNotExist
+ from django.db import DEFAULT_DB_ALIAS, models, router, transaction
+ from django.db.models import DO_NOTHING, ForeignObject, ForeignObjectRel
+ from django.db.models.base import ModelBase, make_foreign_order_accessors
++from django.db.models.expressions import Subquery
+ from django.db.models.fields.mixins import FieldCacheMixin
+ from django.db.models.fields.related import (
+     ReverseManyToOneDescriptor,
+@@ -605,7 +606,19 @@ def create_generic_related_manager(superclass, rel):
+             Filter the queryset for the instance this manager is bound to.
+             """
+             db = self._db or router.db_for_read(self.model, instance=self.instance)
+-            return queryset.using(db).filter(**self.core_filters)
++            queryset = queryset.using(db)
++            if queryset.query.is_sliced:
++                # A sliced queryset can't be filtered directly anymore
++                # ("Cannot filter a query once a slice has been taken."). Use
++                # a helper that applies the relation filters through a subquery
++                # over the primary keys instead. Refs #15957.
++                return queryset._get_prefetch_queryset_with_filter(
++                    {
++                        "%s__pk" % self.content_type_field_name: self.content_type.id,
++                        self.object_id_field_name: self.pk_val,
++                    }
++                )
++            return queryset.filter(**self.core_filters)
+ 
+         def _remove_prefetched_objects(self):
+             try:
+@@ -644,8 +657,25 @@ def create_generic_related_manager(superclass, rel):
+             # instances' PK in order to match up instances:
+             object_id_converter = instances[0]._meta.pk.to_python
+             content_type_id_field_name = "%s_id" % self.content_type_field_name
++            if queryset.query.is_sliced:
++                # A sliced queryset can't be filtered directly; move this
++                # queryset's conditions and slice into a subquery over the
++                # primary keys. Refs #15957.
++                pk_attname = queryset.model._meta.pk.attname
++                outer_qs = type(queryset)(
++                    model=queryset.model, using=queryset._db
++                )
++                queryset = outer_qs.filter(
++                    **{
++                        "%s__in" % pk_attname: Subquery(
++                            queryset.values_list(pk_attname, flat=True)
++                        )
++                    }
++                ).filter(query)
++            else:
++                queryset = queryset.filter(query)
+             return (
+-                queryset.filter(query),
++                queryset,
+                 lambda relobj: (
+                     object_id_converter(getattr(relobj, self.object_id_field_name)),
+                     getattr(relobj, content_type_id_field_name),
+diff --git a/django/db/models/fields/related_descriptors.py b/django/db/models/fields/related_descriptors.py
+index b192df4..b08c7ac 100644
+--- a/django/db/models/fields/related_descriptors.py
++++ b/django/db/models/fields/related_descriptors.py
+@@ -66,6 +66,7 @@ and two directions (forward and reverse) for a total of six combinations.
+ from django.core.exceptions import FieldError
+ from django.db import connections, router, transaction
+ from django.db.models import Q, signals
++from django.db.models.expressions import Subquery
+ from django.db.models.query import QuerySet
+ from django.db.models.query_utils import DeferredAttribute
+ from django.db.models.utils import resolve_callables
+@@ -145,7 +146,7 @@ class ForwardManyToOneDescriptor:
+             }
+         else:
+             query = {"%s__in" % self.field.related_query_name(): instances}
+-        queryset = queryset.filter(**query)
++        queryset = queryset._get_prefetch_queryset_with_filter(query)
+ 
+         # Since we're going to assign directly in the cache,
+         # we must manage the reverse relation cache manually.
+@@ -404,7 +405,7 @@ class ReverseOneToOneDescriptor:
+         instance_attr = self.related.field.get_foreign_related_value
+         instances_dict = {instance_attr(inst): inst for inst in instances}
+         query = {"%s__in" % self.related.field.name: instances}
+-        queryset = queryset.filter(**query)
++        queryset = queryset._get_prefetch_queryset_with_filter(query)
+ 
+         # Since we're going to assign directly in the cache,
+         # we must manage the reverse relation cache manually.
+@@ -662,12 +663,21 @@ def create_reverse_many_to_one_manager(superclass, rel):
+             queryset._add_hints(instance=self.instance)
+             if self._db:
+                 queryset = queryset.using(self._db)
+-            queryset._defer_next_filter = True
+-            queryset = queryset.filter(**self.core_filters)
+             for field in self.field.foreign_related_fields:
+                 val = getattr(self.instance, field.attname)
+                 if val is None or (val == "" and empty_strings_as_null):
+                     return queryset.none()
++            if queryset.query.is_sliced:
++                # A sliced queryset can't be filtered directly anymore
++                # ("Cannot filter a query once a slice has been taken."). Use
++                # a helper that applies the relation filters through a subquery
++                # over the primary keys instead. Refs #15957.
++                queryset = queryset._get_prefetch_queryset_with_filter(
++                    self.core_filters
++                )
++            else:
++                queryset._defer_next_filter = True
++                queryset = queryset.filter(**self.core_filters)
+             if self.field.many_to_one:
+                 # Guard against field-like objects such as GenericRelation
+                 # that abuse create_reverse_many_to_one_manager() with reverse
+@@ -719,7 +729,7 @@ def create_reverse_many_to_one_manager(superclass, rel):
+             instance_attr = self.field.get_foreign_related_value
+             instances_dict = {instance_attr(inst): inst for inst in instances}
+             query = {"%s__in" % self.field.name: instances}
+-            queryset = queryset.filter(**query)
++            queryset = queryset._get_prefetch_queryset_with_filter(query)
+ 
+             # Since we just bypassed this class' get_queryset(), we must manage
+             # the reverse relation manually.
+@@ -1028,6 +1038,14 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
+             queryset._add_hints(instance=self.instance)
+             if self._db:
+                 queryset = queryset.using(self._db)
++            if queryset.query.is_sliced:
++                # A sliced queryset can't be filtered directly anymore
++                # ("Cannot filter a query once a slice has been taken."). Use
++                # a helper that applies the relation filters through a subquery
++                # over the primary keys instead. Refs #15957.
++                return queryset._get_prefetch_queryset_with_filter(
++                    self.core_filters
++                )._next_is_sticky()
+             queryset._defer_next_filter = True
+             return queryset._next_is_sticky().filter(**self.core_filters)
+ 
+@@ -1052,7 +1070,9 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
+             queryset = queryset.using(queryset._db or self._db)
+ 
+             query = {"%s__in" % self.query_field_name: instances}
+-            queryset = queryset._next_is_sticky().filter(**query)
++            queryset = queryset._next_is_sticky()._get_prefetch_queryset_with_filter(
++                query
++            )
+ 
+             # M2M: need to annotate the query in order to get the primary model
+             # that the secondary model was actually related to. We know that
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index be0deb9..3b52e95 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -23,7 +23,7 @@ from django.db import (
+ from django.db.models import AutoField, DateField, DateTimeField, sql
+ from django.db.models.constants import LOOKUP_SEP, OnConflict
+ from django.db.models.deletion import Collector
+-from django.db.models.expressions import Case, F, Ref, Value, When
++from django.db.models.expressions import Case, F, Ref, Subquery, Value, When
+ from django.db.models.functions import Cast, Trunc
+ from django.db.models.query_utils import FilteredRelation, Q
+ from django.db.models.sql.constants import CURSOR, GET_ITERATOR_CHUNK_SIZE
+@@ -1928,6 +1928,35 @@ class QuerySet:
+         """
+         self._hints.update(hints)
+ 
++    def _get_prefetch_queryset_with_filter(self, query_filter):
++        """
++        Return a queryset combining this queryset's constraints with
++        ``query_filter``, a dict of filter arguments used by prefetching to
++        restrict results to the related instances.
++
++        A sliced queryset can't be filtered directly anymore ("Cannot filter
++        a query once a slice has been taken."). When this queryset is sliced,
++        its conditions and limits are moved into a subquery over the primary
++        keys and the relation filter is applied to an outer queryset instead,
++        keeping the ordering semantics of the slice: only rows within the
++        requested slice that also match the relation filter are selected.
++        """
++        if not self.query.is_sliced:
++            return self.filter(**query_filter)
++        # Build a fresh outer queryset so this queryset can be embedded as a
++        # subquery with its filters, ordering and limits intact.
++        pk_attname = self.model._meta.pk.attname
++        outer_qs = type(self)(model=self.model, using=self._db, hints=self._hints)
++        outer_qs._sticky_filter = True
++        return outer_qs.filter(
++            **{
++                "%s__in" % pk_attname: Subquery(
++                    self.values_list(pk_attname, flat=True)
++                ),
++                **query_filter,
++            }
++        )
++
+     def _has_filters(self):
+         """
+         Check if this QuerySet has any filtering going on. This isn't
