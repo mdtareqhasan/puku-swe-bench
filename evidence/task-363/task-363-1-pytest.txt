@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.6.13, pytest-6.2.4, py-1.11.0, pluggy-0.13.1 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed, configfile: setup.cfg
+collecting ... collected 21 items
+
+sklearn/ensemble/tests/test_iforest.py::test_iforest_warm_start PASSED   [  4%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest PASSED              [  9%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_sparse PASSED       [ 14%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_error PASSED        [ 19%]
+sklearn/ensemble/tests/test_iforest.py::test_recalculate_max_depth PASSED [ 23%]
+sklearn/ensemble/tests/test_iforest.py::test_max_samples_attribute PASSED [ 28%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_parallel_regression PASSED [ 33%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_performance PASSED  [ 38%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_works[0.25] PASSED  [ 42%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_works[auto] PASSED  [ 47%]
+sklearn/ensemble/tests/test_iforest.py::test_max_samples_consistency PASSED [ 52%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_subsampled_features PASSED [ 57%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_average_path_length PASSED [ 61%]
+sklearn/ensemble/tests/test_iforest.py::test_score_samples PASSED        [ 66%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_warm_start PASSED   [ 66%]
+sklearn/ensemble/tests/test_iforest.py::test_deprecation PASSED          [ 71%]
+sklearn/ensemble/tests/test_iforest.py::test_behaviour_param PASSED      [ 76%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_chunks_works1[0.25-3] PASSED [ 80%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_chunks_works1[auto-2] PASSED [ 85%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_chunks_works2[0.25-3] PASSED [ 90%]
+sklearn/ensemble/tests/test_iforest.py::test_iforest_chunks_works2[auto-2] PASSED [ 95%]
+
+============================== 21 passed in 6.50s ==============================
