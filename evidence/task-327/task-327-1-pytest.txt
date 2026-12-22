@@ -1,0 +1,2 @@
+tests/test_pylint_runners.py::test_pylint_run_jobs_equal_zero_dont_crash_with_cpu_fraction PASSED [100%]
+test_pylint_runners.py: 9 passed
