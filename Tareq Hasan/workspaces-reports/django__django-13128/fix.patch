@@ -1,0 +1,37 @@
+﻿diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index d913658291..6a1441da8f 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -424,6 +424,10 @@ class Expression(BaseExpression, Combinable):
+ 
+ class CombinedExpression(SQLiteNumericMixin, Expression):
+ 
++    TEMPORAL_FIELD_CLASSES = (
++        fields.DateField, fields.DateTimeField, fields.TimeField,
++    )
++
+     def __init__(self, lhs, connector, rhs, output_field=None):
+         super().__init__(output_field=output_field)
+         self.connector = connector
+@@ -480,6 +484,21 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
+         c.rhs = c.rhs.resolve_expression(query, allow_joins, reuse, summarize, for_save)
+         return c
+ 
++    def _resolve_output_field(self):
++        # Subtracting two temporal values (e.g. two DateField/DateTimeField
++        # columns) yields a duration, so don't let the mixed-type check in
++        # BaseExpression reject it.
++        if self.connector == self.SUB and not isinstance(self, DurationExpression):
++            sources = self.get_source_fields()
++            if (
++                len(sources) == 2 and
++                sources[0] is not None and sources[1] is not None and
++                isinstance(sources[0], self.TEMPORAL_FIELD_CLASSES) and
++                isinstance(sources[1], self.TEMPORAL_FIELD_CLASSES)
++            ):
++                return fields.DurationField()
++        return super()._resolve_output_field()
++
+ 
+ class DurationExpression(CombinedExpression):
+     def compile(self, side, compiler, connection):

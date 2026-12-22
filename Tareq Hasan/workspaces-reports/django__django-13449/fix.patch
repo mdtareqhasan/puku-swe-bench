@@ -1,0 +1,85 @@
+﻿diff --git a/django/db/models/functions/window.py b/django/db/models/functions/window.py
+index 84b2b24ffa..3c8d03ea1e 100644
+--- a/django/db/models/functions/window.py
++++ b/django/db/models/functions/window.py
+@@ -1,5 +1,7 @@
+ from django.db.models.expressions import Func
+-from django.db.models.fields import FloatField, IntegerField
++from django.db.models.fields import (
++    AutoField, BigIntegerField, DecimalField, FloatField, IntegerField,
++)
+ 
+ __all__ = [
+     'CumeDist', 'DenseRank', 'FirstValue', 'Lag', 'LastValue', 'Lead',
+@@ -46,7 +48,10 @@ class LagLeadFunction(Func):
+ 
+     def _resolve_output_field(self):
+         sources = self.get_source_expressions()
+-        return sources[0].output_field
++        output_field = sources[0].output_field
++        if isinstance(output_field, (AutoField, BigIntegerField, DecimalField)):
++            output_field = FloatField()
++        return output_field
+ 
+ 
+ class Lag(LagLeadFunction):
+diff --git a/tests/expressions_window/models.py b/tests/expressions_window/models.py
+index ce6f6621e9..77fbed8a75 100644
+--- a/tests/expressions_window/models.py
++++ b/tests/expressions_window/models.py
+@@ -8,6 +8,7 @@ class Classification(models.Model):
+ class Employee(models.Model):
+     name = models.CharField(max_length=40, blank=False, null=False)
+     salary = models.PositiveIntegerField()
++    amount = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
+     department = models.CharField(max_length=40, blank=False, null=False)
+     hire_date = models.DateField(blank=False, null=False)
+     age = models.IntegerField(blank=False, null=False)
+diff --git a/tests/expressions_window/tests.py b/tests/expressions_window/tests.py
+index 30ed64f529..9191d7b4ff 100644
+--- a/tests/expressions_window/tests.py
++++ b/tests/expressions_window/tests.py
+@@ -202,6 +202,43 @@ class WindowFunctionTests(TestCase):
+             ('Smith', 55000, 'Sales', 53000),
+         ], transform=lambda row: (row.name, row.salary, row.department, row.lag))
+ 
++    def test_lag_decimalfield(self):
++        """
++        Lag() over a DecimalField column works and produces valid SQL on
++        all backends, including SQLite.
++        """
++        Employee.objects.update(amount=1234.56)
++        qs = Employee.objects.annotate(lag=Window(
++            expression=Lag(expression='amount', offset=1),
++            partition_by=F('department'),
++            order_by=[F('amount').asc(), F('name').asc()],
++        )).order_by('department', F('amount').asc(), F('name').asc())
++        self.assertQuerysetEqual(qs, [
++            None, 1234.56, 1234.56, 1234.56,
++            None, 1234.56,
++            None, 1234.56,
++            None, 1234.56,
++            None, 1234.56,
++        ], lambda row: row.lag)
++
++    def test_lead_decimalfield(self):
++        """
++        Lead() with a DecimalField source expression works on all backends.
++        """
++        Employee.objects.update(amount=1234.56)
++        qs = Employee.objects.annotate(lead=Window(
++            expression=Lead(expression='amount', offset=1),
++            partition_by=F('department'),
++            order_by=[F('amount').asc(), F('name').asc()],
++        )).order_by('department', F('amount').asc(), F('name').asc())
++        self.assertQuerysetEqual(qs, [
++            1234.56, 1234.56, 1234.56, None,
++            1234.56, None,
++            1234.56, None,
++            1234.56, None,
++            1234.56, None,
++        ], lambda row: row.lead)
++
+     def test_first_value(self):
+         qs = Employee.objects.annotate(first_value=Window(
+             expression=FirstValue('salary'),
