@@ -1,0 +1,2 @@
+tests/config/test_config.py::test_short_verbose PASSED                   [100%]
+test_config.py full file: 8 passed
