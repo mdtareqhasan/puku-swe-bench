@@ -1,0 +1,110 @@
+
+===== 2026-12-22T20:17:24Z  container=qwen-208  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 dbshell.test_psql
+test_psql (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_psql (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_psql
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'dbshell.test_psql'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Testing against Django installed in '/testbed/django'
+Importing application dbshell
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-22T20:17:26Z
+
+===== 2026-12-22T20:17:33Z  container=qwen-208  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 dbshell.test_postgresql
+test_accent (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_basic (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_column (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_crash_password_does_not_leak (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_parameters (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_passfile (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_service (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_sigint_handler (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)
+SIGINT is ignored in Python and passed to psql to abort queries. ... skipped 'Requires a PostgreSQL connection'
+test_ssl_certificate (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.049s
+
+OK (skipped=1)
+Testing against Django installed in '/testbed/django'
+Importing application dbshell
+Found 10 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T20:17:35Z
+
+===== 2026-12-22T20:17:47Z  container=qwen-208  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 dbshell.test_postgresql dbshell.test_mysql backends.base.test_client
+test_accent (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_basic (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_column (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_crash_password_does_not_leak (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_parameters (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_parameters_before_dbname (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_passfile (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_service (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_sigint_handler (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)
+SIGINT is ignored in Python and passed to psql to abort queries. ... skipped 'Requires a PostgreSQL connection'
+test_ssl_certificate (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase) ... ok
+test_basic_params_specified_in_settings (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_can_connect_using_sockets (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_crash_password_does_not_leak (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_fails_with_keyerror_on_incomplete_config (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_options_charset (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_options_non_deprecated_keys_preferred (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_options_override_settings_proper_values (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_parameters (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_sigint_handler (dbshell.test_mysql.MySqlDbshellCommandTestCase)
+SIGINT is ignored in Python and passed to mysql to abort queries. ... skipped 'Requires a MySQL connection'
+test_ssl_certificate_is_added (dbshell.test_mysql.MySqlDbshellCommandTestCase) ... ok
+test_runshell_use_environ (backends.base.test_client.SimpleDatabaseClientTests) ... ok
+test_settings_to_cmd_args_env (backends.base.test_client.SimpleDatabaseClientTests) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.087s
+
+OK (skipped=2)
+Testing against Django installed in '/testbed/django'
+Importing application backends
+Importing application dbshell
+Found 23 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T20:17:49Z
+
+===== 2026-12-22T20:17:51Z  container=qwen-208  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 dbshell.test_sqlite dbshell.test_oracle dbshell.tests
+test_parameters (dbshell.test_sqlite.SqliteDbshellCommandTestCase) ... ok
+test_path_name (dbshell.test_sqlite.SqliteDbshellCommandTestCase) ... ok
+test_parameters (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Requires cx_Oracle to be installed'
+test_with_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Requires cx_Oracle to be installed'
+test_without_rlwrap (dbshell.test_oracle.OracleDbshellTests) ... skipped 'Requires cx_Oracle to be installed'
+test_command_missing (dbshell.tests.DbshellCommandTestCase) ... Testing against Django installed in '/testbed/django'
+Importing application dbshell
+Found 6 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK (skipped=3)
+
+===== exit code 0 at 2026-12-22T20:17:52Z
