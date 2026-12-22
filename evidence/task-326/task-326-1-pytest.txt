@@ -1,0 +1,10 @@
+tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-failing.py] PASSED [ 12%]
+tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-ignored_subdirectory] PASSED [ 25%]
+tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-patterns-failing.*] PASSED [ 37%]
+tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-patterns-ignored_*] PASSED [ 50%]
+tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-paths-.*directory/ignored.*] PASSED [ 62%]
+tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-paths-.*ignored.*/failing.*] PASSED [ 75%]
+tests/test_self.py::TestRunTC::test_ignore_recursive PASSED              [ 87%]
+tests/test_self.py::TestRunTC::test_ignore_pattern_recursive PASSED      [100%]
+2 failed, 175 passed, 1 xfailed, 1 warning in 19.92s
+2 failures are pre-existing test_generate_toml_config tests (fail on base commit too).
