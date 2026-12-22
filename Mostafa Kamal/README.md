@@ -34,12 +34,19 @@
 
 The editor runs with **Run Everything** enabled, so it can execute commands without asking. That is why it only ever runs inside a locked-down account.
 
-```mermaid
-flowchart LR
-    A["Normal account<br/>downloads task<br/>(prompt + repo at base commit)"] --> B["User <b>bench</b><br/>Puku edits the repo<br/>fresh chat, original prompt"]
-    B --> C["Drop folder<br/>fix.diff · screenshots · timing"]
-    C --> D["Normal account<br/>Docker grading<br/>(official harness)"]
-    D --> E["report.md + summary<br/>pushed to GitHub"]
+```text
+ NORMAL ACCOUNT                    USER "bench"                      DROP FOLDER
+┌────────────────────┐          ┌────────────────────────┐        ┌──────────────────┐
+│ 1. download task   │          │ 2. Puku edits the repo │        │ fix.diff         │
+│    prompt + repo   │ ───────▶ │    fresh chat,         │ ─────▶ │ screenshots      │
+│    at base commit  │          │    original prompt     │        │ timing           │
+└────────────────────┘          └────────────────────────┘        └────────┬─────────┘
+                                                                           │
+                    GITHUB                          NORMAL ACCOUNT         ▼
+              ┌──────────────────┐             ┌──────────────────────────────────┐
+              │ 5. report.md and │ ◀────────── │ 3. official Docker grading       │
+              │    summary pushed│             │ 4. report + summary generated    │
+              └──────────────────┘             └──────────────────────────────────┘
 ```
 
 | Layer | What it does | Why it matters |
