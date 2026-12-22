@@ -1,0 +1,11 @@
+tests/test_self.py::TestRunTC::test_modify_sys_path PASSED               [100%]
+Saved working directory and index state WIP on main: b2b4b41e SWE-bench
+2 failed, 123 passed, 1 xfailed in 19.02s
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   pylint/__init__.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (d109b08a123127e07ae83ec8ef42dd232358e431)
