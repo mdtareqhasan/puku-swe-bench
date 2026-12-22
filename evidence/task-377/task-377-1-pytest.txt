@@ -1,0 +1,3 @@
+=== TASK-377 VERIFICATION 2026-12-22T23:18:58Z ===
+F2P: sklearn/ensemble/tests/test_iforest.py::test_iforest_preserve_feature_names -> 1 passed
+PASS_TO_PASS: 21 nodes -> 21 passed, exit=0 (sweb-task-377 container)
