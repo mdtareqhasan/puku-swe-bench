@@ -1,0 +1,2 @@
+tests/checkers/unittest_similar.py::test_set_duplicate_lines_to_zero PASSED [100%]
+unittest_similar.py: 18 passed
