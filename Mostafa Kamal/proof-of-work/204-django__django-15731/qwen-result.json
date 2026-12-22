@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "Manager._get_queryset_methods copies QuerySet methods onto the manager via a wrapper created by create_method(), but it manually assigned only __name__ and __doc__. The remaining metadata (__module__, __qualname__, __dict__, __wrapped__) was lost, so inspect.signature() on a manager method reported (*args, **kwargs) instead of the underlying QuerySet method's real signature.",
+  "solution_summary": "django/db/models/manager.py: replaced the manual __name__/__doc__ assignment in create_method() with functools.update_wrapper(manager_method, method), which copies all standard function metadata (including __wrapped__, enabling inspect.signature to unwrap correctly); added `import functools`. Tests: added one regression test tests/custom_managers/tests.py::CustomManagerTests::test_copy_queryset_method_signature_to_manager asserting inspect.signature() of a copied queryset method keeps parameters and defaults; added a foo(a='foo', b=42, c=None) method to CustomQuerySet in tests/custom_managers/models.py as its fixture.",
+  "tests_summary": "Baseline: python3 qwen_workflow.py test 204 'managers_regress custom_managers' -> Ran 55 tests, OK. After fix: 'custom_managers.tests managers_regress' -> Ran 49 tests, OK (includes new test_copy_queryset_method_signature_to_manager). Also ran a 105-test bulk_create + managers subset: all ok except intermediate syntax errors in my own newly added test while iterating; final run green. Several skips in bulk_create are feature-based (MySQL-only conflict features) on SQLite, not caused by the change.",
+  "error_message": "N/A",
+  "notes": "Working tree was clean at start. Intermediate failures were bugs in my own new test code (a stray undefined name and an incorrect comprehension over a dict), fixed before the final green run. Only the prescribed container runner was used."
+}
