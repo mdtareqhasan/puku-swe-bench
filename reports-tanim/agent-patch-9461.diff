@@ -1,0 +1,108 @@
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index d79de154e..758920a8e 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -852,6 +852,7 @@ class PyProperty(PyObject):
+     option_spec = PyObject.option_spec.copy()
+     option_spec.update({
+         'abstractmethod': directives.flag,
++        'classmethod': directives.flag,
+         'type': directives.unchanged,
+     })
+ 
+@@ -868,6 +869,8 @@ class PyProperty(PyObject):
+         prefix = ['property']
+         if 'abstractmethod' in self.options:
+             prefix.insert(0, 'abstract')
++        if 'classmethod' in self.options:
++            prefix.insert(0, 'class')
+ 
+         return ' '.join(prefix) + ' '
+ 
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 1cecb1f79..fa815e202 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -2661,8 +2661,21 @@ class PropertyDocumenter(DocstringStripSignatureMixin, ClassLevelDocumenter):  #
+     @classmethod
+     def can_document_member(cls, member: Any, membername: str, isattr: bool, parent: Any
+                             ) -> bool:
++        if inspect.isclassmethod(member) and inspect.isproperty(member.__func__):
++            # a class property (@classmethod @property) is stored as a
++            # classmethod descriptor wrapping a property; unwrap it so the
++            # property itself is documented
++            member = member.__func__
+         return inspect.isproperty(member) and isinstance(parent, ClassDocumenter)
+ 
++    def _is_classproperty(self) -> bool:
++        """Check if the documented property was defined as @classmethod @property."""
++        if self.parent is None or self.object_name is None:
++            return False
++        descriptor = getattr(self.parent, '__dict__', {}).get(self.object_name)
++        return (inspect.isclassmethod(descriptor) and
++                inspect.isproperty(getattr(descriptor, '__func__', None)))
++
+     def document_members(self, all_members: bool = False) -> None:
+         pass
+ 
+@@ -2676,6 +2689,9 @@ class PropertyDocumenter(DocstringStripSignatureMixin, ClassLevelDocumenter):  #
+         if inspect.isabstractmethod(self.object):
+             self.add_line('   :abstractmethod:', sourcename)
+ 
++        if self._is_classproperty():
++            self.add_line('   :classmethod:', sourcename)
++
+         if safe_getattr(self.object, 'fget', None) and self.config.autodoc_typehints != 'none':
+             try:
+                 signature = inspect.signature(self.object.fget,
+diff --git a/sphinx/ext/autodoc/importer.py b/sphinx/ext/autodoc/importer.py
+index 1a8ea0973..9ccfc80fb 100644
+--- a/sphinx/ext/autodoc/importer.py
++++ b/sphinx/ext/autodoc/importer.py
+@@ -11,14 +11,15 @@
+ import importlib
+ import traceback
+ import warnings
++from builtins import classmethod
+ from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
+ 
+ from sphinx.deprecation import RemovedInSphinx50Warning
+ from sphinx.ext.autodoc.mock import ismock, undecorate
+ from sphinx.pycode import ModuleAnalyzer, PycodeError
+ from sphinx.util import logging
+-from sphinx.util.inspect import (getannotations, getmro, getslots, isclass, isenumclass,
+-                                 safe_getattr)
++from sphinx.util.inspect import (getannotations, getmro, getslots, isclass,
++                                 isenumclass, isproperty, safe_getattr)
+ 
+ if False:
+     # For type annotation
+@@ -107,6 +108,15 @@ def import_object(modname: str, objpath: List[str], objtype: str = '',
+             parent = obj
+             logger.debug('[autodoc] getattr(_, %r)', attrname)
+             mangled_name = mangle(obj, attrname)
++            if (isinstance(obj, type) and attrname in obj.__dict__ and
++                    isinstance(obj.__dict__[attrname], classmethod) and
++                    isproperty(getattr(obj.__dict__[attrname], '__func__', None))):
++                # a class property (@classmethod @property) evaluates to the
++                # property's return value when accessed through the class;
++                # document the underlying property descriptor itself
++                obj = obj.__dict__[attrname].__func__
++                object_name = attrname
++                continue
+             obj = attrgetter(obj, mangled_name)
+ 
+             try:
+@@ -277,6 +287,12 @@ def get_class_members(subject: Any, objpath: List[str], attrgetter: Callable
+             value = attrgetter(subject, name)
+             if ismock(value):
+                 value = undecorate(value)
++            if (name in obj_dict and isinstance(obj_dict[name], classmethod) and
++                    isproperty(getattr(obj_dict[name], '__func__', None))):
++                # a class property (@classmethod @property) evaluates to the
++                # property's return value on access; document the underlying
++                # property descriptor itself
++                value = obj_dict[name].__func__
+ 
+             unmangled = unmangle(subject, name)
+             if unmangled and unmangled not in members:

@@ -1,0 +1,42 @@
+# Results Index — 20-Task SWE-bench Verified Allocation
+
+Machine-friendly index of all 20 benchmark tasks. Generated from
+[`TASK_ALLOCATION.md`](TASK_ALLOCATION.md) (the authoritative manifest) and the
+published report PDFs. CSV twin: [`results_index.csv`](results_index.csv).
+
+Conventions:
+
+- **Outcome** = execution outcome of the Puku Agent run
+  (Finished / Error / Timed out / Blocked — see
+  [`docs/RESULT_CLASSIFICATION.md`](docs/RESULT_CLASSIFICATION.md)).
+- **Verifier** = official SWE-bench `resolved` verdict. **N/A for all tasks** —
+  the official Docker evaluation harness was unavailable in the benchmarking
+  environment; no verifier result is fabricated.
+- Elapsed time is derived from the recorded start/end timestamps.
+
+| # | Instance ID | Report | Elapsed | Start (UTC) | End (UTC) | Outcome | Verifier |
+|---|---|---|---|---|---|---|---|
+| 401 | sphinx-doc__sphinx-8120 | [PDF](task-401-Report.pdf) | 4m02s | 2026-12-22T08:51:58Z | 2026-12-22T08:56:00Z | Finished | N/A |
+| 402 | sphinx-doc__sphinx-8265 | [PDF](task-402-Report.pdf) | 3m04s | 2026-12-22T09:01:56Z | 2026-12-22T09:05:00Z | Finished | N/A |
+| 403 | sphinx-doc__sphinx-8269 | [PDF](task-403-Report.pdf) | 2m27s | 2026-12-22T09:08:07Z | 2026-12-22T09:10:34Z | Finished | N/A |
+| 404 | sphinx-doc__sphinx-8459 | [PDF](task-404-Report.pdf) | 3m29s | 2026-12-22T09:13:04Z | 2026-12-22T09:16:33Z | Finished | N/A |
+| 405 | sphinx-doc__sphinx-8475 | [PDF](task-405-Report.pdf) | 4m43s | 2026-12-22T09:19:20Z | 2026-12-22T09:24:03Z | Finished | N/A |
+| 406 | sphinx-doc__sphinx-8548 | [PDF](task-406-Report.pdf) | 5m47s | 2026-12-22T09:26:46Z | 2026-12-22T09:32:33Z | Finished | N/A |
+| 407 | sphinx-doc__sphinx-8551 | [PDF](task-407-Report.pdf) | 8m27s | 2026-12-22T09:34:13Z | 2026-12-22T09:42:40Z | Finished | N/A |
+| 408 | sphinx-doc__sphinx-8593 | [PDF](task-408-Report.pdf) | 15m54s | 2026-12-22T09:45:02Z | 2026-12-22T10:00:56Z | Finished | N/A |
+| 409 | sphinx-doc__sphinx-8595 | [PDF](task-409-Report.pdf) | 10m54s | 2026-12-22T10:04:55Z | 2026-12-22T10:15:49Z | Finished | N/A |
+| 410 | sphinx-doc__sphinx-8621 | [PDF](task-410-Report.pdf) | 7m54s | 2026-12-22T10:19:36Z | 2026-12-22T10:27:30Z | Finished | N/A |
+| 411 | sphinx-doc__sphinx-8638 | [PDF](task-411-Report.pdf) | 5m41s | 2026-12-22T10:44:46Z | 2026-12-22T10:50:27Z | Finished | N/A |
+| 412 | sphinx-doc__sphinx-8721 | [PDF](task-412-Report.pdf) | 8m37s | 2026-12-22T10:52:18Z | 2026-12-22T11:00:55Z | Finished | N/A |
+| 413 | sphinx-doc__sphinx-9229 | [PDF](task-413-Report.pdf) | 12m48s | 2026-12-22T11:04:11Z | 2026-12-22T11:16:59Z | Finished | N/A |
+| 414 | sphinx-doc__sphinx-9230 | [PDF](task-414-Report.pdf) | 7m12s | 2026-12-22T11:19:10Z | 2026-12-22T11:26:22Z | Finished | N/A |
+| 415 | sphinx-doc__sphinx-9258 | [PDF](task-415-Report.pdf) | 5m16s | 2026-12-22T11:27:58Z | 2026-12-22T11:33:14Z | Finished | N/A |
+| 416 | sphinx-doc__sphinx-9281 | [PDF](task-416-Report.pdf) | 6m54s | 2026-12-22T11:34:42Z | 2026-12-22T11:41:36Z | Finished | N/A |
+| 417 | sphinx-doc__sphinx-9320 | [PDF](task-417-Report.pdf) | 9m52s | 2026-12-22T11:43:36Z | 2026-12-22T11:53:28Z | Finished | N/A |
+| 418 | sphinx-doc__sphinx-9367 | [PDF](task-418-Report.pdf) | 8m30s | 2026-12-22T11:56:09Z | 2026-12-22T12:04:39Z | Finished | N/A |
+| 419 | sphinx-doc__sphinx-9461 | [PDF](task-419-Report.pdf) | 31m24s | 2026-12-22T12:06:14Z | 2026-12-22T12:37:38Z | Finished | N/A |
+| 420 | sphinx-doc__sphinx-9591 | [PDF](task-420-Report.pdf) | 15m23s | 2026-12-22T12:40:20Z | 2026-12-22T12:55:43Z | Finished | N/A |
+
+Summary (factual counts only): 20 tasks executed, 20 Finished, 0 Error,
+0 Timed out, 0 Blocked; official verifier verdicts: 20 × N/A (harness
+unavailable).

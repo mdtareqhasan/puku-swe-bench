@@ -1,0 +1,24 @@
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index 000e2e8d3..0756d421e 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -332,6 +332,19 @@ class PyTypedField(PyXrefMixin, TypedField):
+ 
+         return super().make_xref(rolename, domain, target, innernode, contnode, env)
+ 
++    def make_xrefs(self, rolename: str, domain: str, target: str,
++                   innernode: Type[TextlikeNode] = nodes.emphasis,
++                   contnode: Node = None, env: BuildEnvironment = None) -> List[Node]:
++        # :var:, :cvar: and :ivar: fields document a local variable; they must
++        # not auto-link to an unrelated object of the same name elsewhere in
++        # the project. Render the field name as plain text (no xref); the
++        # :vartype: entry still produces a type cross-reference.
++        if rolename in ('obj', 'data') and self.names[0] in ('var', 'cvar', 'ivar'):
++            return [contnode or innernode(target, target)]
++
++        return super().make_xrefs(rolename, domain, target,
++                                  innernode, contnode, env)
++
+ 
+ class PyObject(ObjectDescription):
+     """

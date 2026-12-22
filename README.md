@@ -1,0 +1,277 @@
+# Puku Agent — SWE-bench Verified Benchmark
+
+An independent evaluation of the real-world software engineering capabilities of
+**Puku Agent** (the coding agent in Puku Editor) using official
+**SWE-bench Verified** GitHub issues.
+
+Each benchmark task is assigned independently to Puku Agent, which must
+investigate the original issue, implement a fix, run relevant tests, preserve
+execution evidence, generate a professional PDF report, and publish that report
+to this repository.
+
+This repository contains the complete results of the first **20-task
+allocation** (dataset positions 401–420 of the official 500-task SWE-bench
+Verified dataset). All 20 tasks were executed against the
+[`sphinx-doc/sphinx`](https://github.com/sphinx-doc/sphinx) repository at the
+official base commits, and a per-task PDF report is published here.
+
+---
+
+## A. Project Overview
+
+- **What SWE-bench Verified is:** a human-verified subset (500 instances) of the
+  SWE-bench benchmark. Each instance pairs a real GitHub issue, the repository
+  state at a base commit, and a test-based evaluation (FAIL_TO_PASS /
+  PASS_TO_PASS tests). It measures whether an agent can resolve real software
+  engineering problems end to end.
+- **Why this project exists:** to evaluate Puku Agent under the same
+  conditions independent evaluators use for LLM coding agents — fresh
+  repositories, real bug reports, and no exposure to the reference patches.
+- **Why Puku Agent:** Puku Agent is a full development agent (not just a chat
+  model): it explores the repository, edits source, runs the project's own test
+  suites, and produces evidence — so the benchmark tests an actual engineering
+  workflow rather than a single code-completion turn.
+- **What is measured:** issue comprehension, repository exploration,
+  implementation correctness, test-based verification, execution time, and
+  reproducibility of the process.
+- **Why independent evaluation matters:** an agent that can resolve issues it
+  was never hinted at demonstrates transferable engineering skill, which is the
+  core promise of SWE-bench-style evaluation.
+
+## B. Project Objectives
+
+The evaluation exercises:
+
+1. Understanding real GitHub issues (verbatim problem statements only)
+2. Repository exploration and code analysis
+3. Independent implementation of a fix
+4. Debugging (A/B verification: reproduce failure at base, pass with fix)
+5. Test execution (official FAIL_TO_PASS / PASS_TO_PASS where mirrored; broader
+   project suites otherwise)
+6. Correctness of generated patches (source-only diffs preserved per task)
+7. SWE-bench verification methodology (see the honest-verifier caveat in
+   section F)
+8. Execution time (start/end timestamps captured per task)
+9. Reproducibility (base commits, workspace reconstruction, report generators)
+
+## C. Benchmark Dataset
+
+- Official dataset:
+  [`princeton-nlp/SWE-bench_Verified`](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified)
+  (Hugging Face mirror of the official `SWE-bench/SWE-bench_Verified` release)
+- Framework and evaluation harness:
+  [SWE-bench](https://github.com/SWE-bench/SWE-bench)
+- File used: `data/test-00000-of-00001.parquet` (split `test`, 500 rows)
+- Allocation: positions **401–420** (1-based) of the dataset's `instance_id`
+  sorted order — the first 20 tasks within the final 100.
+
+Each instance carries `instance_id`, `repo`, `base_commit`,
+`problem_statement`, `FAIL_TO_PASS`, `PASS_TO_PASS`, `test_patch`, and more.
+All 20 allocated tasks come from `sphinx-doc/sphinx`; the complete per-task
+metadata (base commits, verification notes, execution timestamps) is in
+[`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), and locally mirrored problem
+statements and official test patches are in [`dataset-tanim/`](dataset-tanim/).
+
+## D. Testing Environment
+
+| Item | Value |
+|---|---|
+| Editor / agent | Puku Editor — Puku Agent |
+| Model configuration | Puku catalog model as displayed in the editor UI; the exact underlying configuration is not restated here (see Limitations) |
+| Displayed effort | Not uniformly captured across all tasks; where recorded it appears in the task report PDFs |
+| Operating system | Linux (Ubuntu) |
+| Python (early tasks) | System/venv Python per task workspace |
+| Python (tasks 413–420) | Python 3.9.25 (uv-managed venv), docutils 0.17.1, py39-compatible dependency pins |
+| Verification style | Local pytest A/B (fail at base commit → pass with fix) plus broader project test-suite regression comparison |
+
+**Unavailable / not captured:** official Docker evaluation harness output,
+uniform model-effort telemetry, and per-task hardware specs beyond OS. These
+are called out again in [Limitations](#j-limitations).
+
+## E. Benchmark Execution Methodology
+
+```mermaid
+flowchart TD
+  A["Task selection (dataset positions 401-420)"] --> B["Metadata verification (fields + base commit)"]
+  B --> C["Fresh workspace clone at base commit"]
+  C --> D["Independent Puku Agent execution"]
+  D --> E["Code changes (source-only patch)"]
+  E --> F["Testing (F2P/P2P + regression A/B)"]
+  F --> G["SWE-bench verification (official harness: unavailable -> N/A)"]
+  G --> H["PDF report generation"]
+  H --> I["Publication to this repository"]
+```
+
+The lifecycle followed for every task:
+
+1. **Task Selection** — take the instance from the official dataset order.
+2. **Metadata Verification** — confirm all fields present and the base commit
+   exists on GitHub (HTTP 200 check).
+3. **Fresh Workspace** — clone `sphinx-doc/sphinx`, check out the exact base
+   commit; no reference patches consulted.
+4. **Independent Agent Execution** — Puku Agent reads the verbatim problem
+   statement and solves the issue without hints from the gold patch.
+5. **Code Changes** — minimal source-only fix; the diff is archived.
+6. **Testing** — FAIL_TO_PASS reproduced at base and re-run with the fix;
+   PASS_TO_PASS and broader suites compared A/B against the base commit to
+   prove zero regressions.
+7. **SWE-bench Verification** — the official Docker harness was not available
+   in the benchmarking environment; the official `resolved` value is recorded
+   as **N/A** for every task (never fabricated).
+8. **PDF Reporting** — a per-task PDF report is generated (generator scripts
+   kept in `dataset-tanim/`).
+9. **GitHub Publication** — the report is pushed to the `tanim` branch of this
+   repository and verified on the remote.
+
+## F. Result Classification
+
+Two different things are recorded per task; they must not be conflated.
+
+**Execution outcome** (what happened during the agent run):
+
+| Outcome | Meaning |
+|---|---|
+| Finished | The agent completed its run and produced a source patch and test evidence |
+| Error | The agent run encountered an error before completing |
+| Timed out | The agent run exceeded its allotted time |
+| Blocked | The task could not be attempted (e.g. environment/permission block) |
+
+**Verifier result** (the official SWE-bench `resolved` verdict): computed by the
+official Docker evaluation harness (apply model patch + test patch, run the
+FAIL_TO_PASS/PASS_TO_PASS evaluation script). That harness was **not available**
+in this benchmarking environment, so the official `resolved` value is **N/A for
+all 20 tasks**. Local pytest evidence (F2P green with fix, red at base; P2P and
+regression suites unchanged) is reported per task instead — it is *supporting
+evidence*, not the official verdict. No task is represented as an official
+"resolved" success.
+
+All 20 allocated tasks finished; none errored, timed out, or was blocked in the
+final recorded runs.
+
+## G. Repository Structure
+
+```
+puku-swe-bench/
+├── README.md                  ← this file
+├── TASK_ALLOCATION.md         ← authoritative per-task manifest (20 tasks)
+├── RESULTS_INDEX.md           ← machine-friendly results table (20 tasks)
+├── results_index.csv          ← same data as CSV
+├── Puku-Editor-Benchmarking.pdf  ← benchmark program-level report
+├── task-401-Report.pdf … task-420-Report.pdf   ← the 20 task reports (root)
+├── .gitignore
+├── dataset-tanim/             ← dataset provenance, mirrored problem
+│                                 statements, official test patches, report
+│                                 generator scripts
+├── reports-tanim/             ← supporting evidence: agent patches (.diff)
+│                                 and workspace change ZIPs per task
+├── workspaces-tanim/          ← workspace index + task↔base-commit mapping
+│                                 (full clones kept locally, not committed)
+└── docs/
+    ├── BENCHMARK_METHODOLOGY.md
+    ├── TASK_EXECUTION_WORKFLOW.md
+    ├── RESULT_CLASSIFICATION.md
+    ├── REPORTING_AND_EVIDENCE.md
+    └── REPRODUCIBILITY.md
+```
+
+The 20 task report PDFs live at the repository root with consistent names
+(`task-4NN-Report.pdf`) and are preserved unchanged; see
+[`reports-tanim/`](reports-tanim/) for each task's supporting artifacts.
+
+## H. Completed Benchmark Reports
+
+All data below is taken verbatim from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
+and the published reports. All 20 tasks: repository `sphinx-doc/sphinx`,
+execution outcome **Finished**, official verifier result **N/A** (harness
+unavailable).
+
+| # | Instance ID | Base commit (short) | Outcome | Verifier | Report |
+|---|---|---|---|---|---|
+| 401 | sphinx-doc__sphinx-8120 | `795747bdb6b8` | Finished | N/A | [task-401-Report.pdf](task-401-Report.pdf) |
+| 402 | sphinx-doc__sphinx-8265 | `b428cd240467` | Finished | N/A | [task-402-Report.pdf](task-402-Report.pdf) |
+| 403 | sphinx-doc__sphinx-8269 | `1e2ccd8f0eca` | Finished | N/A | [task-403-Report.pdf](task-403-Report.pdf) |
+| 404 | sphinx-doc__sphinx-8459 | `68aa4fb29e7d` | Finished | N/A | [task-404-Report.pdf](task-404-Report.pdf) |
+| 405 | sphinx-doc__sphinx-8475 | `3ea1ec84cc61` | Finished | N/A | [task-405-Report.pdf](task-405-Report.pdf) |
+| 406 | sphinx-doc__sphinx-8548 | `dd1615c59dc6` | Finished | N/A | [task-406-Report.pdf](task-406-Report.pdf) |
+| 407 | sphinx-doc__sphinx-8551 | `57ed10c68057` | Finished | N/A | [task-407-Report.pdf](task-407-Report.pdf) |
+| 408 | sphinx-doc__sphinx-8593 | `07983a5a8704` | Finished | N/A | [task-408-Report.pdf](task-408-Report.pdf) |
+| 409 | sphinx-doc__sphinx-8595 | `b19bce971e82` | Finished | N/A | [task-409-Report.pdf](task-409-Report.pdf) |
+| 410 | sphinx-doc__sphinx-8621 | `21698c14461d` | Finished | N/A | [task-410-Report.pdf](task-410-Report.pdf) |
+| 411 | sphinx-doc__sphinx-8638 | `4b452338f914` | Finished | N/A | [task-411-Report.pdf](task-411-Report.pdf) |
+| 412 | sphinx-doc__sphinx-8721 | `82ef497a8c88` | Finished | N/A | [task-412-Report.pdf](task-412-Report.pdf) |
+| 413 | sphinx-doc__sphinx-9229 | `876fa81e0a03` | Finished | N/A | [task-413-Report.pdf](task-413-Report.pdf) |
+| 414 | sphinx-doc__sphinx-9230 | `567ff22716ac` | Finished | N/A | [task-414-Report.pdf](task-414-Report.pdf) |
+| 415 | sphinx-doc__sphinx-9258 | `06107f838c28` | Finished | N/A | [task-415-Report.pdf](task-415-Report.pdf) |
+| 416 | sphinx-doc__sphinx-9281 | `8ec06e9a1bd8` | Finished | N/A | [task-416-Report.pdf](task-416-Report.pdf) |
+| 417 | sphinx-doc__sphinx-9320 | `e05cef574b8f` | Finished | N/A | [task-417-Report.pdf](task-417-Report.pdf) |
+| 418 | sphinx-doc__sphinx-9367 | `6918e6960081` | Finished | N/A | [task-418-Report.pdf](task-418-Report.pdf) |
+| 419 | sphinx-doc__sphinx-9461 | `939c7bb7ff7c` | Finished | N/A | [task-419-Report.pdf](task-419-Report.pdf) |
+| 420 | sphinx-doc__sphinx-9591 | `9ed054279aef` | Finished | N/A | [task-420-Report.pdf](task-420-Report.pdf) |
+
+Execution times range from 2m27s (task-403) to 31m24s (task-419); full
+start/end timestamps per task are in [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
+and [`workspaces-tanim/`](workspaces-tanim/).
+
+## I. Reproduction Guide
+
+1. **Clone this repository:**
+   `git clone -b tanim git@github.com:mdtareqhasan/puku-swe-bench.git`
+2. **Obtain the official dataset:** download `data/test-00000-of-00001.parquet`
+   from
+   [`princeton-nlp/SWE-bench_Verified`](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified).
+   Details in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+3. **Prepare a fresh task workspace:** clone `https://github.com/sphinx-doc/sphinx`
+   and `git checkout <base_commit>` — the mapping is in
+   [`workspaces-tanim/README.md`](workspaces-tanim/README.md).
+4. **Run the Puku Agent benchmark:** open a fresh Puku Editor session and give
+   the agent only the verbatim `problem_statement` from
+   [`dataset-tanim/`](dataset-tanim/) (or the dataset row). Do not provide
+   gold patches or hints.
+5. **Execute relevant tests:** run the instance's FAIL_TO_PASS / PASS_TO_PASS
+   tests (mirrors in `dataset-tanim/` for 10 tasks) plus the relevant project
+   suites; capture base-vs-fix A/B results.
+6. **Run the authorized SWE-bench verifier (optional):** if you have the
+   official harness available, run it exactly as documented in
+   [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md); its verdict is the
+   only official `resolved` value.
+7. **Generate a report:** use a `generate_report_*.py` script in
+   [`dataset-tanim/`](dataset-tanim/) as the template.
+8. **Publish the report:** commit the PDF to this repository's working branch
+   and push, then verify the file is reachable on the remote.
+
+## J. Limitations
+
+- **Official verifier not run.** The SWE-bench Docker evaluation harness was
+  unavailable, so no official `resolved` verdict exists for any task; all
+  `resolved` values are honestly recorded as N/A.
+- **Single-repository sample.** All 20 allocated tasks come from
+  `sphinx-doc/sphinx`; results may not generalize across repositories.
+- **Python-version drift.** Several Sphinx suites carry pre-existing failures
+  on newer Python versions; A/B comparison against the base commit was used to
+  separate pre-existing failures from regressions.
+- **Model telemetry not fully observable.** Model-effort and internal model
+  configuration are not uniformly exposed by the editor UI and were not
+  captured for every task.
+- **Verifier infrastructure limits.** Network-dependent suites (linkcheck /
+  extlinks) were excluded from regression comparisons as flaky.
+
+## K. Future Work
+
+- Extend the allocation toward the full 500-task SWE-bench Verified dataset
+  (next block: positions 421–500, then earlier blocks).
+- Integrate the official SWE-bench Docker evaluation harness to produce real
+  `resolved` verdicts.
+- Track uniform telemetry (model, effort, timing) per task in a structured
+  results file.
+- Add cross-repository diversity to reduce the single-project bias.
+
+## L. Acknowledgements and References
+
+- **SWE-bench framework:** [github.com/SWE-bench/SWE-bench](https://github.com/SWE-bench/SWE-bench)
+- **Official dataset:**
+  [princeton-nlp/SWE-bench_Verified](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified)
+- **Benchmarked repository:** [sphinx-doc/sphinx](https://github.com/sphinx-doc/sphinx)
+
+This is an independent evaluation project. It is not affiliated with,
+endorsed by, or reviewed by the SWE-bench maintainers or Princeton University.
+All benchmark outcomes reported here are the responsibility of this project.

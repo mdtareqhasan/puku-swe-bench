@@ -1,0 +1,151 @@
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 76265f5be..36a4e9803 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -722,9 +722,10 @@ class Documenter:
+                 if cls_doc == doc:
+                     doc = None
+ 
+-            if isinstance(obj, ObjectMember) and obj.docstring:
++            if isinstance(obj, ObjectMember):
+                 # hack for ClassDocumenter to inject docstring via ObjectMember
+-                doc = obj.docstring
++                if obj.docstring:
++                    doc = obj.docstring
+ 
+             has_doc = bool(doc)
+ 
+@@ -1045,18 +1046,19 @@ class ModuleDocumenter(Documenter):
+ 
+     def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:
+         if want_all:
+-            members = get_module_members(self.object)
++            members = get_module_members(self.object, self.analyzer)
+             if not self.__all__:
+                 # for implicit module members, check __module__ to avoid
+                 # documenting imported objects
+                 return True, members
+             else:
+                 ret = []
+-                for name, value in members:
+-                    if name in self.__all__:
+-                        ret.append(ObjectMember(name, value))
++                for member in members:
++                    if member.__name__ in self.__all__:
++                        ret.append(member)
+                     else:
+-                        ret.append(ObjectMember(name, value, skipped=True))
++                        ret.append(ObjectMember(member.__name__, member[1],
++                                                 docstring=member.docstring, skipped=True))
+ 
+                 return False, ret
+         else:
+diff --git a/sphinx/ext/autodoc/importer.py b/sphinx/ext/autodoc/importer.py
+index 1c5ea979e..5a05bd332 100644
+--- a/sphinx/ext/autodoc/importer.py
++++ b/sphinx/ext/autodoc/importer.py
+@@ -137,9 +137,10 @@ def import_object(modname: str, objpath: List[str], objtype: str = '',
+         raise ImportError(errmsg) from exc
+ 
+ 
+-def get_module_members(module: Any) -> List[Tuple[str, Any]]:
++def get_module_members(module: Any, analyzer: ModuleAnalyzer = None) -> List[Tuple[str, Any]]:
+     """Get members of target module."""
+     from sphinx.ext.autodoc import INSTANCEATTR
++    from sphinx.ext.autodoc import ObjectMember
+ 
+     members = {}  # type: Dict[str, Tuple[str, Any]]
+     for name in dir(module):
+@@ -157,7 +158,18 @@ def get_module_members(module: Any) -> List[Tuple[str, Any]]:
+     except AttributeError:
+         pass
+ 
+-    return sorted(list(members.values()))
++    ret = [ObjectMember(name, value) for (name, value) in sorted(members.values())]
++    if analyzer:
++        # append documentation comments of module level attributes (ex. "_foo = None  #: :meta public:")
++        # so that :meta public: / :meta private: also effect to variables
++        # module-level assignments are keyed with the empty basename scope
++        namespace = ''
++        for (ns, name), docstring in analyzer.attr_docs.items():
++            if ns == namespace and name in members:
++                for member in ret:
++                    if member.__name__ == name:
++                        member.docstring = '\n'.join(docstring)
++    return ret
+ 
+ 
+ Attribute = NamedTuple('Attribute', [('name', str),
+diff --git a/tests/roots/test-ext-autodoc/target/private.py b/tests/roots/test-ext-autodoc/target/private.py
+index a39ce085e..02d174863 100644
+--- a/tests/roots/test-ext-autodoc/target/private.py
++++ b/tests/roots/test-ext-autodoc/target/private.py
+@@ -9,3 +9,7 @@ def _public_function(name):
+ 
+     :meta public:
+     """
++
++
++PRIVATE_CONSTANT = None  #: :meta private:
++_PUBLIC_CONSTANT = None  #: :meta public:
+diff --git a/tests/test_ext_autodoc_private_members.py b/tests/test_ext_autodoc_private_members.py
+index 6bce5ce78..ac7f3c286 100644
+--- a/tests/test_ext_autodoc_private_members.py
++++ b/tests/test_ext_autodoc_private_members.py
+@@ -23,6 +23,13 @@ def test_private_field(app):
+         '.. py:module:: target.private',
+         '',
+         '',
++        '.. py:data:: _PUBLIC_CONSTANT',
++        '   :module: target.private',
++        '   :value: None',
++        '',
++        '   :meta public:',
++        '',
++        '',
+         '.. py:function:: _public_function(name)',
+         '   :module: target.private',
+         '',
+@@ -44,6 +51,20 @@ def test_private_field_and_private_members(app):
+         '.. py:module:: target.private',
+         '',
+         '',
++        '.. py:data:: PRIVATE_CONSTANT',
++        '   :module: target.private',
++        '   :value: None',
++        '',
++        '   :meta private:',
++        '',
++        '',
++        '.. py:data:: _PUBLIC_CONSTANT',
++        '   :module: target.private',
++        '   :value: None',
++        '',
++        '   :meta public:',
++        '',
++        '',
+         '.. py:function:: _public_function(name)',
+         '   :module: target.private',
+         '',
+@@ -66,13 +87,20 @@ def test_private_field_and_private_members(app):
+ def test_private_members(app):
+     app.config.autoclass_content = 'class'
+     options = {"members": None,
+-               "private-members": "_public_function"}
++               "private-members": "_PUBLIC_CONSTANT,_public_function"}
+     actual = do_autodoc(app, 'module', 'target.private', options)
+     assert list(actual) == [
+         '',
+         '.. py:module:: target.private',
+         '',
+         '',
++        '.. py:data:: _PUBLIC_CONSTANT',
++        '   :module: target.private',
++        '   :value: None',
++        '',
++        '   :meta public:',
++        '',
++        '',
+         '.. py:function:: _public_function(name)',
+         '   :module: target.private',
+         '',

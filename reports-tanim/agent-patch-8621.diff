@@ -1,0 +1,71 @@
+diff --git a/sphinx/builders/html/transforms.py b/sphinx/builders/html/transforms.py
+index c91da57e9..ba271ae70 100644
+--- a/sphinx/builders/html/transforms.py
++++ b/sphinx/builders/html/transforms.py
+@@ -9,7 +9,7 @@
+ """
+ 
+ import re
+-from typing import Any, Dict
++from typing import Any, Dict, List
+ 
+ from docutils import nodes
+ 
+@@ -38,25 +38,47 @@ class KeyboardTransform(SphinxPostTransform):
+     default_priority = 400
+     builders = ('html',)
+     pattern = re.compile(r'(-|\+|\^|\s+)')
++    # a standalone character that is also a compound-key separator is a
++    # keystroke itself (ex. :kbd:`-`), not a separator
++    single_keystroke = re.compile(r'(\A[\-+\^]\Z)')
+ 
+     def run(self, **kwargs: Any) -> None:
+         matcher = NodeMatcher(nodes.literal, classes=["kbd"])
+         for node in self.document.traverse(matcher):  # type: nodes.literal
+-            parts = self.pattern.split(node[-1].astext())
++            text = node[-1].astext()
++            if self.single_keystroke.match(text):
++                # single keystroke that uses a separator character: keep as-is
++                continue
++
++            parts = self.pattern.split(text)
+             if len(parts) == 1:
+                 continue
+ 
++            # split alternates key / separator, starting and ending with a key
++            keys = parts[0::2]
++            seps = parts[1::2]
++            if any(sep.strip() and not key.strip() for key, sep in zip(keys, seps)):
++                # a separator character adjacent to a blank keystroke is itself
++                # a keystroke (ex. :kbd:`Shift-+`, :kbd:`Alt+^`); regroup the
++                # characters so that separator is kept inside the key element
++                tokens = []  # type: List[str]
++                for key, sep in zip(keys, seps):
++                    tokens.append(key)
++                    if sep.strip() and not key.strip():
++                        tokens[-1] = sep
++                        tokens.append('')
++                    else:
++                        tokens.append(sep)
++                keys = tokens[0::2]
++                seps = tokens[1::2]
++
+             node.pop()
+-            while parts:
+-                key = parts.pop(0)
++            for key, sep in zip(keys, seps):
+                 node += nodes.literal('', key, classes=["kbd"])
+-
+-                try:
+-                    # key separator (ex. -, +, ^)
+-                    sep = parts.pop(0)
+-                    node += nodes.Text(sep)
+-                except IndexError:
+-                    pass
++                node += nodes.Text(sep)
++            # trailing key without a separator
++            if len(keys) > len(seps):
++                node += nodes.literal('', keys[-1], classes=["kbd"])
+ 
+ 
+ def setup(app: Sphinx) -> Dict[str, Any]:

@@ -1,0 +1,50 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.tox/
+*.egg-info/
+
+# Node
+node_modules/
+
+# Build outputs
+build/
+dist/
+*.so
+*.o
+
+# Environment / secrets
+.env
+.env.*
+id_rsa
+id_ed25519
+*.pem
+*_token*
+credentials*
+gh_token*
+
+# Temporary benchmark files
+*.tmp
+*.log
+tmp/
+*.bak
+
+# Large generated caches
+.cache/
+.parquet
+*.parquet
+swebench-verified-raworder.jsonl
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# NOTE: PDF reports (*.pdf), Markdown documentation and benchmark
+# evidence artifacts (.diff, small -changes.zip) are intentionally
+# NOT ignored — they are the deliverables of this project.

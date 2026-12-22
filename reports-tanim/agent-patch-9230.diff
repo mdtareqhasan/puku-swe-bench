@@ -1,0 +1,70 @@
+diff --git a/sphinx/util/docfields.py b/sphinx/util/docfields.py
+index 3a3367ebe..2724405c1 100644
+--- a/sphinx/util/docfields.py
++++ b/sphinx/util/docfields.py
+@@ -9,6 +9,7 @@
+     :license: BSD, see LICENSE for details.
+ """
+ 
++import re
+ from typing import TYPE_CHECKING, Any, Dict, List, Tuple, Type, Union, cast
+ 
+ from docutils import nodes
+@@ -162,6 +163,11 @@ class TypedField(GroupedField):
+     """
+     is_typed = True
+ 
++    # a type given inline before the argument name, e.g. "dict(str, str) name";
++    # the inline type may itself contain balanced parentheses
++    TYPED_FIELD_RE = re.compile(r'(?P<type>(?P<name>\S+)\s*(?P<args>\(.*\)))\s+(?P<arg>.*)$',
++                                re.DOTALL)
++
+     def __init__(self, name: str, names: Tuple[str, ...] = (), typenames: Tuple[str, ...] = (),
+                  label: str = None, rolename: str = None, typerolename: str = None,
+                  can_collapse: bool = False) -> None:
+@@ -169,6 +175,13 @@ class TypedField(GroupedField):
+         self.typenames = typenames
+         self.typerolename = typerolename
+ 
++    # split a type given inline before the argument name, e.g.
++    # "dict(str, str) opc_meta", into the type and the argument name.
++    # The inline type may contain balanced parentheses (refs: issue on
++    # ":param dict(str, str) name" rendering).
++    TYPED_FIELD_RE = re.compile(r'^(?P<type>\S+\((?:[^()]|\([^()]*\))*\))\s+(?P<arg>.*)$',
++                                re.DOTALL)
++
+     def make_field(self, types: Dict[str, List[Node]], domain: str,
+                    items: Tuple, env: BuildEnvironment = None) -> nodes.field:
+         def handle_item(fieldarg: str, content: str) -> nodes.paragraph:
+@@ -297,14 +310,24 @@ class DocFieldTransformer:
+ 
+             # also support syntax like ``:param type name:``
+             if typedesc.is_typed:
+-                try:
+-                    argtype, argname = fieldarg.split(None, 1)
+-                except ValueError:
+-                    pass
++                match = typedesc.TYPED_FIELD_RE.match(fieldarg)
++                if match:
++                    # e.g. ``:param dict(str, str) name:`` -- the inline type
++                    # may contain balanced parentheses and commas
++                    env = self.directive.state.document.settings.env
++                    types.setdefault(typename, {})[match.group('arg')] = \
++                        typedesc.make_xrefs(typedesc.typerolename, self.directive.domain,
++                                            match.group('type'), env=env)
++                    fieldarg = match.group('arg')
+                 else:
+-                    types.setdefault(typename, {})[argname] = \
+-                        [nodes.Text(argtype)]
+-                    fieldarg = argname
++                    try:
++                        argtype, argname = fieldarg.split(None, 1)
++                    except ValueError:
++                        pass
++                    else:
++                        types.setdefault(typename, {})[argname] = \
++                            [nodes.Text(argtype)]
++                        fieldarg = argname
+ 
+             translatable_content = nodes.inline(field_body.rawsource,
+                                                 translatable=True)

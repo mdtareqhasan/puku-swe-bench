@@ -1,0 +1,17 @@
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index 79d7e4f46..8766c0870 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -272,6 +272,12 @@ class PyXrefMixin:
+         result = super().make_xref(rolename, domain, target,  # type: ignore
+                                    innernode, contnode, env)
+         result['refspecific'] = True
++        # carry the current module/class context so implicit xrefs created by
++        # info fields resolve in the same namespaces as explicit xref roles
++        # (issue: :type:/:rtype: give false ambiguous class lookup warnings)
++        if env is not None:
++            result['py:module'] = env.ref_context.get('py:module')
++            result['py:class'] = env.ref_context.get('py:class')
+         if target.startswith(('.', '~')):
+             prefix, result['reftarget'] = target[0], target[1:]
+             if prefix == '.':
