@@ -1,0 +1,3 @@
+tests/lint/unittest_lint.py::test_pylint_home PASSED                     [100%]
+========================= 1 passed, 1 warning in 0.08s =========================
+unittest_lint.py full file: 51 passed
