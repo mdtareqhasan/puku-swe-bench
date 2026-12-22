@@ -1,0 +1,3 @@
+xarray/tests/test_computation.py::test_where PASSED                      [ 92%]
+xarray/tests/test_computation.py::test_where_attrs PASSED                [ 92%]
+======================== 248 passed, 1 skipped in 9.24s ========================
