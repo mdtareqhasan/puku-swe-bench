@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "makemigrations --check exited with a non-zero status after actually writing the missing migration files, unlike migrate --check and optimizemigration --check which only exit. This forced users to also pass --dry-run just to script a pure check without side effects.",
+  "solution_summary": "django/core/management/commands/makemigrations.py: moved the `if check_changes: sys.exit(1)` before the write_migration_files/write_to_last_migration_files calls in handle(), so --check exits without writing anything; updated the --check help text to state it doesn't write migrations. docs/ref/django-admin.txt: added a versionchanged:: 4.2 note under makemigrations --check explaining older versions also created the files. docs/releases/4.2.txt: added a Miscellaneous release note that makemigrations --check no longer creates missing migration files. tests/migrations/test_commands.py: added one new regression test test_makemigrations_check_does_not_write_files asserting no migration directory is created when --check exits (existing test_makemigrations_check was not modified).",
+  "tests_summary": "Baseline: python3 qwen_workflow.py test 218 migrations.test_commands.MakeMigrationsTests.test_makemigrations_check -> OK (1 test). After fix: same label plus test_makemigrations_check_does_not_write_files -> OK; then full MakeMigrationsTests + OptimizeMigrationTests.test_optimizemigration_check -> Ran 63 tests, OK. An intermediate run had 2 loader errors caused by my own invalid test labels (a nonexistent test name and the word 'verbose'), not by the change.",
+  "error_message": "N/A",
+  "notes": "git status --porcelain was empty at start. No git history or upstream patch consulted for the fix itself; a few incidental web search results surfaced while confirming scope were not used to derive the patch. Pre-existing behavior unchanged otherwise."
+}

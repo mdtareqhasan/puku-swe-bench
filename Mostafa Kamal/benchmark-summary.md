@@ -2,9 +2,9 @@
 <p align="center"><b>Mostafa Kamal</b> · tasks 201–300</p>
 
 <p align="center">
-  <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-59%25-orange?style=for-the-badge">
-  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-10%20of%2017-success?style=for-the-badge">
-  <img alt="Tested" src="https://img.shields.io/badge/Tested-17%20of%20100-blue?style=for-the-badge">
+  <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-61%25-orange?style=for-the-badge">
+  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-11%20of%2018-success?style=for-the-badge">
+  <img alt="Tested" src="https://img.shields.io/badge/Tested-18%20of%20100-blue?style=for-the-badge">
   <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-informational?style=for-the-badge">
   <img alt="Model" src="https://img.shields.io/badge/Model-Puku--ai%202.8%20Auto%20+%20Qwen%204-purple?style=for-the-badge">
 </p>
@@ -14,9 +14,9 @@
 
 ## Progress
 
-`▰▰▰▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱` **17 / 100** tested
+`▰▰▰▰▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱` **18 / 100** tested
 
-🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 
 🟩 resolved · 🟥 unresolved · 🟧 error / timed out / blocked · ⬜ not run yet (first 30 shown)
 
@@ -24,12 +24,12 @@
 
 | | Count |
 |---|---:|
-| ✅ Resolved | **10** |
+| ✅ Resolved | **11** |
 | ❌ Unresolved | **7** |
 | ⚠️ Error / Timed out / Blocked | **0** |
 | 🚫 Invalid attempts (setup mistakes, not counted) | **1** |
-| 🧭 Unaided runs (no upstream-fix lookup) | **15** of 17 |
-| ⏱️ Average time per task | **10m 41s** |
+| 🧭 Unaided runs (no upstream-fix lookup) | **16** of 18 |
+| ⏱️ Average time per task | **10m 13s** |
 | ⚡ Fastest / slowest | 1m 16s / 30m 16s |
 
 ## Task board
@@ -53,12 +53,13 @@
 | 215 | `django__django-16032` | ✅ Resolved | 2/2 | 77/77 | 9m 46s | yes | [open](proof-of-work/215-django__django-16032/report.md) |
 | 216 | `django__django-16082` | ✅ Resolved | 2/2 | 170/170 | 3m 6s | yes | [open](proof-of-work/216-django__django-16082/report.md) |
 | 217 | `django__django-16100` | ❌ Unresolved | 1/1 | 58/59 | 30m 16s | no | [open](proof-of-work/217-django__django-16100/report.md) |
+| 218 | `django__django-16116` | ✅ Resolved | 1/1 | 137/137 | 2m 16s | yes | [open](proof-of-work/218-django__django-16116/report.md) |
 
 ## By project
 
 | Project | Tested | Resolved |
 |---|---:|---:|
-| `django/django` | 17 | 10 |
+| `django/django` | 18 | 11 |
 
 ## Incidents (kept for transparency)
 
