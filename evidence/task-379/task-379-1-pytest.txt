@@ -1,0 +1,3 @@
+=== TASK-379 VERIFICATION 2026-12-22T23:21:48Z ===
+F2P: test_roc_curve_drop_intermediate + test_roc_curve_with_probablity_estimates -> 2 passed
+PASS_TO_PASS: function-level run of 186 listed nodes -> 203 passed, exit=0 (sweb-task-379 container)
