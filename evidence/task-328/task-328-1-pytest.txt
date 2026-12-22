@@ -1,0 +1,2 @@
+tests/test_self.py::TestRunTC::test_ignore_path_recursive_current_dir PASSED [100%]
+With patch: test_self.py 122 passed, 2 pre-existing failures; on base: 121 passed, same 2 failures.
