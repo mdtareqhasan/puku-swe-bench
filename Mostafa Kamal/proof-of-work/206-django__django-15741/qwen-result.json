@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "django.utils.formats.get_format() used its first argument (format_type) as a setting attribute name via getattr(settings, format_type), which raises 'TypeError: getattr(): attribute name must be string' when the caller passes a lazy string, e.g. the template filter some_date|date:_('Y-m-d'). Lazy proxies from gettext_lazy/lazy objects are not plain strings and cannot be used directly as attribute names or as dict keys in the format cache.",
+  "solution_summary": "django/utils/formats.py: imported Promise from django.utils.functional and coerced format_type to str at the top of get_format() when it is a Promise, so getattr(settings, ...) lookups and the format cache key operate on real strings. tests/template_tests/filter_tests/test_date.py: added one regression test (test_date_lazy_format) rendering {{ d|date:lazy_format }} with translation.gettext_lazy('Y-m-d'), asserting output '2023-08-01'.",
+  "tests_summary": "Baseline before edit: i18n.tests.FormattingTests 20/20 OK; template_tests.filter_tests.test_date 13/13 OK. After fix+test: template_tests.filter_tests.test_date 14/14 OK (including new test_date_lazy_format); i18n.tests.FormattingTests 20/20 OK; utils_tests.test_dateformat 25/25 OK; utils_tests.test_numberformat 6/6 OK; template_tests.filter_tests.test_time 10/10 OK; i18n.tests.TranslationTests 20/20 OK. Commands: python3 qwen_workflow.py test 206 <label>, one label per invocation (the script rejects multiple labels).",
+  "error_message": "N/A",
+  "notes": "The workflow script accepts only one test label per run. utils_tests.test_lazyobject::SimpleLazyObjectPickleTestCase.test_pickle_model fails with 'settings.DATABASES is improperly configured' - an environment limitation of running without database setup, unrelated to this change (no formats code in the failing path)."
+}

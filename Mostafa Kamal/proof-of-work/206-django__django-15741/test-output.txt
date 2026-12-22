@@ -1,0 +1,514 @@
+
+===== 2026-12-22T19:55:31Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 i18n.test_l10n_forms
+test_l10n_forms (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_l10n_forms (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_l10n_forms
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'i18n.test_l10n_forms'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Testing against Django installed in '/testbed/django'
+Importing application i18n
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-22T19:55:33Z
+
+===== 2026-12-22T19:55:41Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 i18n.tests.l10n_forms utils_tests.formats template.filters.date template.filters.time
+l10n_forms (unittest.loader._FailedTest) ... ERROR
+formats (unittest.loader._FailedTest) ... ERROR
+template (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: l10n_forms (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'i18n.tests' has no attribute 'l10n_forms'
+
+======================================================================
+ERROR: formats (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: formats
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'utils_tests.formats'
+
+
+======================================================================
+ERROR: template (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: template
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'template'
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (errors=3)
+Testing against Django installed in '/testbed/django'
+Importing application i18n
+Importing application utils_tests
+Found 3 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-22T19:55:42Z
+
+===== 2026-12-22T19:55:44Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 i18n.tests.l10n_forms,utils_tests.formats,template.filters.date,template.filters.time,template.filters.time,template.filters.localize
+l10n_forms,utils_tests (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: l10n_forms,utils_tests (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'i18n.tests' has no attribute 'l10n_forms,utils_tests'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Testing against Django installed in '/testbed/django'
+Importing application i18n
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-22T19:55:45Z
+
+===== 2026-12-22T19:55:50Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 i18n.tests.test_l10n_forms
+test_l10n_forms (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_l10n_forms (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'i18n.tests' has no attribute 'test_l10n_forms'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Testing against Django installed in '/testbed/django'
+Importing application i18n
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-22T19:55:51Z
+
+===== 2026-12-22T19:56:37Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 i18n.tests.FormattingTests
+test_admin_javascript_supported_input_formats (i18n.tests.FormattingTests)
+The first input format for DATE_INPUT_FORMATS, TIME_INPUT_FORMATS, and ... ok
+test_all_format_strings (i18n.tests.FormattingTests) ... ok
+test_false_like_locale_formats (i18n.tests.FormattingTests)
+The active locale's formats take precedence over the default settings ... ok
+test_format_arbitrary_settings (i18n.tests.FormattingTests) ... ok
+test_get_custom_format (i18n.tests.FormattingTests) ... ok
+test_get_format_modules_lang (i18n.tests.FormattingTests) ... ok
+test_iter_format_modules (i18n.tests.FormattingTests)
+Tests the iter_format_modules function. ... ok
+test_iter_format_modules_stability (i18n.tests.FormattingTests)
+Tests the iter_format_modules function always yields format modules in ... ok
+test_l10n_disabled (i18n.tests.FormattingTests)
+Catalan locale with format i18n disabled translations will be used, ... ok
+test_l10n_enabled (i18n.tests.FormattingTests) ... ok
+test_locale_independent (i18n.tests.FormattingTests)
+Localization of numbers ... ok
+test_localize_templatetag_and_filter (i18n.tests.FormattingTests)
+Test the {% localize %} templatetag and the localize/unlocalize filters. ... ok
+test_localized_as_text_as_hidden_input (i18n.tests.FormattingTests)
+Form input with 'as_hidden' or 'as_text' is correctly localized. ... ok
+test_localized_input (i18n.tests.FormattingTests)
+Tests if form input is correctly localized ... ok
+test_localized_input_func (i18n.tests.FormattingTests) ... ok
+test_localized_off_numbers (i18n.tests.FormattingTests)
+A string representation is returned for unlocalized numbers. ... ok
+test_sanitize_separators (i18n.tests.FormattingTests)
+Tests django.utils.formats.sanitize_separators. ... ok
+test_sanitize_strftime_format (i18n.tests.FormattingTests) ... ok
+test_sanitize_strftime_format_with_escaped_percent (i18n.tests.FormattingTests) ... ok
+test_sub_locales (i18n.tests.FormattingTests)
+Check if sublocales fall back to the main locale ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.855s
+
+OK
+Testing against Django installed in '/testbed/django'
+Importing application i18n
+Found 20 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T19:56:39Z
+
+===== 2026-12-22T19:56:41Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 template_tests.filter_tests.test_date
+test_date01 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date02 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date02_l10n (template_tests.filter_tests.test_date.DateTests)
+Without arg, the active language's DATE_FORMAT is used. ... ok
+test_date03 (template_tests.filter_tests.test_date.DateTests)
+#9520: Make sure |date doesn't blow up on non-dates ... ok
+test_date04 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date05 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date06 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date07 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date08 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date09 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date (template_tests.filter_tests.test_date.FunctionTests) ... ok
+test_escape_characters (template_tests.filter_tests.test_date.FunctionTests) ... ok
+test_no_args (template_tests.filter_tests.test_date.FunctionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.029s
+
+OK
+Testing against Django installed in '/testbed/django'
+Importing application template_tests
+Found 13 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T19:56:42Z
+
+===== 2026-12-22T19:57:00Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 template_tests.filter_tests.test_date
+test_date01 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date02 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date02_l10n (template_tests.filter_tests.test_date.DateTests)
+Without arg, the active language's DATE_FORMAT is used. ... ok
+test_date03 (template_tests.filter_tests.test_date.DateTests)
+#9520: Make sure |date doesn't blow up on non-dates ... ok
+test_date04 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date05 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date06 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date07 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date08 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date09 (template_tests.filter_tests.test_date.DateTests) ... ok
+test_date_lazy_format (template_tests.filter_tests.test_date.DateTests)
+#34194: a lazy format argument works with the date filter. ... ok
+test_date (template_tests.filter_tests.test_date.FunctionTests) ... ok
+test_escape_characters (template_tests.filter_tests.test_date.FunctionTests) ... ok
+test_no_args (template_tests.filter_tests.test_date.FunctionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.030s
+
+OK
+Testing against Django installed in '/testbed/django'
+Importing application template_tests
+Found 14 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T19:57:01Z
+
+===== 2026-12-22T19:57:04Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 i18n.tests.FormattingTests
+test_admin_javascript_supported_input_formats (i18n.tests.FormattingTests)
+The first input format for DATE_INPUT_FORMATS, TIME_INPUT_FORMATS, and ... ok
+test_all_format_strings (i18n.tests.FormattingTests) ... ok
+test_false_like_locale_formats (i18n.tests.FormattingTests)
+The active locale's formats take precedence over the default settings ... ok
+test_format_arbitrary_settings (i18n.tests.FormattingTests) ... ok
+test_get_custom_format (i18n.tests.FormattingTests) ... ok
+test_get_format_modules_lang (i18n.tests.FormattingTests) ... ok
+test_iter_format_modules (i18n.tests.FormattingTests)
+Tests the iter_format_modules function. ... ok
+test_iter_format_modules_stability (i18n.tests.FormattingTests)
+Tests the iter_format_modules function always yields format modules in ... ok
+test_l10n_disabled (i18n.tests.FormattingTests)
+Catalan locale with format i18n disabled translations will be used, ... ok
+test_l10n_enabled (i18n.tests.FormattingTests) ... ok
+test_locale_independent (i18n.tests.FormattingTests)
+Localization of numbers ... ok
+test_localize_templatetag_and_filter (i18n.tests.FormattingTests)
+Test the {% localize %} templatetag and the localize/unlocalize filters. ... ok
+test_localized_as_text_as_hidden_input (i18n.tests.FormattingTests)
+Form input with 'as_hidden' or 'as_text' is correctly localized. ... ok
+test_localized_input (i18n.tests.FormattingTests)
+Tests if form input is correctly localized ... ok
+test_localized_input_func (i18n.tests.FormattingTests) ... ok
+test_localized_off_numbers (i18n.tests.FormattingTests)
+A string representation is returned for unlocalized numbers. ... ok
+test_sanitize_separators (i18n.tests.FormattingTests)
+Tests django.utils.formats.sanitize_separators. ... ok
+test_sanitize_strftime_format (i18n.tests.FormattingTests) ... ok
+test_sanitize_strftime_format_with_escaped_percent (i18n.tests.FormattingTests) ... ok
+test_sub_locales (i18n.tests.FormattingTests)
+Check if sublocales fall back to the main locale ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.645s
+
+OK
+Testing against Django installed in '/testbed/django'
+Importing application i18n
+Found 20 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T19:57:06Z
+
+===== 2026-12-22T19:57:11Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 utils_tests.test_dateformat
+test_P_format (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_S_format (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_Y_format_year_before_1000 (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_am_pm (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_date (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_date_formats (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_date_formats_c_format (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_dateformat (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_datetime_with_local_tzinfo (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_datetime_with_tzinfo (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_day_of_year_leap (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_e_format_with_named_time_zone (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_e_format_with_time_zone_with_unimplemented_tzname (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_empty_format (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_epoch (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_futuredates (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_invalid_time_format_specifiers (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_microsecond (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_naive_ambiguous_datetime (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_naive_datetime (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_r_format_with_non_en_locale (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_time_formats (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_timezones (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_twelve_hour_format (utils_tests.test_dateformat.DateFormatTests) ... ok
+test_y_format_year_before_1000 (utils_tests.test_dateformat.DateFormatTests) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.020s
+
+OK
+Testing against Django installed in '/testbed/django'
+Importing application utils_tests
+Found 25 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T19:57:12Z
+
+===== 2026-12-22T19:57:15Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 utils_tests.test_numberformat
+test_decimal_numbers (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_decimal_subclass (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_float_numbers (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_format_number (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_format_string (utils_tests.test_numberformat.TestNumberFormat) ... ok
+test_large_number (utils_tests.test_numberformat.TestNumberFormat) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.014s
+
+OK
+Testing against Django installed in '/testbed/django'
+Importing application utils_tests
+Found 6 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T19:57:16Z
+
+===== 2026-12-22T19:57:18Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 template_tests.filter_tests.test_time
+test_inputs (template_tests.filter_tests.test_time.FunctionTests) ... ok
+test_no_args (template_tests.filter_tests.test_time.FunctionTests) ... ok
+test_time00 (template_tests.filter_tests.test_time.TimeTests) ... ok
+test_time00_l10n (template_tests.filter_tests.test_time.TimeTests) ... ok
+test_time01 (template_tests.filter_tests.test_time.TimeTests) ... ok
+test_time02 (template_tests.filter_tests.test_time.TimeTests) ... ok
+test_time03 (template_tests.filter_tests.test_time.TimeTests) ... ok
+test_time04 (template_tests.filter_tests.test_time.TimeTests) ... ok
+test_time05 (template_tests.filter_tests.test_time.TimeTests) ... ok
+test_time06 (template_tests.filter_tests.test_time.TimeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.030s
+
+OK
+Testing against Django installed in '/testbed/django'
+Importing application template_tests
+Found 10 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T19:57:20Z
+
+===== 2026-12-22T19:57:25Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 utils_tests.test_lazyobject
+test_bool (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_bytes (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_class (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_cmp (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_contains (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_copy_class (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_copy_class_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_copy_list (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_copy_list_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_deepcopy_class (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_deepcopy_class_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_deepcopy_list (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_deepcopy_list_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_delattr (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_delitem (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_dir (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_getattr (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_getattr_falsey (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_getattribute (utils_tests.test_lazyobject.LazyObjectTestCase)
+Proxy methods don't exist on wrapped objects unless they're set. ... ok
+test_getitem (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_gt (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_hash (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_iter (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_len (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_lt (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_pickle (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_setattr (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_setattr2 (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_setitem (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_text (utils_tests.test_lazyobject.LazyObjectTestCase) ... ok
+test_pickle_model (utils_tests.test_lazyobject.SimpleLazyObjectPickleTestCase)
+Test on an actual model, based on the report in #25426. ... ERROR
+test_pickle_with_reduce (utils_tests.test_lazyobject.SimpleLazyObjectPickleTestCase)
+Test in a fairly synthetic setting. ... ok
+test_add (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_bool (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_bytes (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_class (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_cmp (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_contains (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_copy_class (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_copy_class_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_copy_list (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_copy_list_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_deepcopy_class (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_deepcopy_class_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_deepcopy_list (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_deepcopy_list_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_delattr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_delitem (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_dict (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_dir (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_getattr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_getattr_falsey (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_getattribute (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)
+Proxy methods don't exist on wrapped objects unless they're set. ... ok
+test_getitem (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_gt (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_hash (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_iter (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_len (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_list_set (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_lt (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_none (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_pickle (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_radd (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_repr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_setattr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_setattr2 (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_setitem (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_text (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+test_trace (utils_tests.test_lazyobject.SimpleLazyObjectTestCase) ... ok
+
+======================================================================
+ERROR: test_pickle_model (utils_tests.test_lazyobject.SimpleLazyObjectPickleTestCase)
+Test on an actual model, based on the report in #25426.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/utils_tests/test_lazyobject.py", line 492, in test_pickle_model
+    category = Category.objects.create(name="thing1")
+  File "/testbed/django/db/models/manager.py", line 85, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/testbed/django/db/models/query.py", line 671, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/testbed/django/db/models/base.py", line 831, in save
+    self.save_base(
+  File "/testbed/django/db/models/base.py", line 882, in save_base
+    updated = self._save_table(
+  File "/testbed/django/db/models/base.py", line 1025, in _save_table
+    results = self._do_insert(
+  File "/testbed/django/db/models/base.py", line 1066, in _do_insert
+    return manager._insert(
+  File "/testbed/django/db/models/manager.py", line 85, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/testbed/django/db/models/query.py", line 1765, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+  File "/testbed/django/db/models/sql/compiler.py", line 1650, in execute_sql
+    with self.connection.cursor() as cursor:
+  File "/testbed/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/testbed/django/db/backends/base/base.py", line 323, in cursor
+    return self._cursor()
+  File "/testbed/django/db/backends/base/base.py", line 299, in _cursor
+    self.ensure_connection()
+  File "/testbed/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/testbed/django/db/backends/base/base.py", line 282, in ensure_connection
+    self.connect()
+  File "/testbed/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/testbed/django/db/backends/base/base.py", line 262, in connect
+    conn_params = self.get_connection_params()
+  File "/testbed/django/db/backends/sqlite3/base.py", line 136, in get_connection_params
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: settings.DATABASES is improperly configured. Please supply the NAME value.
+
+----------------------------------------------------------------------
+Ran 69 tests in 0.033s
+
+FAILED (errors=1)
+Testing against Django installed in '/testbed/django'
+Importing application utils_tests
+Found 69 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-22T19:57:27Z
+
+===== 2026-12-22T19:57:27Z  container=qwen-206  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 i18n.tests.TranslationTests
+test_empty_value (i18n.tests.TranslationTests)
+Empty value must stay empty after being translated (#23196). ... ok
+test_language_bidi (i18n.tests.TranslationTests) ... ok
+test_language_bidi_null (i18n.tests.TranslationTests) ... ok
+test_lazy_objects (i18n.tests.TranslationTests)
+Format string interpolation should work with *_lazy objects. ... ok
+test_lazy_pickle (i18n.tests.TranslationTests) ... ok
+test_maclines (i18n.tests.TranslationTests)
+Translations on files with Mac or DOS end of lines will be converted ... ok
+test_multiple_plurals_per_language (i18n.tests.TranslationTests)
+Normally, French has 2 plurals. As other/locale/fr/LC_MESSAGES/django.po ... ok
+test_ngettext_lazy (i18n.tests.TranslationTests) ... ok
+test_ngettext_lazy_bool (i18n.tests.TranslationTests) ... ok
+test_ngettext_lazy_format_style (i18n.tests.TranslationTests) ... ok
+test_ngettext_lazy_pickle (i18n.tests.TranslationTests) ... ok
+test_override (i18n.tests.TranslationTests) ... ok
+test_override_decorator (i18n.tests.TranslationTests) ... ok
+test_override_exit (i18n.tests.TranslationTests)
+The language restored is the one used when the function was ... ok
+test_pgettext (i18n.tests.TranslationTests) ... ok
+test_plural (i18n.tests.TranslationTests)
+Test plurals with ngettext. French differs from English in that 0 is singular. ... ok
+test_plural_null (i18n.tests.TranslationTests) ... ok
+test_safe_status (i18n.tests.TranslationTests)
+Translating a string requiring no auto-escaping with gettext or pgettext ... ok
+test_to_language (i18n.tests.TranslationTests) ... ok
+test_to_locale (i18n.tests.TranslationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.044s
+
+OK
+Testing against Django installed in '/testbed/django'
+Importing application i18n
+Found 20 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T19:57:28Z
