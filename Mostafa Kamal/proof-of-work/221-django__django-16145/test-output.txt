@@ -1,0 +1,979 @@
+
+===== 2026-12-22T23:38:38Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts.tests.ManageRunserver
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Found 10 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.046s
+
+OK
+
+===== exit code 0 at 2026-12-22T23:38:40Z
+
+===== 2026-12-22T23:38:53Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts.tests.ManageRunserver admin_scripts.tests.CommandRunner
+CommandRunner (unittest.loader._FailedTest) ... ERROR
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Found 12 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver) ... FAIL
+
+======================================================================
+ERROR: CommandRunner (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'admin_scripts.tests' has no attribute 'CommandRunner'
+
+======================================================================
+FAIL: test_zero_ip_addr (admin_scripts.tests.ManageRunserver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/mock.py", line 1336, in patched
+    return func(*newargs, **newkeywargs)
+  File "/testbed/tests/admin_scripts/tests.py", line 1602, in test_zero_ip_addr
+    self.assertIn(
+AssertionError: 'Starting development server at http://0.0.0.0:8000/' not found in ''
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.035s
+
+FAILED (failures=1, errors=1)
+
+===== exit code 1 at 2026-12-22T23:38:54Z
+
+===== 2026-12-22T23:38:59Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts.tests.ManageRunserver
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Found 11 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver) ... FAIL
+
+======================================================================
+FAIL: test_zero_ip_addr (admin_scripts.tests.ManageRunserver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/admin_scripts/tests.py", line 1602, in test_zero_ip_addr
+    self.assertIn(
+AssertionError: 'Starting development server at http://0.0.0.0:8000/' not found in ''
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.039s
+
+FAILED (failures=1)
+
+===== exit code 1 at 2026-12-22T23:39:00Z
+
+===== 2026-12-22T23:39:30Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts.tests.ManageRunserver
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Found 11 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver) ... FAIL
+
+======================================================================
+FAIL: test_zero_ip_addr (admin_scripts.tests.ManageRunserver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/mock.py", line 1336, in patched
+    return func(*newargs, **newkeywargs)
+  File "/testbed/tests/admin_scripts/tests.py", line 1603, in test_zero_ip_addr
+    self.assertIn(
+AssertionError: 'Starting development server at http://0.0.0.0:8000/' not found in ''
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.041s
+
+FAILED (failures=1)
+
+===== exit code 1 at 2026-12-22T23:39:31Z
+
+===== 2026-12-22T23:39:55Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts.tests.ManageRunserver
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Found 11 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver) ... FAIL
+
+======================================================================
+FAIL: test_zero_ip_addr (admin_scripts.tests.ManageRunserver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/admin_scripts/tests.py", line 1594, in test_zero_ip_addr
+    self.assertIn(
+AssertionError: 'Starting development server at http://0.0.0.0:8000/' not found in ''
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.035s
+
+FAILED (failures=1)
+
+===== exit code 1 at 2026-12-22T23:39:56Z
+
+===== 2026-12-22T23:40:01Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts.tests.ManageRunserver admin_scripts.tests.ManageRunserverEmptyAllowedHosts
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Found 12 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver) ... FAIL
+test_empty_allowed_hosts_error (admin_scripts.tests.ManageRunserverEmptyAllowedHosts) ... ok
+
+======================================================================
+FAIL: test_zero_ip_addr (admin_scripts.tests.ManageRunserver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/admin_scripts/tests.py", line 1594, in test_zero_ip_addr
+    self.assertIn(
+AssertionError: 'Starting development server at http://0.0.0.0:8000/' not found in ''
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.459s
+
+FAILED (failures=1)
+
+===== exit code 1 at 2026-12-22T23:40:03Z
+
+===== 2026-12-22T23:40:34Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts.tests.ManageRunserver
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Found 11 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver) ... FAIL
+
+======================================================================
+FAIL: test_zero_ip_addr (admin_scripts.tests.ManageRunserver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/admin_scripts/tests.py", line 1597, in test_zero_ip_addr
+    self.assertIn(
+AssertionError: 'Starting development server at http://0.0.0.0:8000/' not found in ''
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.042s
+
+FAILED (failures=1)
+
+===== exit code 1 at 2026-12-22T23:40:35Z
+
+===== 2026-12-22T23:41:30Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts.tests.ManageRunserver
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Found 11 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver) ... FAIL
+
+======================================================================
+FAIL: test_zero_ip_addr (admin_scripts.tests.ManageRunserver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/mock.py", line 1336, in patched
+    return func(*newargs, **newkeywargs)
+  File "/testbed/tests/admin_scripts/tests.py", line 1602, in test_zero_ip_addr
+    self.assertIn(
+AssertionError: 'Starting development server at http://0.0.0.0:8000/' not found in ''
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.040s
+
+FAILED (failures=1)
+
+===== exit code 1 at 2026-12-22T23:41:32Z
+
+===== 2026-12-22T23:45:44Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts.tests.ManageRunserver
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Found 11 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver) ... FAIL
+
+======================================================================
+FAIL: test_zero_ip_addr (admin_scripts.tests.ManageRunserver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/mock.py", line 1336, in patched
+    return func(*newargs, **newkeywargs)
+  File "/testbed/tests/admin_scripts/tests.py", line 1596, in test_zero_ip_addr
+    call_command(
+  File "/testbed/django/core/management/__init__.py", line 194, in call_command
+    return command.execute(*args, **defaults)
+  File "/testbed/django/core/management/commands/runserver.py", line 74, in execute
+    super().execute(*args, **options)
+  File "/testbed/django/core/management/base.py", line 448, in execute
+    output = self.handle(*args, **options)
+  File "/testbed/django/core/management/commands/runserver.py", line 111, in handle
+    self.run(**options)
+  File "/testbed/django/core/management/commands/runserver.py", line 120, in run
+    self.inner_run(None, **options)
+  File "/testbed/django/core/management/commands/runserver.py", line 146, in inner_run
+    self.check_migrations()
+  File "/testbed/django/core/management/base.py", line 564, in check_migrations
+    executor = MigrationExecutor(connections[DEFAULT_DB_ALIAS])
+  File "/testbed/django/db/migrations/executor.py", line 18, in __init__
+    self.loader = MigrationLoader(self.connection)
+  File "/testbed/django/db/migrations/loader.py", line 58, in __init__
+    self.build_graph()
+  File "/testbed/django/db/migrations/loader.py", line 235, in build_graph
+    self.applied_migrations = recorder.applied_migrations()
+  File "/testbed/django/db/migrations/recorder.py", line 81, in applied_migrations
+    if self.has_table():
+  File "/testbed/django/db/migrations/recorder.py", line 57, in has_table
+    with self.connection.cursor() as cursor:
+  File "/testbed/django/test/testcases.py", line 169, in __call__
+    raise DatabaseOperationForbidden(self.message)
+django.test.testcases.DatabaseOperationForbidden: Database queries to 'default' are not allowed in SimpleTestCase subclasses. Either subclass TestCase or TransactionTestCase to ensure proper test isolation or add 'default' to admin_scripts.tests.ManageRunserver.databases to silence this failure.
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.051s
+
+FAILED (failures=1)
+
+===== exit code 1 at 2026-12-22T23:45:46Z
+
+===== 2026-12-22T23:45:54Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts.tests.ManageRunserver
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Found 11 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.035s
+
+OK
+
+===== exit code 0 at 2026-12-22T23:45:55Z
+
+===== 2026-12-22T23:45:58Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts tests/liveserver_tests
+Traceback (most recent call last):
+  File "/testbed/./tests/runtests.py", line 773, in <module>
+Testing against Django installed in '/testbed/django'
+    failures = django_tests(
+  File "/testbed/./tests/runtests.py", line 401, in django_tests
+    test_labels, state = setup_run_tests(*process_setup_args)
+  File "/testbed/./tests/runtests.py", line 303, in setup_run_tests
+    test_modules, state = setup_collect_tests(
+  File "/testbed/./tests/runtests.py", line 267, in setup_collect_tests
+    test_modules = list(
+  File "/testbed/./tests/runtests.py", line 167, in get_filtered_test_modules
+    test_module = get_label_module(label)
+  File "/testbed/./tests/runtests.py", line 155, in get_label_module
+    raise RuntimeError(f"Test label path {label} does not exist")
+RuntimeError: Test label path tests/liveserver_tests does not exist
+
+===== exit code 1 at 2026-12-22T23:45:59Z
+
+===== 2026-12-22T23:46:02Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts servers.tests
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application admin_scripts
+Importing application servers
+Found 229 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: admin_scripts, auth, contenttypes, messages, servers, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table servers_person
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_migration_warning_multiple_apps (admin_scripts.tests.ManageRunserverMigrationWarning) ... ok
+test_migration_warning_one_app (admin_scripts.tests.ManageRunserverMigrationWarning) ... ok
+test_option_then_setting (admin_scripts.tests.ArgumentOrder)
+Options passed before settings are correctly handled. ... ok
+test_option_then_setting_then_option (admin_scripts.tests.ArgumentOrder)
+Options are correctly handled when they are passed before and after ... ok
+test_setting_then_option (admin_scripts.tests.ArgumentOrder)
+Options passed after settings are correctly handled. ... ok
+test_setting_then_short_option (admin_scripts.tests.ArgumentOrder)
+Short options passed after settings are correctly handled. ... ok
+test_short_option_then_setting (admin_scripts.tests.ArgumentOrder)
+Short options passed before settings are correctly handled. ... ok
+test_app_command (admin_scripts.tests.CommandTypes)
+User AppCommands can execute when a single app name is provided ... ok
+test_app_command_invalid_app_label (admin_scripts.tests.CommandTypes)
+User AppCommands can execute when a single app name is provided ... ok
+test_app_command_multiple_apps (admin_scripts.tests.CommandTypes)
+User AppCommands raise an error when multiple app names are provided ... ok
+test_app_command_no_apps (admin_scripts.tests.CommandTypes)
+User AppCommands raise an error when no app name is provided ... ok
+test_app_command_some_invalid_app_labels (admin_scripts.tests.CommandTypes)
+User AppCommands can execute when some of the provided app names are invalid ... ok
+test_base_command (admin_scripts.tests.CommandTypes)
+User BaseCommands can execute when a label is provided ... ok
+test_base_command_multiple_label (admin_scripts.tests.CommandTypes)
+User BaseCommands can execute when no labels are provided ... ok
+test_base_command_no_label (admin_scripts.tests.CommandTypes)
+User BaseCommands can execute when no labels are provided ... ok
+test_base_command_with_option (admin_scripts.tests.CommandTypes)
+User BaseCommands can execute with options when a label is provided ... ok
+test_base_command_with_options (admin_scripts.tests.CommandTypes)
+User BaseCommands can execute with multiple options when a label is provided ... ok
+test_base_command_with_wrong_option (admin_scripts.tests.CommandTypes)
+User BaseCommands outputs command usage when wrong option is specified ... ok
+test_base_run_from_argv (admin_scripts.tests.CommandTypes)
+Test run_from_argv properly terminates even with custom execute() (#19665) ... ok
+test_color_style (admin_scripts.tests.CommandTypes) ... ok
+test_command_color (admin_scripts.tests.CommandTypes) ... ok
+test_command_no_color (admin_scripts.tests.CommandTypes)
+--no-color prevent colorization of the output ... ok
+test_custom_stderr (admin_scripts.tests.CommandTypes) ... ok
+test_custom_stdout (admin_scripts.tests.CommandTypes) ... ok
+test_force_color_command_init (admin_scripts.tests.CommandTypes) ... ok
+test_force_color_execute (admin_scripts.tests.CommandTypes) ... ok
+test_help (admin_scripts.tests.CommandTypes)
+help is handled as a special case ... ok
+test_help_alternative (admin_scripts.tests.CommandTypes)
+--help is equivalent to help ... ok
+test_help_commands (admin_scripts.tests.CommandTypes)
+help --commands shows the list of all available commands ... ok
+test_help_default_options_with_custom_arguments (admin_scripts.tests.CommandTypes) ... ok
+test_help_short_altert (admin_scripts.tests.CommandTypes)
+-h is handled as a short form of --help ... ok
+test_label_command (admin_scripts.tests.CommandTypes)
+User LabelCommands can execute when a label is provided ... ok
+test_label_command_multiple_label (admin_scripts.tests.CommandTypes)
+User LabelCommands are executed multiple times if multiple labels are provided ... ok
+test_label_command_no_label (admin_scripts.tests.CommandTypes)
+User LabelCommands raise an error if no label is provided ... ok
+test_no_color_force_color_mutually_exclusive_command_init (admin_scripts.tests.CommandTypes) ... ok
+test_no_color_force_color_mutually_exclusive_execute (admin_scripts.tests.CommandTypes) ... ok
+test_noargs (admin_scripts.tests.CommandTypes)
+NoArg Commands can be executed ... ok
+test_noargs_with_args (admin_scripts.tests.CommandTypes)
+NoArg Commands raise an error if an argument is provided ... ok
+test_run_from_argv_closes_connections (admin_scripts.tests.CommandTypes)
+A command called from the command line should close connections after ... ok
+test_run_from_argv_non_ascii_error (admin_scripts.tests.CommandTypes)
+Non-ASCII message of CommandError does not raise any ... ok
+test_specific_help (admin_scripts.tests.CommandTypes)
+--help can be used on a specific command ... ok
+test_suppress_base_options_command_defaults (admin_scripts.tests.CommandTypes) ... ok
+test_suppress_base_options_command_help (admin_scripts.tests.CommandTypes) ... ok
+test_version (admin_scripts.tests.CommandTypes)
+version is handled as a special case ... ok
+test_version_alternative (admin_scripts.tests.CommandTypes)
+--version is equivalent to version ... ok
+test_all (admin_scripts.tests.DiffSettings)
+The all option also shows settings with the default value. ... ok
+test_basic (admin_scripts.tests.DiffSettings)
+Runs without error and emits settings diff. ... ok
+test_custom_default (admin_scripts.tests.DiffSettings)
+The --default option specifies an alternate settings module for ... ok
+test_dynamic_settings_configured (admin_scripts.tests.DiffSettings) ... ok
+test_settings_configured (admin_scripts.tests.DiffSettings) ... ok
+test_unified (admin_scripts.tests.DiffSettings)
+--output=unified emits settings diff in unified mode. ... ok
+test_unified_all (admin_scripts.tests.DiffSettings)
+--output=unified --all emits settings diff in unified mode and includes ... ok
+test_precedence (admin_scripts.tests.Discovery)
+Apps listed first in INSTALLED_APPS have precedence. ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminAlternateSettings)
+alternate: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminAlternateSettings)
+alternate: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminAlternateSettings)
+alternate: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminAlternateSettings)
+alternate: django-admin builtin commands succeed if settings are ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminAlternateSettings)
+alternate: django-admin builtin commands succeed if settings are ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminAlternateSettings)
+alternate: django-admin can't execute user commands unless settings ... ok
+test_custom_command_with_environment (admin_scripts.tests.DjangoAdminAlternateSettings)
+alternate: django-admin can execute user commands if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.DjangoAdminAlternateSettings)
+alternate: django-admin can execute user commands if settings are ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminDefaultSettings)
+default: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminDefaultSettings)
+default: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminDefaultSettings)
+default: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminDefaultSettings)
+default: django-admin builtin commands succeed if settings are provided ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminDefaultSettings)
+default: django-admin builtin commands succeed if settings are provided ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminDefaultSettings)
+default: django-admin can't execute user commands if it isn't provided ... ok
+test_custom_command_with_environment (admin_scripts.tests.DjangoAdminDefaultSettings)
+default: django-admin can execute user commands if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.DjangoAdminDefaultSettings)
+default: django-admin can execute user commands if settings are ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminFullPathDefaultSettings)
+fulldefault: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminFullPathDefaultSettings)
+fulldefault: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminFullPathDefaultSettings)
+fulldefault: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminFullPathDefaultSettings)
+fulldefault: django-admin builtin commands succeed if the environment ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminFullPathDefaultSettings)
+fulldefault: django-admin builtin commands succeed if a settings file ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminFullPathDefaultSettings)
+fulldefault: django-admin can't execute user commands unless settings ... ok
+test_custom_command_with_environment (admin_scripts.tests.DjangoAdminFullPathDefaultSettings)
+fulldefault: django-admin can execute user commands if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.DjangoAdminFullPathDefaultSettings)
+fulldefault: django-admin can execute user commands if settings are ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminMinimalSettings)
+minimal: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminMinimalSettings)
+minimal: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminMinimalSettings)
+minimal: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminMinimalSettings)
+minimal: django-admin builtin commands fail if settings are provided in ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminMinimalSettings)
+minimal: django-admin builtin commands fail if settings are provided as ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminMinimalSettings)
+minimal: django-admin can't execute user commands unless settings are provided ... ok
+test_custom_command_with_environment (admin_scripts.tests.DjangoAdminMinimalSettings)
+minimal: django-admin can't execute user commands, even if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.DjangoAdminMinimalSettings)
+minimal: django-admin can't execute user commands, even if settings are ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminMultipleSettings)
+alternate: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminMultipleSettings)
+alternate: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminMultipleSettings)
+alternate: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminMultipleSettings)
+alternate: django-admin builtin commands succeed if settings are ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminMultipleSettings)
+alternate: django-admin builtin commands succeed if settings are ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminMultipleSettings)
+alternate: django-admin can't execute user commands unless settings are ... ok
+test_custom_command_with_environment (admin_scripts.tests.DjangoAdminMultipleSettings)
+alternate: django-admin can execute user commands if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.DjangoAdminMultipleSettings)
+alternate: django-admin can execute user commands if settings are ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminNoSettings)
+no settings: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminNoSettings)
+no settings: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminNoSettings)
+no settings: django-admin builtin commands fail if settings file (from ... ok
+test_commands_with_invalid_settings (admin_scripts.tests.DjangoAdminNoSettings)
+Commands that don't require settings succeed if the settings file ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminSettingsDirectory)
+directory: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminSettingsDirectory)
+directory: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminSettingsDirectory)
+directory: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminSettingsDirectory)
+directory: django-admin builtin commands succeed if settings are ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminSettingsDirectory)
+directory: django-admin builtin commands succeed if settings are ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminSettingsDirectory)
+directory: django-admin can't execute user commands unless settings are ... ok
+test_setup_environ (admin_scripts.tests.DjangoAdminSettingsDirectory)
+directory: startapp creates the correct directory ... ok
+test_setup_environ_custom_template (admin_scripts.tests.DjangoAdminSettingsDirectory)
+directory: startapp creates the correct directory with a custom template ... ok
+test_startapp_unicode_name (admin_scripts.tests.DjangoAdminSettingsDirectory)
+startapp creates the correct directory with Unicode characters. ... ok
+test_no_suggestions (admin_scripts.tests.DjangoAdminSuggestions) ... ok
+test_suggestions (admin_scripts.tests.DjangoAdminSuggestions) ... ok
+test_pks_parsing (admin_scripts.tests.Dumpdata)
+Regression for #20509 ... ok
+test_program_name_from_argv (admin_scripts.tests.ExecuteFromCommandLine)
+Program name is computed from the execute_from_command_line()'s argv ... ok
+test_program_name_in_help (admin_scripts.tests.MainModule) ... ok
+test_builtin_command (admin_scripts.tests.ManageAlternateSettings)
+alternate: manage.py builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageAlternateSettings)
+alternate: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageAlternateSettings)
+alternate: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.ManageAlternateSettings)
+alternate: manage.py builtin commands work if settings are provided in ... ok
+test_builtin_with_settings (admin_scripts.tests.ManageAlternateSettings)
+alternate: manage.py builtin commands work with settings provided as argument ... ok
+test_custom_command (admin_scripts.tests.ManageAlternateSettings)
+alternate: manage.py can't execute user commands without settings ... ok
+test_custom_command_output_color (admin_scripts.tests.ManageAlternateSettings)
+alternate: manage.py output syntax color can be deactivated with the ... ok
+test_custom_command_with_environment (admin_scripts.tests.ManageAlternateSettings)
+alternate: manage.py can execute user commands if settings are provided ... ok
+test_custom_command_with_settings (admin_scripts.tests.ManageAlternateSettings)
+alternate: manage.py can execute user commands if settings are provided ... ok
+test_app_with_import (admin_scripts.tests.ManageCheck)
+manage.py check does not raise errors when an app imports a base ... ok
+test_broken_app (admin_scripts.tests.ManageCheck)
+manage.py check reports an ImportError if an app's models.py ... ok
+test_complex_app (admin_scripts.tests.ManageCheck)
+manage.py check does not raise an ImportError validating a ... ok
+test_nonexistent_app (admin_scripts.tests.ManageCheck)
+check reports an error on a nonexistent app in INSTALLED_APPS. ... ok
+test_output_format (admin_scripts.tests.ManageCheck)
+All errors/warnings should be sorted by level and by message. ... ok
+test_warning_does_not_halt (admin_scripts.tests.ManageCheck)
+When there are only warnings or less serious messages, then Django ... ok
+test_builtin_command (admin_scripts.tests.ManageDefaultSettings)
+default: manage.py builtin commands succeed when default settings are ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageDefaultSettings)
+default: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageDefaultSettings)
+default: manage.py builtin commands succeed if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.ManageDefaultSettings)
+default: manage.py builtin commands succeed if settings are provided in ... ok
+test_builtin_with_settings (admin_scripts.tests.ManageDefaultSettings)
+default: manage.py builtin commands succeed if settings are provided as ... ok
+test_custom_command (admin_scripts.tests.ManageDefaultSettings)
+default: manage.py can execute user commands when default settings are ... ok
+test_custom_command_with_environment (admin_scripts.tests.ManageDefaultSettings)
+default: manage.py can execute user commands when settings are provided ... ok
+test_custom_command_with_settings (admin_scripts.tests.ManageDefaultSettings)
+default: manage.py can execute user commands when settings are provided ... ok
+test_builtin_command (admin_scripts.tests.ManageFullPathDefaultSettings)
+fulldefault: manage.py builtin commands succeed when default settings ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageFullPathDefaultSettings)
+fulldefault: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageFullPathDefaultSettings)
+fulldefault: manage.py builtin commands succeed if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.ManageFullPathDefaultSettings)
+fulldefault: manage.py builtin commands succeed if settings are ... ok
+test_builtin_with_settings (admin_scripts.tests.ManageFullPathDefaultSettings)
+fulldefault: manage.py builtin commands succeed if settings are ... ok
+test_custom_command (admin_scripts.tests.ManageFullPathDefaultSettings)
+fulldefault: manage.py can execute user commands when default settings ... ok
+test_custom_command_with_environment (admin_scripts.tests.ManageFullPathDefaultSettings)
+fulldefault: manage.py can execute user commands when settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.ManageFullPathDefaultSettings)
+fulldefault: manage.py can execute user commands when settings are ... ok
+test_non_existent_command_output (admin_scripts.tests.ManageManuallyConfiguredSettings) ... ok
+test_builtin_command (admin_scripts.tests.ManageMinimalSettings)
+minimal: manage.py builtin commands fail with an error when no settings ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageMinimalSettings)
+minimal: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageMinimalSettings)
+minimal: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.ManageMinimalSettings)
+minimal: manage.py builtin commands fail if settings are provided in ... ok
+test_builtin_with_settings (admin_scripts.tests.ManageMinimalSettings)
+minimal: manage.py builtin commands fail if settings are provided as argument ... ok
+test_custom_command (admin_scripts.tests.ManageMinimalSettings)
+minimal: manage.py can't execute user commands without appropriate settings ... ok
+test_custom_command_with_environment (admin_scripts.tests.ManageMinimalSettings)
+minimal: manage.py can't execute user commands, even if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.ManageMinimalSettings)
+minimal: manage.py can't execute user commands, even if settings are ... ok
+test_builtin_command (admin_scripts.tests.ManageMultipleSettings)
+multiple: manage.py builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageMultipleSettings)
+multiple: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageMultipleSettings)
+multiple: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.ManageMultipleSettings)
+multiple: manage.py can execute builtin commands if settings are ... ok
+test_builtin_with_settings (admin_scripts.tests.ManageMultipleSettings)
+multiple: manage.py builtin commands succeed if settings are provided ... ok
+test_custom_command (admin_scripts.tests.ManageMultipleSettings)
+multiple: manage.py can't execute user commands using default settings ... ok
+test_custom_command_with_environment (admin_scripts.tests.ManageMultipleSettings)
+multiple: manage.py can execute user commands if settings are provided ... ok
+test_custom_command_with_settings (admin_scripts.tests.ManageMultipleSettings)
+multiple: manage.py can execute user commands if settings are provided ... ok
+test_builtin_command (admin_scripts.tests.ManageNoSettings)
+no settings: manage.py builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageNoSettings)
+no settings: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageNoSettings)
+no settings: manage.py builtin commands fail if settings file (from ... ok
+test_no_database (admin_scripts.tests.ManageRunserver)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver) ... ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver) ... ok
+test_empty_allowed_hosts_error (admin_scripts.tests.ManageRunserverEmptyAllowedHosts) ... ok
+test_suppressed_options (admin_scripts.tests.ManageRunserverHelpOutput)
+runserver doesn't support --verbosity and --trackback options. ... ok
+test_attribute_error (admin_scripts.tests.ManageSettingsWithSettingsErrors)
+manage.py builtin commands does not swallow attribute error due to bad ... ok
+test_help (admin_scripts.tests.ManageSettingsWithSettingsErrors)
+Test listing available commands output note when only core commands are ... ok
+test_import_error (admin_scripts.tests.ManageSettingsWithSettingsErrors)
+import error: manage.py builtin commands shows useful diagnostic info ... ok
+test_key_error (admin_scripts.tests.ManageSettingsWithSettingsErrors) ... ok
+test_params_to_runserver (admin_scripts.tests.ManageTestserver) ... ok
+test_testserver_handle_params (admin_scripts.tests.ManageTestserver) ... ok
+test_importable_name (admin_scripts.tests.StartApp)
+startapp validates that app name doesn't clash with existing Python ... ok
+test_importable_target_name (admin_scripts.tests.StartApp) ... ok
+test_invalid_name (admin_scripts.tests.StartApp)
+startapp validates that app name is a valid Python identifier. ... ok
+test_invalid_target_name (admin_scripts.tests.StartApp) ... ok
+test_overlaying_app (admin_scripts.tests.StartApp) ... ok
+test_template (admin_scripts.tests.StartApp) ... ok
+test_trailing_slash_in_target_app_directory_name (admin_scripts.tests.StartApp) ... ok
+test_custom_project_destination_missing (admin_scripts.tests.StartProject)
+Make sure an exception is raised when the provided ... ok
+test_custom_project_template (admin_scripts.tests.StartProject)
+The startproject management command is able to use a different project ... ok
+test_custom_project_template_context_variables (admin_scripts.tests.StartProject)
+Make sure template context variables are rendered with proper values ... ok
+test_custom_project_template_exclude_directory (admin_scripts.tests.StartProject)
+Excluded directories (in addition to .git and __pycache__) are not ... ok
+test_custom_project_template_from_tarball_by_path (admin_scripts.tests.StartProject)
+The startproject management command is able to use a different project ... ok
+test_custom_project_template_from_tarball_by_url (admin_scripts.tests.StartProject)
+The startproject management command is able to use a different project ... ok
+test_custom_project_template_from_tarball_by_url_django_user_agent (admin_scripts.tests.StartProject) ... ok
+test_custom_project_template_from_tarball_to_alternative_location (admin_scripts.tests.StartProject)
+Startproject can use a project template from a tarball and create it in ... ok
+test_custom_project_template_hidden_directory_default_excluded (admin_scripts.tests.StartProject)
+Hidden directories are excluded by default. ... ok
+test_custom_project_template_hidden_directory_included (admin_scripts.tests.StartProject)
+Template context variables in hidden directories are rendered, if not ... ok
+test_custom_project_template_with_non_ascii_templates (admin_scripts.tests.StartProject)
+The startproject management command is able to render templates with ... ok
+test_file_without_extension (admin_scripts.tests.StartProject)
+Make sure the startproject management command is able to render custom files ... ok
+test_honor_umask (admin_scripts.tests.StartProject) ... ok
+test_importable_project_name (admin_scripts.tests.StartProject)
+startproject validates that project name doesn't clash with existing ... ok
+test_invalid_project_name (admin_scripts.tests.StartProject)
+Make sure the startproject management command validates a project name ... ok
+test_no_escaping_of_project_variables (admin_scripts.tests.StartProject)
+Make sure template context variables are not html escaped ... ok
+test_project_template_tarball_url (admin_scripts.tests.StartProject)
+" ... ok
+test_simple_project (admin_scripts.tests.StartProject)
+Make sure the startproject management command creates a project ... ok
+test_simple_project_different_directory (admin_scripts.tests.StartProject)
+The startproject management command creates a project in a specific ... ok
+test_template_dir_with_trailing_slash (admin_scripts.tests.StartProject)
+Ticket 17475: Template dir passed has a trailing path separator ... ok
+test_wrong_args (admin_scripts.tests.StartProject)
+Passing the wrong kinds of arguments outputs an error and prints usage. ... ok
+test_live_server_url_is_class_property (servers.tests.LiveServerAddress) ... ok
+test_database_writes (servers.tests.LiveServerDatabase)
+Data written to the database by a view can be read. ... ok
+test_fixtures_loaded (servers.tests.LiveServerDatabase)
+Fixtures are properly loaded and visible to the live server thread. ... ok
+test_port_bind (servers.tests.LiveServerPort)
+Each LiveServerTestCase binds to a unique port or fails to start a ... ok
+test_specified_port_bind (servers.tests.LiveServerPort)
+LiveServerTestCase.port customizes the server's port. ... ok
+test_set_up_class (servers.tests.LiveServerTestCaseSetupTest) ... ok
+test_closes_connections (servers.tests.LiveServerTestCloseConnectionTest) ... skipped "the sqlite backend's close() method is a no-op when using an in-memory database"
+test_check_model_instance_from_subview (servers.tests.LiveServerThreadedTests) ... ok
+test_view_calls_subview (servers.tests.LiveServerThreadedTests) ... ok
+test_404 (servers.tests.LiveServerViews) ... ok
+test_closes_connection_without_content_length (servers.tests.LiveServerViews)
+An HTTP 1.1 server is supposed to support keep-alive. Since our ... ok
+test_environ (servers.tests.LiveServerViews) ... ok
+test_keep_alive_connection_clears_previous_request_data (servers.tests.LiveServerViews) ... ok
+test_keep_alive_on_connection_with_content_length (servers.tests.LiveServerViews)
+See `test_closes_connection_without_content_length` for details. This ... ok
+test_media_files (servers.tests.LiveServerViews) ... ok
+test_no_collectstatic_emulation (servers.tests.LiveServerViews)
+LiveServerTestCase reports a 404 status code when HTTP client ... ok
+test_protocol (servers.tests.LiveServerViews)
+Launched server serves with HTTP 1.1. ... ok
+test_static_files (servers.tests.LiveServerViews) ... ok
+test_view (servers.tests.LiveServerViews) ... ok
+test_closes_connection_with_content_length (servers.tests.SingleThreadLiveServerViews)
+Contrast to ... ok
+
+----------------------------------------------------------------------
+Ran 229 tests in 74.081s
+
+OK (skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-22T23:47:17Z
+
+===== 2026-12-22T23:47:22Z  container=qwen-221  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 staticfiles_tests.test_management
+test_app_files (staticfiles_tests.test_management.TestCollection)
+Can find a file in an app static/ directory. ... Testing against Django installed in '/testbed/django'
+Importing application staticfiles_tests
+Found 78 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_camelcase_filenames (staticfiles_tests.test_management.TestCollection)
+Can find a file with capital letters. ... ok
+test_common_ignore_patterns (staticfiles_tests.test_management.TestCollection)
+Common ignore patterns (*~, .*, CVS) are ignored. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_management.TestCollection) ... ok
+test_ignore (staticfiles_tests.test_management.TestCollection)
+-i patterns are ignored. ... ok
+test_nonascii_filenames (staticfiles_tests.test_management.TestCollection)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_pathlib (staticfiles_tests.test_management.TestCollection) ... ok
+test_staticfiles_dirs (staticfiles_tests.test_management.TestCollection)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_management.TestCollection)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_management.TestCollection)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_cleared_not_found (staticfiles_tests.test_management.TestCollectionClear) ... ok
+test_dir_not_exists (staticfiles_tests.test_management.TestCollectionClear) ... ok
+test_handle_path_notimplemented (staticfiles_tests.test_management.TestCollectionClear) ... ok
+test_custom_ignore_patterns (staticfiles_tests.test_management.TestCollectionCustomIgnorePatterns)
+A custom ignore_patterns list, ['*.css', '*/vendor/*.js'] in this case, ... ok
+test_no_files_created (staticfiles_tests.test_management.TestCollectionDryRun)
+Make sure no files were create in the destination directory. ... ok
+test_no_files_created (staticfiles_tests.test_management.TestCollectionDryRunManifestStaticFilesStorage)
+Make sure no files were create in the destination directory. ... ok
+test_ordering_override (staticfiles_tests.test_management.TestCollectionFilesOverride)
+Test if collectstatic takes files in proper order ... ok
+test_missing_settings_dont_prevent_help (staticfiles_tests.test_management.TestCollectionHelpSubcommand)
+Even if the STATIC_ROOT setting is not set, one can still call the ... ok
+test_app_files (staticfiles_tests.test_management.TestCollectionLinks)
+Can find a file in an app static/ directory. ... ok
+test_broken_symlink (staticfiles_tests.test_management.TestCollectionLinks)
+Test broken symlink gets deleted. ... ok
+test_camelcase_filenames (staticfiles_tests.test_management.TestCollectionLinks)
+Can find a file with capital letters. ... ok
+test_clear_broken_symlink (staticfiles_tests.test_management.TestCollectionLinks)
+With ``--clear``, broken symbolic links are deleted. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_management.TestCollectionLinks) ... ok
+test_links_created (staticfiles_tests.test_management.TestCollectionLinks)
+With ``--link``, symbolic links are created. ... ok
+test_no_remote_link (staticfiles_tests.test_management.TestCollectionLinks) ... ok
+test_nonascii_filenames (staticfiles_tests.test_management.TestCollectionLinks)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_staticfiles_dirs (staticfiles_tests.test_management.TestCollectionLinks)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_management.TestCollectionLinks)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_management.TestCollectionLinks)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_symlinks_and_files_replaced (staticfiles_tests.test_management.TestCollectionLinks)
+Running collectstatic in non-symlink mode replaces symlinks with files, ... ok
+test_skips_newer_files_in_remote_storage (staticfiles_tests.test_management.TestCollectionNeverCopyStorage)
+collectstatic skips newer files in a remote storage. ... ok
+test_app_files (staticfiles_tests.test_management.TestCollectionNoDefaultIgnore)
+Can find a file in an app static/ directory. ... ok
+test_camelcase_filenames (staticfiles_tests.test_management.TestCollectionNoDefaultIgnore)
+Can find a file with capital letters. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_management.TestCollectionNoDefaultIgnore) ... ok
+test_no_common_ignore_patterns (staticfiles_tests.test_management.TestCollectionNoDefaultIgnore)
+With --no-default-ignore, common ignore patterns (*~, .*, CVS) ... ok
+test_nonascii_filenames (staticfiles_tests.test_management.TestCollectionNoDefaultIgnore)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_staticfiles_dirs (staticfiles_tests.test_management.TestCollectionNoDefaultIgnore)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_management.TestCollectionNoDefaultIgnore)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_management.TestCollectionNoDefaultIgnore)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_no_files_created (staticfiles_tests.test_management.TestCollectionNonLocalStorage)
+Make sure no files were create in the destination directory. ... ok
+test_storage_properties (staticfiles_tests.test_management.TestCollectionNonLocalStorage) ... ok
+test_no_warning (staticfiles_tests.test_management.TestCollectionOverwriteWarning)
+There isn't a warning if there isn't a duplicate destination. ... ok
+test_warning (staticfiles_tests.test_management.TestCollectionOverwriteWarning)
+There is a warning when there are duplicate destinations. ... ok
+test_app_files (staticfiles_tests.test_management.TestCollectionPathLib)
+Can find a file in an app static/ directory. ... ok
+test_camelcase_filenames (staticfiles_tests.test_management.TestCollectionPathLib)
+Can find a file with capital letters. ... ok
+test_common_ignore_patterns (staticfiles_tests.test_management.TestCollectionPathLib)
+Common ignore patterns (*~, .*, CVS) are ignored. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_management.TestCollectionPathLib) ... ok
+test_ignore (staticfiles_tests.test_management.TestCollectionPathLib)
+-i patterns are ignored. ... ok
+test_nonascii_filenames (staticfiles_tests.test_management.TestCollectionPathLib)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_pathlib (staticfiles_tests.test_management.TestCollectionPathLib) ... ok
+test_staticfiles_dirs (staticfiles_tests.test_management.TestCollectionPathLib)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_management.TestCollectionPathLib)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_management.TestCollectionPathLib)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_verbosity_0 (staticfiles_tests.test_management.TestCollectionVerbosity) ... ok
+test_verbosity_1 (staticfiles_tests.test_management.TestCollectionVerbosity) ... ok
+test_verbosity_1_with_post_process (staticfiles_tests.test_management.TestCollectionVerbosity) ... ok
+test_verbosity_2 (staticfiles_tests.test_management.TestCollectionVerbosity) ... ok
+test_verbosity_2_with_post_process (staticfiles_tests.test_management.TestCollectionVerbosity) ... ok
+test_collectstatis_check (staticfiles_tests.test_management.TestConfiguration) ... ok
+test_local_storage_detection_helper (staticfiles_tests.test_management.TestConfiguration) ... ok
+test_location_empty (staticfiles_tests.test_management.TestConfiguration) ... ok
+test_all_files (staticfiles_tests.test_management.TestFindStatic)
+findstatic returns all candidate files if run without --first and -v1. ... ok
+test_all_files_less_verbose (staticfiles_tests.test_management.TestFindStatic)
+findstatic returns all candidate files if run without --first and -v0. ... ok
+test_all_files_more_verbose (staticfiles_tests.test_management.TestFindStatic)
+findstatic returns all candidate files if run without --first and -v2. ... ok
+test_app_files (staticfiles_tests.test_management.TestFindStatic)
+Can find a file in an app static/ directory. ... ok
+test_camelcase_filenames (staticfiles_tests.test_management.TestFindStatic)
+Can find a file with capital letters. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_management.TestFindStatic) ... ok
+test_nonascii_filenames (staticfiles_tests.test_management.TestFindStatic)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_staticfiles_dirs (staticfiles_tests.test_management.TestFindStatic)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_management.TestFindStatic)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_management.TestFindStatic)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_cancelled (staticfiles_tests.test_management.TestInteractiveMessages) ... ok
+test_no_warning_for_empty_staticdir (staticfiles_tests.test_management.TestInteractiveMessages) ... ok
+test_no_warning_when_staticdir_does_not_exist (staticfiles_tests.test_management.TestInteractiveMessages) ... ok
+test_warning_when_clearing_staticdir (staticfiles_tests.test_management.TestInteractiveMessages) ... ok
+test_warning_when_overwriting_files_in_staticdir (staticfiles_tests.test_management.TestInteractiveMessages) ... ok
+test_404_response (staticfiles_tests.test_management.TestRunserver) ... ok
+test_middleware_loaded_only_once (staticfiles_tests.test_management.TestRunserver) ... ok
+
+----------------------------------------------------------------------
+Ran 78 tests in 1.983s
+
+OK
+
+===== exit code 0 at 2026-12-22T23:47:26Z
