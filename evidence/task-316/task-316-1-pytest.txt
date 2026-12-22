@@ -1,0 +1,15 @@
+
+============================== 1 passed in 1.51s ===============================
+798 passed, 59 skipped, 16 xfailed, 24 xpassed, 19 warnings in 23.64s
+xarray/tests/test_variable.py::TestIndexVariable::test_properties PASSED [ 71%]
+xarray/tests/test_variable.py::TestIndexVariable::test_attrs PASSED      [ 71%]
+xarray/tests/test_variable.py::TestIndexVariable::test_getitem_dict PASSED [ 71%]
+xarray/tests/test_variable.py::TestIndexVariable::test_getitem_1d PASSED [ 71%]
+xarray/tests/test_variable.py::TestIndexVariable::test_getitem_1d_fancy PASSED [ 71%]
+xarray/tests/test_variable.py::TestIndexVariable::test_getitem_with_mask PASSED [ 72%]
+xarray/tests/test_variable.py::TestIndexVariable::test_getitem_with_mask_size_zero PASSED [ 72%]
+xarray/tests/test_variable.py::TestIndexVariable::test_getitem_with_mask_nd_indexer PASSED [ 72%]
+xarray/tests/test_variable.py::TestIndexVariable::test_index_0d_int PASSED [ 72%]
+xarray/tests/test_variable.py::TestIndexVariable::test_index_0d_float PASSED [ 72%]
+xarray/tests/test_variable.py::TestIndexVariable::test_to_index_variable_copy PASSED [100%]
+============================== 1 passed in 0.61s ===============================
