@@ -1,0 +1,3 @@
+testing/test_reports.py::TestReportSerialization::test_chained_exceptions[TestReport] PASSED [ 50%]
+testing/test_reports.py::TestReportSerialization::test_chained_exceptions[CollectReport] PASSED [100%]
+test_reports.py: 16 passed
