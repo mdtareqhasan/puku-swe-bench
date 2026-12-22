@@ -1,0 +1,3 @@
+=== TASK-376 VERIFICATION 2026-12-22T23:17:54Z ===
+F2P: sklearn/utils/tests/test_set_output.py (15 tests incl. test_set_output_pandas_keep_index) -> 15 passed
+PASS_TO_PASS: 14 listed nodes -> 14 passed, exit=0 (sweb-task-376 container)
