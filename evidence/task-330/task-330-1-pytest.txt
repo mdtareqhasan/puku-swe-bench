@@ -1,0 +1,2 @@
+tests/config/test_config.py::test_csv_regex_error PASSED                 [100%]
+test_config.py full file: 20 passed
