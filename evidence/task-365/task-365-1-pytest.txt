@@ -2,12 +2,8 @@
 platform linux -- Python 3.6.13, pytest-6.2.4, py-1.11.0, pluggy-0.13.1 -- /opt/miniconda3/envs/testbed/bin/python
 cachedir: .pytest_cache
 rootdir: /testbed, configfile: setup.cfg
-collecting ... collected 2 items
+collecting ... collected 1 item
 
-============================== 1 warning in 0.32s ==============================
-ERROR: not found: /testbed/sklearn/tree/tests/test_export.py::test_export_text_graphwiz
-(no name '/testbed/sklearn/tree/tests/test_export.py::test_export_text_graphwiz' in any of [<DoctestModule sklearn/tree/tests/test_export.py>, <Module sklearn/tree/tests/test_export.py>])
+sklearn/tree/tests/test_export.py::test_export_text PASSED               [100%]
 
-ERROR: not found: /testbed/sklearn/tree/tests/test_export.py::test_export_dot
-(no name '/testbed/sklearn/tree/tests/test_export.py::test_export_dot' in any of [<DoctestModule sklearn/tree/tests/test_export.py>, <Module sklearn/tree/tests/test_export.py>])
-
+========================= 1 passed, 1 warning in 0.64s =========================
