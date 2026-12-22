@@ -1,0 +1,39 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 5e3c7ca..cbf4fd8 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -533,6 +533,7 @@ _connector_combinations = [
+             Combinable.SUB,
+             Combinable.MUL,
+             Combinable.DIV,
++            Combinable.MOD,
+         )
+     },
+     # Bitwise operators.
+diff --git a/tests/expressions/tests.py b/tests/expressions/tests.py
+index 39e6c18..eb72a04 100644
+--- a/tests/expressions/tests.py
++++ b/tests/expressions/tests.py
+@@ -2506,6 +2506,22 @@ class CombinedExpressionTests(SimpleTestCase):
+                 else:
+                     self.assertIsInstance(expr.output_field, combined)
+ 
++    def test_resolve_output_field_mod_different_types(self):
++        tests = [
++            (IntegerField, DecimalField, DecimalField),
++            (DecimalField, IntegerField, DecimalField),
++            (IntegerField, FloatField, FloatField),
++            (FloatField, IntegerField, FloatField),
++        ]
++        for lhs, rhs, combined in tests:
++            with self.subTest(lhs=lhs, rhs=rhs, combined=combined):
++                expr = CombinedExpression(
++                    Expression(lhs()),
++                    Combinable.MOD,
++                    Expression(rhs()),
++                )
++                self.assertIsInstance(expr.output_field, combined)
++
+     def test_mixed_char_date_with_annotate(self):
+         queryset = Experiment.objects.annotate(nonsense=F("name") + F("assigned"))
+         msg = (

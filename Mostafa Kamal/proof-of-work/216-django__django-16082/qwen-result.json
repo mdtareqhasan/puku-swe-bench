@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "CombinedExpression._resolve_output_field() uses a type table (_connector_combinations) to infer output types for arithmetic connectors. Combinable.MOD was listed under same-type numeric operands but was missing from the 'operands of different type' section, so combining e.g. an IntegerField with a DecimalField using % raised FieldError ('Cannot infer type of %% expression...') instead of resolving to DecimalField like ADD/SUB/MUL/DIV do.",
+  "solution_summary": "django/db/models/expressions.py: added Combinable.MOD to the connector tuple in the 'Numeric operations - operands of different type' section of _connector_combinations (IntegerField/DecimalField -> DecimalField, IntegerField/FloatField -> FloatField, and swapped variants), matching the behavior of the other arithmetic connectors. tests/expressions/tests.py: added regression test CombinedExpressionTests.test_resolve_output_field_mod_different_types covering the four mixed-type combinations.",
+  "tests_summary": "Baseline before edit: expressions.tests.CombinedExpressionTests -> 4 tests OK. After fix + new test: expressions.tests.CombinedExpressionTests -> 5 tests OK; db_functions.math.test_mod.ModTests -> 4 tests OK; aggregation.tests.AggregateTestCase.test_combine_different_types and .test_order_of_precedence -> OK (all run via python3 /home/punisher/swe/pb/qwen_workflow.py test 216 <labels>).",
+  "error_message": "N/A",
+  "notes": "Some guessed test labels did not exist in this checkout (expressions.test_numeric, functions.tests.MathFunctionsTests); located the real ones via grep (tests/db_functions/math/test_mod.py, tests/aggregation/tests.py). No pre-existing failures encountered among the tests exercised."
+}

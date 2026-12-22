@@ -1,0 +1,279 @@
+
+===== 2026-12-22T22:35:57Z  container=qwen-216  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 expressions.test_numeric
+test_numeric (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_numeric (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_numeric
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'expressions.test_numeric'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Testing against Django installed in '/testbed/django'
+Importing application expressions
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-22T22:35:59Z
+
+===== 2026-12-22T22:36:10Z  container=qwen-216  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 expressions.CombinedExpressionTests
+CombinedExpressionTests (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: CombinedExpressionTests (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: CombinedExpressionTests
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'expressions.CombinedExpressionTests'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Testing against Django installed in '/testbed/django'
+Importing application expressions
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-22T22:36:11Z
+
+===== 2026-12-22T22:36:14Z  container=qwen-216  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 expressions.test_expressions.CombinedExpressionTests
+test_expressions (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_expressions (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_expressions
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'expressions.test_expressions'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Testing against Django installed in '/testbed/django'
+Importing application expressions
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-22T22:36:15Z
+
+===== 2026-12-22T22:36:17Z  container=qwen-216  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 expressions.tests.CombinedExpressionTests
+test_mixed_char_date_with_annotate (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_dates (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_number (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_with_null (expressions.tests.CombinedExpressionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.020s
+
+OK
+Testing against Django installed in '/testbed/django'
+Importing application expressions
+Found 4 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T22:36:19Z
+
+===== 2026-12-22T22:36:33Z  container=qwen-216  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 expressions.tests.CombinedExpressionTests
+test_mixed_char_date_with_annotate (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_dates (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_mod_different_types (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_number (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_with_null (expressions.tests.CombinedExpressionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK
+Testing against Django installed in '/testbed/django'
+Importing application expressions
+Found 5 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-22T22:36:34Z
+
+===== 2026-12-22T22:36:37Z  container=qwen-216  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 expressions.tests.CombinedExpressionFTests expressions.tests.ModAsPositiveTests functions.tests.MathFunctionsTests
+CombinedExpressionFTests (unittest.loader._FailedTest) ... ERROR
+ModAsPositiveTests (unittest.loader._FailedTest) ... ERROR
+functions (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: CombinedExpressionFTests (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'expressions.tests' has no attribute 'CombinedExpressionFTests'
+
+======================================================================
+ERROR: ModAsPositiveTests (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'expressions.tests' has no attribute 'ModAsPositiveTests'
+
+======================================================================
+ERROR: functions (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: functions
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'functions'
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (errors=3)
+Testing against Django installed in '/testbed/django'
+Importing application expressions
+Found 3 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-22T22:36:38Z
+
+===== 2026-12-22T22:36:46Z  container=qwen-216  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 db_functions.math.test_mod.ModTests aggregation.tests.AggregateAnnotationExpressionTests expressions.tests.CombinedExpressionTests
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application db_functions
+Importing application aggregation
+Importing application expressions
+Found 10 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: aggregation, auth, contenttypes, expressions, messages, sessions, staticfiles
+  Apply all migrations: admin, db_functions, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table aggregation_author
+    Creating table aggregation_publisher
+    Creating table aggregation_book
+    Creating table aggregation_store
+    Creating table expressions_manager
+    Creating table expressions_employee
+    Creating table expressions_remoteemployee
+    Creating table expressions_company
+    Creating table expressions_number
+    Creating table expressions_ExPeRiMeNt
+    Creating table expressions_result
+    Creating table expressions_time
+    Creating table expressions_simulationrun
+    Creating table expressions_uuidpk
+    Creating table expressions_uuid
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying db_functions.0001_setup_extensions... OK
+  Applying db_functions.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+AggregateAnnotationExpressionTests (unittest.loader._FailedTest) ... ERROR
+test_decimal (db_functions.math.test_mod.ModTests) ... ok
+test_float (db_functions.math.test_mod.ModTests) ... ok
+test_integer (db_functions.math.test_mod.ModTests) ... ok
+test_null (db_functions.math.test_mod.ModTests) ... ok
+test_mixed_char_date_with_annotate (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_dates (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_mod_different_types (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_number (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_with_null (expressions.tests.CombinedExpressionTests) ... ok
+
+======================================================================
+ERROR: AggregateAnnotationExpressionTests (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+AttributeError: module 'aggregation.tests' has no attribute 'AggregateAnnotationExpressionTests'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.018s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-22T22:36:48Z
+
+===== 2026-12-22T22:36:59Z  container=qwen-216  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 aggregation.tests.AggregateTestCase.test_combine_different_types aggregation.tests.AggregateTestCase.test_order_of_precedence expressions.tests.CombinedExpressionTests db_functions.math.test_mod.ModTests
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application db_functions
+Importing application aggregation
+Importing application expressions
+Found 11 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: aggregation, auth, contenttypes, expressions, messages, sessions, staticfiles
+  Apply all migrations: admin, db_functions, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table aggregation_author
+    Creating table aggregation_publisher
+    Creating table aggregation_book
+    Creating table aggregation_store
+    Creating table expressions_manager
+    Creating table expressions_employee
+    Creating table expressions_remoteemployee
+    Creating table expressions_company
+    Creating table expressions_number
+    Creating table expressions_ExPeRiMeNt
+    Creating table expressions_result
+    Creating table expressions_time
+    Creating table expressions_simulationrun
+    Creating table expressions_uuidpk
+    Creating table expressions_uuid
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying db_functions.0001_setup_extensions... OK
+  Applying db_functions.0002_create_test_models... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_combine_different_types (aggregation.tests.AggregateTestCase) ... ok
+test_order_of_precedence (aggregation.tests.AggregateTestCase) ... ok
+test_decimal (db_functions.math.test_mod.ModTests) ... ok
+test_float (db_functions.math.test_mod.ModTests) ... ok
+test_integer (db_functions.math.test_mod.ModTests) ... ok
+test_null (db_functions.math.test_mod.ModTests) ... ok
+test_mixed_char_date_with_annotate (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_dates (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_mod_different_types (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_number (expressions.tests.CombinedExpressionTests) ... ok
+test_resolve_output_field_with_null (expressions.tests.CombinedExpressionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.042s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-22T22:37:01Z
