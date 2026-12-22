@@ -1,31 +1,61 @@
-# Puku Editor on SWE-bench Verified — Mostafa Kamal
+<h1 align="center">Puku Editor × SWE-bench Verified</h1>
+<p align="center"><b>Mostafa Kamal</b> · tasks 201–300</p>
 
-**Assigned range:** tasks 201–300 (dataset order) · **Tested so far:** 2 · **Editor:** Puku 1.110.33 · **Model:** Qwen 4
+<p align="center">
+  <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-100%25-brightgreen?style=for-the-badge">
+  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-1%20of%201-success?style=for-the-badge">
+  <img alt="Tested" src="https://img.shields.io/badge/Tested-1%20of%20100-blue?style=for-the-badge">
+  <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-informational?style=for-the-badge">
+  <img alt="Model" src="https://img.shields.io/badge/Model-Qwen%204-purple?style=for-the-badge">
+</p>
+
+> [!NOTE]
+> A task counts as **passed only when the official SWE-bench Docker harness reports `resolved: True`**. The editor saying "fixed" is never counted. Setup and isolation are described in the [README](README.md).
+
+## Progress
+
+`▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱` **1 / 100** tested
+
+🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+
+🟩 resolved · 🟥 unresolved · 🟧 error / timed out / blocked · ⬜ not run yet (first 30 shown)
 
 ## Scoreboard
 
-**2 task(s) executed so far.** This list grows as more tasks are tested.
-
-| Metric | Value |
-|---|---|
-| ✅ Resolved (official Docker grading) | **1** |
+| | Count |
+|---|---:|
+| ✅ Resolved | **1** |
 | ❌ Unresolved | **0** |
-| ⚠️ Error / Timed out / Blocked | **1** |
-| Pass rate (resolved ÷ executed) | **50%** |
-| Unaided runs (no upstream-fix lookup) | 2 of 2 |
-| Average time per executed task | 4m 55s |
-
-> A task counts as passed only when the official SWE-bench Docker harness reports `resolved: True`. The editor saying "fixed" is not a pass.
+| ⚠️ Error / Timed out / Blocked | **0** |
+| 🚫 Invalid attempts (setup mistakes, not counted) | **1** |
+| 🧭 Unaided runs (no upstream-fix lookup) | **1** of 1 |
+| ⏱️ Average time per task | **3m 0s** |
+| ⚡ Fastest / slowest | 3m 0s / 3m 0s |
 
 ## Task board
 
-| # | Task | Grade | Fail→Pass | Pass→Pass | Time | Lookup | Report |
+| # | Task | Grade | Target tests | Regression tests | Time | Unaided | Report |
 |---:|---|:---:|:---:|:---:|---:|:---:|:---:|
-| 201 | `django__django-15572` | ✅ Resolved | 1/1 | 10/10 | ~3m (approx) | no | [open report](proof-of-work/201-django__django-15572/report.md) |
-| 202 | `django__django-15629` | ⚠️ Error | N/A | N/A | 6m 51s | no | [open report](proof-of-work/202-django__django-15629/report.md) |
+| 201 | `django__django-15572` | ✅ Resolved | 1/1 | 10/10 | ~3m (approx) | yes | [open](proof-of-work/201-django__django-15572/report.md) |
 
-## Method
+## By project
+
+| Project | Tested | Resolved |
+|---|---:|---:|
+| `django/django` | 1 | 1 |
+
+## Incidents (kept for transparency)
+
+| Task | Attempt | What happened | Evidence |
+|---:|---|---|:---:|
+| 202 | `django__django-15629` | wrong workspace — not a model result | [open](invalid-attempts/202-attempt1-wrong-workspace/report.md) |
+
+<details><summary><b>Method</b></summary>
 
 - One attempt per task, fresh chat, original prompt only, no hints or retries.
 - Fix exported as `git diff` and graded with `swebench.harness.run_evaluation` in Docker.
-- Times are UTC; each task's screenshots, patch and grading data are in `proof-of-work/<task>-<instance_id>/`.
+- Times are UTC. Each task's screenshots, patch and grading data are in `proof-of-work/<task>-<instance_id>/`.
+
+</details>
+
+<sub>This page is generated from the grading output; it grows as more tasks are tested.</sub>
