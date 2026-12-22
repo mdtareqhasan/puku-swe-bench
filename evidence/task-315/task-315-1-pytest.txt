@@ -1,0 +1,17 @@
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[numpy-1] PASSED [ 25%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[numpy-2] PASSED [ 50%]
+1818 passed, 32 skipped, 4 xpassed in 96.28s (0:01:36)
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-1-False-2] PASSED [ 62%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-2-True-1] PASSED [ 65%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-2-True-2] PASSED [ 68%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-2-False-1] PASSED [ 71%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-2-False-2] PASSED [ 75%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-3-True-1] PASSED [ 78%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-3-True-2] PASSED [ 81%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-3-False-1] PASSED [ 84%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-3-False-2] PASSED [ 87%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-7-True-1] PASSED [ 90%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-7-True-2] PASSED [ 93%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-7-False-1] PASSED [ 96%]
+xarray/tests/test_rolling.py::TestDataArrayRolling::test_rolling_iter[dask-7-False-2] PASSED [100%]
+============================== 32 passed in 6.37s ==============================
