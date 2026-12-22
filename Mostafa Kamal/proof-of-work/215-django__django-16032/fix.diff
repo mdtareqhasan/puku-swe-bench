@@ -1,0 +1,47 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 8419dc0..fd3aa09 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -266,7 +266,9 @@ class Query(BaseExpression):
+     @property
+     def has_select_fields(self):
+         return bool(
+-            self.select or self.annotation_select_mask or self.extra_select_mask
++            self.select
++            or (self.annotation_select_mask and not self.default_cols)
++            or self.extra_select_mask
+         )
+ 
+     @cached_property
+diff --git a/tests/annotations/tests.py b/tests/annotations/tests.py
+index 8de2bf1..27b3767 100644
+--- a/tests/annotations/tests.py
++++ b/tests/annotations/tests.py
+@@ -41,6 +41,27 @@ from .models import (
+ 
+ 
+ class NonAggregateAnnotationTestCase(TestCase):
++    def test_annotation_and_alias_filter_in_subquery(self):
++        long_books_qs = (
++            Book.objects.filter(
++                pages__gt=400,
++            )
++            .annotate(book_annotate=Value(1))
++            .alias(book_alias=Value(1))
++        )
++        publisher_books_qs = (
++            Publisher.objects.filter(book__in=long_books_qs).values("name")
++        )
++        self.assertCountEqual(
++            publisher_books_qs,
++            [
++                {"name": "Apress"},
++                {"name": "Sams"},
++                {"name": "Prentice Hall"},
++                {"name": "Morgan Kaufmann"},
++            ],
++        )
++
+     @classmethod
+     def setUpTestData(cls):
+         cls.a1 = Author.objects.create(name="Adrian Holovaty", age=34)
