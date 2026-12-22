@@ -1,0 +1,39 @@
+diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py
+index b3cfc67..f6c4b7f 100644
+--- a/django/contrib/auth/forms.py
++++ b/django/contrib/auth/forms.py
+@@ -163,7 +163,7 @@ class UserChangeForm(forms.ModelForm):
+         super().__init__(*args, **kwargs)
+         password = self.fields.get("password")
+         if password:
+-            password.help_text = password.help_text.format("../password/")
++            password.help_text = password.help_text.format(f"../../{self.instance.pk}/password/")
+         user_permissions = self.fields.get("user_permissions")
+         if user_permissions:
+             user_permissions.queryset = user_permissions.queryset.select_related(
+diff --git a/tests/auth_tests/test_forms.py b/tests/auth_tests/test_forms.py
+index 3bacd7a..4abb31d 100644
+--- a/tests/auth_tests/test_forms.py
++++ b/tests/auth_tests/test_forms.py
+@@ -852,6 +852,21 @@ class UserChangeFormTest(TestDataMixin, TestCase):
+         form = UserChangeForm(instance=user)
+         self.assertIn(_("No password set."), form.as_table())
+ 
++    def test_password_help_text_link_uses_instance_pk(self):
++        # The change-password link must point at the admin URL of the
++        # instance being edited, so it stays correct when the change form
++        # is reached via a non-pk lookup (e.g. ?_to_field=uuid).
++        user = User.objects.get(username="testclient")
++        form = UserChangeForm(instance=user)
++        # The old relative link ("../password/") is only correct when the
++        # admin change URL ends with the pk (no ?_to_field= lookup). The
++        # help text must embed the instance pk in the path instead.
++        help_text = str(form.fields["password"].help_text)
++        self.assertIn("password/", help_text)
++        self.assertNotIn('href="../password/"', help_text)
++        pattern = re.compile(r'href="[^"]*%s/password/"' % re.escape(str(user.pk)))
++        self.assertIsNotNone(pattern.search(help_text))
++
+     def test_bug_17944_unmanageable_password(self):
+         user = User.objects.get(username="unmanageable_password")
+         form = UserChangeForm(instance=user)
