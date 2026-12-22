@@ -1,0 +1,8 @@
+xarray/tests/test_computation.py::test_where_attrs PASSED                [ 50%]
+xarray/tests/test_computation.py::test_where PASSED                      [100%]
+
+============================== 2 passed in 1.06s ===============================
+281 passed, 1 skipped, 4 warnings in 7.64s
+xarray/tests/test_computation.py::test_where PASSED                      [ 81%]
+xarray/tests/test_computation.py::test_where_attrs PASSED                [ 81%]
+================== 281 passed, 1 skipped, 4 warnings in 7.64s ==================
