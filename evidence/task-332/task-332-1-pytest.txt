@@ -1,0 +1,3 @@
+testing/test_unittest.py::test_pdb_teardown_skipped_for_classes[@unittest.skip] PASSED [ 50%]
+testing/test_unittest.py::test_pdb_teardown_skipped_for_classes[@pytest.mark.skip] PASSED [100%]
+test_unittest.py: 64 passed, 9 skipped
