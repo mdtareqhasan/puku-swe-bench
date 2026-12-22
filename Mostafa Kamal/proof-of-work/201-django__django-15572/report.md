@@ -69,9 +69,9 @@ ELAPSED  ~3m (approx)   (limit: N/A)
 
 ## Screenshots
 
-**2-final.png**
+**201.png**
 
-![2-final.png](2-final.png)
+![201.png](201.png)
 
 ## Files in this folder
 
