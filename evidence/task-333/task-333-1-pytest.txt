@@ -1,0 +1,2 @@
+testing/test_mark.py::test_mark_mro PASSED                               [100%]
+test_mark.py: 89 passed, 1 xfailed
