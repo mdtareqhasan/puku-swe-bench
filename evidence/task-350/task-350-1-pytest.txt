@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.6.13, pytest-6.2.4, py-1.11.0, pluggy-0.13.1 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed, configfile: setup.cfg
+collecting ... collected 31 items
+
+sklearn/linear_model/tests/test_ridge.py::test_ridge_classifier_cv_store_cv_values PASSED [  3%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge PASSED              [  6%]
+sklearn/linear_model/tests/test_ridge.py::test_primal_dual_relationship PASSED [  9%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_singular PASSED     [ 12%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_regression_sample_weights PASSED [ 16%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_sample_weights PASSED [ 19%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_shapes PASSED       [ 22%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_intercept PASSED    [ 25%]
+sklearn/linear_model/tests/test_ridge.py::test_toy_ridge_object PASSED   [ 29%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_vs_lstsq PASSED     [ 32%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_individual_penalties PASSED [ 35%]
+sklearn/linear_model/tests/test_ridge.py::test_dense_sparse XFAIL ([...) [ 38%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_cv_sparse_svd PASSED [ 41%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_sparse_svd PASSED   [ 45%]
+sklearn/linear_model/tests/test_ridge.py::test_class_weights PASSED      [ 48%]
+sklearn/linear_model/tests/test_ridge.py::test_class_weight_vs_sample_weight PASSED [ 51%]
+sklearn/linear_model/tests/test_ridge.py::test_class_weights_cv PASSED   [ 54%]
+sklearn/linear_model/tests/test_ridge.py::test_ridgecv_store_cv_values PASSED [ 58%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_classifier_cv_store_cv_values PASSED [ 58%]
+sklearn/linear_model/tests/test_ridge.py::test_ridgecv_sample_weight PASSED [ 61%]
+sklearn/linear_model/tests/test_ridge.py::test_raises_value_error_if_sample_weights_greater_than_1d PASSED [ 64%]
+sklearn/linear_model/tests/test_ridge.py::test_sparse_design_with_sample_weights PASSED [ 67%]
+sklearn/linear_model/tests/test_ridge.py::test_raises_value_error_if_solver_not_supported PASSED [ 70%]
+sklearn/linear_model/tests/test_ridge.py::test_sparse_cg_max_iter PASSED [ 74%]
+sklearn/linear_model/tests/test_ridge.py::test_n_iter PASSED             [ 77%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_fit_intercept_sparse PASSED [ 80%]
+sklearn/linear_model/tests/test_ridge.py::test_errors_and_values_helper PASSED [ 83%]
+sklearn/linear_model/tests/test_ridge.py::test_errors_and_values_svd_helper PASSED [ 87%]
+sklearn/linear_model/tests/test_ridge.py::test_ridge_classifier_no_support_multilabel PASSED [ 90%]
+sklearn/linear_model/tests/test_ridge.py::test_dtype_match PASSED        [ 93%]
+sklearn/linear_model/tests/test_ridge.py::test_dtype_match_cholesky PASSED [ 96%]
+
+================== 30 passed, 1 xfailed, 23 warnings in 1.15s ==================
