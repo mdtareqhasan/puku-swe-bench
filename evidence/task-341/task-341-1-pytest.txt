@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-5.4.1.dev262+g5e7f1ab4b, py-1.11.0, pluggy-0.13.1 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed, inifile: tox.ini
+collecting ... collected 26 items
+
+testing/test_setuponly.py::test_show_only_active_fixtures[--setup-only] PASSED [  3%]
+testing/test_setuponly.py::test_show_different_scopes[--setup-only] PASSED [  7%]
+testing/test_setuponly.py::test_show_nested_fixtures[--setup-only] PASSED [ 11%]
+testing/test_setuponly.py::test_show_fixtures_with_autouse[--setup-only] PASSED [ 15%]
+testing/test_setuponly.py::test_show_fixtures_with_parameters[--setup-only] PASSED [ 19%]
+testing/test_setuponly.py::test_show_fixtures_with_parameter_ids[--setup-only] PASSED [ 23%]
+testing/test_setuponly.py::test_show_fixtures_with_parameter_ids_function[--setup-only] PASSED [ 26%]
+testing/test_setuponly.py::test_show_only_active_fixtures[--setup-plan] PASSED [ 30%]
+testing/test_setuponly.py::test_show_different_scopes[--setup-plan] PASSED [ 34%]
+testing/test_setuponly.py::test_show_nested_fixtures[--setup-plan] PASSED [ 38%]
+testing/test_setuponly.py::test_show_fixtures_with_autouse[--setup-plan] PASSED [ 42%]
+testing/test_setuponly.py::test_show_fixtures_with_parameters[--setup-plan] PASSED [ 46%]
+testing/test_setuponly.py::test_show_fixtures_with_parameter_ids[--setup-plan] PASSED [ 50%]
+testing/test_setuponly.py::test_show_fixtures_with_parameter_ids_function[--setup-plan] PASSED [ 53%]
+testing/test_setuponly.py::test_show_only_active_fixtures[--setup-show] PASSED [ 57%]
+testing/test_setuponly.py::test_show_different_scopes[--setup-show] PASSED [ 61%]
+testing/test_setuponly.py::test_show_nested_fixtures[--setup-show] PASSED [ 65%]
+testing/test_setuponly.py::test_show_fixtures_with_autouse[--setup-show] PASSED [ 69%]
+testing/test_setuponly.py::test_show_fixtures_with_parameters[--setup-show] PASSED [ 73%]
+testing/test_setuponly.py::test_show_fixtures_with_parameter_ids[--setup-show] PASSED [ 76%]
+testing/test_setuponly.py::test_show_fixtures_with_parameter_ids_function[--setup-show] PASSED [ 80%]
+testing/test_setuponly.py::test_dynamic_fixture_request PASSED           [ 84%]
+testing/test_setuponly.py::test_capturing PASSED                         [ 88%]
+testing/test_setuponly.py::test_show_fixtures_and_execute_test PASSED    [ 92%]
+testing/test_setuponly.py::test_setup_show_with_KeyboardInterrupt_in_test PASSED [ 96%]
+testing/test_setuponly.py::test_show_fixture_action_with_bytes PASSED    [100%]
+
+============================== 26 passed in 1.03s ==============================
