@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.6.13, pytest-6.2.4, py-1.11.0, pluggy-0.13.1 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed, configfile: setup.cfg
+collecting ... collected 24 items
+
+sklearn/tests/test_base.py::test_clone_estimator_types PASSED            [  4%]
+sklearn/tests/test_base.py::test_clone PASSED                            [  8%]
+sklearn/tests/test_base.py::test_clone_2 PASSED                          [ 12%]
+sklearn/tests/test_base.py::test_clone_buggy PASSED                      [ 16%]
+sklearn/tests/test_base.py::test_clone_empty_array PASSED                [ 20%]
+sklearn/tests/test_base.py::test_clone_nan PASSED                        [ 25%]
+sklearn/tests/test_base.py::test_clone_sparse_matrices PASSED            [ 29%]
+sklearn/tests/test_base.py::test_clone_estimator_types PASSED            [ 29%]
+sklearn/tests/test_base.py::test_repr PASSED                             [ 33%]
+sklearn/tests/test_base.py::test_str PASSED                              [ 37%]
+sklearn/tests/test_base.py::test_get_params PASSED                       [ 41%]
+sklearn/tests/test_base.py::test_is_classifier PASSED                    [ 45%]
+sklearn/tests/test_base.py::test_set_params PASSED                       [ 50%]
+sklearn/tests/test_base.py::test_set_params_passes_all_parameters PASSED [ 54%]
+sklearn/tests/test_base.py::test_set_params_updates_valid_params PASSED  [ 58%]
+sklearn/tests/test_base.py::test_score_sample_weight PASSED              [ 62%]
+sklearn/tests/test_base.py::test_clone_pandas_dataframe PASSED           [ 66%]
+sklearn/tests/test_base.py::test_pickle_version_warning_is_not_raised_with_matching_version PASSED [ 70%]
+sklearn/tests/test_base.py::test_pickle_version_warning_is_issued_upon_different_version PASSED [ 75%]
+sklearn/tests/test_base.py::test_pickle_version_warning_is_issued_when_no_version_info_in_pickle PASSED [ 79%]
+sklearn/tests/test_base.py::test_pickle_version_no_warning_is_issued_with_non_sklearn_estimator PASSED [ 83%]
+sklearn/tests/test_base.py::test_pickling_when_getstate_is_overwritten_by_mixin PASSED [ 87%]
+sklearn/tests/test_base.py::test_pickling_when_getstate_is_overwritten_by_mixin_outside_of_sklearn PASSED [ 91%]
+sklearn/tests/test_base.py::test_pickling_works_when_getstate_is_overwritten_in_the_child_class PASSED [ 95%]
+
+======================== 24 passed, 1 warning in 0.48s =========================
