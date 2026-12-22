@@ -1,0 +1,78 @@
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+index f2ca8c8..4a5a14b 100644
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -527,8 +527,15 @@ class BaseDatabaseSchemaEditor:
+         news = {tuple(fields) for fields in new_unique_together}
+         # Deleted uniques
+         for fields in olds.difference(news):
++            constraint_kwargs = {"unique": True}
++            # A single-column unique constraint on the primary key would
++            # otherwise also match the primary key constraint when searching
++            # by columns (#34646). Primary keys are excluded from the lookup
++            # as they're never dropped here.
++            if len(fields) == 1 and model._meta.get_field(*fields).primary_key:
++                constraint_kwargs["primary_key"] = False
+             self._delete_composed_index(
+-                model, fields, {"unique": True}, self.sql_delete_unique
++                model, fields, constraint_kwargs, self.sql_delete_unique
+             )
+         # Created uniques
+         for field_names in news.difference(olds):
+diff --git a/tests/schema/models.py b/tests/schema/models.py
+index 55f7d2c..3109099 100644
+--- a/tests/schema/models.py
++++ b/tests/schema/models.py
+@@ -80,6 +80,12 @@ class AuthorWithUniqueNameAndBirthday(models.Model):
+         unique_together = [["name", "birthday"]]
+ 
+ 
++class TagWithUniquetogetherOnPrimaryKey(models.Model):
++    class Meta:
++        apps = new_apps
++        unique_together = [["id"]]
++
++
+ class Book(models.Model):
+     author = models.ForeignKey(Author, models.CASCADE)
+     title = models.CharField(max_length=100, db_index=True)
+diff --git a/tests/schema/tests.py b/tests/schema/tests.py
+index fe717f8..6fe7ba4 100644
+--- a/tests/schema/tests.py
++++ b/tests/schema/tests.py
+@@ -81,6 +81,7 @@ from .models import (
+     Tag,
+     TagIndexed,
+     TagM2MTest,
++    TagWithUniquetogetherOnPrimaryKey,
+     TagUniqueRename,
+     Thing,
+     UniqueTest,
+@@ -2530,6 +2531,27 @@ class SchemaTests(TransactionTestCase):
+             UniqueTest.objects.create(year=2012, slug="foo")
+         UniqueTest.objects.all().delete()
+ 
++    def test_unique_together_on_primary_key(self):
++        """
++        A single-column unique_together on a primary key field can be dropped
++        (refs #34646). The table then has both the primary key and a separate
++        unique constraint on that column, which previously made the removal
++        raise "Found wrong number (2) of constraints".
++        """
++        with connection.schema_editor() as editor:
++            editor.create_model(TagWithUniquetogetherOnPrimaryKey)
++        with connection.schema_editor() as editor:
++            editor.alter_unique_together(
++                TagWithUniquetogetherOnPrimaryKey, [["id"]], []
++            )
++        constraints = self.get_constraints(TagWithUniquetogetherOnPrimaryKey._meta.db_table)
++        remaining = [
++            name for name, details in constraints.items()
++            if details["columns"] == ["id"]
++        ]
++        self.assertEqual(len(remaining), 1)
++        self.assertTrue(constraints[remaining[0]]["primary_key"])
++
+     def test_unique_together_with_fk(self):
+         """
+         Tests removing and adding unique_together constraints that include
