@@ -1,0 +1,3 @@
+testing/test_collection.py::test_does_not_eagerly_collect_packages PASSED [ 50%]
+testing/test_collection.py::test_does_not_put_src_on_path PASSED         [100%]
+test_collection.py: 73 passed, 1 xfailed
