@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.6.13, pytest-6.2.4, py-1.11.0, pluggy-0.13.1 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed, configfile: setup.cfg
+collecting ... collected 34 items
+
+sklearn/linear_model/tests/test_least_angle.py::test_simple PASSED       [  2%]
+sklearn/linear_model/tests/test_least_angle.py::test_simple_precomputed PASSED [  5%]
+sklearn/linear_model/tests/test_least_angle.py::test_all_precomputed PASSED [  8%]
+sklearn/linear_model/tests/test_least_angle.py::test_lars_lstsq PASSED   [ 11%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_gives_lstsq_solution PASSED [ 14%]
+sklearn/linear_model/tests/test_least_angle.py::test_collinearity PASSED [ 17%]
+sklearn/linear_model/tests/test_least_angle.py::test_no_path PASSED      [ 20%]
+sklearn/linear_model/tests/test_least_angle.py::test_no_path_precomputed PASSED [ 23%]
+sklearn/linear_model/tests/test_least_angle.py::test_no_path_all_precomputed PASSED [ 26%]
+sklearn/linear_model/tests/test_least_angle.py::test_lars_precompute[Lars] PASSED [ 29%]
+sklearn/linear_model/tests/test_least_angle.py::test_lars_precompute[LarsCV] PASSED [ 32%]
+sklearn/linear_model/tests/test_least_angle.py::test_lars_precompute[LassoLarsIC] PASSED [ 35%]
+sklearn/linear_model/tests/test_least_angle.py::test_singular_matrix PASSED [ 38%]
+sklearn/linear_model/tests/test_least_angle.py::test_rank_deficient_design PASSED [ 41%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_vs_lasso_cd PASSED [ 44%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_vs_lasso_cd_early_stopping PASSED [ 47%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_path_length PASSED [ 50%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_vs_lasso_cd_ill_conditioned PASSED [ 52%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_vs_lasso_cd_ill_conditioned2 PASSED [ 55%]
+sklearn/linear_model/tests/test_least_angle.py::test_lars_add_features PASSED [ 58%]
+sklearn/linear_model/tests/test_least_angle.py::test_lars_n_nonzero_coefs PASSED [ 61%]
+sklearn/linear_model/tests/test_least_angle.py::test_multitarget PASSED  [ 64%]
+sklearn/linear_model/tests/test_least_angle.py::test_lars_cv PASSED      [ 67%]
+sklearn/linear_model/tests/test_least_angle.py::test_lars_cv_max_iter PASSED [ 70%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_ic PASSED [ 73%]
+sklearn/linear_model/tests/test_least_angle.py::test_lars_path_readonly_data PASSED [ 76%]
+sklearn/linear_model/tests/test_least_angle.py::test_lars_path_positive_constraint PASSED [ 79%]
+sklearn/linear_model/tests/test_least_angle.py::test_estimatorclasses_positive_constraint PASSED [ 82%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_vs_lasso_cd_positive PASSED [ 85%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_vs_R_implementation PASSED [ 88%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_copyX_behaviour[True] PASSED [ 91%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_copyX_behaviour[False] PASSED [ 94%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_fit_copyX_behaviour[True] PASSED [ 97%]
+sklearn/linear_model/tests/test_least_angle.py::test_lasso_lars_fit_copyX_behaviour[False] PASSED [100%]
+
+======================== 34 passed, 4 warnings in 1.18s ========================
