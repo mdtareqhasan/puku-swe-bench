@@ -1,0 +1,79 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 33cc636..cbcf74a 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -745,9 +745,9 @@ class Query(BaseExpression):
+                     name = self._filtered_relations[name].relation_name
+                 source = opts.get_field(name)
+                 if is_reverse_o2o(source):
+-                    cur_model = source.related_model
++                    cur_model = source.related_model._meta.concrete_model
+                 else:
+-                    cur_model = source.remote_field.model
++                    cur_model = source.remote_field.model._meta.concrete_model
+                 opts = cur_model._meta
+                 # Even if we're "just passing through" this model, we must add
+                 # both the current model's pk and the related reference field
+diff --git a/tests/proxy_models/models.py b/tests/proxy_models/models.py
+index 604136b..27c19a9 100644
+--- a/tests/proxy_models/models.py
++++ b/tests/proxy_models/models.py
+@@ -226,3 +226,18 @@ class Improvement(Issue):
+ class ProxyImprovement(Improvement):
+     class Meta:
+         proxy = True
++
++
++class CustomModel(models.Model):
++    name = models.CharField(max_length=16)
++
++
++class ProxyCustomModel(CustomModel):
++    class Meta:
++        proxy = True
++
++
++class AnotherModel(models.Model):
++    custom = models.ForeignKey(
++        ProxyCustomModel, on_delete=models.SET_NULL, null=True, blank=True
++    )
+diff --git a/tests/proxy_models/tests.py b/tests/proxy_models/tests.py
+index f2f4656..ccde6e7 100644
+--- a/tests/proxy_models/tests.py
++++ b/tests/proxy_models/tests.py
+@@ -11,9 +11,11 @@ from django.urls import reverse
+ from .admin import admin as force_admin_model_registration  # NOQA
+ from .models import (
+     Abstract,
++    AnotherModel,
+     BaseUser,
+     Bug,
+     Country,
++    CustomModel,
+     Improvement,
+     Issue,
+     LowerStatusPerson,
+@@ -23,6 +25,7 @@ from .models import (
+     OtherPerson,
+     Person,
+     ProxyBug,
++    ProxyCustomModel,
+     ProxyImprovement,
+     ProxyProxyBug,
+     ProxyTrackerUser,
+@@ -398,6 +401,15 @@ class ProxyModelTests(TestCase):
+     def test_eq(self):
+         self.assertEqual(MyPerson(id=100), Person(id=100))
+ 
++    def test_only_after_select_related_on_proxy_model(self):
++        # only() on a field of a related model referenced through a proxy
++        # model shouldn't crash with a "ValueError: 'id' is not in list".
++        custom = CustomModel.objects.create(name="custom")
++        AnotherModel.objects.create(custom=ProxyCustomModel.objects.get(pk=custom.pk))
++        qs = AnotherModel.objects.select_related("custom").only("custom__name")
++        obj = qs.get()
++        self.assertEqual(obj.custom.name, "custom")
++
+ 
+ @override_settings(ROOT_URLCONF="proxy_models.urls")
+ class ProxyModelAdminTests(TestCase):
