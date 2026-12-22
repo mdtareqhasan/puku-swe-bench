@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.6.13, pytest-6.2.4, py-1.11.0, pluggy-0.13.1 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed, configfile: setup.cfg
+collecting ... collected 11 items
+
+sklearn/linear_model/tests/test_huber.py::test_huber_bool PASSED         [  9%]
+sklearn/linear_model/tests/test_huber.py::test_huber_equals_lr_for_high_epsilon PASSED [ 18%]
+sklearn/linear_model/tests/test_huber.py::test_huber_max_iter PASSED     [ 27%]
+sklearn/linear_model/tests/test_huber.py::test_huber_gradient PASSED     [ 36%]
+sklearn/linear_model/tests/test_huber.py::test_huber_sample_weights PASSED [ 45%]
+sklearn/linear_model/tests/test_huber.py::test_huber_sparse PASSED       [ 54%]
+sklearn/linear_model/tests/test_huber.py::test_huber_scaling_invariant PASSED [ 63%]
+sklearn/linear_model/tests/test_huber.py::test_huber_and_sgd_same_results PASSED [ 72%]
+sklearn/linear_model/tests/test_huber.py::test_huber_warm_start PASSED   [ 81%]
+sklearn/linear_model/tests/test_huber.py::test_huber_better_r2_score PASSED [ 90%]
+sklearn/linear_model/tests/test_huber.py::test_huber_bool PASSED         [ 90%]
+
+============================== 11 passed in 1.04s ==============================
