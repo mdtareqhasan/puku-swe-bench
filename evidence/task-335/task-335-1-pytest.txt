@@ -1,0 +1,3 @@
+testing/python/integration.py::TestMockDecoration::test_mock_sentinel_check_against_numpy_like PASSED [100%]
+=========================== 1 passed in 0.13 seconds ===========================
+integration.py: 16 passed, 4 skipped
