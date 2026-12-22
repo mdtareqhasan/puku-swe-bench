@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.6.13, pytest-6.2.4, py-1.11.0, pluggy-0.13.1 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed, configfile: setup.cfg
+collecting ... collected 22 items
+
+sklearn/ensemble/tests/test_voting.py::test_none_estimator_with_weights[X0-y0-voter0] PASSED [  4%]
+sklearn/ensemble/tests/test_voting.py::test_none_estimator_with_weights[X1-y1-voter1] PASSED [  9%]
+sklearn/ensemble/tests/test_voting.py::test_estimator_init PASSED        [ 13%]
+sklearn/ensemble/tests/test_voting.py::test_predictproba_hardvoting PASSED [ 18%]
+sklearn/ensemble/tests/test_voting.py::test_notfitted PASSED             [ 22%]
+sklearn/ensemble/tests/test_voting.py::test_majority_label_iris PASSED   [ 27%]
+sklearn/ensemble/tests/test_voting.py::test_tie_situation PASSED         [ 31%]
+sklearn/ensemble/tests/test_voting.py::test_weights_iris PASSED          [ 36%]
+sklearn/ensemble/tests/test_voting.py::test_weights_regressor PASSED     [ 40%]
+sklearn/ensemble/tests/test_voting.py::test_predict_on_toy_problem PASSED [ 45%]
+sklearn/ensemble/tests/test_voting.py::test_predict_proba_on_toy_problem PASSED [ 50%]
+sklearn/ensemble/tests/test_voting.py::test_multilabel PASSED            [ 54%]
+sklearn/ensemble/tests/test_voting.py::test_gridsearch PASSED            [ 59%]
+sklearn/ensemble/tests/test_voting.py::test_parallel_fit PASSED          [ 63%]
+sklearn/ensemble/tests/test_voting.py::test_sample_weight PASSED         [ 68%]
+sklearn/ensemble/tests/test_voting.py::test_sample_weight_kwargs PASSED  [ 72%]
+sklearn/ensemble/tests/test_voting.py::test_set_params PASSED            [ 77%]
+sklearn/ensemble/tests/test_voting.py::test_set_estimator_none PASSED    [ 81%]
+sklearn/ensemble/tests/test_voting.py::test_estimator_weights_format PASSED [ 86%]
+sklearn/ensemble/tests/test_voting.py::test_transform PASSED             [ 90%]
+sklearn/ensemble/tests/test_voting.py::test_none_estimator_with_weights[X0-y0-voter0] PASSED [ 90%]
+sklearn/ensemble/tests/test_voting.py::test_none_estimator_with_weights[X1-y1-voter1] PASSED [ 90%]
+
+======================== 22 passed, 1 warning in 2.97s =========================
