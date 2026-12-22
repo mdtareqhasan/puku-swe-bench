@@ -3,10 +3,10 @@
 
 <p align="center">
   <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-100%25-brightgreen?style=for-the-badge">
-  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-1%20of%201-success?style=for-the-badge">
-  <img alt="Tested" src="https://img.shields.io/badge/Tested-1%20of%20100-blue?style=for-the-badge">
+  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-2%20of%202-success?style=for-the-badge">
+  <img alt="Tested" src="https://img.shields.io/badge/Tested-2%20of%20100-blue?style=for-the-badge">
   <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-informational?style=for-the-badge">
-  <img alt="Model" src="https://img.shields.io/badge/Model-Qwen%204-purple?style=for-the-badge">
+  <img alt="Model" src="https://img.shields.io/badge/Model-Puku--ai%202.8%20Auto%20+%20Qwen%204-purple?style=for-the-badge">
 </p>
 
 > [!NOTE]
@@ -14,9 +14,9 @@
 
 ## Progress
 
-`▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱` **1 / 100** tested
+`▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱` **2 / 100** tested
 
-🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 
 🟩 resolved · 🟥 unresolved · 🟧 error / timed out / blocked · ⬜ not run yet (first 30 shown)
 
@@ -24,25 +24,26 @@
 
 | | Count |
 |---|---:|
-| ✅ Resolved | **1** |
+| ✅ Resolved | **2** |
 | ❌ Unresolved | **0** |
 | ⚠️ Error / Timed out / Blocked | **0** |
 | 🚫 Invalid attempts (setup mistakes, not counted) | **1** |
-| 🧭 Unaided runs (no upstream-fix lookup) | **1** of 1 |
-| ⏱️ Average time per task | **3m 0s** |
-| ⚡ Fastest / slowest | 3m 0s / 3m 0s |
+| 🧭 Unaided runs (no upstream-fix lookup) | **2** of 2 |
+| ⏱️ Average time per task | **5m 5s** |
+| ⚡ Fastest / slowest | 3m 0s / 7m 10s |
 
 ## Task board
 
 | # | Task | Grade | Target tests | Regression tests | Time | Unaided | Report |
 |---:|---|:---:|:---:|:---:|---:|:---:|:---:|
 | 201 | `django__django-15572` | ✅ Resolved | 1/1 | 10/10 | ~3m (approx) | yes | [open](proof-of-work/201-django__django-15572/report.md) |
+| 202 | `django__django-15629` | ✅ Resolved | 2/2 | 115/115 | 7m 10s | yes | [open](proof-of-work/202-django__django-15629/report.md) |
 
 ## By project
 
 | Project | Tested | Resolved |
 |---|---:|---:|
-| `django/django` | 1 | 1 |
+| `django/django` | 2 | 2 |
 
 ## Incidents (kept for transparency)
 
