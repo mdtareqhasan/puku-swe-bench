@@ -1,0 +1,30 @@
+﻿diff --git a/django/db/models/fields/json.py b/django/db/models/fields/json.py
+index fafc1beee8..62fdf9668f 100644
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -463,6 +463,17 @@ class KeyTransformNumericLookupMixin:
+         return rhs, rhs_params
+ 
+ 
++class KeyTransformIn(lookups.In):
++    def process_rhs(self, compiler, connection):
++        rhs, rhs_params = super().process_rhs(compiler, connection)
++        if not connection.features.has_native_json_field:
++            # The values were prepared as JSON strings by
++            # JSONField.get_prep_value(); the database needs them as actual
++            # JSON values to compare against the key transform's output.
++            rhs_params = [json.loads(value) for value in rhs_params]
++        return rhs, rhs_params
++
++
+ class KeyTransformLt(KeyTransformNumericLookupMixin, lookups.LessThan):
+     pass
+ 
+@@ -494,6 +505,7 @@ KeyTransform.register_lookup(KeyTransformLt)
+ KeyTransform.register_lookup(KeyTransformLte)
+ KeyTransform.register_lookup(KeyTransformGt)
+ KeyTransform.register_lookup(KeyTransformGte)
++KeyTransform.register_lookup(KeyTransformIn)
+ 
+ 
+ class KeyTransformFactory:

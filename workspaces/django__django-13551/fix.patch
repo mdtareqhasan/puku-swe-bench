@@ -1,0 +1,36 @@
+﻿diff --git a/django/contrib/auth/tokens.py b/django/contrib/auth/tokens.py
+index 93e2d71af2..3ba70081f4 100644
+--- a/django/contrib/auth/tokens.py
++++ b/django/contrib/auth/tokens.py
+@@ -1,6 +1,7 @@
+ from datetime import datetime
+ 
+ from django.conf import settings
++from django.core import exceptions
+ from django.utils.crypto import constant_time_compare, salted_hmac
+ from django.utils.http import base36_to_int, int_to_base36
+ 
+@@ -85,6 +86,8 @@ class PasswordResetTokenGenerator:
+            same password is chosen, due to password salting).
+         2. The last_login field will usually be updated very shortly after
+            a password reset.
++        3. The email field can theoretically change at any time of the day.
++
+         Failing those things, settings.PASSWORD_RESET_TIMEOUT eventually
+         invalidates the token.
+ 
+@@ -94,7 +97,13 @@ class PasswordResetTokenGenerator:
+         # Truncate microseconds so that tokens are consistent even if the
+         # database doesn't support microseconds.
+         login_timestamp = '' if user.last_login is None else user.last_login.replace(microsecond=0, tzinfo=None)
+-        return str(user.pk) + user.password + str(login_timestamp) + str(timestamp)
++        user_field_values = []
++        for field_name in ['password', 'email']:
++            try:
++                user_field_values.append(str(getattr(user, field_name)))
++            except (exceptions.FieldDoesNotExist, ValueError):
++                pass  # Ignore silently because, e.g., it might be a nullable field.
++        return str(user.pk) + ''.join(user_field_values) + str(login_timestamp) + str(timestamp)
+ 
+     def _num_seconds(self, dt):
+         return int((dt - datetime(2001, 1, 1)).total_seconds())
