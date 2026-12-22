@@ -1,0 +1,43 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 7a5b28d..5b2ec89 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -150,14 +150,19 @@ def floatformat(text, arg=-1):
+         elif last_char == "u":
+             use_l10n = False
+             arg = arg[:-1] or -1
+-    try:
+-        input_val = repr(text)
+-        d = Decimal(input_val)
+-    except InvalidOperation:
++    if isinstance(text, Decimal):
++        # Avoid rounding the decimal's own digits, e.g. via a float conversion.
++        d = text
++        input_val = str(d)
++    else:
+         try:
+-            d = Decimal(str(float(text)))
+-        except (ValueError, InvalidOperation, TypeError):
+-            return ""
++            input_val = repr(text)
++            d = Decimal(input_val)
++        except InvalidOperation:
++            try:
++                d = Decimal(str(float(text)))
++            except (ValueError, InvalidOperation, TypeError):
++                return ""
+     try:
+         p = int(arg)
+     except ValueError:
+@@ -186,7 +191,10 @@ def floatformat(text, arg=-1):
+     prec = abs(p) + units + 1
+ 
+     # Avoid conversion to scientific notation by accessing `sign`, `digits`,
+-    # and `exponent` from Decimal.as_tuple() directly.
++    # and `exponent` from Decimal.as_tuple() directly. The quantize context
++    # must carry enough precision to keep every digit needed; otherwise the
++    # default context precision silently rounds away significant digits of
++    # large Decimals (#15863).
+     rounded_d = d.quantize(exp, ROUND_HALF_UP, Context(prec=prec))
+     sign, digits, exponent = rounded_d.as_tuple()
+     digits = [str(digit) for digit in reversed(digits)]
