@@ -1,0 +1,3 @@
+=== TASK-380 VERIFICATION 2026-12-22T23:29:03Z ===
+F2P: sklearn/compose/tests/test_column_transformer.py::test_remainder_set_output -> 1 passed
+PASS_TO_PASS: function-level run of 188 listed nodes -> 188 passed, exit=0; full test_column_transformer.py + test_set_output.py -> 205 passed (sweb-task-380 container)
