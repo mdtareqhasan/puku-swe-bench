@@ -1,0 +1,2 @@
+testing/test_collection.py::Test_genitems::test_example_items1 PASSED    [100%]
+test_collection.py: 73 passed, 1 xfailed
