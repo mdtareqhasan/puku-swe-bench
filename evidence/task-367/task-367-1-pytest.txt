@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.6.13, pytest-6.2.4, py-1.11.0, pluggy-0.13.1 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed, configfile: setup.cfg
+collecting ... collected 4 items
+
+sklearn/utils/tests/test_show_versions.py::test_get_deps_info PASSED     [ 25%]
+sklearn/utils/tests/test_show_versions.py::test_get_sys_info PASSED      [ 50%]
+sklearn/utils/tests/test_show_versions.py::test_get_deps_info PASSED     [ 50%]
+sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas PASSED [ 75%]
+
+============================== 4 passed in 0.92s ===============================
