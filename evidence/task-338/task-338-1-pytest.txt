@@ -1,0 +1,5 @@
+testing/test_conftest.py::test_setinitial_conftest_subdirs[test] PASSED  [ 25%]
+testing/test_conftest.py::test_setinitial_conftest_subdirs[tests] PASSED [ 50%]
+testing/test_conftest.py::test_setinitial_conftest_subdirs[whatever] PASSED [ 75%]
+testing/test_conftest.py::test_setinitial_conftest_subdirs[.dotdir] PASSED [100%]
+test_conftest.py: 53 passed, 1 skipped
