@@ -1,0 +1,3 @@
+=== TASK-371 VERIFICATION 2026-12-22T22:52:00Z ===
+F2P: sklearn/svm/tests/test_svm.py::test_sparse_fit_support_vectors_empty -> 1 passed
+PASS_TO_PASS: 85 passed, exit=0 (pytest in sweb-task-371 container, /testbed at base fdbaa58a + fix + official test patch)
