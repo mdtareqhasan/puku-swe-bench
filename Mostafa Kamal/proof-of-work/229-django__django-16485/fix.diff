@@ -1,0 +1,45 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 23c3a08..d7da357 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -179,11 +179,15 @@ def floatformat(text, arg=-1):
+         )
+ 
+     exp = Decimal(1).scaleb(-abs(p))
+-    # Set the precision high enough to avoid an exception (#15789).
++    # Set the precision high enough to avoid an exception (#15789). The
++    # previous computation derived the digit width from the significant
++    # digits and the exponent, which undercounts for zero-valued or
++    # zero-padded inputs like "0.00" and produced a prec below the minimum
++    # of 1 required by the decimal context. Clamp it to at least 1.
+     tupl = d.as_tuple()
+-    units = len(tupl[1])
+-    units += -tupl[2] if m else tupl[2]
+-    prec = abs(p) + units + 1
++    units = len(tupl.digits)
++    units += -tupl.exponent if m else tupl.exponent
++    prec = max(abs(p) + units + 1, 1)
+ 
+     # Avoid conversion to scientific notation by accessing `sign`, `digits`,
+     # and `exponent` from Decimal.as_tuple() directly.
+diff --git a/tests/template_tests/filter_tests/test_floatformat.py b/tests/template_tests/filter_tests/test_floatformat.py
+index 361a888..78d05f0 100644
+--- a/tests/template_tests/filter_tests/test_floatformat.py
++++ b/tests/template_tests/filter_tests/test_floatformat.py
+@@ -139,6 +139,16 @@ class FunctionTests(SimpleTestCase):
+ 
+         self.assertEqual(floatformat(FloatWrapper(11.000001), -2), "11.00")
+ 
++    def test_zero_string_input(self):
++        """
++        floatformat() must not raise for zero-valued string/Decimal inputs
++        (e.g. "0.00") when arg is 0.
++        """
++        self.assertEqual(floatformat("0.00", 0), "0")
++        self.assertEqual(floatformat(Decimal("0.00"), 0), "0")
++        self.assertEqual(floatformat("0.00", 2), "0.00")
++        self.assertEqual(floatformat(Decimal("-0.000"), 0), "0")
++
+     def test_low_decimal_precision(self):
+         """
+         #15789

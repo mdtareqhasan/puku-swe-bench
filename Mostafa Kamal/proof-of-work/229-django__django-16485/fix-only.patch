@@ -1,0 +1,24 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 23c3a08..d7da357 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -179,11 +179,15 @@ def floatformat(text, arg=-1):
+         )
+ 
+     exp = Decimal(1).scaleb(-abs(p))
+-    # Set the precision high enough to avoid an exception (#15789).
++    # Set the precision high enough to avoid an exception (#15789). The
++    # previous computation derived the digit width from the significant
++    # digits and the exponent, which undercounts for zero-valued or
++    # zero-padded inputs like "0.00" and produced a prec below the minimum
++    # of 1 required by the decimal context. Clamp it to at least 1.
+     tupl = d.as_tuple()
+-    units = len(tupl[1])
+-    units += -tupl[2] if m else tupl[2]
+-    prec = abs(p) + units + 1
++    units = len(tupl.digits)
++    units += -tupl.exponent if m else tupl.exponent
++    prec = max(abs(p) + units + 1, 1)
+ 
+     # Avoid conversion to scientific notation by accessing `sign`, `digits`,
+     # and `exponent` from Decimal.as_tuple() directly.
