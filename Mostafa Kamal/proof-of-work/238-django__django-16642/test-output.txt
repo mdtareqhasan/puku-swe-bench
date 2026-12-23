@@ -1,0 +1,1133 @@
+
+===== 2026-12-23T03:10:03Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 responses.test_fileresponse
+Testing against Django installed in '/testbed/django'
+Importing application responses
+Found 22 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_buffer_explicit_absolute_filename (responses.test_fileresponse.FileResponseTests.test_buffer_explicit_absolute_filename)
+Headers are set correctly with a buffer when an absolute filename is ... ok
+test_compressed_response (responses.test_fileresponse.FileResponseTests.test_compressed_response)
+If compressed responses are served with the uncompressed Content-Type ... ok
+test_content_disposition_buffer (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer) ... ok
+test_content_disposition_buffer_attachment (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_attachment) ... ok
+test_content_disposition_buffer_explicit_filename (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_explicit_filename) ... ok
+test_content_disposition_escaping (responses.test_fileresponse.FileResponseTests.test_content_disposition_escaping) ... ok
+test_content_disposition_file (responses.test_fileresponse.FileResponseTests.test_content_disposition_file) ... ok
+test_content_length_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_buffer) ... ok
+test_content_length_file (responses.test_fileresponse.FileResponseTests.test_content_length_file) ... ok
+test_content_length_nonzero_starting_position_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_buffer) ... ok
+test_content_length_nonzero_starting_position_file (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file) ... ok
+test_content_length_nonzero_starting_position_file_seekable_no_tell (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file_seekable_no_tell) ... ok
+test_content_type_buffer (responses.test_fileresponse.FileResponseTests.test_content_type_buffer) ... ok
+test_content_type_buffer_explicit (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit) ... ok
+test_content_type_buffer_explicit_default (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit_default) ... ok
+test_content_type_buffer_named (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_named) ... ok
+test_content_type_file (responses.test_fileresponse.FileResponseTests.test_content_type_file) ... ok
+test_file_from_named_pipe_response (responses.test_fileresponse.FileResponseTests.test_file_from_named_pipe_response) ... ok
+test_repr (responses.test_fileresponse.FileResponseTests.test_repr) ... ok
+test_response_buffer (responses.test_fileresponse.FileResponseTests.test_response_buffer) ... ok
+test_response_nonzero_starting_position (responses.test_fileresponse.FileResponseTests.test_response_nonzero_starting_position) ... ok
+test_unicode_attachment (responses.test_fileresponse.FileResponseTests.test_unicode_attachment) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.017s
+
+OK
+
+===== exit code 0 at 2026-12-23T03:10:06Z
+
+===== 2026-12-23T03:13:50Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 responses.test_fileresponse view_tests.tests.test_static middleware.tests.GZipMiddlewareTests asgi.tests.ASGICommonTests
+Testing against Django installed in '/testbed/django'
+Importing application asgi
+Importing application responses
+Importing application view_tests
+Importing application middleware
+Found 56 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+GZipMiddlewareTests (unittest.loader._FailedTest.GZipMiddlewareTests) ... ERROR
+ASGICommonTests (unittest.loader._FailedTest.ASGICommonTests) ... ERROR
+test_buffer_explicit_absolute_filename (responses.test_fileresponse.FileResponseTests.test_buffer_explicit_absolute_filename)
+Headers are set correctly with a buffer when an absolute filename is ... ok
+test_compressed_response (responses.test_fileresponse.FileResponseTests.test_compressed_response)
+If compressed responses are served with the uncompressed Content-Type ... ok
+test_content_disposition_buffer (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer) ... ok
+test_content_disposition_buffer_attachment (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_attachment) ... ok
+test_content_disposition_buffer_explicit_filename (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_explicit_filename) ... ok
+test_content_disposition_escaping (responses.test_fileresponse.FileResponseTests.test_content_disposition_escaping) ... ok
+test_content_disposition_file (responses.test_fileresponse.FileResponseTests.test_content_disposition_file) ... ok
+test_content_length_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_buffer) ... ok
+test_content_length_file (responses.test_fileresponse.FileResponseTests.test_content_length_file) ... ok
+test_content_length_nonzero_starting_position_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_buffer) ... ok
+test_content_length_nonzero_starting_position_file (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file) ... ok
+test_content_length_nonzero_starting_position_file_seekable_no_tell (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file_seekable_no_tell) ... ok
+test_content_type_buffer (responses.test_fileresponse.FileResponseTests.test_content_type_buffer) ... ok
+test_content_type_buffer_explicit (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit) ... ok
+test_content_type_buffer_explicit_default (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit_default) ... ok
+test_content_type_buffer_named (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_named) ... ok
+test_content_type_file (responses.test_fileresponse.FileResponseTests.test_content_type_file) ... ok
+test_file_from_named_pipe_response (responses.test_fileresponse.FileResponseTests.test_file_from_named_pipe_response) ... ok
+test_repr (responses.test_fileresponse.FileResponseTests.test_repr) ... ok
+test_response_buffer (responses.test_fileresponse.FileResponseTests.test_response_buffer) ... ok
+test_response_nonzero_starting_position (responses.test_fileresponse.FileResponseTests.test_response_nonzero_starting_position) ... ok
+test_unicode_attachment (responses.test_fileresponse.FileResponseTests.test_unicode_attachment) ... ok
+test_404 (view_tests.tests.test_static.StaticHelperTest.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticHelperTest.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticHelperTest.test_copes_with_empty_path_component) ... ok
+test_debug_off (view_tests.tests.test_static.StaticHelperTest.test_debug_off)
+No URLs are served if DEBUG=False. ... ok
+test_empty_prefix (view_tests.tests.test_static.StaticHelperTest.test_empty_prefix) ... ok
+test_index (view_tests.tests.test_static.StaticHelperTest.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticHelperTest.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticHelperTest.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticHelperTest.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticHelperTest.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticHelperTest.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticHelperTest.test_not_modified_since) ... ok
+test_prefix (view_tests.tests.test_static.StaticHelperTest.test_prefix) ... ok
+test_serve (view_tests.tests.test_static.StaticHelperTest.test_serve)
+The static view can serve static media ... ok
+test_special_prefix (view_tests.tests.test_static.StaticHelperTest.test_special_prefix)
+No URLs are served if prefix contains a netloc part. ... ok
+test_template_encoding (view_tests.tests.test_static.StaticHelperTest.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticHelperTest.test_unknown_mime_type) ... ok
+test_404 (view_tests.tests.test_static.StaticTests.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticTests.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticTests.test_copes_with_empty_path_component) ... ok
+test_index (view_tests.tests.test_static.StaticTests.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticTests.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticTests.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticTests.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticTests.test_not_modified_since) ... ok
+test_serve (view_tests.tests.test_static.StaticTests.test_serve)
+The static view can serve static media ... ok
+test_template_encoding (view_tests.tests.test_static.StaticTests.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticTests.test_unknown_mime_type) ... ok
+test_was_modified_since_empty_string (view_tests.tests.test_static.StaticUtilsTests.test_was_modified_since_empty_string) ... ok
+test_was_modified_since_fp (view_tests.tests.test_static.StaticUtilsTests.test_was_modified_since_fp)
+A floating point mtime does not disturb was_modified_since (#18675). ... ok
+
+======================================================================
+ERROR: GZipMiddlewareTests (unittest.loader._FailedTest.GZipMiddlewareTests)
+----------------------------------------------------------------------
+AttributeError: module 'middleware.tests' has no attribute 'GZipMiddlewareTests'
+
+======================================================================
+ERROR: ASGICommonTests (unittest.loader._FailedTest.ASGICommonTests)
+----------------------------------------------------------------------
+AttributeError: module 'asgi.tests' has no attribute 'ASGICommonTests'
+
+----------------------------------------------------------------------
+Ran 56 tests in 0.172s
+
+FAILED (errors=2)
+
+===== exit code 1 at 2026-12-23T03:13:52Z
+
+===== 2026-12-23T03:14:38Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 middleware.tests.GZipMiddlewareTest asgi.tests.ASGITests mail.test_message
+Testing against Django installed in '/testbed/django'
+Importing application asgi
+Importing application mail
+Importing application middleware
+Found 14 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ASGITests (unittest.loader._FailedTest.ASGITests) ... ERROR
+test_message (unittest.loader._FailedTest.test_message) ... ERROR
+test_compress_async_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_async_streaming_response)
+Compression is performed on responses with async streaming content. ... ok
+test_compress_deterministic (middleware.tests.GZipMiddlewareTest.test_compress_deterministic)
+Compression results are the same for the same content and don't ... ok
+test_compress_file_response (middleware.tests.GZipMiddlewareTest.test_compress_file_response)
+Compression is performed on FileResponse. ... ok
+test_compress_non_200_response (middleware.tests.GZipMiddlewareTest.test_compress_non_200_response)
+Compression is performed on responses with a status other than 200 ... ok
+test_compress_response (middleware.tests.GZipMiddlewareTest.test_compress_response)
+Compression is performed on responses with compressible content. ... ok
+test_compress_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response)
+Compression is performed on responses with streaming content. ... ok
+test_compress_streaming_response_unicode (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response_unicode)
+Compression is performed on responses with streaming Unicode content. ... ok
+test_no_compress_compressed_response (middleware.tests.GZipMiddlewareTest.test_no_compress_compressed_response)
+Compression isn't performed on responses that are already compressed. ... ok
+test_no_compress_incompressible_response (middleware.tests.GZipMiddlewareTest.test_no_compress_incompressible_response)
+Compression isn't performed on responses with incompressible content. ... ok
+test_no_compress_short_response (middleware.tests.GZipMiddlewareTest.test_no_compress_short_response)
+Compression isn't performed on responses with short content. ... ok
+test_random_bytes (middleware.tests.GZipMiddlewareTest.test_random_bytes)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_random_bytes_streaming_response (middleware.tests.GZipMiddlewareTest.test_random_bytes_streaming_response)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+
+======================================================================
+ERROR: ASGITests (unittest.loader._FailedTest.ASGITests)
+----------------------------------------------------------------------
+AttributeError: module 'asgi.tests' has no attribute 'ASGITests'
+
+======================================================================
+ERROR: test_message (unittest.loader._FailedTest.test_message)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_message
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'mail.test_message'
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.022s
+
+FAILED (errors=2)
+
+===== exit code 1 at 2026-12-23T03:14:39Z
+
+===== 2026-12-23T03:15:10Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 asgi.tests.ASGITest mail.test_message.MessageTests
+Testing against Django installed in '/testbed/django'
+Importing application asgi
+Importing application mail
+Found 13 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_message (unittest.loader._FailedTest.test_message) ... ERROR
+test_concurrent_async_uses_multiple_thread_pools (asgi.tests.ASGITest.test_concurrent_async_uses_multiple_thread_pools) ... ok
+test_disconnect (asgi.tests.ASGITest.test_disconnect) ... ok
+test_file_response (asgi.tests.ASGITest.test_file_response)
+Makes sure that FileResponse works over ASGI. ... ok
+test_get_asgi_application (asgi.tests.ASGITest.test_get_asgi_application)
+get_asgi_application() returns a functioning ASGI callable. ... ok
+test_get_query_string (asgi.tests.ASGITest.test_get_query_string) ... ok
+test_headers (asgi.tests.ASGITest.test_headers) ... ok
+test_non_unicode_query_string (asgi.tests.ASGITest.test_non_unicode_query_string) ... ok
+test_post_body (asgi.tests.ASGITest.test_post_body) ... ok
+test_request_lifecycle_signals_dispatched_with_thread_sensitive (asgi.tests.ASGITest.test_request_lifecycle_signals_dispatched_with_thread_sensitive) ... ok
+test_static_file_response (asgi.tests.ASGITest.test_static_file_response) ... ok
+test_untouched_request_body_gets_closed (asgi.tests.ASGITest.test_untouched_request_body_gets_closed) ... ok
+test_wrong_connection_type (asgi.tests.ASGITest.test_wrong_connection_type) ... ok
+
+======================================================================
+ERROR: test_message (unittest.loader._FailedTest.test_message)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_message
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'mail.test_message'
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.221s
+
+FAILED (errors=1)
+
+===== exit code 1 at 2026-12-23T03:15:14Z
+
+===== 2026-12-23T03:15:34Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 mail.tests.MessageTests mail.tests.AttachmentEncodingTests
+Testing against Django installed in '/testbed/django'
+Importing application mail
+Found 2 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+MessageTests (unittest.loader._FailedTest.MessageTests) ... ERROR
+AttachmentEncodingTests (unittest.loader._FailedTest.AttachmentEncodingTests) ... ERROR
+
+======================================================================
+ERROR: MessageTests (unittest.loader._FailedTest.MessageTests)
+----------------------------------------------------------------------
+AttributeError: module 'mail.tests' has no attribute 'MessageTests'
+
+======================================================================
+ERROR: AttachmentEncodingTests (unittest.loader._FailedTest.AttachmentEncodingTests)
+----------------------------------------------------------------------
+AttributeError: module 'mail.tests' has no attribute 'AttachmentEncodingTests'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (errors=2)
+
+===== exit code 1 at 2026-12-23T03:15:35Z
+
+===== 2026-12-23T03:16:10Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 mail.tests.MailTests.test_attach_file mail.tests.MailTests.test_attachments_MIMEText responses.test_fileresponse.FileResponseTests.test_content_type_buffer_named
+Testing against Django installed in '/testbed/django'
+Importing application responses
+Importing application mail
+Found 3 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_attach_file (mail.tests.MailTests.test_attach_file)
+Test attaching a file against different mimetypes and make sure that ... ok
+test_attachments_MIMEText (mail.tests.MailTests.test_attachments_MIMEText) ... ok
+test_content_type_buffer_named (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_named) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.018s
+
+OK
+
+===== exit code 0 at 2026-12-23T03:16:11Z
+
+===== 2026-12-23T03:17:02Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 responses.test_fileresponse view_tests.tests.test_static middleware.tests.GZipMiddlewareTest asgi.tests.ASGITest mail.tests.MailTests
+Testing against Django installed in '/testbed/django'
+Importing application asgi
+Importing application responses
+Importing application view_tests
+Importing application mail
+Importing application middleware
+Found 128 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_buffer_explicit_absolute_filename (responses.test_fileresponse.FileResponseTests.test_buffer_explicit_absolute_filename)
+Headers are set correctly with a buffer when an absolute filename is ... ok
+test_compressed_response (responses.test_fileresponse.FileResponseTests.test_compressed_response)
+If compressed responses are served with the uncompressed Content-Type ... ok
+test_content_disposition_buffer (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer) ... ok
+test_content_disposition_buffer_attachment (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_attachment) ... ok
+test_content_disposition_buffer_explicit_filename (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_explicit_filename) ... ok
+test_content_disposition_escaping (responses.test_fileresponse.FileResponseTests.test_content_disposition_escaping) ... ok
+test_content_disposition_file (responses.test_fileresponse.FileResponseTests.test_content_disposition_file) ... ok
+test_content_length_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_buffer) ... ok
+test_content_length_file (responses.test_fileresponse.FileResponseTests.test_content_length_file) ... ok
+test_content_length_nonzero_starting_position_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_buffer) ... ok
+test_content_length_nonzero_starting_position_file (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file) ... ok
+test_content_length_nonzero_starting_position_file_seekable_no_tell (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file_seekable_no_tell) ... ok
+test_content_type_buffer (responses.test_fileresponse.FileResponseTests.test_content_type_buffer) ... ok
+test_content_type_buffer_explicit (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit) ... ok
+test_content_type_buffer_explicit_default (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit_default) ... ok
+test_content_type_buffer_named (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_named) ... ok
+test_content_type_compressed_suffix (responses.test_fileresponse.FileResponseTests.test_content_type_compressed_suffix)
+Files whose name only carries a compression suffix (e.g. .br or .Z) ... ok
+test_content_type_file (responses.test_fileresponse.FileResponseTests.test_content_type_file) ... ok
+test_file_from_named_pipe_response (responses.test_fileresponse.FileResponseTests.test_file_from_named_pipe_response) ... ok
+test_repr (responses.test_fileresponse.FileResponseTests.test_repr) ... ok
+test_response_buffer (responses.test_fileresponse.FileResponseTests.test_response_buffer) ... ok
+test_response_nonzero_starting_position (responses.test_fileresponse.FileResponseTests.test_response_nonzero_starting_position) ... ok
+test_unicode_attachment (responses.test_fileresponse.FileResponseTests.test_unicode_attachment) ... ok
+test_404 (view_tests.tests.test_static.StaticHelperTest.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticHelperTest.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticHelperTest.test_copes_with_empty_path_component) ... ok
+test_debug_off (view_tests.tests.test_static.StaticHelperTest.test_debug_off)
+No URLs are served if DEBUG=False. ... ok
+test_empty_prefix (view_tests.tests.test_static.StaticHelperTest.test_empty_prefix) ... ok
+test_index (view_tests.tests.test_static.StaticHelperTest.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticHelperTest.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticHelperTest.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticHelperTest.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticHelperTest.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticHelperTest.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticHelperTest.test_not_modified_since) ... ok
+test_prefix (view_tests.tests.test_static.StaticHelperTest.test_prefix) ... ok
+test_serve (view_tests.tests.test_static.StaticHelperTest.test_serve)
+The static view can serve static media ... ok
+test_special_prefix (view_tests.tests.test_static.StaticHelperTest.test_special_prefix)
+No URLs are served if prefix contains a netloc part. ... ok
+test_template_encoding (view_tests.tests.test_static.StaticHelperTest.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticHelperTest.test_unknown_mime_type) ... ok
+test_404 (view_tests.tests.test_static.StaticTests.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticTests.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticTests.test_copes_with_empty_path_component) ... ok
+test_index (view_tests.tests.test_static.StaticTests.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticTests.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticTests.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticTests.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticTests.test_not_modified_since) ... ok
+test_serve (view_tests.tests.test_static.StaticTests.test_serve)
+The static view can serve static media ... ok
+test_template_encoding (view_tests.tests.test_static.StaticTests.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticTests.test_unknown_mime_type) ... ok
+test_compress_async_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_async_streaming_response)
+Compression is performed on responses with async streaming content. ... ok
+test_compress_deterministic (middleware.tests.GZipMiddlewareTest.test_compress_deterministic)
+Compression results are the same for the same content and don't ... ok
+test_compress_file_response (middleware.tests.GZipMiddlewareTest.test_compress_file_response)
+Compression is performed on FileResponse. ... ok
+test_compress_non_200_response (middleware.tests.GZipMiddlewareTest.test_compress_non_200_response)
+Compression is performed on responses with a status other than 200 ... ok
+test_compress_response (middleware.tests.GZipMiddlewareTest.test_compress_response)
+Compression is performed on responses with compressible content. ... ok
+test_compress_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response)
+Compression is performed on responses with streaming content. ... ok
+test_compress_streaming_response_unicode (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response_unicode)
+Compression is performed on responses with streaming Unicode content. ... ok
+test_no_compress_compressed_response (middleware.tests.GZipMiddlewareTest.test_no_compress_compressed_response)
+Compression isn't performed on responses that are already compressed. ... ok
+test_no_compress_incompressible_response (middleware.tests.GZipMiddlewareTest.test_no_compress_incompressible_response)
+Compression isn't performed on responses with incompressible content. ... ok
+test_no_compress_short_response (middleware.tests.GZipMiddlewareTest.test_no_compress_short_response)
+Compression isn't performed on responses with short content. ... ok
+test_random_bytes (middleware.tests.GZipMiddlewareTest.test_random_bytes)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_random_bytes_streaming_response (middleware.tests.GZipMiddlewareTest.test_random_bytes_streaming_response)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_concurrent_async_uses_multiple_thread_pools (asgi.tests.ASGITest.test_concurrent_async_uses_multiple_thread_pools) ... ok
+test_disconnect (asgi.tests.ASGITest.test_disconnect) ... ok
+test_file_response (asgi.tests.ASGITest.test_file_response)
+Makes sure that FileResponse works over ASGI. ... ok
+test_get_asgi_application (asgi.tests.ASGITest.test_get_asgi_application)
+get_asgi_application() returns a functioning ASGI callable. ... ok
+test_get_query_string (asgi.tests.ASGITest.test_get_query_string) ... ok
+test_headers (asgi.tests.ASGITest.test_headers) ... ok
+test_non_unicode_query_string (asgi.tests.ASGITest.test_non_unicode_query_string) ... ok
+test_post_body (asgi.tests.ASGITest.test_post_body) ... ok
+test_request_lifecycle_signals_dispatched_with_thread_sensitive (asgi.tests.ASGITest.test_request_lifecycle_signals_dispatched_with_thread_sensitive) ... ok
+test_static_file_response (asgi.tests.ASGITest.test_static_file_response) ... ok
+test_untouched_request_body_gets_closed (asgi.tests.ASGITest.test_untouched_request_body_gets_closed) ... ok
+test_wrong_connection_type (asgi.tests.ASGITest.test_wrong_connection_type) ... ok
+test_arbitrary_keyword (mail.tests.MailTests.test_arbitrary_keyword)
+Make sure that get_connection() accepts arbitrary keyword that might be ... ok
+test_ascii (mail.tests.MailTests.test_ascii) ... ok
+test_attach_content_none (mail.tests.MailTests.test_attach_content_none) ... ok
+test_attach_file (mail.tests.MailTests.test_attach_file)
+Test attaching a file against different mimetypes and make sure that ... ok
+test_attach_mimetext_content_mimetype (mail.tests.MailTests.test_attach_mimetext_content_mimetype) ... ok
+test_attach_non_utf8_text_as_bytes (mail.tests.MailTests.test_attach_non_utf8_text_as_bytes)
+Binary data that can't be decoded as UTF-8 overrides the MIME type ... ok
+test_attach_text_as_bytes (mail.tests.MailTests.test_attach_text_as_bytes) ... ok
+test_attach_utf8_text_as_bytes (mail.tests.MailTests.test_attach_utf8_text_as_bytes)
+Non-ASCII characters encoded as valid UTF-8 are correctly transported ... ok
+test_attachments (mail.tests.MailTests.test_attachments)
+Regression test for #9367 ... ok
+test_attachments_MIMEText (mail.tests.MailTests.test_attachments_MIMEText) ... ok
+test_attachments_two_tuple (mail.tests.MailTests.test_attachments_two_tuple) ... ok
+test_backend_arg (mail.tests.MailTests.test_backend_arg)
+Test backend argument of mail.get_connection() ... ok
+test_cc (mail.tests.MailTests.test_cc)
+Regression test for #7722 ... ok
+test_cc_headers (mail.tests.MailTests.test_cc_headers) ... ok
+test_cc_in_headers_only (mail.tests.MailTests.test_cc_in_headers_only) ... ok
+test_connection_arg (mail.tests.MailTests.test_connection_arg)
+Test connection argument to send_mail(), et. al. ... ok
+test_custom_backend (mail.tests.MailTests.test_custom_backend)
+Test custom backend defined in this suite. ... ok
+test_custom_utf8_encoding (mail.tests.MailTests.test_custom_utf8_encoding)
+A UTF-8 charset with a custom body encoding is respected. ... ok
+test_dont_base64_encode (mail.tests.MailTests.test_dont_base64_encode) ... ERROR
+test_dont_base64_encode_message_rfc822 (mail.tests.MailTests.test_dont_base64_encode_message_rfc822) ... ok
+test_dont_mangle_from_in_body (mail.tests.MailTests.test_dont_mangle_from_in_body) ... ok
+test_dummy_backend (mail.tests.MailTests.test_dummy_backend)
+Make sure that dummy backends returns correct number of sent messages ... ok
+test_email_multi_alternatives_content_mimetype_none (mail.tests.MailTests.test_email_multi_alternatives_content_mimetype_none) ... ok
+test_encoding (mail.tests.MailTests.test_encoding)
+Regression for #12791 - Encode body correctly with other encodings ... ok
+test_from_header (mail.tests.MailTests.test_from_header)
+Make sure we can manually set the From header (#9214) ... ok
+test_header_injection (mail.tests.MailTests.test_header_injection) ... ok
+test_header_omitted_for_no_to_recipients (mail.tests.MailTests.test_header_omitted_for_no_to_recipients) ... ok
+test_message_header_overrides (mail.tests.MailTests.test_message_header_overrides)
+Specifying dates or message-ids in the extra headers overrides the ... ok
+test_multiple_message_call (mail.tests.MailTests.test_multiple_message_call)
+Regression for #13259 - Make sure that headers are not changed when ... ok
+test_multiple_recipients (mail.tests.MailTests.test_multiple_recipients) ... ok
+test_non_ascii_attachment_filename (mail.tests.MailTests.test_non_ascii_attachment_filename)
+Regression test for #14964 ... ok
+test_non_ascii_dns_non_unicode_email (mail.tests.MailTests.test_non_ascii_dns_non_unicode_email) ... ok
+test_none_body (mail.tests.MailTests.test_none_body) ... ok
+test_recipients_as_string (mail.tests.MailTests.test_recipients_as_string) ... ok
+test_recipients_as_tuple (mail.tests.MailTests.test_recipients_as_tuple) ... ok
+test_recipients_with_empty_strings (mail.tests.MailTests.test_recipients_with_empty_strings)
+Empty strings in various recipient arguments are always stripped ... ok
+test_reply_to (mail.tests.MailTests.test_reply_to) ... ok
+test_reply_to_header (mail.tests.MailTests.test_reply_to_header)
+Specifying 'Reply-To' in headers should override reply_to. ... ok
+test_reply_to_in_headers_only (mail.tests.MailTests.test_reply_to_in_headers_only) ... ok
+test_safe_mime_multipart (mail.tests.MailTests.test_safe_mime_multipart)
+Make sure headers can be set with a different encoding than utf-8 in ... ok
+test_safe_mime_multipart_with_attachments (mail.tests.MailTests.test_safe_mime_multipart_with_attachments)
+EmailMultiAlternatives includes alternatives if the body is empty and ... ok
+test_sanitize_address (mail.tests.MailTests.test_sanitize_address)
+Email addresses are properly sanitized. ... ok
+test_sanitize_address_header_injection (mail.tests.MailTests.test_sanitize_address_header_injection) ... ok
+test_sanitize_address_invalid (mail.tests.MailTests.test_sanitize_address_invalid) ... ok
+test_space_continuation (mail.tests.MailTests.test_space_continuation)
+Test for space continuation character in long (ASCII) subject headers (#7747) ... ok
+test_to_header (mail.tests.MailTests.test_to_header)
+Make sure we can manually set the To header (#17444) ... ok
+test_to_in_headers_only (mail.tests.MailTests.test_to_in_headers_only) ... ok
+test_unicode_address_header (mail.tests.MailTests.test_unicode_address_header)
+Regression for #11144 - When a to/from/cc header contains Unicode, ... ok
+test_unicode_headers (mail.tests.MailTests.test_unicode_headers) ... ok
+test_was_modified_since_empty_string (view_tests.tests.test_static.StaticUtilsTests.test_was_modified_since_empty_string) ... ok
+test_was_modified_since_fp (view_tests.tests.test_static.StaticUtilsTests.test_was_modified_since_fp)
+A floating point mtime does not disturb was_modified_since (#18675). ... ok
+
+======================================================================
+ERROR: test_dont_base64_encode (mail.tests.MailTests.test_dont_base64_encode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/mail/tests.py", line 902, in test_dont_base64_encode
+    s = msg.message().as_string()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/django/core/mail/message.py", line 133, in as_string
+    g.flatten(self, unixfrom=unixfrom, linesep=linesep)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 117, in flatten
+    self._write(msg)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 182, in _write
+    self._dispatch(msg)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 219, in _dispatch
+    meth(msg)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 257, in _handle_text
+    msg.set_payload(msg._payload, charset)
+  File "/testbed/django/core/mail/message.py", line 168, in set_payload
+    has_long_lines = any(
+                     ^^^^
+  File "/testbed/django/core/mail/message.py", line 169, in <genexpr>
+    len(line.encode()) > RFC5322_EMAIL_LINE_LENGTH_LIMIT
+        ^^^^^^^^^^^^^
+UnicodeEncodeError: 'utf-8' codec can't encode characters in position 28-33: surrogates not allowed
+
+----------------------------------------------------------------------
+Ran 128 tests in 2.418s
+
+FAILED (errors=1)
+
+===== exit code 1 at 2026-12-23T03:17:06Z
+
+===== 2026-12-23T03:17:12Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 mail.tests.MailTests.test_dont_base64_encode responses.test_fileresponse.FileResponseTests.test_content_type_compressed_suffix view_tests.tests.test_static.StaticTests.test_serve
+Testing against Django installed in '/testbed/django'
+Importing application responses
+Importing application view_tests
+Importing application mail
+Found 3 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_dont_base64_encode (mail.tests.MailTests.test_dont_base64_encode) ... ERROR
+test_content_type_compressed_suffix (responses.test_fileresponse.FileResponseTests.test_content_type_compressed_suffix)
+Files whose name only carries a compression suffix (e.g. .br or .Z) ... ok
+test_serve (view_tests.tests.test_static.StaticTests.test_serve)
+The static view can serve static media ... ok
+
+======================================================================
+ERROR: test_dont_base64_encode (mail.tests.MailTests.test_dont_base64_encode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/mail/tests.py", line 902, in test_dont_base64_encode
+    s = msg.message().as_string()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/django/core/mail/message.py", line 133, in as_string
+    g.flatten(self, unixfrom=unixfrom, linesep=linesep)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 117, in flatten
+    self._write(msg)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 182, in _write
+    self._dispatch(msg)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 219, in _dispatch
+    meth(msg)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 257, in _handle_text
+    msg.set_payload(msg._payload, charset)
+  File "/testbed/django/core/mail/message.py", line 168, in set_payload
+    has_long_lines = any(
+                     ^^^^
+  File "/testbed/django/core/mail/message.py", line 169, in <genexpr>
+    len(line.encode()) > RFC5322_EMAIL_LINE_LENGTH_LIMIT
+        ^^^^^^^^^^^^^
+UnicodeEncodeError: 'utf-8' codec can't encode characters in position 28-33: surrogates not allowed
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.019s
+
+FAILED (errors=1)
+
+===== exit code 1 at 2026-12-23T03:17:13Z
+
+===== 2026-12-23T03:17:25Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 responses.test_fileresponse view_tests.tests.test_static asgi.tests.ASGITest middleware.tests.GZipMiddlewareTest mail.tests.MailTests.test_attach_file
+Testing against Django installed in '/testbed/django'
+Importing application asgi
+Importing application responses
+Importing application view_tests
+Importing application mail
+Importing application middleware
+Found 80 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_buffer_explicit_absolute_filename (responses.test_fileresponse.FileResponseTests.test_buffer_explicit_absolute_filename)
+Headers are set correctly with a buffer when an absolute filename is ... ok
+test_compressed_response (responses.test_fileresponse.FileResponseTests.test_compressed_response)
+If compressed responses are served with the uncompressed Content-Type ... ok
+test_content_disposition_buffer (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer) ... ok
+test_content_disposition_buffer_attachment (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_attachment) ... ok
+test_content_disposition_buffer_explicit_filename (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_explicit_filename) ... ok
+test_content_disposition_escaping (responses.test_fileresponse.FileResponseTests.test_content_disposition_escaping) ... ok
+test_content_disposition_file (responses.test_fileresponse.FileResponseTests.test_content_disposition_file) ... ok
+test_content_length_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_buffer) ... ok
+test_content_length_file (responses.test_fileresponse.FileResponseTests.test_content_length_file) ... ok
+test_content_length_nonzero_starting_position_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_buffer) ... ok
+test_content_length_nonzero_starting_position_file (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file) ... ok
+test_content_length_nonzero_starting_position_file_seekable_no_tell (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file_seekable_no_tell) ... ok
+test_content_type_buffer (responses.test_fileresponse.FileResponseTests.test_content_type_buffer) ... ok
+test_content_type_buffer_explicit (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit) ... ok
+test_content_type_buffer_explicit_default (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit_default) ... ok
+test_content_type_buffer_named (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_named) ... ok
+test_content_type_compressed_suffix (responses.test_fileresponse.FileResponseTests.test_content_type_compressed_suffix)
+Files whose name only carries a compression suffix (e.g. .br or .Z) ... ok
+test_content_type_file (responses.test_fileresponse.FileResponseTests.test_content_type_file) ... ok
+test_file_from_named_pipe_response (responses.test_fileresponse.FileResponseTests.test_file_from_named_pipe_response) ... ok
+test_repr (responses.test_fileresponse.FileResponseTests.test_repr) ... ok
+test_response_buffer (responses.test_fileresponse.FileResponseTests.test_response_buffer) ... ok
+test_response_nonzero_starting_position (responses.test_fileresponse.FileResponseTests.test_response_nonzero_starting_position) ... ok
+test_unicode_attachment (responses.test_fileresponse.FileResponseTests.test_unicode_attachment) ... ok
+test_404 (view_tests.tests.test_static.StaticHelperTest.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticHelperTest.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticHelperTest.test_copes_with_empty_path_component) ... ok
+test_debug_off (view_tests.tests.test_static.StaticHelperTest.test_debug_off)
+No URLs are served if DEBUG=False. ... ok
+test_empty_prefix (view_tests.tests.test_static.StaticHelperTest.test_empty_prefix) ... ok
+test_index (view_tests.tests.test_static.StaticHelperTest.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticHelperTest.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticHelperTest.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticHelperTest.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticHelperTest.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticHelperTest.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticHelperTest.test_not_modified_since) ... ok
+test_prefix (view_tests.tests.test_static.StaticHelperTest.test_prefix) ... ok
+test_serve (view_tests.tests.test_static.StaticHelperTest.test_serve)
+The static view can serve static media ... ok
+test_special_prefix (view_tests.tests.test_static.StaticHelperTest.test_special_prefix)
+No URLs are served if prefix contains a netloc part. ... ok
+test_template_encoding (view_tests.tests.test_static.StaticHelperTest.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticHelperTest.test_unknown_mime_type) ... ok
+test_404 (view_tests.tests.test_static.StaticTests.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticTests.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticTests.test_copes_with_empty_path_component) ... ok
+test_index (view_tests.tests.test_static.StaticTests.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticTests.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticTests.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticTests.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticTests.test_not_modified_since) ... ok
+test_serve (view_tests.tests.test_static.StaticTests.test_serve)
+The static view can serve static media ... ok
+test_template_encoding (view_tests.tests.test_static.StaticTests.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticTests.test_unknown_mime_type) ... ok
+test_concurrent_async_uses_multiple_thread_pools (asgi.tests.ASGITest.test_concurrent_async_uses_multiple_thread_pools) ... ok
+test_disconnect (asgi.tests.ASGITest.test_disconnect) ... ok
+test_file_response (asgi.tests.ASGITest.test_file_response)
+Makes sure that FileResponse works over ASGI. ... ok
+test_get_asgi_application (asgi.tests.ASGITest.test_get_asgi_application)
+get_asgi_application() returns a functioning ASGI callable. ... ok
+test_get_query_string (asgi.tests.ASGITest.test_get_query_string) ... ok
+test_headers (asgi.tests.ASGITest.test_headers) ... ok
+test_non_unicode_query_string (asgi.tests.ASGITest.test_non_unicode_query_string) ... ok
+test_post_body (asgi.tests.ASGITest.test_post_body) ... ok
+test_request_lifecycle_signals_dispatched_with_thread_sensitive (asgi.tests.ASGITest.test_request_lifecycle_signals_dispatched_with_thread_sensitive) ... ok
+test_static_file_response (asgi.tests.ASGITest.test_static_file_response) ... ok
+test_untouched_request_body_gets_closed (asgi.tests.ASGITest.test_untouched_request_body_gets_closed) ... ok
+test_wrong_connection_type (asgi.tests.ASGITest.test_wrong_connection_type) ... ok
+test_compress_async_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_async_streaming_response)
+Compression is performed on responses with async streaming content. ... ok
+test_compress_deterministic (middleware.tests.GZipMiddlewareTest.test_compress_deterministic)
+Compression results are the same for the same content and don't ... ok
+test_compress_file_response (middleware.tests.GZipMiddlewareTest.test_compress_file_response)
+Compression is performed on FileResponse. ... ok
+test_compress_non_200_response (middleware.tests.GZipMiddlewareTest.test_compress_non_200_response)
+Compression is performed on responses with a status other than 200 ... ok
+test_compress_response (middleware.tests.GZipMiddlewareTest.test_compress_response)
+Compression is performed on responses with compressible content. ... ok
+test_compress_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response)
+Compression is performed on responses with streaming content. ... ok
+test_compress_streaming_response_unicode (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response_unicode)
+Compression is performed on responses with streaming Unicode content. ... ok
+test_no_compress_compressed_response (middleware.tests.GZipMiddlewareTest.test_no_compress_compressed_response)
+Compression isn't performed on responses that are already compressed. ... ok
+test_no_compress_incompressible_response (middleware.tests.GZipMiddlewareTest.test_no_compress_incompressible_response)
+Compression isn't performed on responses with incompressible content. ... ok
+test_no_compress_short_response (middleware.tests.GZipMiddlewareTest.test_no_compress_short_response)
+Compression isn't performed on responses with short content. ... ok
+test_random_bytes (middleware.tests.GZipMiddlewareTest.test_random_bytes)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_random_bytes_streaming_response (middleware.tests.GZipMiddlewareTest.test_random_bytes_streaming_response)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_attach_file (mail.tests.MailTests.test_attach_file)
+Test attaching a file against different mimetypes and make sure that ... ok
+test_was_modified_since_empty_string (view_tests.tests.test_static.StaticUtilsTests.test_was_modified_since_empty_string) ... ok
+test_was_modified_since_fp (view_tests.tests.test_static.StaticUtilsTests.test_was_modified_since_fp)
+A floating point mtime does not disturb was_modified_since (#18675). ... ok
+
+----------------------------------------------------------------------
+Ran 80 tests in 2.293s
+
+OK
+
+===== exit code 0 at 2026-12-23T03:17:29Z
+
+===== 2026-12-23T03:17:51Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 responses.test_fileresponse.FileResponseTests view_tests.tests.test_static.StaticTests middleware.tests.GZipMiddlewareTest asgi.tests.ASGITest
+Testing against Django installed in '/testbed/django'
+Importing application asgi
+Importing application responses
+Importing application view_tests
+Importing application middleware
+Found 60 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_buffer_explicit_absolute_filename (responses.test_fileresponse.FileResponseTests.test_buffer_explicit_absolute_filename)
+Headers are set correctly with a buffer when an absolute filename is ... ok
+test_compressed_response (responses.test_fileresponse.FileResponseTests.test_compressed_response)
+If compressed responses are served with the uncompressed Content-Type ... ok
+test_content_disposition_buffer (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer) ... ok
+test_content_disposition_buffer_attachment (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_attachment) ... ok
+test_content_disposition_buffer_explicit_filename (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_explicit_filename) ... ok
+test_content_disposition_escaping (responses.test_fileresponse.FileResponseTests.test_content_disposition_escaping) ... ok
+test_content_disposition_file (responses.test_fileresponse.FileResponseTests.test_content_disposition_file) ... ok
+test_content_length_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_buffer) ... ok
+test_content_length_file (responses.test_fileresponse.FileResponseTests.test_content_length_file) ... ok
+test_content_length_nonzero_starting_position_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_buffer) ... ok
+test_content_length_nonzero_starting_position_file (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file) ... ok
+test_content_length_nonzero_starting_position_file_seekable_no_tell (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file_seekable_no_tell) ... ok
+test_content_type_buffer (responses.test_fileresponse.FileResponseTests.test_content_type_buffer) ... ok
+test_content_type_buffer_explicit (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit) ... ok
+test_content_type_buffer_explicit_default (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit_default) ... ok
+test_content_type_buffer_named (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_named) ... ok
+test_content_type_compressed_suffix (responses.test_fileresponse.FileResponseTests.test_content_type_compressed_suffix)
+Files whose name only carries a compression suffix (e.g. .br or .Z) ... ok
+test_content_type_file (responses.test_fileresponse.FileResponseTests.test_content_type_file) ... ok
+test_file_from_named_pipe_response (responses.test_fileresponse.FileResponseTests.test_file_from_named_pipe_response) ... ok
+test_repr (responses.test_fileresponse.FileResponseTests.test_repr) ... ok
+test_response_buffer (responses.test_fileresponse.FileResponseTests.test_response_buffer) ... ok
+test_response_nonzero_starting_position (responses.test_fileresponse.FileResponseTests.test_response_nonzero_starting_position) ... ok
+test_unicode_attachment (responses.test_fileresponse.FileResponseTests.test_unicode_attachment) ... ok
+test_404 (view_tests.tests.test_static.StaticTests.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticTests.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticTests.test_copes_with_empty_path_component) ... ok
+test_index (view_tests.tests.test_static.StaticTests.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticTests.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticTests.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticTests.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticTests.test_not_modified_since) ... ok
+test_serve (view_tests.tests.test_static.StaticTests.test_serve)
+The static view can serve static media ... ok
+test_template_encoding (view_tests.tests.test_static.StaticTests.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticTests.test_unknown_mime_type) ... ok
+test_compress_async_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_async_streaming_response)
+Compression is performed on responses with async streaming content. ... ok
+test_compress_deterministic (middleware.tests.GZipMiddlewareTest.test_compress_deterministic)
+Compression results are the same for the same content and don't ... ok
+test_compress_file_response (middleware.tests.GZipMiddlewareTest.test_compress_file_response)
+Compression is performed on FileResponse. ... ok
+test_compress_non_200_response (middleware.tests.GZipMiddlewareTest.test_compress_non_200_response)
+Compression is performed on responses with a status other than 200 ... ok
+test_compress_response (middleware.tests.GZipMiddlewareTest.test_compress_response)
+Compression is performed on responses with compressible content. ... ok
+test_compress_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response)
+Compression is performed on responses with streaming content. ... ok
+test_compress_streaming_response_unicode (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response_unicode)
+Compression is performed on responses with streaming Unicode content. ... ok
+test_no_compress_compressed_response (middleware.tests.GZipMiddlewareTest.test_no_compress_compressed_response)
+Compression isn't performed on responses that are already compressed. ... ok
+test_no_compress_incompressible_response (middleware.tests.GZipMiddlewareTest.test_no_compress_incompressible_response)
+Compression isn't performed on responses with incompressible content. ... ok
+test_no_compress_short_response (middleware.tests.GZipMiddlewareTest.test_no_compress_short_response)
+Compression isn't performed on responses with short content. ... ok
+test_random_bytes (middleware.tests.GZipMiddlewareTest.test_random_bytes)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_random_bytes_streaming_response (middleware.tests.GZipMiddlewareTest.test_random_bytes_streaming_response)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_concurrent_async_uses_multiple_thread_pools (asgi.tests.ASGITest.test_concurrent_async_uses_multiple_thread_pools) ... ok
+test_disconnect (asgi.tests.ASGITest.test_disconnect) ... ok
+test_file_response (asgi.tests.ASGITest.test_file_response)
+Makes sure that FileResponse works over ASGI. ... ok
+test_get_asgi_application (asgi.tests.ASGITest.test_get_asgi_application)
+get_asgi_application() returns a functioning ASGI callable. ... ok
+test_get_query_string (asgi.tests.ASGITest.test_get_query_string) ... ok
+test_headers (asgi.tests.ASGITest.test_headers) ... ok
+test_non_unicode_query_string (asgi.tests.ASGITest.test_non_unicode_query_string) ... ok
+test_post_body (asgi.tests.ASGITest.test_post_body) ... ok
+test_request_lifecycle_signals_dispatched_with_thread_sensitive (asgi.tests.ASGITest.test_request_lifecycle_signals_dispatched_with_thread_sensitive) ... ok
+test_static_file_response (asgi.tests.ASGITest.test_static_file_response) ... ok
+test_untouched_request_body_gets_closed (asgi.tests.ASGITest.test_untouched_request_body_gets_closed) ... ok
+test_wrong_connection_type (asgi.tests.ASGITest.test_wrong_connection_type) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 2.252s
+
+OK
+
+===== exit code 0 at 2026-12-23T03:17:55Z
+
+===== 2026-12-23T03:17:59Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 responses.test_fileresponse view_tests.tests.test_static middleware.tests.GZipMiddlewareTest asgi.tests.ASGITest mail.tests.MailTests.test_attach_file
+Testing against Django installed in '/testbed/django'
+Importing application asgi
+Importing application responses
+Importing application view_tests
+Importing application mail
+Importing application middleware
+Found 80 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_buffer_explicit_absolute_filename (responses.test_fileresponse.FileResponseTests.test_buffer_explicit_absolute_filename)
+Headers are set correctly with a buffer when an absolute filename is ... ok
+test_compressed_response (responses.test_fileresponse.FileResponseTests.test_compressed_response)
+If compressed responses are served with the uncompressed Content-Type ... ok
+test_content_disposition_buffer (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer) ... ok
+test_content_disposition_buffer_attachment (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_attachment) ... ok
+test_content_disposition_buffer_explicit_filename (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_explicit_filename) ... ok
+test_content_disposition_escaping (responses.test_fileresponse.FileResponseTests.test_content_disposition_escaping) ... ok
+test_content_disposition_file (responses.test_fileresponse.FileResponseTests.test_content_disposition_file) ... ok
+test_content_length_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_buffer) ... ok
+test_content_length_file (responses.test_fileresponse.FileResponseTests.test_content_length_file) ... ok
+test_content_length_nonzero_starting_position_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_buffer) ... ok
+test_content_length_nonzero_starting_position_file (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file) ... ok
+test_content_length_nonzero_starting_position_file_seekable_no_tell (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file_seekable_no_tell) ... ok
+test_content_type_buffer (responses.test_fileresponse.FileResponseTests.test_content_type_buffer) ... ok
+test_content_type_buffer_explicit (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit) ... ok
+test_content_type_buffer_explicit_default (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit_default) ... ok
+test_content_type_buffer_named (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_named) ... ok
+test_content_type_compressed_suffix (responses.test_fileresponse.FileResponseTests.test_content_type_compressed_suffix)
+Files whose name only carries a compression suffix (e.g. .br or .Z) ... ok
+test_content_type_file (responses.test_fileresponse.FileResponseTests.test_content_type_file) ... ok
+test_file_from_named_pipe_response (responses.test_fileresponse.FileResponseTests.test_file_from_named_pipe_response) ... ok
+test_repr (responses.test_fileresponse.FileResponseTests.test_repr) ... ok
+test_response_buffer (responses.test_fileresponse.FileResponseTests.test_response_buffer) ... ok
+test_response_nonzero_starting_position (responses.test_fileresponse.FileResponseTests.test_response_nonzero_starting_position) ... ok
+test_unicode_attachment (responses.test_fileresponse.FileResponseTests.test_unicode_attachment) ... ok
+test_404 (view_tests.tests.test_static.StaticHelperTest.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticHelperTest.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticHelperTest.test_copes_with_empty_path_component) ... ok
+test_debug_off (view_tests.tests.test_static.StaticHelperTest.test_debug_off)
+No URLs are served if DEBUG=False. ... ok
+test_empty_prefix (view_tests.tests.test_static.StaticHelperTest.test_empty_prefix) ... ok
+test_index (view_tests.tests.test_static.StaticHelperTest.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticHelperTest.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticHelperTest.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticHelperTest.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticHelperTest.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticHelperTest.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticHelperTest.test_not_modified_since) ... ok
+test_prefix (view_tests.tests.test_static.StaticHelperTest.test_prefix) ... ok
+test_serve (view_tests.tests.test_static.StaticHelperTest.test_serve)
+The static view can serve static media ... ok
+test_special_prefix (view_tests.tests.test_static.StaticHelperTest.test_special_prefix)
+No URLs are served if prefix contains a netloc part. ... ok
+test_template_encoding (view_tests.tests.test_static.StaticHelperTest.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticHelperTest.test_unknown_mime_type) ... ok
+test_404 (view_tests.tests.test_static.StaticTests.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticTests.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticTests.test_copes_with_empty_path_component) ... ok
+test_index (view_tests.tests.test_static.StaticTests.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticTests.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticTests.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticTests.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticTests.test_not_modified_since) ... ok
+test_serve (view_tests.tests.test_static.StaticTests.test_serve)
+The static view can serve static media ... ok
+test_template_encoding (view_tests.tests.test_static.StaticTests.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticTests.test_unknown_mime_type) ... ok
+test_compress_async_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_async_streaming_response)
+Compression is performed on responses with async streaming content. ... ok
+test_compress_deterministic (middleware.tests.GZipMiddlewareTest.test_compress_deterministic)
+Compression results are the same for the same content and don't ... ok
+test_compress_file_response (middleware.tests.GZipMiddlewareTest.test_compress_file_response)
+Compression is performed on FileResponse. ... ok
+test_compress_non_200_response (middleware.tests.GZipMiddlewareTest.test_compress_non_200_response)
+Compression is performed on responses with a status other than 200 ... ok
+test_compress_response (middleware.tests.GZipMiddlewareTest.test_compress_response)
+Compression is performed on responses with compressible content. ... ok
+test_compress_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response)
+Compression is performed on responses with streaming content. ... ok
+test_compress_streaming_response_unicode (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response_unicode)
+Compression is performed on responses with streaming Unicode content. ... ok
+test_no_compress_compressed_response (middleware.tests.GZipMiddlewareTest.test_no_compress_compressed_response)
+Compression isn't performed on responses that are already compressed. ... ok
+test_no_compress_incompressible_response (middleware.tests.GZipMiddlewareTest.test_no_compress_incompressible_response)
+Compression isn't performed on responses with incompressible content. ... ok
+test_no_compress_short_response (middleware.tests.GZipMiddlewareTest.test_no_compress_short_response)
+Compression isn't performed on responses with short content. ... ok
+test_random_bytes (middleware.tests.GZipMiddlewareTest.test_random_bytes)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_random_bytes_streaming_response (middleware.tests.GZipMiddlewareTest.test_random_bytes_streaming_response)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_concurrent_async_uses_multiple_thread_pools (asgi.tests.ASGITest.test_concurrent_async_uses_multiple_thread_pools) ... ok
+test_disconnect (asgi.tests.ASGITest.test_disconnect) ... ok
+test_file_response (asgi.tests.ASGITest.test_file_response)
+Makes sure that FileResponse works over ASGI. ... ok
+test_get_asgi_application (asgi.tests.ASGITest.test_get_asgi_application)
+get_asgi_application() returns a functioning ASGI callable. ... ok
+test_get_query_string (asgi.tests.ASGITest.test_get_query_string) ... ok
+test_headers (asgi.tests.ASGITest.test_headers) ... ok
+test_non_unicode_query_string (asgi.tests.ASGITest.test_non_unicode_query_string) ... ok
+test_post_body (asgi.tests.ASGITest.test_post_body) ... ok
+test_request_lifecycle_signals_dispatched_with_thread_sensitive (asgi.tests.ASGITest.test_request_lifecycle_signals_dispatched_with_thread_sensitive) ... ok
+test_static_file_response (asgi.tests.ASGITest.test_static_file_response) ... ok
+test_untouched_request_body_gets_closed (asgi.tests.ASGITest.test_untouched_request_body_gets_closed) ... ok
+test_wrong_connection_type (asgi.tests.ASGITest.test_wrong_connection_type) ... ok
+test_attach_file (mail.tests.MailTests.test_attach_file)
+Test attaching a file against different mimetypes and make sure that ... ok
+test_was_modified_since_empty_string (view_tests.tests.test_static.StaticUtilsTests.test_was_modified_since_empty_string) ... ok
+test_was_modified_since_fp (view_tests.tests.test_static.StaticUtilsTests.test_was_modified_since_fp)
+A floating point mtime does not disturb was_modified_since (#18675). ... ok
+
+----------------------------------------------------------------------
+Ran 80 tests in 2.372s
+
+OK
+
+===== exit code 0 at 2026-12-23T03:18:03Z
+
+===== 2026-12-23T03:18:06Z  container=qwen-238  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 responses.test_fileresponse view_tests.tests.test_static middleware.tests.GZipMiddlewareTest asgi.tests.ASGITest mail.tests.MailTests
+Testing against Django installed in '/testbed/django'
+Importing application asgi
+Importing application responses
+Importing application view_tests
+Importing application mail
+Importing application middleware
+Found 128 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_buffer_explicit_absolute_filename (responses.test_fileresponse.FileResponseTests.test_buffer_explicit_absolute_filename)
+Headers are set correctly with a buffer when an absolute filename is ... ok
+test_compressed_response (responses.test_fileresponse.FileResponseTests.test_compressed_response)
+If compressed responses are served with the uncompressed Content-Type ... ok
+test_content_disposition_buffer (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer) ... ok
+test_content_disposition_buffer_attachment (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_attachment) ... ok
+test_content_disposition_buffer_explicit_filename (responses.test_fileresponse.FileResponseTests.test_content_disposition_buffer_explicit_filename) ... ok
+test_content_disposition_escaping (responses.test_fileresponse.FileResponseTests.test_content_disposition_escaping) ... ok
+test_content_disposition_file (responses.test_fileresponse.FileResponseTests.test_content_disposition_file) ... ok
+test_content_length_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_buffer) ... ok
+test_content_length_file (responses.test_fileresponse.FileResponseTests.test_content_length_file) ... ok
+test_content_length_nonzero_starting_position_buffer (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_buffer) ... ok
+test_content_length_nonzero_starting_position_file (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file) ... ok
+test_content_length_nonzero_starting_position_file_seekable_no_tell (responses.test_fileresponse.FileResponseTests.test_content_length_nonzero_starting_position_file_seekable_no_tell) ... ok
+test_content_type_buffer (responses.test_fileresponse.FileResponseTests.test_content_type_buffer) ... ok
+test_content_type_buffer_explicit (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit) ... ok
+test_content_type_buffer_explicit_default (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_explicit_default) ... ok
+test_content_type_buffer_named (responses.test_fileresponse.FileResponseTests.test_content_type_buffer_named) ... ok
+test_content_type_compressed_suffix (responses.test_fileresponse.FileResponseTests.test_content_type_compressed_suffix)
+Files whose name only carries a compression suffix (e.g. .br or .Z) ... ok
+test_content_type_file (responses.test_fileresponse.FileResponseTests.test_content_type_file) ... ok
+test_file_from_named_pipe_response (responses.test_fileresponse.FileResponseTests.test_file_from_named_pipe_response) ... ok
+test_repr (responses.test_fileresponse.FileResponseTests.test_repr) ... ok
+test_response_buffer (responses.test_fileresponse.FileResponseTests.test_response_buffer) ... ok
+test_response_nonzero_starting_position (responses.test_fileresponse.FileResponseTests.test_response_nonzero_starting_position) ... ok
+test_unicode_attachment (responses.test_fileresponse.FileResponseTests.test_unicode_attachment) ... ok
+test_404 (view_tests.tests.test_static.StaticHelperTest.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticHelperTest.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticHelperTest.test_copes_with_empty_path_component) ... ok
+test_debug_off (view_tests.tests.test_static.StaticHelperTest.test_debug_off)
+No URLs are served if DEBUG=False. ... ok
+test_empty_prefix (view_tests.tests.test_static.StaticHelperTest.test_empty_prefix) ... ok
+test_index (view_tests.tests.test_static.StaticHelperTest.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticHelperTest.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticHelperTest.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticHelperTest.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticHelperTest.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticHelperTest.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticHelperTest.test_not_modified_since) ... ok
+test_prefix (view_tests.tests.test_static.StaticHelperTest.test_prefix) ... ok
+test_serve (view_tests.tests.test_static.StaticHelperTest.test_serve)
+The static view can serve static media ... ok
+test_special_prefix (view_tests.tests.test_static.StaticHelperTest.test_special_prefix)
+No URLs are served if prefix contains a netloc part. ... ok
+test_template_encoding (view_tests.tests.test_static.StaticHelperTest.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticHelperTest.test_unknown_mime_type) ... ok
+test_404 (view_tests.tests.test_static.StaticTests.test_404) ... ok
+test_chunked (view_tests.tests.test_static.StaticTests.test_chunked)
+The static view should stream files in chunks to avoid large memory usage ... ok
+test_copes_with_empty_path_component (view_tests.tests.test_static.StaticTests.test_copes_with_empty_path_component) ... ok
+test_index (view_tests.tests.test_static.StaticTests.test_index) ... ok
+test_index_custom_template (view_tests.tests.test_static.StaticTests.test_index_custom_template) ... ok
+test_index_subdir (view_tests.tests.test_static.StaticTests.test_index_subdir) ... ok
+test_invalid_if_modified_since (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since)
+Handle bogus If-Modified-Since values gracefully ... ok
+test_invalid_if_modified_since2 (view_tests.tests.test_static.StaticTests.test_invalid_if_modified_since2)
+Handle even more bogus If-Modified-Since values gracefully ... ok
+test_is_modified_since (view_tests.tests.test_static.StaticTests.test_is_modified_since) ... ok
+test_not_modified_since (view_tests.tests.test_static.StaticTests.test_not_modified_since) ... ok
+test_serve (view_tests.tests.test_static.StaticTests.test_serve)
+The static view can serve static media ... ok
+test_template_encoding (view_tests.tests.test_static.StaticTests.test_template_encoding)
+The template is loaded directly, not via a template loader, and should ... ok
+test_unknown_mime_type (view_tests.tests.test_static.StaticTests.test_unknown_mime_type) ... ok
+test_compress_async_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_async_streaming_response)
+Compression is performed on responses with async streaming content. ... ok
+test_compress_deterministic (middleware.tests.GZipMiddlewareTest.test_compress_deterministic)
+Compression results are the same for the same content and don't ... ok
+test_compress_file_response (middleware.tests.GZipMiddlewareTest.test_compress_file_response)
+Compression is performed on FileResponse. ... ok
+test_compress_non_200_response (middleware.tests.GZipMiddlewareTest.test_compress_non_200_response)
+Compression is performed on responses with a status other than 200 ... ok
+test_compress_response (middleware.tests.GZipMiddlewareTest.test_compress_response)
+Compression is performed on responses with compressible content. ... ok
+test_compress_streaming_response (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response)
+Compression is performed on responses with streaming content. ... ok
+test_compress_streaming_response_unicode (middleware.tests.GZipMiddlewareTest.test_compress_streaming_response_unicode)
+Compression is performed on responses with streaming Unicode content. ... ok
+test_no_compress_compressed_response (middleware.tests.GZipMiddlewareTest.test_no_compress_compressed_response)
+Compression isn't performed on responses that are already compressed. ... ok
+test_no_compress_incompressible_response (middleware.tests.GZipMiddlewareTest.test_no_compress_incompressible_response)
+Compression isn't performed on responses with incompressible content. ... ok
+test_no_compress_short_response (middleware.tests.GZipMiddlewareTest.test_no_compress_short_response)
+Compression isn't performed on responses with short content. ... ok
+test_random_bytes (middleware.tests.GZipMiddlewareTest.test_random_bytes)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_random_bytes_streaming_response (middleware.tests.GZipMiddlewareTest.test_random_bytes_streaming_response)
+A random number of bytes is added to mitigate the BREACH attack. ... ok
+test_concurrent_async_uses_multiple_thread_pools (asgi.tests.ASGITest.test_concurrent_async_uses_multiple_thread_pools) ... ok
+test_disconnect (asgi.tests.ASGITest.test_disconnect) ... ok
+test_file_response (asgi.tests.ASGITest.test_file_response)
+Makes sure that FileResponse works over ASGI. ... ok
+test_get_asgi_application (asgi.tests.ASGITest.test_get_asgi_application)
+get_asgi_application() returns a functioning ASGI callable. ... ok
+test_get_query_string (asgi.tests.ASGITest.test_get_query_string) ... ok
+test_headers (asgi.tests.ASGITest.test_headers) ... ok
+test_non_unicode_query_string (asgi.tests.ASGITest.test_non_unicode_query_string) ... ok
+test_post_body (asgi.tests.ASGITest.test_post_body) ... ok
+test_request_lifecycle_signals_dispatched_with_thread_sensitive (asgi.tests.ASGITest.test_request_lifecycle_signals_dispatched_with_thread_sensitive) ... ok
+test_static_file_response (asgi.tests.ASGITest.test_static_file_response) ... ok
+test_untouched_request_body_gets_closed (asgi.tests.ASGITest.test_untouched_request_body_gets_closed) ... ok
+test_wrong_connection_type (asgi.tests.ASGITest.test_wrong_connection_type) ... ok
+test_arbitrary_keyword (mail.tests.MailTests.test_arbitrary_keyword)
+Make sure that get_connection() accepts arbitrary keyword that might be ... ok
+test_ascii (mail.tests.MailTests.test_ascii) ... ok
+test_attach_content_none (mail.tests.MailTests.test_attach_content_none) ... ok
+test_attach_file (mail.tests.MailTests.test_attach_file)
+Test attaching a file against different mimetypes and make sure that ... ok
+test_attach_mimetext_content_mimetype (mail.tests.MailTests.test_attach_mimetext_content_mimetype) ... ok
+test_attach_non_utf8_text_as_bytes (mail.tests.MailTests.test_attach_non_utf8_text_as_bytes)
+Binary data that can't be decoded as UTF-8 overrides the MIME type ... ok
+test_attach_text_as_bytes (mail.tests.MailTests.test_attach_text_as_bytes) ... ok
+test_attach_utf8_text_as_bytes (mail.tests.MailTests.test_attach_utf8_text_as_bytes)
+Non-ASCII characters encoded as valid UTF-8 are correctly transported ... ok
+test_attachments (mail.tests.MailTests.test_attachments)
+Regression test for #9367 ... ok
+test_attachments_MIMEText (mail.tests.MailTests.test_attachments_MIMEText) ... ok
+test_attachments_two_tuple (mail.tests.MailTests.test_attachments_two_tuple) ... ok
+test_backend_arg (mail.tests.MailTests.test_backend_arg)
+Test backend argument of mail.get_connection() ... ok
+test_cc (mail.tests.MailTests.test_cc)
+Regression test for #7722 ... ok
+test_cc_headers (mail.tests.MailTests.test_cc_headers) ... ok
+test_cc_in_headers_only (mail.tests.MailTests.test_cc_in_headers_only) ... ok
+test_connection_arg (mail.tests.MailTests.test_connection_arg)
+Test connection argument to send_mail(), et. al. ... ok
+test_custom_backend (mail.tests.MailTests.test_custom_backend)
+Test custom backend defined in this suite. ... ok
+test_custom_utf8_encoding (mail.tests.MailTests.test_custom_utf8_encoding)
+A UTF-8 charset with a custom body encoding is respected. ... ok
+test_dont_base64_encode (mail.tests.MailTests.test_dont_base64_encode) ... ERROR
+test_dont_base64_encode_message_rfc822 (mail.tests.MailTests.test_dont_base64_encode_message_rfc822) ... ok
+test_dont_mangle_from_in_body (mail.tests.MailTests.test_dont_mangle_from_in_body) ... ok
+test_dummy_backend (mail.tests.MailTests.test_dummy_backend)
+Make sure that dummy backends returns correct number of sent messages ... ok
+test_email_multi_alternatives_content_mimetype_none (mail.tests.MailTests.test_email_multi_alternatives_content_mimetype_none) ... ok
+test_encoding (mail.tests.MailTests.test_encoding)
+Regression for #12791 - Encode body correctly with other encodings ... ok
+test_from_header (mail.tests.MailTests.test_from_header)
+Make sure we can manually set the From header (#9214) ... ok
+test_header_injection (mail.tests.MailTests.test_header_injection) ... ok
+test_header_omitted_for_no_to_recipients (mail.tests.MailTests.test_header_omitted_for_no_to_recipients) ... ok
+test_message_header_overrides (mail.tests.MailTests.test_message_header_overrides)
+Specifying dates or message-ids in the extra headers overrides the ... ok
+test_multiple_message_call (mail.tests.MailTests.test_multiple_message_call)
+Regression for #13259 - Make sure that headers are not changed when ... ok
+test_multiple_recipients (mail.tests.MailTests.test_multiple_recipients) ... ok
+test_non_ascii_attachment_filename (mail.tests.MailTests.test_non_ascii_attachment_filename)
+Regression test for #14964 ... ok
+test_non_ascii_dns_non_unicode_email (mail.tests.MailTests.test_non_ascii_dns_non_unicode_email) ... ok
+test_none_body (mail.tests.MailTests.test_none_body) ... ok
+test_recipients_as_string (mail.tests.MailTests.test_recipients_as_string) ... ok
+test_recipients_as_tuple (mail.tests.MailTests.test_recipients_as_tuple) ... ok
+test_recipients_with_empty_strings (mail.tests.MailTests.test_recipients_with_empty_strings)
+Empty strings in various recipient arguments are always stripped ... ok
+test_reply_to (mail.tests.MailTests.test_reply_to) ... ok
+test_reply_to_header (mail.tests.MailTests.test_reply_to_header)
+Specifying 'Reply-To' in headers should override reply_to. ... ok
+test_reply_to_in_headers_only (mail.tests.MailTests.test_reply_to_in_headers_only) ... ok
+test_safe_mime_multipart (mail.tests.MailTests.test_safe_mime_multipart)
+Make sure headers can be set with a different encoding than utf-8 in ... ok
+test_safe_mime_multipart_with_attachments (mail.tests.MailTests.test_safe_mime_multipart_with_attachments)
+EmailMultiAlternatives includes alternatives if the body is empty and ... ok
+test_sanitize_address (mail.tests.MailTests.test_sanitize_address)
+Email addresses are properly sanitized. ... ok
+test_sanitize_address_header_injection (mail.tests.MailTests.test_sanitize_address_header_injection) ... ok
+test_sanitize_address_invalid (mail.tests.MailTests.test_sanitize_address_invalid) ... ok
+test_space_continuation (mail.tests.MailTests.test_space_continuation)
+Test for space continuation character in long (ASCII) subject headers (#7747) ... ok
+test_to_header (mail.tests.MailTests.test_to_header)
+Make sure we can manually set the To header (#17444) ... ok
+test_to_in_headers_only (mail.tests.MailTests.test_to_in_headers_only) ... ok
+test_unicode_address_header (mail.tests.MailTests.test_unicode_address_header)
+Regression for #11144 - When a to/from/cc header contains Unicode, ... ok
+test_unicode_headers (mail.tests.MailTests.test_unicode_headers) ... ok
+test_was_modified_since_empty_string (view_tests.tests.test_static.StaticUtilsTests.test_was_modified_since_empty_string) ... ok
+test_was_modified_since_fp (view_tests.tests.test_static.StaticUtilsTests.test_was_modified_since_fp)
+A floating point mtime does not disturb was_modified_since (#18675). ... ok
+
+======================================================================
+ERROR: test_dont_base64_encode (mail.tests.MailTests.test_dont_base64_encode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/mail/tests.py", line 902, in test_dont_base64_encode
+    s = msg.message().as_string()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/django/core/mail/message.py", line 133, in as_string
+    g.flatten(self, unixfrom=unixfrom, linesep=linesep)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 117, in flatten
+    self._write(msg)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 182, in _write
+    self._dispatch(msg)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 219, in _dispatch
+    meth(msg)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/email/generator.py", line 257, in _handle_text
+    msg.set_payload(msg._payload, charset)
+  File "/testbed/django/core/mail/message.py", line 168, in set_payload
+    has_long_lines = any(
+                     ^^^^
+  File "/testbed/django/core/mail/message.py", line 169, in <genexpr>
+    len(line.encode()) > RFC5322_EMAIL_LINE_LENGTH_LIMIT
+        ^^^^^^^^^^^^^
+UnicodeEncodeError: 'utf-8' codec can't encode characters in position 28-33: surrogates not allowed
+
+----------------------------------------------------------------------
+Ran 128 tests in 2.402s
+
+FAILED (errors=1)
+
+===== exit code 1 at 2026-12-23T03:18:10Z

@@ -1,0 +1,79 @@
+diff --git a/django/http/response.py b/django/http/response.py
+index f62dec8..0f8add4 100644
+--- a/django/http/response.py
++++ b/django/http/response.py
+@@ -3,6 +3,7 @@ import io
+ import json
+ import mimetypes
+ import os
++import posixpath
+ import re
+ import sys
+ import time
+@@ -28,6 +29,39 @@ _charset_from_content_type_re = _lazy_re_compile(
+     r";\s*charset=(?P<charset>[^\s;]+)", re.I
+ )
+ 
++# Lowercased file extensions that indicate a compressed file, mapped to the
++# compression encoding reported by mimetypes. Used to detect a trailing
++# compression suffix without relying on Python version specific behavior.
++COMPRESSION_EXTENSIONS = {
++    ".br": "br",
++    ".bz2": "bzip2",
++    ".gz": "gzip",
++    ".xz": "xz",
++    ".z": "compress",
++    ".zst": "zstd",
++}
++
++
++def guess_type(filename):
++    """Guess the MIME type and encoding of a filename.
++
++    mimetypes.guess_type() may report the MIME type of the underlying file
++    when the name carries a trailing compression suffix, e.g. it returns
++    ``("text/html", "br")`` for ``"test.html.br"``. That is misleading because
++    the response body is compressed data, not the underlying format.
++
++    This wrapper detects a trailing compression extension itself, keeps the
++    corresponding ``encoding``, and leaves the MIME type unset so callers fall
++    back to ``application/octet-stream`` (or a type derived from the encoding)
++    rather than serving the underlying format.
++    """
++    _, ext = posixpath.splitext(filename)
++    if ext.lower() in COMPRESSION_EXTENSIONS:
++        # The name ends with a compression suffix; don't report the MIME type
++        # of the underlying uncompressed file.
++        return None, COMPRESSION_EXTENSIONS[ext.lower()]
++    return mimetypes.guess_type(filename)
++
+ 
+ class ResponseHeaders(CaseInsensitiveMapping):
+     def __init__(self, data):
+@@ -605,7 +639,7 @@ class FileResponse(StreamingHttpResponse):
+         filename = os.path.basename(self.filename or filename)
+         if self._no_explicit_content_type:
+             if filename:
+-                content_type, encoding = mimetypes.guess_type(filename)
++                content_type, encoding = guess_type(filename)
+                 # Encoding isn't set to prevent browsers from automatically
+                 # uncompressing files.
+                 content_type = {
+diff --git a/docs/releases/5.0.txt b/docs/releases/5.0.txt
+index 53ceb5a..d3e6e90 100644
+--- a/docs/releases/5.0.txt
++++ b/docs/releases/5.0.txt
+@@ -206,7 +206,12 @@ Models
+ Requests and Responses
+ ~~~~~~~~~~~~~~~~~~~~~~
+ 
+-* ...
++* :class:`~django.http.FileResponse` no longer guesses the MIME type of the
++  underlying uncompressed file when its name has a trailing compression
++  extension such as ``.br``, ``.gz``, or ``.Z``. Such responses are served as
++  ``application/octet-stream`` (or a type derived from the detected encoding,
++  e.g. ``application/gzip``) instead of e.g. ``text/html`` for
++  ``test.html.br``.
+ 
+ Security
+ ~~~~~~~~
