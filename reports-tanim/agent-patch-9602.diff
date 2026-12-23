@@ -1,0 +1,128 @@
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index 9875a9f4b..139f940b8 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -109,6 +109,41 @@ def type_to_xref(text: str, env: BuildEnvironment = None) -> addnodes.pending_xr
+ 
+ def _parse_annotation(annotation: str, env: BuildEnvironment = None) -> List[Node]:
+     """Parse type annotation."""
++    # Text nodes produced by values inside ``Literal[...]`` subscripts are
++    # literal values (True, 0, 'abc', ...), not class references: they must be
++    # rendered as plain text and excluded from py:class cross-referencing so
++    # that builds with nitpicky mode do not warn about them.
++    keep_as_text_indexes: set = set()
++
++    # Source span currently being unparsed; recursion into quoted forward
++    # references swaps this so nested elements slice from their own spans.
++    src_stack = [annotation]
++
++    def literal_subscript_names(node: ast.AST) -> Optional[str]:
++        # Returns the dotted name of a ``Literal``/``typing.Literal`` subscript
++        # target, or None. Handles the pycode AST's Attribute chain by
++        # rendering it like unparse() does (Text("<base>.<attr>")).
++        if not isinstance(node, ast.Subscript):
++            return None
++        parts: List[str] = []
++        value = node.value
++        while isinstance(value, ast.Attribute):
++            parts.append(value.attr)
++            value = value.value
++        if not isinstance(value, ast.Name):
++            return None
++        parts.append(value.id)
++        dotted = '.'.join(reversed(parts))
++        return dotted if dotted in ('Literal', 'typing.Literal') else None
++
++    def render_literal_value(elem: ast.AST) -> Optional[List[Node]]:
++        # Renders True / False / None / ints / floats / quoted strings exactly in
++        # their Python notation using the element's own source span. Returns None
++        # for anything that is not a single constant.
++        if not isinstance(elem, ast.Constant) or elem.value is Ellipsis:
++            return None
++        return [nodes.Text(repr(elem.value))]
++
+     def unparse(node: ast.AST) -> List[Node]:
+         if isinstance(node, ast.Attribute):
+             return [nodes.Text("%s.%s" % (unparse(node.value)[0], node.attr))]
+@@ -122,6 +157,16 @@ def _parse_annotation(annotation: str, env: BuildEnvironment = None) -> List[Nod
+         elif isinstance(node, ast.Constant):  # type: ignore
+             if node.value is Ellipsis:
+                 return [addnodes.desc_sig_punctuation('', "...")]
++            elif isinstance(node.value, str):
++                # A quoted annotation such as ``'Literal[True]'`` parses to a bare
++                # string Constant whose value IS the real type expression: parse and
++                # render that expression instead of letting it collapse into one
++                # opaque py:class xref. The expression is taken from the Constant's
++                # own value (not source slicing) so nested quoting stays exact.
++                try:
++                    return unparse_for_value(node.value)
++                except SyntaxError:
++                    return [nodes.Text(node.value)]
+             else:
+                 return [nodes.Text(node.value)]
+         elif isinstance(node, ast.Expr):
+@@ -147,7 +192,37 @@ def _parse_annotation(annotation: str, env: BuildEnvironment = None) -> List[Nod
+         elif isinstance(node, ast.Subscript):
+             result = unparse(node.value)
+             result.append(addnodes.desc_sig_punctuation('', '['))
+-            result.extend(unparse(node.slice))
++            if literal_subscript_names(node):
++                slc = node.slice
++                if sys.version_info >= (3, 9):
++                    elts = slc.elts if isinstance(slc, ast.Tuple) else [slc]
++                else:
++                    inner = getattr(slc, 'value', slc)
++                    elts = getattr(inner, 'elts', [inner])
++                if not elts:
++                    raise SyntaxError  # empty Literal[...] subscript unsupported
++                # Render each element: constants become plain text (literal values);
++                # names keep their cross-reference. Any non-constant element raises
++                # SyntaxError so the whole annotation falls back to a single xref,
++                # matching how unparsable annotations were treated before.
++                rendered_all = []
++                for elem in elts:
++                    lit = render_literal_value(elem)
++                    if lit is not None:
++                        rendered_all.append((lit, True))
++                    elif isinstance(elem, ast.Name):
++                        rendered_all.append(([type_to_xref(elem.id, env)], False))
++                    else:
++                        raise SyntaxError  # unsupported Literal element
++                for rendered, is_literal in rendered_all:
++                    start = len(result)
++                    result.extend(rendered)
++                    if is_literal:
++                        keep_as_text_indexes.update(range(start, len(result)))
++                    result.append(addnodes.desc_sig_punctuation('', ', '))
++                result.pop()
++            else:
++                result.extend(unparse(node.slice))
+             result.append(addnodes.desc_sig_punctuation('', ']'))
+             return result
+         elif isinstance(node, ast.Tuple):
+@@ -171,6 +246,15 @@ def _parse_annotation(annotation: str, env: BuildEnvironment = None) -> List[Nod
+ 
+             raise SyntaxError  # unsupported syntax
+ 
++    def unparse_for_value(source: str) -> List[Node]:
++        # Parse a nested (forward-reference) annotation expression and unparse it
++        # against its own source so nested element spans resolve correctly.
++        src_stack.append(source)
++        try:
++            return unparse(ast_parse(source))
++        finally:
++            src_stack.pop()
++
+     if env is None:
+         warnings.warn("The env parameter for _parse_annotation becomes required now.",
+                       RemovedInSphinx50Warning, stacklevel=2)
+@@ -179,7 +263,8 @@ def _parse_annotation(annotation: str, env: BuildEnvironment = None) -> List[Nod
+         tree = ast_parse(annotation)
+         result = unparse(tree)
+         for i, node in enumerate(result):
+-            if isinstance(node, nodes.Text) and node.strip():
++            if (isinstance(node, nodes.Text) and node.strip()
++                    and i not in keep_as_text_indexes):
+                 result[i] = type_to_xref(str(node), env)
+         return result
+     except SyntaxError:

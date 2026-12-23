@@ -64,7 +64,7 @@ The evaluation exercises:
 - File used: `data/test-00000-of-00001.parquet` (split `test`, 500 rows)
 - Allocation: positions **401–500** (1-based) of the dataset's `instance_id`
   sorted order — the final 100 tasks:
-  - **Positions 401–420 — executed and published** (20 tasks, all
+  - **Positions 401–421 — executed and published** (21 tasks, all
     `sphinx-doc/sphinx`; results below).
   - **Positions 421–500 — newly allocated, NOT started** (80 tasks: 5 ×
     `sphinx-doc/sphinx`, 75 × `sympy/sympy`). Metadata only — collected,
@@ -162,11 +162,12 @@ final recorded runs.
 ```
 puku-swe-bench/
 ├── README.md                  ← this file
-├── TASK_ALLOCATION.md         ← authoritative per-task manifest (20 tasks)
-├── RESULTS_INDEX.md           ← machine-friendly results table (20 tasks)
+├── TASK_ALLOCATION.md         ← authoritative per-task manifest (100 positions)
+├── RESULTS_INDEX.md           ← machine-friendly results table (100 positions)
 ├── results_index.csv          ← same data as CSV
 ├── Puku-Editor-Benchmarking.pdf  ← benchmark program-level report
-├── task-401-Report.pdf … task-420-Report.pdf   ← the 20 task reports (root)
+├── task-4NN-Report.pdf / SWE-bench-Verified_*_Puku-Editor-Report.pdf
+│                                 ← task report PDFs (root)
 ├── .gitignore
 ├── dataset-tanim/             ← dataset provenance, mirrored problem
 │                                 statements, official test patches, report
@@ -183,14 +184,14 @@ puku-swe-bench/
     └── REPRODUCIBILITY.md
 ```
 
-The 20 task report PDFs live at the repository root with consistent names
+The task report PDFs live at the repository root with consistent names
 (`task-4NN-Report.pdf`) and are preserved unchanged; see
 [`reports-tanim/`](reports-tanim/) for each task's supporting artifacts.
 
 ## H. Completed Benchmark Reports
 
 All data below is taken verbatim from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
-and the published reports. All 20 executed tasks: repository
+and the published reports. All 21 executed tasks: repositories
 `sphinx-doc/sphinx`, execution outcome **Finished**, official verifier result
 **N/A** (harness unavailable). These are the only benchmark *results* in this
 repository — positions 421–500 are allocated but not started and are listed
@@ -218,23 +219,25 @@ only as metadata.
 | 418 | sphinx-doc__sphinx-9367 | `6918e6960081` | Finished | N/A | [task-418-Report.pdf](task-418-Report.pdf) |
 | 419 | sphinx-doc__sphinx-9461 | `939c7bb7ff7c` | Finished | N/A | [task-419-Report.pdf](task-419-Report.pdf) |
 | 420 | sphinx-doc__sphinx-9591 | `9ed054279aef` | Finished | N/A | [task-420-Report.pdf](task-420-Report.pdf) |
+| 421 | sphinx-doc__sphinx-9602 | `6c38f68dae22` | Finished | N/A | [SWE-bench-Verified_sphinx-doc__sphinx-9602_Puku-Editor-Report.pdf](SWE-bench-Verified_sphinx-doc__sphinx-9602_Puku-Editor-Report.pdf) |
 
 Execution times range from 2m27s (task-403) to 31m24s (task-419); full
 start/end timestamps per task are in [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
 and [`workspaces-tanim/`](workspaces-tanim/).
 
-### Allocated but not started (positions 421–500)
+### Allocated but not started (positions 422–500)
 
-80 additional tasks have been allocated and their metadata collected and
+79 additional tasks have been allocated and their metadata collected and
 verified against the official dataset, but **none has been executed**. They
-are documented as a single allocation block — 5 × `sphinx-doc/sphinx`
-(positions 421–425) and 75 × `sympy/sympy` (positions 426–500) — in
+are documented as an allocation block — 4 × `sphinx-doc/sphinx`
+(positions 422–425) and 75 × `sympy/sympy` (positions 426–500) — in
 [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), with verbatim problem statements
 in [`dataset-tanim/PROBLEM_STATEMENTS_421_500.md`](dataset-tanim/PROBLEM_STATEMENTS_421_500.md)
 and machine-readable metadata in
 [`dataset-tanim/TASK_METADATA_421_500.json`](dataset-tanim/TASK_METADATA_421_500.json).
-All entries carry execution status **Not Started**, verifier result **N/A**,
-report filename **Pending**, publication status **Not Started**.
+All remaining entries carry execution status **Not Started**, verifier result **N/A**,
+report filename **Pending**, publication status **Not Started** (position 421 is
+excepted — executed and published above).
 
 ## I. Reproduction Guide
 

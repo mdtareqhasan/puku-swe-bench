@@ -2,7 +2,7 @@
 
 Machine-friendly index of the full allocation: **20 executed tasks**
 (positions 401–420, results below) plus **80 newly allocated tasks**
-(positions 421–500, metadata only — Not Started, listed in their own section).
+(positions 421–500; position 421 now executed — see table above; remaining metadata-only tasks listed in their own section).
 Generated from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md) (the authoritative
 manifest) and the published report PDFs. CSV twin:
 [`results_index.csv`](results_index.csv).
@@ -39,14 +39,15 @@ Conventions:
 | 418 | sphinx-doc__sphinx-9367 | [PDF](task-418-Report.pdf) | 8m30s | 2026-12-22T11:56:09Z | 2026-12-22T12:04:39Z | Finished | N/A |
 | 419 | sphinx-doc__sphinx-9461 | [PDF](task-419-Report.pdf) | 31m24s | 2026-12-22T12:06:14Z | 2026-12-22T12:37:38Z | Finished | N/A |
 | 420 | sphinx-doc__sphinx-9591 | [PDF](task-420-Report.pdf) | 15m23s | 2026-12-22T12:40:20Z | 2026-12-22T12:55:43Z | Finished | N/A |
+| 421 | sphinx-doc__sphinx-9602 | [PDF](SWE-bench-Verified_sphinx-doc__sphinx-9602_Puku-Editor-Report.pdf) | 15m53s | 2026-12-23T02:41:45Z | 2026-12-23T02:57:38Z | Finished | N/A |
 
-Summary of **executed** tasks (factual counts only): 20 tasks executed,
-20 Finished, 0 Error, 0 Timed out, 0 Blocked; official verifier verdicts:
-20 × N/A (harness unavailable).
+Summary of **executed** tasks (factual counts only): 21 tasks executed,
+21 Finished, 0 Error, 0 Timed out, 0 Blocked; official verifier verdicts:
+21 × N/A (harness unavailable).
 
-## Allocated but NOT started — positions 421–500
+## Allocated but NOT started — positions 422–500
 
-The following 80 tasks are allocated for future evaluation. They are listed
+The following 79 tasks are allocated for future evaluation. They are listed
 here so the index covers all 100 allocation positions, but they have **no
 execution results**: status Not Started, no report, verifier N/A. Their
 metadata lives in
@@ -56,7 +57,7 @@ and [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md); verbatim problem statements in
 
 | Range | Positions | Count | Repositories | Status |
 |---|---|---|---|---|
-| Block A | 421–425 | 5 | sphinx-doc/sphinx | Not Started — metadata collected & verified |
+| Block A | 422–425 | 4 | sphinx-doc/sphinx | Not Started — metadata collected & verified |
 | Block B | 426–500 | 75 | sympy/sympy | Not Started — metadata collected & verified |
 
-Total allocation: **100 positions (401–500)** = 20 executed + 80 awaiting execution.
+Total allocation: **100 positions (401–500)** = 21 executed + 79 awaiting execution.
