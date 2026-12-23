@@ -1,10 +1,10 @@
 # Task Execution Workflow
 
-The per-task lifecycle actually followed for all 20 benchmark tasks:
+The per-task lifecycle actually followed for every benchmark task:
 
 ```mermaid
 flowchart TD
-  S1["1. Select instance from dataset order (401-420)"] --> S2["2. Verify metadata + base commit exists"]
+  S1["1. Select instance from dataset order (401-500)"] --> S2["2. Verify metadata + base commit exists"]
   S2 --> S3["3. Fresh clone at base commit"]
   S3 --> S4["4. Give agent verbatim problem statement only"]
   S4 --> S5["5. Agent explores, implements, tests"]

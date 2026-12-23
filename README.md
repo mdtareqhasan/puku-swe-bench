@@ -9,11 +9,12 @@ investigate the original issue, implement a fix, run relevant tests, preserve
 execution evidence, generate a professional PDF report, and publish that report
 to this repository.
 
-This repository contains the complete results of the first **20-task
-allocation** (dataset positions 401–420 of the official 500-task SWE-bench
-Verified dataset). All 20 tasks were executed against the
-[`sphinx-doc/sphinx`](https://github.com/sphinx-doc/sphinx) repository at the
-official base commits, and a per-task PDF report is published here.
+This repository contains the running results of the allocation covering dataset
+positions **401–438** of the official 500-task SWE-bench Verified dataset: the
+first 25 tasks were executed against the
+[`sphinx-doc/sphinx`](https://github.com/sphinx-doc/sphinx) repository and the
+next 13 against [`sympy/sympy`](https://github.com/sympy/sympy), each at its
+official base commit, with one per-task PDF report published here.
 
 ---
 
@@ -64,9 +65,9 @@ The evaluation exercises:
 - File used: `data/test-00000-of-00001.parquet` (split `test`, 500 rows)
 - Allocation: positions **401–500** (1-based) of the dataset's `instance_id`
   sorted order — the final 100 tasks:
-  - **Positions 401–433 — executed and published** (33 tasks: 25 ×
-    `sphinx-doc/sphinx`, 8 × `sympy/sympy`; results below).
-  - **Positions 434–500 — newly allocated, NOT started** (67 tasks: 67 ×
+  - **Positions 401–438 — executed and published** (38 tasks: 25 ×
+    `sphinx-doc/sphinx`, 13 × `sympy/sympy`; results below).
+  - **Positions 439–500 — newly allocated, NOT started** (62 tasks: 62 ×
     `sympy/sympy`). Metadata only — collected,
     verified against the official dataset, and documented; no task in this
     block has been executed or solved. See
@@ -101,7 +102,7 @@ are called out again in [Limitations](#j-limitations).
 
 ```mermaid
 flowchart TD
-  A["Task selection (dataset positions 401-420)"] --> B["Metadata verification (fields + base commit)"]
+  A["Task selection (dataset positions 401-500)"] --> B["Metadata verification (fields + base commit)"]
   B --> C["Fresh workspace clone at base commit"]
   C --> D["Independent Puku Agent execution"]
   D --> E["Code changes (source-only patch)"]
@@ -149,13 +150,13 @@ Two different things are recorded per task; they must not be conflated.
 official Docker evaluation harness (apply model patch + test patch, run the
 FAIL_TO_PASS/PASS_TO_PASS evaluation script). That harness was **not available**
 in this benchmarking environment, so the official `resolved` value is **N/A for
-all 20 tasks**. Local pytest evidence (F2P green with fix, red at base; P2P and
+all 38 tasks**. Local pytest evidence (F2P green with fix, red at base; P2P and
 regression suites unchanged) is reported per task instead — it is *supporting
 evidence*, not the official verdict. No task is represented as an official
 "resolved" success.
 
-All 20 allocated tasks finished; none errored, timed out, or was blocked in the
-final recorded runs.
+All 38 executed tasks (positions 401–438) finished; none errored, timed out, or
+was blocked in the final recorded runs.
 
 ## G. Repository Structure
 
@@ -232,25 +233,31 @@ executed.
 | 431 | sympy__sympy-13031 | `2dfa7457f20e` | Finished | N/A | [task-431-Report.pdf](task-431-Report.pdf) |
 | 432 | sympy__sympy-13091 | `d1320814eda` | Finished | N/A | [SWE-bench-Verified_sympy__sympy-13091_Puku-Editor-Report.pdf](task-432-Report.pdf) — later renamed externally; history preserved |
 | 433 | sympy__sympy-13372 | `30379ea6e225` | Finished | N/A | [SWE-bench-Verified_sympy__sympy-13372_Puku-Editor-Report.pdf](SWE-bench-Verified_sympy__sympy-13372_Puku-Editor-Report.pdf) |
+| 434 | sympy__sympy-13480 | `f57fe3f4b3f2` | Finished | N/A | [task-434-Report.pdf](task-434-Report.pdf) |
+| 435 | sympy__sympy-13551 | `9476425b9e34` | Finished | N/A | [task-435-Report.pdf](task-435-Report.pdf) |
+| 436 | sympy__sympy-13615 | `50d8a102f073` | Finished | N/A | [task-436-Report.pdf](task-436-Report.pdf) |
+| 437 | sympy__sympy-13647 | `67e3c956083d` | Finished | N/A | [task-437-Report.pdf](task-437-Report.pdf) |
+| 438 | sympy__sympy-13757 | `a5e6a101869e` | Finished | N/A | [task-438-Report.pdf](task-438-Report.pdf) |
 
-Execution times range from 2m27s (task-403) to 31m24s (task-419) excluding task-424
+Execution times range from 0m16s (task-434) to 31m24s (task-419) excluding task-424
 (8h03m17s total, dominated by a host-reboot interruption ~04:13–11:13 UTC that wiped /tmp;
-active solve and verification before and after the reboot); full
+active solve and verification before and after the reboot); tasks 434–438 record
+solve+verify spans only. Full
 start/end timestamps per task are in [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
 and [`workspaces-tanim/`](workspaces-tanim/).
 
-### Allocated but not started (positions 434–500)
+### Allocated but not started (positions 439–500)
 
-67 additional tasks have been allocated and their metadata collected and
+62 additional tasks have been allocated and their metadata collected and
 verified against the official dataset, but **none has been executed**. They
-are documented as an allocation block — 67 × `sympy/sympy`
-(positions 434–500) — in
+are documented as an allocation block — 62 × `sympy/sympy`
+(positions 439–500) — in
 [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), with verbatim problem statements
 in [`dataset-tanim/PROBLEM_STATEMENTS_421_500.md`](dataset-tanim/PROBLEM_STATEMENTS_421_500.md)
 and machine-readable metadata in
 [`dataset-tanim/TASK_METADATA_421_500.json`](dataset-tanim/TASK_METADATA_421_500.json).
 All remaining entries carry execution status **Not Started**, verifier result **N/A**,
-report filename **Pending**, publication status **Not Started** (positions 421–433 are
+report filename **Pending**, publication status **Not Started** (positions 421–438 are
 excepted — executed and published above).
 
 ## I. Reproduction Guide

@@ -12,8 +12,9 @@ independent, evidence-preserving workflow.
   file `data/test-00000-of-00001.parquet`, split `test`, 500 rows.
 - The dataset rows are stored in lexicographic `instance_id` order (verified
   against the parquet row order, 500 unique IDs).
-- Allocation under test: positions **401–420** (1-based) — all 20 instances
-  belong to the `sphinx-doc/sphinx` repository in this block.
+- Allocation under test: positions **401–500** (1-based): positions 401–425
+  belong to `sphinx-doc/sphinx`, positions 426–500 to `sympy/sympy`. Positions
+  401–438 have been executed and published; 439–500 are metadata-only.
 
 ## Integrity rules
 
@@ -22,7 +23,7 @@ independent, evidence-preserving workflow.
    consulted while solving.
 2. Each task runs in a **fresh workspace**: a clone of the target repository
    at the exact `base_commit` (existence of every base commit was verified via
-   an HTTP 200 check on `https://github.com/sphinx-doc/sphinx/commit/<sha>`).
+   an HTTP 200 check on `https://github.com/<owner>/<repo>/commit/<sha>`).
 3. Every task preserves: start/end timestamps (UTC), the source-only agent
    patch, test evidence, and a PDF report.
 4. Results are reported honestly:
@@ -46,7 +47,8 @@ For each task the agent performed a local A/B verification:
    except for the intended flips. Network-flaky suites (linkcheck/extlinks)
    were excluded; pre-existing Python-version failures were documented.
 
-Where a local mirror of the official `test_patch` existed (10 of 20 tasks),
+Where a local mirror of the official `test_patch` existed (all executed tasks
+from position 427 onward; earlier sphinx tasks varied as noted per task),
 the official FAIL_TO_PASS/PASS_TO_PASS test IDs were used directly; otherwise
 equivalent-shape tests derived from the verbatim bug report were used, and
 this is stated explicitly in each task's manifest entry and report.
