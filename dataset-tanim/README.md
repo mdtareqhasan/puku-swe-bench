@@ -20,8 +20,8 @@ benchmark, plus the per-task extracts actually submitted to the agent.
 
 The official dataset rows are stored sorted by `instance_id` (verified: the raw row
 order equals lexicographic instance_id order across all 500 unique IDs). Allocation
-positions 401–439 therefore correspond to the executed-and-published instances,
-and positions 440–500 to the newly allocated (Not Started) instances listed in
+positions 401–440 therefore correspond to the executed-and-published instances,
+and positions 441–500 to the newly allocated (Not Started) instances listed in
 [`../TASK_ALLOCATION.md`](../TASK_ALLOCATION.md).
 
 ## Contents of this directory
