@@ -1,0 +1,15 @@
+diff --git a/sphinx/ext/autodoc/mock.py b/sphinx/ext/autodoc/mock.py
+index b562f47fd..ce36d9c9f 100644
+--- a/sphinx/ext/autodoc/mock.py
++++ b/sphinx/ext/autodoc/mock.py
+@@ -40,7 +40,9 @@ class _MockObject:
+         return super().__new__(cls)
+ 
+     def __init__(self, *args: Any, **kwargs: Any) -> None:
+-        self.__qualname__ = ''
++        # Keep the object's own simple name as __qualname__; the full dotted path
++        # remains available via __display_name__ for consumers such as restify().
++        self.__qualname__ = self.__display_name__.rsplit('.', 1)[-1]
+ 
+     def __len__(self) -> int:
+         return 0
