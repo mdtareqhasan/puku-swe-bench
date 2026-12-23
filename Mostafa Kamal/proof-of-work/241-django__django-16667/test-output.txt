@@ -1,0 +1,828 @@
+
+===== 2026-12-23T04:10:19Z  container=qwen-241  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 forms_tests.widget_tests.test_selectdatewidget
+Testing against Django installed in '/testbed/django'
+Importing application forms_tests
+Found 15 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_custom_input_format (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_custom_input_format) ... ok
+test_custom_months (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_custom_months) ... ok
+test_fieldset (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_fieldset) ... ok
+test_format_value (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_format_value) ... ok
+test_l10n (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_l10n) ... ok
+test_render_datetime (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_datetime) ... ok
+test_render_empty (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_empty) ... ok
+test_render_invalid_date (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_invalid_date)
+Invalid dates should still render the failed date. ... ok
+test_render_none (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_none)
+Rendering the None or '' values should yield the same output. ... ok
+test_render_string (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_string) ... ok
+test_selectdate_empty_label (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_selectdate_empty_label) ... ok
+test_selectdate_required (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_selectdate_required) ... ok
+test_value_from_datadict (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_from_datadict) ... ok
+test_value_omitted_from_data (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_omitted_from_data) ... ok
+test_years_rendered_without_separator (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_years_rendered_without_separator) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.235s
+
+OK
+
+===== exit code 0 at 2026-12-23T04:10:22Z
+
+===== 2026-12-23T04:10:32Z  container=qwen-241  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 forms_tests.widget_tests.test_selectdatewidget forms_tests.test_widgets
+Testing against Django installed in '/testbed/django'
+Importing application forms_tests
+Found 17 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_widgets (unittest.loader._FailedTest.test_widgets) ... ERROR
+test_custom_input_format (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_custom_input_format) ... ok
+test_custom_months (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_custom_months) ... ok
+test_fieldset (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_fieldset) ... ok
+test_format_value (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_format_value) ... ok
+test_l10n (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_l10n) ... ok
+test_render_datetime (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_datetime) ... ok
+test_render_empty (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_empty) ... ok
+test_render_invalid_date (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_invalid_date)
+Invalid dates should still render the failed date. ... ok
+test_render_none (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_none)
+Rendering the None or '' values should yield the same output. ... ok
+test_render_string (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_string) ... ok
+test_selectdate_empty_label (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_selectdate_empty_label) ... ok
+test_selectdate_required (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_selectdate_required) ... ok
+test_value_from_datadict (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_from_datadict) ... ok
+test_value_from_datadict_overflow (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_from_datadict_overflow) ... ERROR
+test_value_omitted_from_data (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_omitted_from_data) ... ok
+test_years_rendered_without_separator (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_years_rendered_without_separator) ... ok
+
+======================================================================
+ERROR: test_widgets (unittest.loader._FailedTest.test_widgets)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_widgets
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'forms_tests.test_widgets'
+
+
+======================================================================
+ERROR: test_value_from_datadict_overflow (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_from_datadict_overflow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/forms_tests/widget_tests/test_selectdatewidget.py", line 635, in test_value_from_datadict_overflow
+    "%s-1-1" % sys.maxsize + 1,
+    ~~~~~~~~~~~~~~~~~~~~~~~^~~
+TypeError: can only concatenate str (not "int") to str
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.265s
+
+FAILED (errors=2)
+
+===== exit code 1 at 2026-12-23T04:10:34Z
+
+===== 2026-12-23T04:10:38Z  container=qwen-241  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 forms_tests.widget_tests.test_selectdatewidget forms_tests.tests
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application forms_tests
+Found 539 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, forms_tests, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table forms_tests_boundarymodel
+    Creating table forms_tests_defaults
+    Creating table forms_tests_choicemodel
+    Creating table forms_tests_choiceoptionmodel
+    Creating table forms_tests_choicefieldmodel
+    Creating table forms_tests_optionalmultichoicemodel
+    Creating table forms_tests_filemodel
+    Creating table forms_tests_article
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_modelchoicefield (forms_tests.tests.test_error_messages.ModelChoiceFieldErrorMessagesTestCase.test_modelchoicefield) ... ok
+test_modelchoicefield_value_placeholder (forms_tests.tests.test_error_messages.ModelChoiceFieldErrorMessagesTestCase.test_modelchoicefield_value_placeholder) ... ok
+test_empty_field_char (forms_tests.tests.tests.EmptyLabelTestCase.test_empty_field_char) ... ok
+test_empty_field_char_none (forms_tests.tests.tests.EmptyLabelTestCase.test_empty_field_char_none) ... ok
+test_empty_field_integer (forms_tests.tests.tests.EmptyLabelTestCase.test_empty_field_integer) ... ok
+test_get_display_value_on_none (forms_tests.tests.tests.EmptyLabelTestCase.test_get_display_value_on_none) ... ok
+test_html_rendering_of_prepopulated_models (forms_tests.tests.tests.EmptyLabelTestCase.test_html_rendering_of_prepopulated_models) ... ok
+test_save_empty_label_forms (forms_tests.tests.tests.EmptyLabelTestCase.test_save_empty_label_forms) ... ok
+test_boundary_conditions (forms_tests.tests.tests.FormsModelTestCase.test_boundary_conditions) ... ok
+test_formfield_initial (forms_tests.tests.tests.FormsModelTestCase.test_formfield_initial) ... ok
+test_unicode_filename (forms_tests.tests.tests.FormsModelTestCase.test_unicode_filename) ... ok
+test_empty_field_char (forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_empty_field_char) ... ok
+test_empty_field_char_none (forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_empty_field_char_none) ... ok
+test_empty_field_integer (forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_empty_field_integer) ... ok
+test_get_display_value_on_none (forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_get_display_value_on_none) ... ok
+test_html_rendering_of_prepopulated_models (forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_html_rendering_of_prepopulated_models) ... ok
+test_save_empty_label_forms (forms_tests.tests.tests.Jinja2EmptyLabelTestCase.test_save_empty_label_forms) ... ok
+test_m2m_field_exclusion (forms_tests.tests.tests.ManyToManyExclusionTestCase.test_m2m_field_exclusion) ... ok
+test_callable_default_hidden_widget_value_not_overridden (forms_tests.tests.tests.ModelFormCallableModelDefault.test_callable_default_hidden_widget_value_not_overridden) ... ok
+test_callable_initial_value (forms_tests.tests.tests.ModelFormCallableModelDefault.test_callable_initial_value)
+The initial value for a callable default returning a queryset is the ... ok
+test_initial_instance_value (forms_tests.tests.tests.ModelFormCallableModelDefault.test_initial_instance_value)
+Initial instances for model fields may also be instances (refs #7287) ... ok
+test_no_empty_option (forms_tests.tests.tests.ModelFormCallableModelDefault.test_no_empty_option)
+If a model's ForeignKey has blank=False and a default, no empty option ... ok
+test_empty_queryset_return (forms_tests.tests.tests.TestTicket14567.test_empty_queryset_return)
+If a model's ManyToManyField has blank=True and is saved with no data, ... ok
+test_custom_input_format (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_custom_input_format) ... ok
+test_custom_months (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_custom_months) ... ok
+test_fieldset (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_fieldset) ... ok
+test_format_value (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_format_value) ... ok
+test_l10n (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_l10n) ... ok
+test_render_datetime (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_datetime) ... ok
+test_render_empty (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_empty) ... ok
+test_render_invalid_date (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_invalid_date)
+Invalid dates should still render the failed date. ... ok
+test_render_none (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_none)
+Rendering the None or '' values should yield the same output. ... ok
+test_render_string (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_render_string) ... ok
+test_selectdate_empty_label (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_selectdate_empty_label) ... ok
+test_selectdate_required (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_selectdate_required) ... ok
+test_value_from_datadict (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_from_datadict) ... ok
+test_value_from_datadict_overflow (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_from_datadict_overflow) ... ok
+test_value_omitted_from_data (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_value_omitted_from_data) ... ok
+test_years_rendered_without_separator (forms_tests.widget_tests.test_selectdatewidget.SelectDateWidgetTest.test_years_rendered_without_separator) ... ok
+test_booleanfield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_booleanfield) ... ok
+test_charfield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_charfield) ... ok
+test_choicefield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_choicefield) ... ok
+test_datefield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_datefield) ... ok
+test_datetimefield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_datetimefield) ... ok
+test_decimalfield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_decimalfield) ... ok
+test_emailfield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_emailfield) ... ok
+test_error_messages_escaping (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_error_messages_escaping) ... ok
+test_filefield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_filefield) ... ok
+test_floatfield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_floatfield) ... ok
+test_generic_ipaddressfield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_generic_ipaddressfield) ... ok
+test_integerfield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_integerfield) ... ok
+test_multiplechoicefield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_multiplechoicefield) ... ok
+test_regexfield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_regexfield) ... ok
+test_splitdatetimefield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_splitdatetimefield) ... ok
+test_subclassing_errorlist (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_subclassing_errorlist) ... ok
+test_timefield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_timefield) ... ok
+test_urlfield (forms_tests.tests.test_error_messages.FormsErrorMessagesTestCase.test_urlfield) ... ok
+test_accessing_clean (forms_tests.tests.test_forms.FormsTestCase.test_accessing_clean) ... ok
+test_auto_id (forms_tests.tests.test_forms.FormsTestCase.test_auto_id) ... ok
+test_auto_id_false (forms_tests.tests.test_forms.FormsTestCase.test_auto_id_false) ... ok
+test_auto_id_on_form_and_field (forms_tests.tests.test_forms.FormsTestCase.test_auto_id_on_form_and_field) ... ok
+test_auto_id_true (forms_tests.tests.test_forms.FormsTestCase.test_auto_id_true) ... ok
+test_baseform_repr (forms_tests.tests.test_forms.FormsTestCase.test_baseform_repr)
+BaseForm.__repr__() should contain some basic information about the ... ok
+test_baseform_repr_dont_trigger_validation (forms_tests.tests.test_forms.FormsTestCase.test_baseform_repr_dont_trigger_validation)
+BaseForm.__repr__() shouldn't trigger the form validation. ... ok
+test_boundfield_bool (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_bool)
+BoundField without any choices (subwidgets) evaluates to True. ... ok
+test_boundfield_css_classes (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_css_classes) ... ok
+test_boundfield_empty_label (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_empty_label) ... ok
+test_boundfield_id_for_label (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_id_for_label) ... ok
+test_boundfield_id_for_label_override_by_attrs (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_id_for_label_override_by_attrs)
+If an id is provided in `Widget.attrs`, it overrides the generated ID, ... ok
+test_boundfield_initial_called_once (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_initial_called_once)
+Multiple calls to BoundField().value() in an unbound form should return ... ok
+test_boundfield_invalid_index (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_invalid_index) ... ok
+test_boundfield_label_tag (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_label_tag) ... ok
+test_boundfield_label_tag_custom_widget_id_for_label (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_label_tag_custom_widget_id_for_label) ... ok
+test_boundfield_label_tag_no_id (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_label_tag_no_id)
+If a widget has no id, label_tag() and legend_tag() return the text ... ok
+test_boundfield_slice (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_slice) ... ok
+test_boundfield_subwidget_id_for_label (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_subwidget_id_for_label)
+If auto_id is provided when initializing the form, the generated ID in ... ok
+test_boundfield_value_disabled_callable_initial (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_value_disabled_callable_initial) ... ok
+test_boundfield_values (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_values) ... ok
+test_boundfield_widget_type (forms_tests.tests.test_forms.FormsTestCase.test_boundfield_widget_type) ... ok
+test_callable_initial_data (forms_tests.tests.test_forms.FormsTestCase.test_callable_initial_data) ... ok
+test_changed_data (forms_tests.tests.test_forms.FormsTestCase.test_changed_data) ... ok
+test_changing_cleaned_data_in_clean (forms_tests.tests.test_forms.FormsTestCase.test_changing_cleaned_data_in_clean) ... ok
+test_changing_cleaned_data_nothing_returned (forms_tests.tests.test_forms.FormsTestCase.test_changing_cleaned_data_nothing_returned) ... ok
+test_checkbox_auto_id (forms_tests.tests.test_forms.FormsTestCase.test_checkbox_auto_id) ... ok
+test_class_prefix (forms_tests.tests.test_forms.FormsTestCase.test_class_prefix) ... ok
+test_cleaned_data_only_fields (forms_tests.tests.test_forms.FormsTestCase.test_cleaned_data_only_fields) ... ok
+test_custom_boundfield (forms_tests.tests.test_forms.FormsTestCase.test_custom_boundfield) ... ok
+test_custom_empty_values (forms_tests.tests.test_forms.FormsTestCase.test_custom_empty_values)
+Form fields can customize what is considered as an empty value ... ok
+test_datetime_changed_data_callable_with_microseconds (forms_tests.tests.test_forms.FormsTestCase.test_datetime_changed_data_callable_with_microseconds) ... ok
+test_datetime_clean_disabled_callable_initial_bound_field (forms_tests.tests.test_forms.FormsTestCase.test_datetime_clean_disabled_callable_initial_bound_field)
+The cleaned value for a form with a disabled DateTimeField and callable ... ok
+test_datetime_clean_disabled_callable_initial_microseconds (forms_tests.tests.test_forms.FormsTestCase.test_datetime_clean_disabled_callable_initial_microseconds)
+Cleaning a form with a disabled DateTimeField and callable initial ... ok
+test_dynamic_construction (forms_tests.tests.test_forms.FormsTestCase.test_dynamic_construction) ... ok
+test_dynamic_initial_data (forms_tests.tests.test_forms.FormsTestCase.test_dynamic_initial_data) ... ok
+test_empty_data_files_multi_value_dict (forms_tests.tests.test_forms.FormsTestCase.test_empty_data_files_multi_value_dict) ... ok
+test_empty_dict (forms_tests.tests.test_forms.FormsTestCase.test_empty_dict) ... ok
+test_empty_permitted (forms_tests.tests.test_forms.FormsTestCase.test_empty_permitted) ... ok
+test_empty_permitted_and_use_required_attribute (forms_tests.tests.test_forms.FormsTestCase.test_empty_permitted_and_use_required_attribute) ... ok
+test_empty_querydict_args (forms_tests.tests.test_forms.FormsTestCase.test_empty_querydict_args) ... ok
+test_error_dict (forms_tests.tests.test_forms.FormsTestCase.test_error_dict) ... ok
+test_error_dict_as_json_escape_html (forms_tests.tests.test_forms.FormsTestCase.test_error_dict_as_json_escape_html)
+#21962 - adding html escape flag to ErrorDict ... ok
+test_error_escaping (forms_tests.tests.test_forms.FormsTestCase.test_error_escaping) ... ok
+test_error_html_required_html_classes (forms_tests.tests.test_forms.FormsTestCase.test_error_html_required_html_classes) ... ok
+test_error_list (forms_tests.tests.test_forms.FormsTestCase.test_error_list) ... ok
+test_error_list_class_has_one_class_specified (forms_tests.tests.test_forms.FormsTestCase.test_error_list_class_has_one_class_specified) ... ok
+test_error_list_class_not_specified (forms_tests.tests.test_forms.FormsTestCase.test_error_list_class_not_specified) ... ok
+test_error_list_with_hidden_field_errors_has_correct_class (forms_tests.tests.test_forms.FormsTestCase.test_error_list_with_hidden_field_errors_has_correct_class) ... ok
+test_error_list_with_non_field_errors_has_correct_class (forms_tests.tests.test_forms.FormsTestCase.test_error_list_with_non_field_errors_has_correct_class) ... ok
+test_escaping (forms_tests.tests.test_forms.FormsTestCase.test_escaping) ... ok
+test_explicit_field_order (forms_tests.tests.test_forms.FormsTestCase.test_explicit_field_order) ... ok
+test_extracting_hidden_and_visible (forms_tests.tests.test_forms.FormsTestCase.test_extracting_hidden_and_visible) ... ok
+test_field_deep_copy_error_messages (forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages) ... ok
+test_field_named_data (forms_tests.tests.test_forms.FormsTestCase.test_field_named_data) ... ok
+test_field_order (forms_tests.tests.test_forms.FormsTestCase.test_field_order) ... ok
+test_filefield_initial_callable (forms_tests.tests.test_forms.FormsTestCase.test_filefield_initial_callable) ... ok
+test_filefield_with_fileinput_required (forms_tests.tests.test_forms.FormsTestCase.test_filefield_with_fileinput_required) ... ok
+test_form (forms_tests.tests.test_forms.FormsTestCase.test_form) ... ok
+test_form_html_attributes (forms_tests.tests.test_forms.FormsTestCase.test_form_html_attributes) ... ok
+test_form_with_disabled_fields (forms_tests.tests.test_forms.FormsTestCase.test_form_with_disabled_fields) ... ok
+test_form_with_iterable_boundfield (forms_tests.tests.test_forms.FormsTestCase.test_form_with_iterable_boundfield) ... ok
+test_form_with_iterable_boundfield_id (forms_tests.tests.test_forms.FormsTestCase.test_form_with_iterable_boundfield_id) ... ok
+test_form_with_noniterable_boundfield (forms_tests.tests.test_forms.FormsTestCase.test_form_with_noniterable_boundfield) ... ok
+test_forms_with_choices (forms_tests.tests.test_forms.FormsTestCase.test_forms_with_choices) ... ok
+test_forms_with_file_fields (forms_tests.tests.test_forms.FormsTestCase.test_forms_with_file_fields) ... ok
+test_forms_with_multiple_choice (forms_tests.tests.test_forms.FormsTestCase.test_forms_with_multiple_choice) ... ok
+test_forms_with_null_boolean (forms_tests.tests.test_forms.FormsTestCase.test_forms_with_null_boolean) ... ok
+test_forms_with_prefixes (forms_tests.tests.test_forms.FormsTestCase.test_forms_with_prefixes) ... ok
+test_forms_with_radio (forms_tests.tests.test_forms.FormsTestCase.test_forms_with_radio) ... ok
+test_get_initial_for_field (forms_tests.tests.test_forms.FormsTestCase.test_get_initial_for_field) ... ok
+test_has_error (forms_tests.tests.test_forms.FormsTestCase.test_has_error) ... ok
+test_help_text (forms_tests.tests.test_forms.FormsTestCase.test_help_text) ... ok
+test_help_text_html_safe (forms_tests.tests.test_forms.FormsTestCase.test_help_text_html_safe)
+help_text should not be escaped. ... ok
+test_hidden_data (forms_tests.tests.test_forms.FormsTestCase.test_hidden_data) ... ok
+test_hidden_initial_gets_id (forms_tests.tests.test_forms.FormsTestCase.test_hidden_initial_gets_id) ... ok
+test_hidden_widget (forms_tests.tests.test_forms.FormsTestCase.test_hidden_widget) ... ok
+test_html_output_with_hidden_input_field_errors (forms_tests.tests.test_forms.FormsTestCase.test_html_output_with_hidden_input_field_errors) ... ok
+test_html_safe (forms_tests.tests.test_forms.FormsTestCase.test_html_safe) ... ok
+test_id_on_field (forms_tests.tests.test_forms.FormsTestCase.test_id_on_field) ... ok
+test_initial_data (forms_tests.tests.test_forms.FormsTestCase.test_initial_data) ... ok
+test_initial_datetime_values (forms_tests.tests.test_forms.FormsTestCase.test_initial_datetime_values) ... ok
+test_iterable_boundfield_select (forms_tests.tests.test_forms.FormsTestCase.test_iterable_boundfield_select) ... ok
+test_label_attrs_not_localized (forms_tests.tests.test_forms.FormsTestCase.test_label_attrs_not_localized) ... ok
+test_label_does_not_include_new_line (forms_tests.tests.test_forms.FormsTestCase.test_label_does_not_include_new_line) ... ok
+test_label_has_required_css_class (forms_tests.tests.test_forms.FormsTestCase.test_label_has_required_css_class)
+required_css_class is added to label_tag() and legend_tag() of required ... ok
+test_label_split_datetime_not_displayed (forms_tests.tests.test_forms.FormsTestCase.test_label_split_datetime_not_displayed) ... ok
+test_label_suffix (forms_tests.tests.test_forms.FormsTestCase.test_label_suffix) ... ok
+test_label_suffix_override (forms_tests.tests.test_forms.FormsTestCase.test_label_suffix_override)
+BoundField label_suffix (if provided) overrides Form label_suffix ... ok
+test_multipart_encoded_form (forms_tests.tests.test_forms.FormsTestCase.test_multipart_encoded_form) ... ok
+test_multiple_checkbox_render (forms_tests.tests.test_forms.FormsTestCase.test_multiple_checkbox_render) ... ok
+test_multiple_choice_checkbox (forms_tests.tests.test_forms.FormsTestCase.test_multiple_choice_checkbox) ... ok
+test_multiple_choice_list_data (forms_tests.tests.test_forms.FormsTestCase.test_multiple_choice_list_data) ... ok
+test_multiple_hidden (forms_tests.tests.test_forms.FormsTestCase.test_multiple_hidden) ... ok
+test_multivalue_deep_copy (forms_tests.tests.test_forms.FormsTestCase.test_multivalue_deep_copy)
+#19298 -- MultiValueField needs to override the default as it needs ... ok
+test_multivalue_field_validation (forms_tests.tests.test_forms.FormsTestCase.test_multivalue_field_validation) ... ok
+test_multivalue_initial_data (forms_tests.tests.test_forms.FormsTestCase.test_multivalue_initial_data)
+#23674 -- invalid initial data should not break form.changed_data() ... ok
+test_multivalue_optional_subfields (forms_tests.tests.test_forms.FormsTestCase.test_multivalue_optional_subfields) ... ok
+test_multivalue_optional_subfields_rendering (forms_tests.tests.test_forms.FormsTestCase.test_multivalue_optional_subfields_rendering) ... ok
+test_only_hidden_fields (forms_tests.tests.test_forms.FormsTestCase.test_only_hidden_fields) ... ok
+test_optional_data (forms_tests.tests.test_forms.FormsTestCase.test_optional_data) ... ok
+test_remove_cached_field (forms_tests.tests.test_forms.FormsTestCase.test_remove_cached_field) ... ok
+test_specifying_labels (forms_tests.tests.test_forms.FormsTestCase.test_specifying_labels) ... ok
+test_subclassing_forms (forms_tests.tests.test_forms.FormsTestCase.test_subclassing_forms) ... ok
+test_unbound_form (forms_tests.tests.test_forms.FormsTestCase.test_unbound_form) ... ok
+test_unicode_values (forms_tests.tests.test_forms.FormsTestCase.test_unicode_values) ... ok
+test_update_error_dict (forms_tests.tests.test_forms.FormsTestCase.test_update_error_dict) ... ok
+test_use_required_attribute_false (forms_tests.tests.test_forms.FormsTestCase.test_use_required_attribute_false) ... ok
+test_use_required_attribute_true (forms_tests.tests.test_forms.FormsTestCase.test_use_required_attribute_true) ... ok
+test_validating_multiple_fields (forms_tests.tests.test_forms.FormsTestCase.test_validating_multiple_fields) ... ok
+test_validators_independence (forms_tests.tests.test_forms.FormsTestCase.test_validators_independence)
+The list of form field validators can be modified without polluting ... ok
+test_various_boolean_values (forms_tests.tests.test_forms.FormsTestCase.test_various_boolean_values) ... ok
+test_widget_output (forms_tests.tests.test_forms.FormsTestCase.test_widget_output) ... ok
+test_accessing_clean (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_accessing_clean) ... ok
+test_auto_id (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_auto_id) ... ok
+test_auto_id_false (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_auto_id_false) ... ok
+test_auto_id_on_form_and_field (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_auto_id_on_form_and_field) ... ok
+test_auto_id_true (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_auto_id_true) ... ok
+test_baseform_repr (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_baseform_repr)
+BaseForm.__repr__() should contain some basic information about the ... ok
+test_baseform_repr_dont_trigger_validation (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_baseform_repr_dont_trigger_validation)
+BaseForm.__repr__() shouldn't trigger the form validation. ... ok
+test_boundfield_bool (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_bool)
+BoundField without any choices (subwidgets) evaluates to True. ... ok
+test_boundfield_css_classes (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_css_classes) ... ok
+test_boundfield_empty_label (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_empty_label) ... ok
+test_boundfield_id_for_label (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_id_for_label) ... ok
+test_boundfield_id_for_label_override_by_attrs (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_id_for_label_override_by_attrs)
+If an id is provided in `Widget.attrs`, it overrides the generated ID, ... ok
+test_boundfield_initial_called_once (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_initial_called_once)
+Multiple calls to BoundField().value() in an unbound form should return ... ok
+test_boundfield_invalid_index (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_invalid_index) ... ok
+test_boundfield_label_tag (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_label_tag) ... ok
+test_boundfield_label_tag_custom_widget_id_for_label (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_label_tag_custom_widget_id_for_label) ... ok
+test_boundfield_label_tag_no_id (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_label_tag_no_id)
+If a widget has no id, label_tag() and legend_tag() return the text ... ok
+test_boundfield_slice (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_slice) ... ok
+test_boundfield_subwidget_id_for_label (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_subwidget_id_for_label)
+If auto_id is provided when initializing the form, the generated ID in ... ok
+test_boundfield_value_disabled_callable_initial (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_value_disabled_callable_initial) ... ok
+test_boundfield_values (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_values) ... ok
+test_boundfield_widget_type (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_boundfield_widget_type) ... ok
+test_callable_initial_data (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_callable_initial_data) ... ok
+test_changed_data (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_changed_data) ... ok
+test_changing_cleaned_data_in_clean (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_changing_cleaned_data_in_clean) ... ok
+test_changing_cleaned_data_nothing_returned (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_changing_cleaned_data_nothing_returned) ... ok
+test_checkbox_auto_id (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_checkbox_auto_id) ... ok
+test_class_prefix (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_class_prefix) ... ok
+test_cleaned_data_only_fields (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_cleaned_data_only_fields) ... ok
+test_custom_boundfield (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_custom_boundfield) ... ok
+test_custom_empty_values (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_custom_empty_values)
+Form fields can customize what is considered as an empty value ... ok
+test_datetime_changed_data_callable_with_microseconds (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_datetime_changed_data_callable_with_microseconds) ... ok
+test_datetime_clean_disabled_callable_initial_bound_field (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_datetime_clean_disabled_callable_initial_bound_field)
+The cleaned value for a form with a disabled DateTimeField and callable ... ok
+test_datetime_clean_disabled_callable_initial_microseconds (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_datetime_clean_disabled_callable_initial_microseconds)
+Cleaning a form with a disabled DateTimeField and callable initial ... ok
+test_dynamic_construction (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_dynamic_construction) ... ok
+test_dynamic_initial_data (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_dynamic_initial_data) ... ok
+test_empty_data_files_multi_value_dict (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_empty_data_files_multi_value_dict) ... ok
+test_empty_dict (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_empty_dict) ... ok
+test_empty_permitted (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_empty_permitted) ... ok
+test_empty_permitted_and_use_required_attribute (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_empty_permitted_and_use_required_attribute) ... ok
+test_empty_querydict_args (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_empty_querydict_args) ... ok
+test_error_dict (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_dict) ... ok
+test_error_dict_as_json_escape_html (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_dict_as_json_escape_html)
+#21962 - adding html escape flag to ErrorDict ... ok
+test_error_escaping (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_escaping) ... ok
+test_error_html_required_html_classes (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_html_required_html_classes) ... ok
+test_error_list (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_list) ... ok
+test_error_list_class_has_one_class_specified (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_list_class_has_one_class_specified) ... ok
+test_error_list_class_not_specified (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_list_class_not_specified) ... ok
+test_error_list_with_hidden_field_errors_has_correct_class (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_list_with_hidden_field_errors_has_correct_class) ... ok
+test_error_list_with_non_field_errors_has_correct_class (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_error_list_with_non_field_errors_has_correct_class) ... ok
+test_escaping (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_escaping) ... ok
+test_explicit_field_order (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_explicit_field_order) ... ok
+test_extracting_hidden_and_visible (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_extracting_hidden_and_visible) ... ok
+test_field_deep_copy_error_messages (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_field_deep_copy_error_messages) ... ok
+test_field_named_data (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_field_named_data) ... ok
+test_field_order (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_field_order) ... ok
+test_filefield_initial_callable (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_filefield_initial_callable) ... ok
+test_filefield_with_fileinput_required (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_filefield_with_fileinput_required) ... ok
+test_form (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form) ... ok
+test_form_html_attributes (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form_html_attributes) ... ok
+test_form_with_disabled_fields (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form_with_disabled_fields) ... ok
+test_form_with_iterable_boundfield (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form_with_iterable_boundfield) ... ok
+test_form_with_iterable_boundfield_id (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form_with_iterable_boundfield_id) ... ok
+test_form_with_noniterable_boundfield (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_form_with_noniterable_boundfield) ... ok
+test_forms_with_choices (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_choices) ... ok
+test_forms_with_file_fields (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_file_fields) ... ok
+test_forms_with_multiple_choice (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_multiple_choice) ... ok
+test_forms_with_null_boolean (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_null_boolean) ... ok
+test_forms_with_prefixes (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_prefixes) ... ok
+test_forms_with_radio (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_forms_with_radio) ... ok
+test_get_initial_for_field (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_get_initial_for_field) ... ok
+test_has_error (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_has_error) ... ok
+test_help_text (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_help_text) ... ok
+test_help_text_html_safe (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_help_text_html_safe)
+help_text should not be escaped. ... ok
+test_hidden_data (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_hidden_data) ... ok
+test_hidden_initial_gets_id (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_hidden_initial_gets_id) ... ok
+test_hidden_widget (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_hidden_widget) ... ok
+test_html_output_with_hidden_input_field_errors (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_html_output_with_hidden_input_field_errors) ... ok
+test_html_safe (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_html_safe) ... ok
+test_id_on_field (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_id_on_field) ... ok
+test_initial_data (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_initial_data) ... ok
+test_initial_datetime_values (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_initial_datetime_values) ... ok
+test_iterable_boundfield_select (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_iterable_boundfield_select) ... ok
+test_label_attrs_not_localized (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_attrs_not_localized) ... ok
+test_label_does_not_include_new_line (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_does_not_include_new_line) ... ok
+test_label_has_required_css_class (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_has_required_css_class)
+required_css_class is added to label_tag() and legend_tag() of required ... ok
+test_label_split_datetime_not_displayed (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_split_datetime_not_displayed) ... ok
+test_label_suffix (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_suffix) ... ok
+test_label_suffix_override (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_label_suffix_override)
+BoundField label_suffix (if provided) overrides Form label_suffix ... ok
+test_multipart_encoded_form (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multipart_encoded_form) ... ok
+test_multiple_checkbox_render (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multiple_checkbox_render) ... ok
+test_multiple_choice_checkbox (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multiple_choice_checkbox) ... ok
+test_multiple_choice_list_data (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multiple_choice_list_data) ... ok
+test_multiple_hidden (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multiple_hidden) ... ok
+test_multivalue_deep_copy (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multivalue_deep_copy)
+#19298 -- MultiValueField needs to override the default as it needs ... ok
+test_multivalue_field_validation (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multivalue_field_validation) ... ok
+test_multivalue_initial_data (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multivalue_initial_data)
+#23674 -- invalid initial data should not break form.changed_data() ... ok
+test_multivalue_optional_subfields (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multivalue_optional_subfields) ... ok
+test_multivalue_optional_subfields_rendering (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_multivalue_optional_subfields_rendering) ... ok
+test_only_hidden_fields (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_only_hidden_fields) ... ok
+test_optional_data (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_optional_data) ... ok
+test_remove_cached_field (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_remove_cached_field) ... ok
+test_specifying_labels (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_specifying_labels) ... ok
+test_subclassing_forms (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_subclassing_forms) ... ok
+test_unbound_form (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_unbound_form) ... ok
+test_unicode_values (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_unicode_values) ... ok
+test_update_error_dict (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_update_error_dict) ... ok
+test_use_required_attribute_false (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_use_required_attribute_false) ... ok
+test_use_required_attribute_true (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_use_required_attribute_true) ... ok
+test_validating_multiple_fields (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_validating_multiple_fields) ... ok
+test_validators_independence (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_validators_independence)
+The list of form field validators can be modified without polluting ... ok
+test_various_boolean_values (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_various_boolean_values) ... ok
+test_widget_output (forms_tests.tests.test_forms.Jinja2FormsTestCase.test_widget_output) ... ok
+test_custom_renderer_template_name (forms_tests.tests.test_forms.OverrideTests.test_custom_renderer_template_name) ... ok
+test_cyclic_context_boundfield_render (forms_tests.tests.test_forms.OverrideTests.test_cyclic_context_boundfield_render) ... ok
+test_errorlist_override (forms_tests.tests.test_forms.OverrideTests.test_errorlist_override) ... ok
+test_legend_tag (forms_tests.tests.test_forms.OverrideTests.test_legend_tag) ... ok
+test_per_form_template_name (forms_tests.tests.test_forms.OverrideTests.test_per_form_template_name) ... ok
+test_attribute_class (forms_tests.tests.test_forms.RendererTests.test_attribute_class) ... ok
+test_attribute_instance (forms_tests.tests.test_forms.RendererTests.test_attribute_instance) ... ok
+test_attribute_override (forms_tests.tests.test_forms.RendererTests.test_attribute_override) ... ok
+test_default (forms_tests.tests.test_forms.RendererTests.test_default) ... ok
+test_kwarg_class (forms_tests.tests.test_forms.RendererTests.test_kwarg_class) ... ok
+test_kwarg_instance (forms_tests.tests.test_forms.RendererTests.test_kwarg_instance) ... ok
+test_basic_processing_in_view (forms_tests.tests.test_forms.TemplateTests.test_basic_processing_in_view) ... ok
+test_iterate_checkboxes (forms_tests.tests.test_forms.TemplateTests.test_iterate_checkboxes) ... ok
+test_iterate_radios (forms_tests.tests.test_forms.TemplateTests.test_iterate_radios) ... ok
+test_templates_with_forms (forms_tests.tests.test_forms.TemplateTests.test_templates_with_forms) ... ok
+test_invalid (forms_tests.tests.test_formsets.AllValidTests.test_invalid)
+all_valid() validates all forms, even when some are invalid. ... ok
+test_valid (forms_tests.tests.test_formsets.AllValidTests.test_valid) ... ok
+test_absolute_max (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max) ... ok
+test_absolute_max_invalid (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max_invalid) ... ok
+test_absolute_max_with_max_num (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max_with_max_num) ... ok
+test_basic_formset (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_basic_formset)
+A FormSet constructor takes the same arguments as Form. Create a ... ok
+test_blank_form_unfilled (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_blank_form_unfilled)
+A form that's displayed as blank may be submitted as blank. ... ok
+test_can_delete_extra_formset_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_can_delete_extra_formset_forms) ... ok
+test_clean_hook (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_clean_hook)
+FormSets have a clean() hook for doing extra validation that isn't tied ... ok
+test_custom_renderer (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_custom_renderer)
+A custom renderer passed to a formset_factory() is passed to all forms ... ok
+test_default_absolute_max (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_default_absolute_max) ... ok
+test_delete_prefilled_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_delete_prefilled_data)
+Deleting prefilled data is an error. Removing data from form fields ... ok
+test_disable_delete_extra_formset_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_disable_delete_extra_formset_forms) ... ok
+test_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_displaying_more_than_one_blank_form)
+More than 1 empty form can be displayed using formset_factory's ... ok
+test_empty_ordered_fields (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_empty_ordered_fields)
+Ordering fields are allowed to be left blank. If they are left blank, ... ok
+test_empty_permitted_ignored_empty_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_empty_permitted_ignored_empty_form) ... ok
+test_form_kwargs_empty_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_empty_form) ... ok
+test_form_kwargs_formset (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_formset)
+Custom kwargs set on the formset instance are passed to the ... ok
+test_form_kwargs_formset_dynamic (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_formset_dynamic)
+Form kwargs can be passed dynamically in a formset. ... ok
+test_formset_calls_forms_is_valid (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_calls_forms_is_valid)
+Formsets call is_valid() on each form. ... ok
+test_formset_error_class (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_error_class)
+Formset's forms use the formset's error_class. ... ok
+test_formset_has_changed (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_has_changed)
+FormSet.has_changed() is True if any data is passed to its forms, even ... ok
+test_formset_initial_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_initial_data)
+A FormSet can be prefilled with existing data by providing a list of ... ok
+test_formset_iteration (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_iteration)
+Formset instances are iterable. ... ok
+test_formset_nonzero (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_nonzero)
+A formsets without any forms evaluates as True. ... ok
+test_formset_splitdatetimefield (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_splitdatetimefield)
+Formset works with SplitDateTimeField(initial=datetime.datetime.now). ... ok
+test_formset_total_error_count (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_total_error_count)
+A valid formset should have 0 total errors. ... ok
+test_formset_total_error_count_with_non_form_errors (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_total_error_count_with_non_form_errors) ... ok
+test_formset_validate_max_flag (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_max_flag)
+If validate_max is set and max_num is less than TOTAL_FORMS in the ... ok
+test_formset_validate_max_flag_custom_error (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_max_flag_custom_error) ... ok
+test_formset_validate_min_excludes_empty_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_excludes_empty_forms) ... ok
+test_formset_validate_min_flag (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_flag)
+If validate_min is set and min_num is more than TOTAL_FORMS in the ... ok
+test_formset_validate_min_flag_custom_formatted_error (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_flag_custom_formatted_error) ... ok
+test_formset_validate_min_unchanged_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_unchanged_forms)
+min_num validation doesn't consider unchanged forms with initial data ... ok
+test_formset_validation (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validation) ... ok
+test_formset_validation_count (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validation_count)
+A formset's ManagementForm is validated once per FormSet.is_valid() ... ok
+test_formset_with_deletion (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion)
+formset_factory's can_delete argument adds a boolean "delete" field to ... ok
+test_formset_with_deletion_custom_widget (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_custom_widget) ... ok
+test_formset_with_deletion_invalid_deleted_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_invalid_deleted_form)
+deleted_forms works on a valid formset even if a deleted form would ... ok
+test_formset_with_deletion_remove_deletion_flag (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_remove_deletion_flag)
+If a form is filled with something and can_delete is also checked, that ... ok
+test_formset_with_ordering_and_deletion (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_ordering_and_deletion)
+FormSets with ordering + deletion. ... ok
+test_formsets_with_ordering (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formsets_with_ordering)
+formset_factory's can_order argument adds an integer field to each ... ok
+test_formsets_with_ordering_custom_widget (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formsets_with_ordering_custom_widget) ... ok
+test_hard_limit_on_instantiated_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_hard_limit_on_instantiated_forms)
+A formset has a hard limit on the number of forms instantiated. ... ok
+test_html_safe (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_html_safe) ... ok
+test_increase_hard_limit (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_increase_hard_limit)
+Can increase the built-in forms limit via a higher max_num. ... ok
+test_invalid_deleted_form_with_ordering (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_invalid_deleted_form_with_ordering)
+Can get ordered_forms from a valid formset even if a deleted form ... ok
+test_limited_max_forms_two (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limited_max_forms_two) ... ok
+test_limiting_extra_lest_than_max_num (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limiting_extra_lest_than_max_num)
+max_num has no effect when extra is less than max_num. ... ok
+test_limiting_max_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limiting_max_forms)
+Limiting the maximum number of forms with max_num. ... ok
+test_management_form_field_names (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_management_form_field_names)
+The management form class has field names matching the constants. ... ok
+test_management_form_prefix (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_management_form_prefix)
+The management form has the correct prefix. ... ok
+test_max_num_with_initial_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_with_initial_data) ... ok
+test_max_num_zero (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_zero)
+If max_num is 0 then no form is rendered at all, regardless of extra, ... ok
+test_max_num_zero_with_initial (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_zero_with_initial) ... ok
+test_min_num_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form)
+More than 1 empty form can also be displayed using formset_factory's ... ok
+test_min_num_displaying_more_than_one_blank_form_with_zero_extra (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form_with_zero_extra)
+More than 1 empty form can be displayed using min_num. ... ok
+test_more_initial_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_data)
+The extra argument works when the formset is pre-filled with initial ... ok
+test_more_initial_form_result_in_one (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_form_result_in_one)
+One form from initial and extra=3 with max_num=2 results in the one ... ok
+test_more_initial_than_max_num (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_than_max_num)
+More initial forms than max_num results in all initial forms being ... ok
+test_non_form_errors (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_non_form_errors) ... ok
+test_non_form_errors_run_full_clean (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_non_form_errors_run_full_clean)
+If non_form_errors() is called without calling is_valid() first, ... ok
+test_ordering_blank_fieldsets (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_ordering_blank_fieldsets)
+Ordering works with blank fieldsets. ... ok
+test_repr (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_repr) ... ok
+test_repr_do_not_trigger_validation (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_repr_do_not_trigger_validation) ... ok
+test_second_form_partially_filled (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_second_form_partially_filled)
+If at least one field is filled out on a blank form, it will be ... ok
+test_second_form_partially_filled_2 (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_second_form_partially_filled_2)
+A partially completed form is invalid. ... ok
+test_single_form_completed (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_single_form_completed)
+Just one form may be completed. ... ok
+test_template_name_can_be_overridden (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_template_name_can_be_overridden) ... ok
+test_template_name_uses_renderer_value (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_template_name_uses_renderer_value) ... ok
+test_validate_max_ignores_forms_marked_for_deletion (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_validate_max_ignores_forms_marked_for_deletion) ... ok
+test_as_div (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_div) ... ok
+test_as_p (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_p) ... ok
+test_as_table (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_table) ... ok
+test_as_ul (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_ul) ... ok
+test_absolute_max (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max) ... ok
+test_absolute_max_invalid (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max_invalid) ... ok
+test_absolute_max_with_max_num (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max_with_max_num) ... ok
+test_basic_formset (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_basic_formset)
+A FormSet constructor takes the same arguments as Form. Create a ... ok
+test_blank_form_unfilled (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_blank_form_unfilled)
+A form that's displayed as blank may be submitted as blank. ... ok
+test_can_delete_extra_formset_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_can_delete_extra_formset_forms) ... ok
+test_clean_hook (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_clean_hook)
+FormSets have a clean() hook for doing extra validation that isn't tied ... ok
+test_custom_renderer (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_custom_renderer)
+A custom renderer passed to a formset_factory() is passed to all forms ... ok
+test_default_absolute_max (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_default_absolute_max) ... ok
+test_delete_prefilled_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_delete_prefilled_data)
+Deleting prefilled data is an error. Removing data from form fields ... ok
+test_disable_delete_extra_formset_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_disable_delete_extra_formset_forms) ... ok
+test_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_displaying_more_than_one_blank_form)
+More than 1 empty form can be displayed using formset_factory's ... ok
+test_empty_ordered_fields (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_empty_ordered_fields)
+Ordering fields are allowed to be left blank. If they are left blank, ... ok
+test_empty_permitted_ignored_empty_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_empty_permitted_ignored_empty_form) ... ok
+test_form_kwargs_empty_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_empty_form) ... ok
+test_form_kwargs_formset (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_formset)
+Custom kwargs set on the formset instance are passed to the ... ok
+test_form_kwargs_formset_dynamic (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_formset_dynamic)
+Form kwargs can be passed dynamically in a formset. ... ok
+test_formset_calls_forms_is_valid (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_calls_forms_is_valid)
+Formsets call is_valid() on each form. ... ok
+test_formset_error_class (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_error_class)
+Formset's forms use the formset's error_class. ... ok
+test_formset_has_changed (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_has_changed)
+FormSet.has_changed() is True if any data is passed to its forms, even ... ok
+test_formset_initial_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_initial_data)
+A FormSet can be prefilled with existing data by providing a list of ... ok
+test_formset_iteration (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_iteration)
+Formset instances are iterable. ... ok
+test_formset_nonzero (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_nonzero)
+A formsets without any forms evaluates as True. ... ok
+test_formset_splitdatetimefield (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_splitdatetimefield)
+Formset works with SplitDateTimeField(initial=datetime.datetime.now). ... ok
+test_formset_total_error_count (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_total_error_count)
+A valid formset should have 0 total errors. ... ok
+test_formset_total_error_count_with_non_form_errors (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_total_error_count_with_non_form_errors) ... ok
+test_formset_validate_max_flag (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_max_flag)
+If validate_max is set and max_num is less than TOTAL_FORMS in the ... ok
+test_formset_validate_max_flag_custom_error (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_max_flag_custom_error) ... ok
+test_formset_validate_min_excludes_empty_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_excludes_empty_forms) ... ok
+test_formset_validate_min_flag (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_flag)
+If validate_min is set and min_num is more than TOTAL_FORMS in the ... ok
+test_formset_validate_min_flag_custom_formatted_error (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_flag_custom_formatted_error) ... ok
+test_formset_validate_min_unchanged_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_unchanged_forms)
+min_num validation doesn't consider unchanged forms with initial data ... ok
+test_formset_validation (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validation) ... ok
+test_formset_validation_count (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validation_count)
+A formset's ManagementForm is validated once per FormSet.is_valid() ... ok
+test_formset_with_deletion (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion)
+formset_factory's can_delete argument adds a boolean "delete" field to ... ok
+test_formset_with_deletion_custom_widget (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_custom_widget) ... ok
+test_formset_with_deletion_invalid_deleted_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_invalid_deleted_form)
+deleted_forms works on a valid formset even if a deleted form would ... ok
+test_formset_with_deletion_remove_deletion_flag (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_remove_deletion_flag)
+If a form is filled with something and can_delete is also checked, that ... ok
+test_formset_with_ordering_and_deletion (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_ordering_and_deletion)
+FormSets with ordering + deletion. ... ok
+test_formsets_with_ordering (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formsets_with_ordering)
+formset_factory's can_order argument adds an integer field to each ... ok
+test_formsets_with_ordering_custom_widget (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formsets_with_ordering_custom_widget) ... ok
+test_hard_limit_on_instantiated_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_hard_limit_on_instantiated_forms)
+A formset has a hard limit on the number of forms instantiated. ... ok
+test_html_safe (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_html_safe) ... ok
+test_increase_hard_limit (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_increase_hard_limit)
+Can increase the built-in forms limit via a higher max_num. ... ok
+test_invalid_deleted_form_with_ordering (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_invalid_deleted_form_with_ordering)
+Can get ordered_forms from a valid formset even if a deleted form ... ok
+test_limited_max_forms_two (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limited_max_forms_two) ... ok
+test_limiting_extra_lest_than_max_num (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limiting_extra_lest_than_max_num)
+max_num has no effect when extra is less than max_num. ... ok
+test_limiting_max_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limiting_max_forms)
+Limiting the maximum number of forms with max_num. ... ok
+test_management_form_field_names (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_management_form_field_names)
+The management form class has field names matching the constants. ... ok
+test_management_form_prefix (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_management_form_prefix)
+The management form has the correct prefix. ... ok
+test_max_num_with_initial_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_with_initial_data) ... ok
+test_max_num_zero (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_zero)
+If max_num is 0 then no form is rendered at all, regardless of extra, ... ok
+test_max_num_zero_with_initial (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_zero_with_initial) ... ok
+test_min_num_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form)
+More than 1 empty form can also be displayed using formset_factory's ... ok
+test_min_num_displaying_more_than_one_blank_form_with_zero_extra (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form_with_zero_extra)
+More than 1 empty form can be displayed using min_num. ... ok
+test_more_initial_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_data)
+The extra argument works when the formset is pre-filled with initial ... ok
+test_more_initial_form_result_in_one (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_form_result_in_one)
+One form from initial and extra=3 with max_num=2 results in the one ... ok
+test_more_initial_than_max_num (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_than_max_num)
+More initial forms than max_num results in all initial forms being ... ok
+test_non_form_errors (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_non_form_errors) ... ok
+test_non_form_errors_run_full_clean (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_non_form_errors_run_full_clean)
+If non_form_errors() is called without calling is_valid() first, ... ok
+test_ordering_blank_fieldsets (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_ordering_blank_fieldsets)
+Ordering works with blank fieldsets. ... ok
+test_repr (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_repr) ... ok
+test_repr_do_not_trigger_validation (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_repr_do_not_trigger_validation) ... ok
+test_second_form_partially_filled (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_second_form_partially_filled)
+If at least one field is filled out on a blank form, it will be ... ok
+test_second_form_partially_filled_2 (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_second_form_partially_filled_2)
+A partially completed form is invalid. ... ok
+test_single_form_completed (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_single_form_completed)
+Just one form may be completed. ... ok
+test_template_name_can_be_overridden (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_template_name_can_be_overridden) ... ok
+test_template_name_uses_renderer_value (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_template_name_uses_renderer_value) ... ok
+test_validate_max_ignores_forms_marked_for_deletion (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_validate_max_ignores_forms_marked_for_deletion) ... ok
+test_as_div (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_div) ... ok
+test_as_p (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_p) ... ok
+test_as_table (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_table) ... ok
+test_as_ul (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_ul) ... ok
+test_empty_formset_is_multipart (forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_is_multipart)
+is_multipart() works with an empty formset. ... ok
+test_empty_formset_is_valid (forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_is_valid)
+An empty formset still calls clean() ... ok
+test_empty_formset_media (forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_media)
+Media is available on empty formset. ... ok
+test_customize_management_form_error (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_customize_management_form_error) ... ok
+test_empty_forms_are_unbound (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_empty_forms_are_unbound) ... ok
+test_form_errors_are_caught_by_formset (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_form_errors_are_caught_by_formset) ... ok
+test_management_form_invalid_data (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_management_form_invalid_data) ... ok
+test_no_data_error (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_no_data_error) ... ok
+test_with_management_data_attrs_work_fine (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_with_management_data_attrs_work_fine) ... ok
+test_lazy_labels (forms_tests.tests.test_i18n.FormsI18nTests.test_lazy_labels) ... ok
+test_non_ascii_choices (forms_tests.tests.test_i18n.FormsI18nTests.test_non_ascii_choices) ... ok
+test_non_ascii_label (forms_tests.tests.test_i18n.FormsI18nTests.test_non_ascii_label) ... ok
+test_select_translated_text (forms_tests.tests.test_i18n.FormsI18nTests.test_select_translated_text) ... ok
+test_lazy_labels (forms_tests.tests.test_i18n.Jinja2FormsI18nTests.test_lazy_labels) ... ok
+test_non_ascii_choices (forms_tests.tests.test_i18n.Jinja2FormsI18nTests.test_non_ascii_choices) ... ok
+test_non_ascii_label (forms_tests.tests.test_i18n.Jinja2FormsI18nTests.test_non_ascii_label) ... ok
+test_select_translated_text (forms_tests.tests.test_i18n.Jinja2FormsI18nTests.test_select_translated_text) ... ok
+test_dateField (forms_tests.tests.test_input_formats.LocalizedDateTests.test_dateField)
+DateFields can parse dates in the default format ... ok
+test_dateField_with_inputformat (forms_tests.tests.test_input_formats.LocalizedDateTests.test_dateField_with_inputformat)
+DateFields with manually specified input formats can accept those formats ... ok
+test_localized_dateField (forms_tests.tests.test_input_formats.LocalizedDateTests.test_localized_dateField)
+Localized DateFields act as unlocalized widgets ... ok
+test_localized_dateField_with_inputformat (forms_tests.tests.test_input_formats.LocalizedDateTests.test_localized_dateField_with_inputformat)
+Localized DateFields with manually specified input formats can accept ... ok
+test_dateTimeField (forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_dateTimeField)
+DateTimeFields can parse dates in the default format ... ok
+test_dateTimeField_with_inputformat (forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_dateTimeField_with_inputformat)
+DateTimeFields with manually specified input formats can accept those formats ... ok
+test_localized_dateTimeField (forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_localized_dateTimeField)
+Localized DateTimeFields act as unlocalized widgets ... ok
+test_localized_dateTimeField_with_inputformat (forms_tests.tests.test_input_formats.LocalizedDateTimeTests.test_localized_dateTimeField_with_inputformat)
+Localized DateTimeFields with manually specified input formats can ... ok
+test_localized_timeField (forms_tests.tests.test_input_formats.LocalizedTimeTests.test_localized_timeField)
+Localized TimeFields act as unlocalized widgets ... ok
+test_localized_timeField_with_inputformat (forms_tests.tests.test_input_formats.LocalizedTimeTests.test_localized_timeField_with_inputformat)
+Localized TimeFields with manually specified input formats can accept ... ok
+test_timeField (forms_tests.tests.test_input_formats.LocalizedTimeTests.test_timeField)
+TimeFields can parse dates in the default format ... ok
+test_timeField_with_inputformat (forms_tests.tests.test_input_formats.LocalizedTimeTests.test_timeField_with_inputformat)
+TimeFields with manually specified input formats can accept those formats ... ok
+test_dateField (forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_dateField)
+DateFields can parse dates in the default format ... ok
+test_dateField_with_inputformat (forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_dateField_with_inputformat)
+DateFields with manually specified input formats can accept those formats ... ok
+test_localized_dateField (forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_localized_dateField)
+Localized DateFields in a non-localized environment act as unlocalized widgets ... ok
+test_localized_dateField_with_inputformat (forms_tests.tests.test_input_formats.SimpleDateFormatTests.test_localized_dateField_with_inputformat)
+Localized DateFields with manually specified input formats can accept ... ok
+test_dateTimeField (forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_dateTimeField)
+DateTimeFields can parse dates in the default format ... ok
+test_dateTimeField_with_inputformat (forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_dateTimeField_with_inputformat)
+DateTimeFields with manually specified input formats can accept those formats ... ok
+test_localized_dateTimeField (forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_localized_dateTimeField)
+Localized DateTimeFields in a non-localized environment act as ... ok
+test_localized_dateTimeField_with_inputformat (forms_tests.tests.test_input_formats.SimpleDateTimeFormatTests.test_localized_dateTimeField_with_inputformat)
+Localized DateTimeFields with manually specified input formats can ... ok
+test_localized_timeField (forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_localized_timeField)
+Localized TimeFields in a non-localized environment act as unlocalized widgets ... ok
+test_localized_timeField_with_inputformat (forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_localized_timeField_with_inputformat)
+Localized TimeFields with manually specified input formats can accept ... ok
+test_timeField (forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_timeField)
+TimeFields can parse dates in the default format ... ok
+test_timeField_with_inputformat (forms_tests.tests.test_input_formats.SimpleTimeFormatTests.test_timeField_with_inputformat)
+TimeFields with manually specified input formats can accept those formats ... ok
+test_combine_media (forms_tests.tests.test_media.FormsMediaObjectTestCase.test_combine_media) ... ok
+test_construction (forms_tests.tests.test_media.FormsMediaObjectTestCase.test_construction) ... ok
+test_media_deduplication (forms_tests.tests.test_media.FormsMediaObjectTestCase.test_media_deduplication) ... ok
+test_simplest_class (forms_tests.tests.test_media.FormsMediaObjectTestCase.test_simplest_class) ... ok
+test_add_css_deduplication (forms_tests.tests.test_media.FormsMediaTestCase.test_add_css_deduplication) ... ok
+test_add_empty (forms_tests.tests.test_media.FormsMediaTestCase.test_add_empty) ... ok
+test_add_js_deduplication (forms_tests.tests.test_media.FormsMediaTestCase.test_add_js_deduplication) ... ok
+test_combine_media (forms_tests.tests.test_media.FormsMediaTestCase.test_combine_media) ... ok
+test_construction (forms_tests.tests.test_media.FormsMediaTestCase.test_construction) ... ok
+test_form_media (forms_tests.tests.test_media.FormsMediaTestCase.test_form_media) ... ok
+test_html_safe (forms_tests.tests.test_media.FormsMediaTestCase.test_html_safe) ... ok
+test_media_deduplication (forms_tests.tests.test_media.FormsMediaTestCase.test_media_deduplication) ... ok
+test_media_dsl (forms_tests.tests.test_media.FormsMediaTestCase.test_media_dsl) ... ok
+test_media_inheritance (forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance) ... ok
+test_media_inheritance_extends (forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance_extends) ... ok
+test_media_inheritance_from_property (forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance_from_property) ... ok
+test_media_inheritance_single_type (forms_tests.tests.test_media.FormsMediaTestCase.test_media_inheritance_single_type) ... ok
+test_media_property (forms_tests.tests.test_media.FormsMediaTestCase.test_media_property) ... ok
+test_media_property_parent_references (forms_tests.tests.test_media.FormsMediaTestCase.test_media_property_parent_references) ... ok
+test_merge (forms_tests.tests.test_media.FormsMediaTestCase.test_merge) ... ok
+test_merge_css_three_way (forms_tests.tests.test_media.FormsMediaTestCase.test_merge_css_three_way) ... ok
+test_merge_js_three_way (forms_tests.tests.test_media.FormsMediaTestCase.test_merge_js_three_way)
+The relative order of scripts is preserved in a three-way merge. ... ok
+test_merge_js_three_way2 (forms_tests.tests.test_media.FormsMediaTestCase.test_merge_js_three_way2) ... ok
+test_merge_warning (forms_tests.tests.test_media.FormsMediaTestCase.test_merge_warning) ... ok
+test_multi_media (forms_tests.tests.test_media.FormsMediaTestCase.test_multi_media) ... ok
+test_multi_widget (forms_tests.tests.test_media.FormsMediaTestCase.test_multi_widget) ... ok
+test_get_renderer (forms_tests.tests.test_renderers.BaseTemplateRendererTests.test_get_renderer) ... ok
+test_django_div_renderer_warning (forms_tests.tests.test_renderers.DeprecationTests.test_django_div_renderer_warning) ... ok
+test_jinja2_div_renderer_warning (forms_tests.tests.test_renderers.DeprecationTests.test_jinja2_div_renderer_warning) ... ok
+test_installed_apps_template_found (forms_tests.tests.test_renderers.DjangoTemplatesTests.test_installed_apps_template_found)
+Can find a custom template in INSTALLED_APPS. ... ok
+test_installed_apps_template_found (forms_tests.tests.test_renderers.Jinja2Tests.test_installed_apps_template_found)
+Can find a custom template in INSTALLED_APPS. ... ok
+test_installed_apps_template_found (forms_tests.tests.test_renderers.TemplatesSettingTests.test_installed_apps_template_found)
+Can find a custom template in INSTALLED_APPS. ... ok
+test_error_dict_copy (forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_dict_copy) ... ok
+test_error_dict_html_safe (forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_dict_html_safe) ... ok
+test_error_dict_is_dict (forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_dict_is_dict) ... ok
+test_error_dict_is_json_serializable (forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_dict_is_json_serializable) ... ok
+test_error_list_html_safe (forms_tests.tests.test_utils.FormsUtilsTestCase.test_error_list_html_safe) ... ok
+test_flatatt (forms_tests.tests.test_utils.FormsUtilsTestCase.test_flatatt) ... ok
+test_flatatt_no_side_effects (forms_tests.tests.test_utils.FormsUtilsTestCase.test_flatatt_no_side_effects)
+flatatt() does not modify the dict passed in. ... ok
+test_get_context_must_be_implemented (forms_tests.tests.test_utils.FormsUtilsTestCase.test_get_context_must_be_implemented) ... ok
+test_pretty_name (forms_tests.tests.test_utils.FormsUtilsTestCase.test_pretty_name) ... ok
+test_validation_error (forms_tests.tests.test_utils.FormsUtilsTestCase.test_validation_error) ... ok
+test_textarea_trailing_newlines (forms_tests.tests.test_widgets.LiveWidgetTests.test_textarea_trailing_newlines)
+A roundtrip on a ModelForm doesn't alter the TextField value ... skipped 'No browsers specified.'
+test_invalid_loading_order (forms_tests.tests.tests.RelatedModelFormTests.test_invalid_loading_order)
+Test for issue 10405 ... ok
+test_valid_loading_order (forms_tests.tests.tests.RelatedModelFormTests.test_valid_loading_order)
+Test for issue 10405 ... ok
+test_all_errors_get_reported (forms_tests.tests.test_validators.TestFieldWithValidators.test_all_errors_get_reported) ... ok
+test_field_validators_can_be_any_iterable (forms_tests.tests.test_validators.TestFieldWithValidators.test_field_validators_can_be_any_iterable) ... ok
+test_value_placeholder_with_char_field (forms_tests.tests.test_validators.ValidatorCustomMessageTests.test_value_placeholder_with_char_field) ... ok
+test_value_placeholder_with_decimal_field (forms_tests.tests.test_validators.ValidatorCustomMessageTests.test_value_placeholder_with_decimal_field) ... ok
+test_value_placeholder_with_file_field (forms_tests.tests.test_validators.ValidatorCustomMessageTests.test_value_placeholder_with_file_field) ... ok
+test_value_placeholder_with_integer_field (forms_tests.tests.test_validators.ValidatorCustomMessageTests.test_value_placeholder_with_integer_field) ... ok
+test_value_placeholder_with_null_character (forms_tests.tests.test_validators.ValidatorCustomMessageTests.test_value_placeholder_with_null_character) ... ok
+
+----------------------------------------------------------------------
+Ran 539 tests in 2.637s
+
+OK (skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T04:10:42Z
