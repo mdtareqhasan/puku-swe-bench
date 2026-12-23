@@ -1,0 +1,84 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 13a6809..d9c12f3 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -429,6 +429,13 @@ class Query(BaseExpression):
+         # Existing usage of aggregation can be determined by the presence of
+         # selected aggregates but also by filters against aliased aggregates.
+         _, having, qualify = self.where.split_having_qualify()
++        # Aggregates over window functions must be executed in a subquery
++        # since a database doesn't allow window functions to be used in the
++        # same query level as the outer aggregation (e.g. PostgreSQL raises
++        # "aggregate function calls cannot contain window function calls").
++        has_aggregate_over_window = any(
++            aggregate.contains_over_clause for aggregate in aggregates.values()
++        )
+         has_existing_aggregation = (
+             any(
+                 getattr(annotation, "contains_aggregate", True)
+@@ -452,6 +459,7 @@ class Query(BaseExpression):
+             or has_existing_aggregation
+             or refs_subquery
+             or qualify
++            or has_aggregate_over_window
+             or self.distinct
+             or self.combinator
+         ):
+diff --git a/tests/aggregation_regress/tests.py b/tests/aggregation_regress/tests.py
+index bfb3919..64edd1a 100644
+--- a/tests/aggregation_regress/tests.py
++++ b/tests/aggregation_regress/tests.py
+@@ -6,7 +6,7 @@ from unittest import mock
+ 
+ from django.contrib.contenttypes.models import ContentType
+ from django.core.exceptions import FieldError
+-from django.db import connection
++from django.db import DatabaseError, connection
+ from django.db.models import (
+     Aggregate,
+     Avg,
+@@ -23,8 +23,9 @@ from django.db.models import (
+     Value,
+     Variance,
+     When,
++    Window,
+ )
+-from django.db.models.functions import Cast, Concat
++from django.db.models.functions import Cast, Concat, Coalesce
+ from django.test import TestCase, skipUnlessDBFeature
+ from django.test.utils import Approximate
+ 
+@@ -50,6 +51,33 @@ from .models import (
+ 
+ 
+ class AggregationTests(TestCase):
++    def test_aggregate_over_window_annotation(self):
++        # Aggregating over a window function annotation must not inline the
++        # window function into the outer aggregate (databases reject
++        # "aggregate function calls cannot contain window function calls").
++        # Regression test for #17084.
++        qs = Book.objects.annotate(
++            cumul=Coalesce(
++                Window(Sum("price"), order_by="id"),
++                Value(0, output_field=DecimalField()),
++                output_field=DecimalField(),
++            ),
++        )
++        try:
++            result = qs.aggregate(total=Sum("cumul"))
++        except DatabaseError as exc:
++            self.fail(f"Aggregating over window functions failed: {exc}")
++        # Cumulative sum per row is the sum of prices of all preceding rows
++        # (including itself), so the total equals the sum of the triangular
++        # sums computed in Python on the same ordering.
++        prices = list(qs.order_by("id").values_list("price", flat=True))
++        expected = Decimal(0)
++        running = Decimal(0)
++        for price in prices:
++            running += price
++            expected += running
++        self.assertEqual(result["total"], expected)
++
+     @classmethod
+     def setUpTestData(cls):
+         cls.a1 = Author.objects.create(name="Adrian Holovaty", age=34)

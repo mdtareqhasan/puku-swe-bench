@@ -1,0 +1,26 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 13a6809..d9c12f3 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -429,6 +429,13 @@ class Query(BaseExpression):
+         # Existing usage of aggregation can be determined by the presence of
+         # selected aggregates but also by filters against aliased aggregates.
+         _, having, qualify = self.where.split_having_qualify()
++        # Aggregates over window functions must be executed in a subquery
++        # since a database doesn't allow window functions to be used in the
++        # same query level as the outer aggregation (e.g. PostgreSQL raises
++        # "aggregate function calls cannot contain window function calls").
++        has_aggregate_over_window = any(
++            aggregate.contains_over_clause for aggregate in aggregates.values()
++        )
+         has_existing_aggregation = (
+             any(
+                 getattr(annotation, "contains_aggregate", True)
+@@ -452,6 +459,7 @@ class Query(BaseExpression):
+             or has_existing_aggregation
+             or refs_subquery
+             or qualify
++            or has_aggregate_over_window
+             or self.distinct
+             or self.combinator
+         ):
