@@ -1,0 +1,53 @@
+diff --git a/lib/matplotlib/offsetbox.py b/lib/matplotlib/offsetbox.py
+index 3a50654..059a6c8 100644
+--- a/lib/matplotlib/offsetbox.py
++++ b/lib/matplotlib/offsetbox.py
+@@ -166,10 +166,10 @@ def _get_aligned_offsets(hd_list, height, align="baseline"):
+         descent = max(d for h, d in hd_list)
+         height = height_descent + descent
+         offsets = [0. for h, d in hd_list]
+-    elif align in ["left", "top"]:
++    elif align in ["left", "bottom"]:
+         descent = 0.
+         offsets = [d for h, d in hd_list]
+-    elif align in ["right", "bottom"]:
++    elif align in ["right", "top"]:
+         descent = 0.
+         offsets = [height - h + d for h, d in hd_list]
+     elif align == "center":
+diff --git a/lib/matplotlib/tests/test_offsetbox.py b/lib/matplotlib/tests/test_offsetbox.py
+index 02756ff..2da64fb 100644
+--- a/lib/matplotlib/tests/test_offsetbox.py
++++ b/lib/matplotlib/tests/test_offsetbox.py
+@@ -13,7 +13,7 @@ from matplotlib.backend_bases import MouseButton, MouseEvent
+ 
+ from matplotlib.offsetbox import (
+     AnchoredOffsetbox, AnnotationBbox, AnchoredText, DrawingArea, OffsetBox,
+-    OffsetImage, TextArea, _get_packed_offsets)
++    OffsetImage, TextArea, _get_aligned_offsets, _get_packed_offsets)
+ 
+ 
+ @image_comparison(['offsetbox_clipping'], remove_text=True)
+@@ -335,3 +335,22 @@ def test_arrowprops_copied():
+                         arrowprops=arrowprops)
+     assert ab.arrowprops is not ab
+     assert arrowprops["relpos"] == (.3, .7)
++
++
++def test_hpacker_align_top_bottom_not_reversed():
++    # gh-24569: align="bottom" must anchor boxes at the bottom edge
++    # (offset equal to their descent), while align="top" anchors them at
++    # the top edge. The two options were swapped before the fix.
++    heights = [(20., 0.), (30., 5.)]
++    total_height = None  # defaults to max height (30)
++
++    height, descent, offsets = _get_aligned_offsets(heights, total_height,
++                                                    align="bottom")
++    assert height == 30.
++    assert offsets == [0., 5.]  # each offset equals its own descent
++
++    height, descent, offsets = _get_aligned_offsets(heights, total_height,
++                                                    align="top")
++    assert height == 30.
++    # shorter box sits at the top: offset = total - own height + descent
++    assert offsets == [10., 5.]

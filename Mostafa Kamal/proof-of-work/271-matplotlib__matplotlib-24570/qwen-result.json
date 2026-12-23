@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "The align parameter of HPacker (and VPacker, which shares the same helper) had its 'top' and 'bottom' options reversed. In _get_aligned_offsets in lib/matplotlib/offsetbox.py, align='left' was grouped with 'top' (offset = descent, bottom anchoring) while align='right' was grouped with 'bottom' (offset = height - h + d, top anchoring). So asking for bottom alignment produced top-aligned layout and vice versa.",
+  "solution_summary": "lib/matplotlib/offsetbox.py: swapped the pairing in _get_aligned_offsets so that ['left', 'bottom'] uses offsets = [d ...] and ['right', 'top'] uses offsets = [height - h + d ...], restoring intuitive semantics for both HPacker (vertical placement within a horizontal pack) and VPacker (horizontal placement). lib/matplotlib/tests/test_offsetbox.py: added one regression test test_hpacker_align_top_bottom_not_reversed that checks _get_aligned_offsets directly for align='bottom' (offsets equal to descents) and align='top' (offsets flipped to total - height + descent).",
+  "tests_summary": "Baseline before editing: python3 /home/punisher/swe/pb/qwen_workflow.py test 271 lib/matplotlib/tests/test_offsetbox.py -> 271 passed, 1 skipped (Inkscape svg comparison). After fix: same command plus new test -> 272 passed, 1 skipped. Also ran lib/matplotlib/tests/test_tightlayout.py (34 passed, 10 skipped) and lib/matplotlib/tests/test_colorbar.py (69 passed, 1 skipped), both green.",
+  "error_message": "N/A",
+  "notes": "No pre-existing failures encountered; workspace was clean before starting. The only skips are SVG image comparisons requiring Inkscape, which is not installed in the container. No upstream repository, git history, or gold patch were consulted."
+}
