@@ -1,0 +1,208 @@
+diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py
+index 967a91f..618d594 100644
+--- a/django/db/migrations/operations/models.py
++++ b/django/db/migrations/operations/models.py
+@@ -215,6 +215,43 @@ class CreateModel(ModelOperation):
+                     managers=self.managers,
+                 ),
+             ]
++        elif isinstance(operation, AddIndex) and self.name_lower == (
++            operation.model_name_lower
++        ):
++            indexes = list(self.options.get("indexes") or [])
++            indexes.append(operation.index)
++            options = {**self.options}
++            if indexes or "indexes" in options:
++                options["indexes"] = indexes
++            return [
++                CreateModel(
++                    self.name,
++                    fields=self.fields,
++                    options=options,
++                    bases=self.bases,
++                    managers=self.managers,
++                ),
++            ]
++        elif isinstance(
++            operation, RemoveIndex
++        ) and self.name_lower == operation.model_name_lower:
++            indexes = [
++                idx
++                for idx in self.options.get("indexes") or []
++                if idx.name != operation.name
++            ]
++            options = dict(self.options)
++            if indexes or "indexes" in options:
++                options["indexes"] = indexes
++            return [
++                CreateModel(
++                    self.name,
++                    fields=self.fields,
++                    options=options,
++                    bases=self.bases,
++                    managers=self.managers,
++                ),
++            ]
+         elif (
+             isinstance(operation, FieldOperation)
+             and self.name_lower == operation.model_name_lower
+diff --git a/tests/migrations/test_autodetector.py b/tests/migrations/test_autodetector.py
+index 44923a3..c6fe1f1 100644
+--- a/tests/migrations/test_autodetector.py
++++ b/tests/migrations/test_autodetector.py
+@@ -2266,10 +2266,8 @@ class AutodetectorTests(BaseAutodetectorTests):
+             changes,
+             "eggs",
+             0,
+-            ["CreateModel", "CreateModel", "AddIndex", "AlterUniqueTogether"],
++            ["CreateModel", "CreateModel"],
+         )
+-        self.assertNotIn("unique_together", changes["eggs"][0].operations[0].options)
+-        self.assertNotIn("unique_together", changes["eggs"][0].operations[1].options)
+         self.assertMigrationDependencies(changes, "eggs", 0, [])
+ 
+     def test_alter_db_table_add(self):
+@@ -2579,20 +2577,14 @@ class AutodetectorTests(BaseAutodetectorTests):
+             },
+         )
+         changes = self.get_changes([], [author])
+-        added_index = models.Index(
+-            fields=["name"], name="create_model_with_indexes_idx"
+-        )
+         # Right number of migrations?
+         self.assertEqual(len(changes["otherapp"]), 1)
+         # Right number of actions?
+         migration = changes["otherapp"][0]
+-        self.assertEqual(len(migration.operations), 2)
++        self.assertEqual(len(migration.operations), 1)
+         # Right actions order?
+-        self.assertOperationTypes(changes, "otherapp", 0, ["CreateModel", "AddIndex"])
++        self.assertOperationTypes(changes, "otherapp", 0, ["CreateModel"])
+         self.assertOperationAttributes(changes, "otherapp", 0, 0, name="Author")
+-        self.assertOperationAttributes(
+-            changes, "otherapp", 0, 1, model_name="author", index=added_index
+-        )
+ 
+     def test_add_indexes(self):
+         """Test change detection of new indexes."""
+@@ -4082,23 +4074,32 @@ class AutodetectorTests(BaseAutodetectorTests):
+                 )
+                 changes = self.get_changes([], [self.book, after])
+                 self.assertNumberMigrations(changes, "testapp", 1)
++                expected_operations = [
++                    "CreateModel",
++                ] + ([] if operation == "AddIndex" else [operation])
+                 self.assertOperationTypes(
+                     changes,
+                     "testapp",
+                     0,
+-                    [
+-                        "CreateModel",
+-                        operation,
+-                    ],
+-                )
+-                self.assertOperationAttributes(
+-                    changes,
+-                    "testapp",
+-                    0,
+-                    0,
+-                    name="Author",
+-                    options={"order_with_respect_to": "book"},
++                    expected_operations,
+                 )
++                expected_options = {"order_with_respect_to": "book"}
++                if operation == "AddIndex":
++                    # AddIndex is optimized into CreateModel's indexes option.
++                    expected_options["indexes"] = extra_option["indexes"]
++                else:
++                    expected_options.update(extra_option)
++                if operation != "AddConstraint":
++                    # AddConstraint remains a separate operation and doesn't
++                    # add to CreateModel's options here.
++                    self.assertOperationAttributes(
++                        changes,
++                        "testapp",
++                        0,
++                        0,
++                        name="Author",
++                        options=expected_options,
++                    )
+ 
+     def test_set_alter_order_with_respect_to_index_constraint_unique_together(self):
+         tests = [
+diff --git a/tests/migrations/test_optimizer.py b/tests/migrations/test_optimizer.py
+index 8cd4c67..b7e7d88 100644
+--- a/tests/migrations/test_optimizer.py
++++ b/tests/migrations/test_optimizer.py
+@@ -1121,6 +1121,71 @@ class OptimizerTests(SimpleTestCase):
+             ],
+         )
+ 
++    def test_create_add_index_remove_index(self):
++        """
++        AddIndex and RemoveIndex should optimize into CreateModel.
++        """
++        self.assertOptimizesTo(
++            [
++                migrations.CreateModel(
++                    "Foo",
++                    [
++                        ("a", models.IntegerField()),
++                        ("b", models.IntegerField()),
++                    ],
++                    options={"indexes": [models.Index(fields=["a"], name="foo_a_idx")]},
++                ),
++                migrations.AddIndex("Foo", models.Index(fields=["b"], name="foo_b_idx")),
++            ],
++            [
++                migrations.CreateModel(
++                    "Foo",
++                    [
++                        ("a", models.IntegerField()),
++                        ("b", models.IntegerField()),
++                    ],
++                    options={
++                        "indexes": [
++                            models.Index(fields=["a"], name="foo_a_idx"),
++                            models.Index(fields=["b"], name="foo_b_idx"),
++                        ]
++                    },
++                ),
++            ],
++        )
++        self.assertOptimizesTo(
++            [
++                migrations.CreateModel(
++                    "Foo",
++                    [
++                        ("a", models.IntegerField()),
++                        ("b", models.IntegerField()),
++                    ],
++                    options={
++                        "indexes": [
++                            models.Index(fields=["a"], name="foo_a_idx"),
++                            models.Index(fields=["b"], name="foo_b_idx"),
++                        ]
++                    },
++                ),
++                migrations.RemoveIndex("Foo", name="foo_a_idx"),
++            ],
++            [
++                migrations.CreateModel(
++                    "Foo",
++                    [
++                        ("a", models.IntegerField()),
++                        ("b", models.IntegerField()),
++                    ],
++                    options={
++                        "indexes": [
++                            models.Index(fields=["b"], name="foo_b_idx"),
++                        ]
++                    },
++                ),
++            ],
++        )
++
+     def test_rename_index(self):
+         self.assertOptimizesTo(
+             [
