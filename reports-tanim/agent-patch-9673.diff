@@ -1,0 +1,18 @@
+diff --git a/sphinx/ext/autodoc/typehints.py b/sphinx/ext/autodoc/typehints.py
+index af4b47bb0..bf17cfa5e 100644
+--- a/sphinx/ext/autodoc/typehints.py
++++ b/sphinx/ext/autodoc/typehints.py
+@@ -149,9 +149,11 @@ def augment_descriptions_with_types(
+         elif parts[0] == 'type':
+             name = ' '.join(parts[1:])
+             has_type.add(name)
+-        elif parts[0] == 'return':
++        elif parts[0] in ('return', 'returns'):
++            # Napoleon and hand-written docstrings may name the return field
++            # ':returns:' as well as ':return:'; both describe the return value.
+             has_description.add('return')
+-        elif parts[0] == 'rtype':
++        elif parts[0] in ('rtype', 'returntype'):
+             has_type.add('return')
+ 
+     # Add 'type' for parameters with a description but no declared type.

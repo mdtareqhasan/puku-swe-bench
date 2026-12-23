@@ -22,7 +22,7 @@ position,instance_id,report_file,start_utc,end_utc,elapsed,outcome,verifier_reso
 # NOTE: rows below are ALLOCATED tasks (positions 421-500), NOT benchmark results. Status = Not Started; no report exists yet.
 421,sphinx-doc__sphinx-9602,SWE-bench-Verified_sphinx-doc__sphinx-9602_Puku-Editor-Report.pdf,2026-12-23T02:41:45Z,2026-12-23T02:57:38Z,15m53s,Finished,N/A
 422,sphinx-doc__sphinx-9658,SWE-bench-Verified_sphinx-doc__sphinx-9658_Puku-Editor-Report.pdf,2026-12-23T03:06:21Z,2026-12-23T03:15:10Z,8m49s,Finished,N/A
-423,sphinx-doc__sphinx-9673,Pending,,,,Not Started,N/A
+423,sphinx-doc__sphinx-9673,SWE-bench-Verified_sphinx-doc__sphinx-9673_Puku-Editor-Report.pdf,2026-12-23T03:23:59Z,2026-12-23T03:39:32Z,15m33s,Finished,N/A
 424,sphinx-doc__sphinx-9698,Pending,,,,Not Started,N/A
 425,sphinx-doc__sphinx-9711,Pending,,,,Not Started,N/A
 426,sympy__sympy-11618,Pending,,,,Not Started,N/A
