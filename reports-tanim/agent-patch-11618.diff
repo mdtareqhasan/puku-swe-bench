@@ -1,0 +1,22 @@
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 593048464b..89b099d59d 100644
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -266,8 +266,15 @@ def distance(self, p):
+         sqrt(x**2 + y**2)
+ 
+         """
+-        return sqrt(sum([(a - b)**2 for a, b in zip(
+-            self.args, p.args if isinstance(p, Point) else p)]))
++        args = list(self.args)
++        other = list(p.args if isinstance(p, Point) else p)
++        # Pad the shorter point so extra dimensions of a mixed-dimension
++        # pair (e.g. 3D vs 2D) are not dropped by zip().
++        if len(args) < len(other):
++            args.extend([0]*(len(other) - len(args)))
++        elif len(other) < len(args):
++            other.extend([0]*(len(args) - len(other)))
++        return sqrt(sum([(a - b)**2 for a, b in zip(args, other)]))
+ 
+     def taxicab_distance(self, p):
+         """The Taxicab Distance from self to point p.

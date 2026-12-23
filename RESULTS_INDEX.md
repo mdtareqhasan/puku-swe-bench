@@ -2,7 +2,7 @@
 
 Machine-friendly index of the full allocation: **20 executed tasks**
 (positions 401–420, results below) plus **80 newly allocated tasks**
-(positions 421–500; positions 421–425 now executed — see table above; remaining metadata-only tasks listed in their own section).
+(positions 421–500; positions 421–426 now executed — see table above; remaining metadata-only tasks listed in their own section).
 Generated from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md) (the authoritative
 manifest) and the published report PDFs. CSV twin:
 [`results_index.csv`](results_index.csv).
@@ -43,15 +43,16 @@ Conventions:
 | 422 | sphinx-doc__sphinx-9658 | [PDF](task-422-Report.pdf) | 8m49s | 2026-12-23T03:06:21Z | 2026-12-23T03:15:10Z | Finished | N/A |
 | 423 | sphinx-doc__sphinx-9673 | [PDF](task-423-Report.pdf) | 15m33s | 2026-12-23T03:23:59Z | 2026-12-23T03:39:32Z | Finished | N/A |
 | 424 | sphinx-doc__sphinx-9698 | [PDF](task-424-Report.pdf) | 8h03m17s | 2026-12-23T03:41:54Z | 2026-12-23T11:45:11Z | Finished | N/A |
-| 425 | sphinx-doc__sphinx-9711 | [PDF](SWE-bench-Verified_sphinx-doc__sphinx-9711_Puku-Editor-Report.pdf) | 7m28s | 2026-12-23T11:47:23Z | 2026-12-23T11:54:51Z | Finished | N/A |
+| 425 | sphinx-doc__sphinx-9711 | [PDF](task-425-Report.pdf) | 7m28s | 2026-12-23T11:47:23Z | 2026-12-23T11:54:51Z | Finished | N/A |
+| 426 | sympy__sympy-11618 | [PDF](SWE-bench-Verified_sympy__sympy-11618_Puku-Editor-Report.pdf) | 8m54s | 2026-12-23T11:57:12Z | 2026-12-23T12:06:06Z | Finished | N/A |
 
-Summary of **executed** tasks (factual counts only): 25 tasks executed,
-25 Finished, 0 Error, 0 Timed out, 0 Blocked; official verifier verdicts:
-25 × N/A (harness unavailable). Position 424 elapsed time includes a host-reboot interruption (~04:13–11:13 UTC); active work before and after the reboot.
+Summary of **executed** tasks (factual counts only): 26 tasks executed,
+26 Finished, 0 Error, 0 Timed out, 0 Blocked; official verifier verdicts:
+26 × N/A (harness unavailable). Position 424 elapsed time includes a host-reboot interruption (~04:13–11:13 UTC); active work before and after the reboot.
 
-## Allocated but NOT started — positions 426–500
+## Allocated but NOT started — positions 427–500
 
-The following 75 tasks are allocated for future evaluation. They are listed
+The following 74 tasks are allocated for future evaluation. They are listed
 here so the index covers all 100 allocation positions, but they have **no
 execution results**: status Not Started, no report, verifier N/A. Their
 metadata lives in
@@ -61,6 +62,6 @@ and [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md); verbatim problem statements in
 
 | Range | Positions | Count | Repositories | Status |
 |---|---|---|---|---|
-| Block B | 426–500 | 75 | sympy/sympy | Not Started — metadata collected & verified |
+| Block B | 427–500 | 74 | sympy/sympy | Not Started — metadata collected & verified |
 
-Total allocation: **100 positions (401–500)** = 25 executed + 75 awaiting execution.
+Total allocation: **100 positions (401–500)** = 26 executed + 74 awaiting execution.
