@@ -1,0 +1,91 @@
+diff --git a/django/contrib/sitemaps/__init__.py b/django/contrib/sitemaps/__init__.py
+index 27756d9..014fb54 100644
+--- a/django/contrib/sitemaps/__init__.py
++++ b/django/contrib/sitemaps/__init__.py
+@@ -168,7 +168,9 @@ class Sitemap:
+         if callable(self.lastmod):
+             try:
+                 return max([self.lastmod(item) for item in self.items()])
+-            except TypeError:
++            except (TypeError, ValueError):
++                # TypeError may occur if lastmod returns non-comparable values;
++                # ValueError occurs when items() is empty (max() of empty seq).
+                 return None
+         else:
+             return self.lastmod
+diff --git a/tests/sitemaps_tests/test_http.py b/tests/sitemaps_tests/test_http.py
+index 4a269b8..42465b4 100644
+--- a/tests/sitemaps_tests/test_http.py
++++ b/tests/sitemaps_tests/test_http.py
+@@ -231,6 +231,20 @@ class HTTPSitemapTests(SitemapTestsBase):
+         response = self.client.get("/lastmod/get-latest-lastmod-none-sitemap.xml")
+         self.assertNotContains(response, "<lastmod>")
+ 
++    def test_callable_lastmod_empty_items(self):
++        """
++        get_latest_lastmod() handles a sitemap with no items and a callable
++        lastmod without raising ValueError (max() of empty sequence).
++        """
++        index_response = self.client.get("/callable-lastmod-empty-items/index.xml")
++        self.assertNotIn("Last-Modified", index_response)
++        self.assertNotContains(index_response, "<lastmod>")
++        sitemap_response = self.client.get(
++            "/callable-lastmod-empty-items/sitemap.xml"
++        )
++        self.assertEqual(sitemap_response.status_code, 200)
++        self.assertNotIn("Last-Modified", sitemap_response)
++
+     def test_sitemap_get_latest_lastmod(self):
+         """
+         sitemapindex.lastmod is included when Sitemap.lastmod is
+diff --git a/tests/sitemaps_tests/urls/http.py b/tests/sitemaps_tests/urls/http.py
+index 9a468de..957a31a 100644
+--- a/tests/sitemaps_tests/urls/http.py
++++ b/tests/sitemaps_tests/urls/http.py
+@@ -114,6 +114,18 @@ class CallableLastmodFullSitemap(Sitemap):
+         return obj.lastmod
+ 
+ 
++class CallableLastmodEmptyItemsSitemap(Sitemap):
++    """The sitemap has no items but a callable `lastmod`."""
++
++    location = "/location/"
++
++    def items(self):
++        return []
++
++    def lastmod(self, obj):
++        return obj.lastmod
++
++
+ class GetLatestLastmodNoneSiteMap(Sitemap):
+     changefreq = "never"
+     priority = 0.5
+@@ -233,6 +245,10 @@ callable_lastmod_full_sitemap = {
+     "callable-lastmod": CallableLastmodFullSitemap,
+ }
+ 
++callable_lastmod_empty_items_sitemap = {
++    "callable-lastmod-empty-items": CallableLastmodEmptyItemsSitemap,
++}
++
+ urlpatterns = [
+     path("simple/index.xml", views.index, {"sitemaps": simple_sitemaps}),
+     path("simple-paged/index.xml", views.index, {"sitemaps": simple_sitemaps_paged}),
+@@ -417,6 +433,16 @@ urlpatterns = [
+         views.sitemap,
+         {"sitemaps": callable_lastmod_full_sitemap},
+     ),
++    path(
++        "callable-lastmod-empty-items/index.xml",
++        views.index,
++        {"sitemaps": callable_lastmod_empty_items_sitemap},
++    ),
++    path(
++        "callable-lastmod-empty-items/sitemap.xml",
++        views.sitemap,
++        {"sitemaps": callable_lastmod_empty_items_sitemap},
++    ),
+     path(
+         "generic-lastmod/index.xml",
+         views.index,
