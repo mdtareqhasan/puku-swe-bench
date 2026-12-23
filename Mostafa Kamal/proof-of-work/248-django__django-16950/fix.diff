@@ -1,0 +1,49 @@
+diff --git a/django/forms/models.py b/django/forms/models.py
+index 3fa04b8..64d1ad2 100644
+--- a/django/forms/models.py
++++ b/django/forms/models.py
+@@ -1362,7 +1362,10 @@ class InlineForeignKeyField(Field):
+         if value in self.empty_values:
+             if self.pk_field:
+                 return None
+-            # if there is no value act as we did before.
++            # If there's no POST value for the foreign key, it means the form
++            # was submitted while adding a parent whose referenced key (e.g. a
++            # UUID default) isn't known yet; fall back to the parent instance
++            # so the value gets resolved when the parent is saved.
+             return self.parent_instance
+         # ensure the we compare the values as equal types.
+         if self.to_field:
+diff --git a/tests/model_formsets/test_uuid.py b/tests/model_formsets/test_uuid.py
+index 2097bde..618b4bd 100644
+--- a/tests/model_formsets/test_uuid.py
++++ b/tests/model_formsets/test_uuid.py
+@@ -91,3 +91,28 @@ class InlineFormsetTests(TestCase):
+         )
+         formset = FormSet()
+         self.assertIsNone(formset.forms[0].fields["parent"].initial)
++
++    def test_inline_add_bound_data_with_unsaved_parent_fk_to_field_and_default(self):
++        """
++        Binding an inline formset with POST data whose hidden fk value is
++        empty (as happens when adding a new parent whose to_field target has
++        a default) doesn't null out the foreign key; it falls back to the
++        parent instance so the relation can be resolved once the parent is
++        saved.
++        """
++        FormSet = inlineformset_factory(
++            ParentWithUUIDAlternateKey, ChildRelatedViaAK, fields="__all__"
++        )
++        data = {
++            "childrelatedviaak_set-TOTAL_FORMS": 1,
++            "childrelatedviaak_set-INITIAL_FORMS": 0,
++            "childrelatedviaak_set-MAX_NUM_FORMS": "",
++            "childrelatedviaak_set-0-name": "Foo",
++            "childrelatedviaak_set-0-parent": "",
++        }
++        formset = FormSet(data, instance=ParentWithUUIDAlternateKey(name="Parent"))
++        self.assertTrue(formset.is_valid(), formset.errors)
++        child = formset.forms[0]
++        # The fk falls back to the parent instance rather than becoming None.
++        self.assertIs(child.cleaned_data["parent"], formset.instance)
++        self.assertIs(child.instance.parent, formset.instance)
