@@ -1,0 +1,81 @@
+diff --git a/lib/matplotlib/stackplot.py b/lib/matplotlib/stackplot.py
+index c580043..5d47362 100644
+--- a/lib/matplotlib/stackplot.py
++++ b/lib/matplotlib/stackplot.py
+@@ -6,6 +6,8 @@ https://stackoverflow.com/q/2225995/
+ (https://stackoverflow.com/users/66549/doug)
+ """
+ 
++from itertools import cycle, islice
++
+ import numpy as np
+ 
+ from matplotlib import _api
+@@ -70,7 +72,16 @@ def stackplot(axes, x, *args,
+ 
+     labels = iter(labels)
+     if colors is not None:
+-        axes.set_prop_cycle(color=colors)
++        # Colors may be cycle references (e.g. 'C0'), which the Axes prop
++        # cycler rejects; cycle through them locally instead of mutating the
++        # Axes' prop cycle.
++        cycle_iter = iter(islice(cycle(colors), len(y)))
++
++        def get_color():
++            return next(cycle_iter)
++    else:
++        def get_color():
++            return axes._get_lines.get_next_color()
+ 
+     # Assume data passed has not been 'stacked', so stack it here.
+     # We'll need a float buffer for the upcoming calculations.
+@@ -108,7 +119,7 @@ def stackplot(axes, x, *args,
+         stack += first_line
+ 
+     # Color between x = 0 and the first array.
+-    color = axes._get_lines.get_next_color()
++    color = get_color()
+     coll = axes.fill_between(x, first_line, stack[0, :],
+                              facecolor=color, label=next(labels, None),
+                              **kwargs)
+@@ -117,7 +128,7 @@ def stackplot(axes, x, *args,
+ 
+     # Color between array i-1 and array i
+     for i in range(len(y) - 1):
+-        color = axes._get_lines.get_next_color()
++        color = get_color()
+         r.append(axes.fill_between(x, stack[i, :], stack[i + 1, :],
+                                    facecolor=color, label=next(labels, None),
+                                    **kwargs))
+diff --git a/lib/matplotlib/tests/test_axes.py b/lib/matplotlib/tests/test_axes.py
+index 0d7d360..6ec9931 100644
+--- a/lib/matplotlib/tests/test_axes.py
++++ b/lib/matplotlib/tests/test_axes.py
+@@ -2892,6 +2892,27 @@ def test_stackplot_baseline():
+     axs[1, 1].stackplot(range(100), d.T, baseline='weighted_wiggle')
+ 
+ 
++def test_stackplot_cycle_reference():
++    # stackplot must accept cycler colors (e.g. 'C2') without raising and
++    # without changing the Axes' prop cycle (see gh-14221).
++    my_data = np.array([[1, 1, 1], [1, 2, 3], [4, 3, 2]])
++    fig, ax = plt.subplots()
++    with mpl.rc_context({'axes.prop_cycle': cycler('color', ['k', 'w'])}):
++        ax = fig.add_subplot(1, 1, 1)
++        before_colors = [next(ax._get_lines.prop_cycler)['color']
++                         for _ in range(2)]
++        ret = ax.stackplot([1, 2, 3], my_data, colors=['C2', 'C3', 'C4'])
++        assert len(ret) == 3
++        expected_rgba = [mcolors.to_rgba(f'C{n}') for n in (2, 3, 4)]
++        for coll, expected in zip(ret, expected_rgba):
++            assert np.allclose(coll.get_facecolor(), expected)
++        # The Axes prop cycle must be untouched: subsequent draws continue
++        # exactly where they left off.
++        after_colors = [next(ax._get_lines.prop_cycler)['color']
++                        for _ in range(2)]
++        assert after_colors == before_colors == ['k', 'w']
++
++
+ def _bxp_test_helper(
+         stats_kwargs={}, transform_stats=lambda s: s, bxp_kwargs={}):
+     np.random.seed(937)

@@ -1,0 +1,1371 @@
+
+===== 2026-12-23T12:57:26Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k stackplot lib/matplotlib/tests/test_legend.py::test_legend_stackplot
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 832 items / 825 deselected / 7 selected
+
+lib/matplotlib/tests/test_axes.py ..s..s                                 [ 85%]
+lib/matplotlib/tests/test_legend.py .                                    [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+SKIPPED [2] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+================ 5 passed, 2 skipped, 825 deselected in 10.73s =================
+
+===== exit code 0 at 2026-12-23T12:57:39Z
+
+===== 2026-12-23T12:58:15Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k stackplot lib/matplotlib/tests/test_legend.py::test_legend_stackplot lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 834 items / 825 deselected / 9 selected
+
+lib/matplotlib/tests/test_axes.py FFsFFsF                                [ 77%]
+lib/matplotlib/tests/test_legend.py F                                    [ 88%]
+lib/matplotlib/tests/test_pyplot.py F                                    [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_stackplot[png] ______________________________
+
+    @image_comparison(['stackplot_test_image', 'stackplot_test_image'])
+    def test_stackplot():
+        fig = plt.figure()
+        x = np.linspace(0, 10, 10)
+        y1 = 1.0 * x
+        y2 = 2.0 * x + 1
+        y3 = 3.0 * x + 2
+        ax = fig.add_subplot(1, 1, 1)
+>       ax.stackplot(x, y1, y2, y3)
+
+lib/matplotlib/tests/test_axes.py:2858: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/__init__.py:1423: in inner
+    return func(ax, *map(sanitize_sequence, args), **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+axes = <AxesSubplot: >
+x = array([ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+        5.55555556,  6.66666667,  7.77777778,  8.88888889, 10.        ])
+labels = <tuple_iterator object at 0x7f0d96818940>, colors = None
+baseline = 'zero'
+args = (array([ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+        5.55555556,  6.66666667,  7.77777778,...33333,  8.66666667, 12.        , 15.33333333,
+       18.66666667, 22.        , 25.33333333, 28.66666667, 32.        ]))
+kwargs = {}
+y = array([[ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+         5.55555556,  6.66666667,  7.77777778...3333,  8.66666667, 12.        , 15.33333333,
+        18.66666667, 22.        , 25.33333333, 28.66666667, 32.        ]])
+prop_cycler = <itertools.cycle object at 0x7f0d96775a80>
+stack = array([[ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+         5.55555556,  6.66666667,  7.77777778...6667, 16.33333333, 23.        , 29.66666667,
+        36.33333333, 43.        , 49.66666667, 56.33333333, 63.        ]])
+first_line = 0.0
+
+    def stackplot(axes, x, *args,
+                  labels=(), colors=None, baseline='zero',
+                  **kwargs):
+        """
+        Draw a stacked area plot.
+    
+        Parameters
+        ----------
+        x : (N,) array-like
+    
+        y : (M, N) array-like
+            The data is assumed to be unstacked. Each of the following
+            calls is legal::
+    
+                stackplot(x, y)           # where y has shape (M, N)
+                stackplot(x, y1, y2, y3)  # where y1, y2, y3, y4 have length N
+    
+        baseline : {'zero', 'sym', 'wiggle', 'weighted_wiggle'}
+            Method used to calculate the baseline:
+    
+            - ``'zero'``: Constant zero baseline, i.e. a simple stacked plot.
+            - ``'sym'``:  Symmetric around zero and is sometimes called
+              'ThemeRiver'.
+            - ``'wiggle'``: Minimizes the sum of the squared slopes.
+            - ``'weighted_wiggle'``: Does the same but weights to account for
+              size of each layer. It is also called 'Streamgraph'-layout. More
+              details can be found at http://leebyron.com/streamgraph/.
+    
+        labels : list of str, optional
+            A sequence of labels to assign to each data series. If unspecified,
+            then no labels will be applied to artists.
+    
+        colors : list of color, optional
+            A sequence of colors to be cycled through and used to color the stacked
+            areas. The sequence need not be exactly the same length as the number
+            of provided *y*, in which case the colors will repeat from the
+            beginning.
+    
+            If not specified, the colors from the Axes property cycle will be used.
+    
+        data : indexable object, optional
+            DATA_PARAMETER_PLACEHOLDER
+    
+        **kwargs
+            All other keyword arguments are passed to `.Axes.fill_between`.
+    
+        Returns
+        -------
+        list of `.PolyCollection`
+            A list of `.PolyCollection` instances, one for each element in the
+            stacked area plot.
+        """
+    
+        y = np.row_stack(args)
+    
+        labels = iter(labels)
+        prop_cycler = axes._get_lines.prop_cycler
+        if colors is not None:
+            # Colors may be cycle references (e.g. 'C0'), which the Axes prop
+            # cycler rejects; cycle through them locally instead of mutating the
+            # Axes' prop cycle.
+            prop_cycler = iter(
+                {'facecolor': color} for color in islice(cycle(colors), len(y)))
+    
+        # Assume data passed has not been 'stacked', so stack it here.
+        # We'll need a float buffer for the upcoming calculations.
+        stack = np.cumsum(y, axis=0, dtype=np.promote_types(y.dtype, np.float32))
+    
+        _api.check_in_list(['zero', 'sym', 'wiggle', 'weighted_wiggle'],
+                           baseline=baseline)
+        if baseline == 'zero':
+            first_line = 0.
+    
+        elif baseline == 'sym':
+            first_line = -np.sum(y, 0) * 0.5
+            stack += first_line[None, :]
+    
+        elif baseline == 'wiggle':
+            m = y.shape[0]
+            first_line = (y * (m - 0.5 - np.arange(m)[:, None])).sum(0)
+            first_line /= -m
+            stack += first_line
+    
+        elif baseline == 'weighted_wiggle':
+            total = np.sum(y, 0)
+            # multiply by 1/total (or zero) to avoid infinities in the division:
+            inv_total = np.zeros_like(total)
+            mask = total > 0
+            inv_total[mask] = 1.0 / total[mask]
+            increase = np.hstack((y[:, 0:1], np.diff(y)))
+            below_size = total - stack
+            below_size += 0.5 * y
+            move_up = below_size * inv_total
+            move_up[:, 0] = 0.5
+            center = (move_up - 0.5) * increase
+            center = np.cumsum(center.sum(0))
+            first_line = center - 0.5 * total
+            stack += first_line
+    
+        # Color between x = 0 and the first array.
+>       color = next(prop_cycler)['facecolor']
+E       KeyError: 'facecolor'
+
+lib/matplotlib/stackplot.py:118: KeyError
+_____________________________ test_stackplot[pdf] ______________________________
+
+    @image_comparison(['stackplot_test_image', 'stackplot_test_image'])
+    def test_stackplot():
+        fig = plt.figure()
+        x = np.linspace(0, 10, 10)
+        y1 = 1.0 * x
+        y2 = 2.0 * x + 1
+        y3 = 3.0 * x + 2
+        ax = fig.add_subplot(1, 1, 1)
+>       ax.stackplot(x, y1, y2, y3)
+
+lib/matplotlib/tests/test_axes.py:2858: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/__init__.py:1423: in inner
+    return func(ax, *map(sanitize_sequence, args), **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+axes = <AxesSubplot: >
+x = array([ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+        5.55555556,  6.66666667,  7.77777778,  8.88888889, 10.        ])
+labels = <tuple_iterator object at 0x7f0d96651c00>, colors = None
+baseline = 'zero'
+args = (array([ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+        5.55555556,  6.66666667,  7.77777778,...33333,  8.66666667, 12.        , 15.33333333,
+       18.66666667, 22.        , 25.33333333, 28.66666667, 32.        ]))
+kwargs = {}
+y = array([[ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+         5.55555556,  6.66666667,  7.77777778...3333,  8.66666667, 12.        , 15.33333333,
+        18.66666667, 22.        , 25.33333333, 28.66666667, 32.        ]])
+prop_cycler = <itertools.cycle object at 0x7f0d96624c80>
+stack = array([[ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+         5.55555556,  6.66666667,  7.77777778...6667, 16.33333333, 23.        , 29.66666667,
+        36.33333333, 43.        , 49.66666667, 56.33333333, 63.        ]])
+first_line = 0.0
+
+    def stackplot(axes, x, *args,
+                  labels=(), colors=None, baseline='zero',
+                  **kwargs):
+        """
+        Draw a stacked area plot.
+    
+        Parameters
+        ----------
+        x : (N,) array-like
+    
+        y : (M, N) array-like
+            The data is assumed to be unstacked. Each of the following
+            calls is legal::
+    
+                stackplot(x, y)           # where y has shape (M, N)
+                stackplot(x, y1, y2, y3)  # where y1, y2, y3, y4 have length N
+    
+        baseline : {'zero', 'sym', 'wiggle', 'weighted_wiggle'}
+            Method used to calculate the baseline:
+    
+            - ``'zero'``: Constant zero baseline, i.e. a simple stacked plot.
+            - ``'sym'``:  Symmetric around zero and is sometimes called
+              'ThemeRiver'.
+            - ``'wiggle'``: Minimizes the sum of the squared slopes.
+            - ``'weighted_wiggle'``: Does the same but weights to account for
+              size of each layer. It is also called 'Streamgraph'-layout. More
+              details can be found at http://leebyron.com/streamgraph/.
+    
+        labels : list of str, optional
+            A sequence of labels to assign to each data series. If unspecified,
+            then no labels will be applied to artists.
+    
+        colors : list of color, optional
+            A sequence of colors to be cycled through and used to color the stacked
+            areas. The sequence need not be exactly the same length as the number
+            of provided *y*, in which case the colors will repeat from the
+            beginning.
+    
+            If not specified, the colors from the Axes property cycle will be used.
+    
+        data : indexable object, optional
+            DATA_PARAMETER_PLACEHOLDER
+    
+        **kwargs
+            All other keyword arguments are passed to `.Axes.fill_between`.
+    
+        Returns
+        -------
+        list of `.PolyCollection`
+            A list of `.PolyCollection` instances, one for each element in the
+            stacked area plot.
+        """
+    
+        y = np.row_stack(args)
+    
+        labels = iter(labels)
+        prop_cycler = axes._get_lines.prop_cycler
+        if colors is not None:
+            # Colors may be cycle references (e.g. 'C0'), which the Axes prop
+            # cycler rejects; cycle through them locally instead of mutating the
+            # Axes' prop cycle.
+            prop_cycler = iter(
+                {'facecolor': color} for color in islice(cycle(colors), len(y)))
+    
+        # Assume data passed has not been 'stacked', so stack it here.
+        # We'll need a float buffer for the upcoming calculations.
+        stack = np.cumsum(y, axis=0, dtype=np.promote_types(y.dtype, np.float32))
+    
+        _api.check_in_list(['zero', 'sym', 'wiggle', 'weighted_wiggle'],
+                           baseline=baseline)
+        if baseline == 'zero':
+            first_line = 0.
+    
+        elif baseline == 'sym':
+            first_line = -np.sum(y, 0) * 0.5
+            stack += first_line[None, :]
+    
+        elif baseline == 'wiggle':
+            m = y.shape[0]
+            first_line = (y * (m - 0.5 - np.arange(m)[:, None])).sum(0)
+            first_line /= -m
+            stack += first_line
+    
+        elif baseline == 'weighted_wiggle':
+            total = np.sum(y, 0)
+            # multiply by 1/total (or zero) to avoid infinities in the division:
+            inv_total = np.zeros_like(total)
+            mask = total > 0
+            inv_total[mask] = 1.0 / total[mask]
+            increase = np.hstack((y[:, 0:1], np.diff(y)))
+            below_size = total - stack
+            below_size += 0.5 * y
+            move_up = below_size * inv_total
+            move_up[:, 0] = 0.5
+            center = (move_up - 0.5) * increase
+            center = np.cumsum(center.sum(0))
+            first_line = center - 0.5 * total
+            stack += first_line
+    
+        # Color between x = 0 and the first array.
+>       color = next(prop_cycler)['facecolor']
+E       KeyError: 'facecolor'
+
+lib/matplotlib/stackplot.py:118: KeyError
+_________________________ test_stackplot_baseline[png] _________________________
+
+    @image_comparison(['stackplot_test_baseline'], remove_text=True)
+    def test_stackplot_baseline():
+        np.random.seed(0)
+    
+        def layers(n, m):
+            a = np.zeros((m, n))
+            for i in range(n):
+                for j in range(5):
+                    x = 1 / (.1 + np.random.random())
+                    y = 2 * np.random.random() - .5
+                    z = 10 / (.1 + np.random.random())
+                    a[:, i] += x * np.exp(-((np.arange(m) / m - y) * z) ** 2)
+            return a
+    
+        d = layers(3, 100)
+        d[50, :] = 0  # test for fixed weighted wiggle (issue #6313)
+    
+        fig, axs = plt.subplots(2, 2)
+    
+>       axs[0, 0].stackplot(range(100), d.T, baseline='zero')
+
+lib/matplotlib/tests/test_axes.py:2889: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/__init__.py:1423: in inner
+    return func(ax, *map(sanitize_sequence, args), **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+axes = <AxesSubplot: >, x = range(0, 100)
+labels = <tuple_iterator object at 0x7f0d96f03520>, colors = None
+baseline = 'zero'
+args = (array([[5.95089613e-10, 2.03703197e-09, 6.72668776e-09, 2.14285430e-08,
+        6.58524544e-08, 1.95226711e-07, 5.583...615111e-02, 8.95507091e-02, 1.38640675e-01,
+        2.31282638e-01, 3.83129811e-01, 6.07990003e-01, 9.11752361e-01]]),)
+kwargs = {}
+y = array([[5.95089613e-10, 2.03703197e-09, 6.72668776e-09, 2.14285430e-08,
+        6.58524544e-08, 1.95226711e-07, 5.5833...04615111e-02, 8.95507091e-02, 1.38640675e-01,
+        2.31282638e-01, 3.83129811e-01, 6.07990003e-01, 9.11752361e-01]])
+prop_cycler = <itertools.cycle object at 0x7f0d96b0d9c0>
+stack = array([[5.95089613e-10, 2.03703197e-09, 6.72668776e-09, 2.14285430e-08,
+        6.58524544e-08, 1.95226711e-07, 5.5833...61738637e+00, 1.61413583e+00, 1.58817130e+00,
+        1.56707978e+00, 1.58705761e+00, 1.68631833e+00, 1.89572063e+00]])
+first_line = 0.0
+
+    def stackplot(axes, x, *args,
+                  labels=(), colors=None, baseline='zero',
+                  **kwargs):
+        """
+        Draw a stacked area plot.
+    
+        Parameters
+        ----------
+        x : (N,) array-like
+    
+        y : (M, N) array-like
+            The data is assumed to be unstacked. Each of the following
+            calls is legal::
+    
+                stackplot(x, y)           # where y has shape (M, N)
+                stackplot(x, y1, y2, y3)  # where y1, y2, y3, y4 have length N
+    
+        baseline : {'zero', 'sym', 'wiggle', 'weighted_wiggle'}
+            Method used to calculate the baseline:
+    
+            - ``'zero'``: Constant zero baseline, i.e. a simple stacked plot.
+            - ``'sym'``:  Symmetric around zero and is sometimes called
+              'ThemeRiver'.
+            - ``'wiggle'``: Minimizes the sum of the squared slopes.
+            - ``'weighted_wiggle'``: Does the same but weights to account for
+              size of each layer. It is also called 'Streamgraph'-layout. More
+              details can be found at http://leebyron.com/streamgraph/.
+    
+        labels : list of str, optional
+            A sequence of labels to assign to each data series. If unspecified,
+            then no labels will be applied to artists.
+    
+        colors : list of color, optional
+            A sequence of colors to be cycled through and used to color the stacked
+            areas. The sequence need not be exactly the same length as the number
+            of provided *y*, in which case the colors will repeat from the
+            beginning.
+    
+            If not specified, the colors from the Axes property cycle will be used.
+    
+        data : indexable object, optional
+            DATA_PARAMETER_PLACEHOLDER
+    
+        **kwargs
+            All other keyword arguments are passed to `.Axes.fill_between`.
+    
+        Returns
+        -------
+        list of `.PolyCollection`
+            A list of `.PolyCollection` instances, one for each element in the
+            stacked area plot.
+        """
+    
+        y = np.row_stack(args)
+    
+        labels = iter(labels)
+        prop_cycler = axes._get_lines.prop_cycler
+        if colors is not None:
+            # Colors may be cycle references (e.g. 'C0'), which the Axes prop
+            # cycler rejects; cycle through them locally instead of mutating the
+            # Axes' prop cycle.
+            prop_cycler = iter(
+                {'facecolor': color} for color in islice(cycle(colors), len(y)))
+    
+        # Assume data passed has not been 'stacked', so stack it here.
+        # We'll need a float buffer for the upcoming calculations.
+        stack = np.cumsum(y, axis=0, dtype=np.promote_types(y.dtype, np.float32))
+    
+        _api.check_in_list(['zero', 'sym', 'wiggle', 'weighted_wiggle'],
+                           baseline=baseline)
+        if baseline == 'zero':
+            first_line = 0.
+    
+        elif baseline == 'sym':
+            first_line = -np.sum(y, 0) * 0.5
+            stack += first_line[None, :]
+    
+        elif baseline == 'wiggle':
+            m = y.shape[0]
+            first_line = (y * (m - 0.5 - np.arange(m)[:, None])).sum(0)
+            first_line /= -m
+            stack += first_line
+    
+        elif baseline == 'weighted_wiggle':
+            total = np.sum(y, 0)
+            # multiply by 1/total (or zero) to avoid infinities in the division:
+            inv_total = np.zeros_like(total)
+            mask = total > 0
+            inv_total[mask] = 1.0 / total[mask]
+            increase = np.hstack((y[:, 0:1], np.diff(y)))
+            below_size = total - stack
+            below_size += 0.5 * y
+            move_up = below_size * inv_total
+            move_up[:, 0] = 0.5
+            center = (move_up - 0.5) * increase
+            center = np.cumsum(center.sum(0))
+            first_line = center - 0.5 * total
+            stack += first_line
+    
+        # Color between x = 0 and the first array.
+>       color = next(prop_cycler)['facecolor']
+E       KeyError: 'facecolor'
+
+lib/matplotlib/stackplot.py:118: KeyError
+_________________________ test_stackplot_baseline[pdf] _________________________
+
+    @image_comparison(['stackplot_test_baseline'], remove_text=True)
+    def test_stackplot_baseline():
+        np.random.seed(0)
+    
+        def layers(n, m):
+            a = np.zeros((m, n))
+            for i in range(n):
+                for j in range(5):
+                    x = 1 / (.1 + np.random.random())
+                    y = 2 * np.random.random() - .5
+                    z = 10 / (.1 + np.random.random())
+                    a[:, i] += x * np.exp(-((np.arange(m) / m - y) * z) ** 2)
+            return a
+    
+        d = layers(3, 100)
+        d[50, :] = 0  # test for fixed weighted wiggle (issue #6313)
+    
+        fig, axs = plt.subplots(2, 2)
+    
+>       axs[0, 0].stackplot(range(100), d.T, baseline='zero')
+
+lib/matplotlib/tests/test_axes.py:2889: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/__init__.py:1423: in inner
+    return func(ax, *map(sanitize_sequence, args), **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+axes = <AxesSubplot: >, x = range(0, 100)
+labels = <tuple_iterator object at 0x7f0d965075e0>, colors = None
+baseline = 'zero'
+args = (array([[5.95089613e-10, 2.03703197e-09, 6.72668776e-09, 2.14285430e-08,
+        6.58524544e-08, 1.95226711e-07, 5.583...615111e-02, 8.95507091e-02, 1.38640675e-01,
+        2.31282638e-01, 3.83129811e-01, 6.07990003e-01, 9.11752361e-01]]),)
+kwargs = {}
+y = array([[5.95089613e-10, 2.03703197e-09, 6.72668776e-09, 2.14285430e-08,
+        6.58524544e-08, 1.95226711e-07, 5.5833...04615111e-02, 8.95507091e-02, 1.38640675e-01,
+        2.31282638e-01, 3.83129811e-01, 6.07990003e-01, 9.11752361e-01]])
+prop_cycler = <itertools.cycle object at 0x7f0d965e0300>
+stack = array([[5.95089613e-10, 2.03703197e-09, 6.72668776e-09, 2.14285430e-08,
+        6.58524544e-08, 1.95226711e-07, 5.5833...61738637e+00, 1.61413583e+00, 1.58817130e+00,
+        1.56707978e+00, 1.58705761e+00, 1.68631833e+00, 1.89572063e+00]])
+first_line = 0.0
+
+    def stackplot(axes, x, *args,
+                  labels=(), colors=None, baseline='zero',
+                  **kwargs):
+        """
+        Draw a stacked area plot.
+    
+        Parameters
+        ----------
+        x : (N,) array-like
+    
+        y : (M, N) array-like
+            The data is assumed to be unstacked. Each of the following
+            calls is legal::
+    
+                stackplot(x, y)           # where y has shape (M, N)
+                stackplot(x, y1, y2, y3)  # where y1, y2, y3, y4 have length N
+    
+        baseline : {'zero', 'sym', 'wiggle', 'weighted_wiggle'}
+            Method used to calculate the baseline:
+    
+            - ``'zero'``: Constant zero baseline, i.e. a simple stacked plot.
+            - ``'sym'``:  Symmetric around zero and is sometimes called
+              'ThemeRiver'.
+            - ``'wiggle'``: Minimizes the sum of the squared slopes.
+            - ``'weighted_wiggle'``: Does the same but weights to account for
+              size of each layer. It is also called 'Streamgraph'-layout. More
+              details can be found at http://leebyron.com/streamgraph/.
+    
+        labels : list of str, optional
+            A sequence of labels to assign to each data series. If unspecified,
+            then no labels will be applied to artists.
+    
+        colors : list of color, optional
+            A sequence of colors to be cycled through and used to color the stacked
+            areas. The sequence need not be exactly the same length as the number
+            of provided *y*, in which case the colors will repeat from the
+            beginning.
+    
+            If not specified, the colors from the Axes property cycle will be used.
+    
+        data : indexable object, optional
+            DATA_PARAMETER_PLACEHOLDER
+    
+        **kwargs
+            All other keyword arguments are passed to `.Axes.fill_between`.
+    
+        Returns
+        -------
+        list of `.PolyCollection`
+            A list of `.PolyCollection` instances, one for each element in the
+            stacked area plot.
+        """
+    
+        y = np.row_stack(args)
+    
+        labels = iter(labels)
+        prop_cycler = axes._get_lines.prop_cycler
+        if colors is not None:
+            # Colors may be cycle references (e.g. 'C0'), which the Axes prop
+            # cycler rejects; cycle through them locally instead of mutating the
+            # Axes' prop cycle.
+            prop_cycler = iter(
+                {'facecolor': color} for color in islice(cycle(colors), len(y)))
+    
+        # Assume data passed has not been 'stacked', so stack it here.
+        # We'll need a float buffer for the upcoming calculations.
+        stack = np.cumsum(y, axis=0, dtype=np.promote_types(y.dtype, np.float32))
+    
+        _api.check_in_list(['zero', 'sym', 'wiggle', 'weighted_wiggle'],
+                           baseline=baseline)
+        if baseline == 'zero':
+            first_line = 0.
+    
+        elif baseline == 'sym':
+            first_line = -np.sum(y, 0) * 0.5
+            stack += first_line[None, :]
+    
+        elif baseline == 'wiggle':
+            m = y.shape[0]
+            first_line = (y * (m - 0.5 - np.arange(m)[:, None])).sum(0)
+            first_line /= -m
+            stack += first_line
+    
+        elif baseline == 'weighted_wiggle':
+            total = np.sum(y, 0)
+            # multiply by 1/total (or zero) to avoid infinities in the division:
+            inv_total = np.zeros_like(total)
+            mask = total > 0
+            inv_total[mask] = 1.0 / total[mask]
+            increase = np.hstack((y[:, 0:1], np.diff(y)))
+            below_size = total - stack
+            below_size += 0.5 * y
+            move_up = below_size * inv_total
+            move_up[:, 0] = 0.5
+            center = (move_up - 0.5) * increase
+            center = np.cumsum(center.sum(0))
+            first_line = center - 0.5 * total
+            stack += first_line
+    
+        # Color between x = 0 and the first array.
+>       color = next(prop_cycler)['facecolor']
+E       KeyError: 'facecolor'
+
+lib/matplotlib/stackplot.py:118: KeyError
+________________________ test_stackplot_cycle_reference ________________________
+
+    def test_stackplot_cycle_reference():
+        # stackplot must accept cycler colors (e.g. 'C2') without raising and
+        # without mutating the Axes' prop cycle (see gh-14221).
+        my_data = np.array([[1, 1, 1], [1, 2, 3], [4, 3, 2]])
+        fig, ax = plt.subplots()
+        ax.plot([1, 3], [1, 3], color='C0')
+>       old_cycler = str(ax.get_prop_cycle())
+E       AttributeError: 'AxesSubplot' object has no attribute 'get_prop_cycle'
+
+lib/matplotlib/tests/test_axes.py:2901: AttributeError
+__________________________ test_legend_stackplot[png] __________________________
+
+    @image_comparison(['legend_stackplot.png'])
+    def test_legend_stackplot():
+        """Test legend for PolyCollection using stackplot."""
+        # related to #1341, #1943, and PR #3303
+        fig, ax = plt.subplots()
+        x = np.linspace(0, 10, 10)
+        y1 = 1.0 * x
+        y2 = 2.0 * x + 1
+        y3 = 3.0 * x + 2
+>       ax.stackplot(x, y1, y2, y3, labels=['y1', 'y2', 'y3'])
+
+lib/matplotlib/tests/test_legend.py:410: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/__init__.py:1423: in inner
+    return func(ax, *map(sanitize_sequence, args), **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+axes = <AxesSubplot: >
+x = array([ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+        5.55555556,  6.66666667,  7.77777778,  8.88888889, 10.        ])
+labels = <list_iterator object at 0x7f0d9c797520>, colors = None
+baseline = 'zero'
+args = (array([ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+        5.55555556,  6.66666667,  7.77777778,...33333,  8.66666667, 12.        , 15.33333333,
+       18.66666667, 22.        , 25.33333333, 28.66666667, 32.        ]))
+kwargs = {}
+y = array([[ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+         5.55555556,  6.66666667,  7.77777778...3333,  8.66666667, 12.        , 15.33333333,
+        18.66666667, 22.        , 25.33333333, 28.66666667, 32.        ]])
+prop_cycler = <itertools.cycle object at 0x7f0d9c719100>
+stack = array([[ 0.        ,  1.11111111,  2.22222222,  3.33333333,  4.44444444,
+         5.55555556,  6.66666667,  7.77777778...6667, 16.33333333, 23.        , 29.66666667,
+        36.33333333, 43.        , 49.66666667, 56.33333333, 63.        ]])
+first_line = 0.0
+
+    def stackplot(axes, x, *args,
+                  labels=(), colors=None, baseline='zero',
+                  **kwargs):
+        """
+        Draw a stacked area plot.
+    
+        Parameters
+        ----------
+        x : (N,) array-like
+    
+        y : (M, N) array-like
+            The data is assumed to be unstacked. Each of the following
+            calls is legal::
+    
+                stackplot(x, y)           # where y has shape (M, N)
+                stackplot(x, y1, y2, y3)  # where y1, y2, y3, y4 have length N
+    
+        baseline : {'zero', 'sym', 'wiggle', 'weighted_wiggle'}
+            Method used to calculate the baseline:
+    
+            - ``'zero'``: Constant zero baseline, i.e. a simple stacked plot.
+            - ``'sym'``:  Symmetric around zero and is sometimes called
+              'ThemeRiver'.
+            - ``'wiggle'``: Minimizes the sum of the squared slopes.
+            - ``'weighted_wiggle'``: Does the same but weights to account for
+              size of each layer. It is also called 'Streamgraph'-layout. More
+              details can be found at http://leebyron.com/streamgraph/.
+    
+        labels : list of str, optional
+            A sequence of labels to assign to each data series. If unspecified,
+            then no labels will be applied to artists.
+    
+        colors : list of color, optional
+            A sequence of colors to be cycled through and used to color the stacked
+            areas. The sequence need not be exactly the same length as the number
+            of provided *y*, in which case the colors will repeat from the
+            beginning.
+    
+            If not specified, the colors from the Axes property cycle will be used.
+    
+        data : indexable object, optional
+            DATA_PARAMETER_PLACEHOLDER
+    
+        **kwargs
+            All other keyword arguments are passed to `.Axes.fill_between`.
+    
+        Returns
+        -------
+        list of `.PolyCollection`
+            A list of `.PolyCollection` instances, one for each element in the
+            stacked area plot.
+        """
+    
+        y = np.row_stack(args)
+    
+        labels = iter(labels)
+        prop_cycler = axes._get_lines.prop_cycler
+        if colors is not None:
+            # Colors may be cycle references (e.g. 'C0'), which the Axes prop
+            # cycler rejects; cycle through them locally instead of mutating the
+            # Axes' prop cycle.
+            prop_cycler = iter(
+                {'facecolor': color} for color in islice(cycle(colors), len(y)))
+    
+        # Assume data passed has not been 'stacked', so stack it here.
+        # We'll need a float buffer for the upcoming calculations.
+        stack = np.cumsum(y, axis=0, dtype=np.promote_types(y.dtype, np.float32))
+    
+        _api.check_in_list(['zero', 'sym', 'wiggle', 'weighted_wiggle'],
+                           baseline=baseline)
+        if baseline == 'zero':
+            first_line = 0.
+    
+        elif baseline == 'sym':
+            first_line = -np.sum(y, 0) * 0.5
+            stack += first_line[None, :]
+    
+        elif baseline == 'wiggle':
+            m = y.shape[0]
+            first_line = (y * (m - 0.5 - np.arange(m)[:, None])).sum(0)
+            first_line /= -m
+            stack += first_line
+    
+        elif baseline == 'weighted_wiggle':
+            total = np.sum(y, 0)
+            # multiply by 1/total (or zero) to avoid infinities in the division:
+            inv_total = np.zeros_like(total)
+            mask = total > 0
+            inv_total[mask] = 1.0 / total[mask]
+            increase = np.hstack((y[:, 0:1], np.diff(y)))
+            below_size = total - stack
+            below_size += 0.5 * y
+            move_up = below_size * inv_total
+            move_up[:, 0] = 0.5
+            center = (move_up - 0.5) * increase
+            center = np.cumsum(center.sum(0))
+            first_line = center - 0.5 * total
+            stack += first_line
+    
+        # Color between x = 0 and the first array.
+>       color = next(prop_cycler)['facecolor']
+E       KeyError: 'facecolor'
+
+lib/matplotlib/stackplot.py:118: KeyError
+_____________________________ test_stackplot_smoke _____________________________
+
+    def test_stackplot_smoke():
+        # Small smoke test for stackplot (see #12405)
+>       plt.stackplot([1, 2, 3], [1, 2, 3])
+
+lib/matplotlib/tests/test_pyplot.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/pyplot.py:2834: in stackplot
+    return gca().stackplot(
+lib/matplotlib/__init__.py:1423: in inner
+    return func(ax, *map(sanitize_sequence, args), **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+axes = <AxesSubplot: >, x = [1, 2, 3]
+labels = <tuple_iterator object at 0x7f0d9681aad0>, colors = None
+baseline = 'zero', args = ([1, 2, 3],), kwargs = {}, y = array([[1, 2, 3]])
+prop_cycler = <itertools.cycle object at 0x7f0d9c4768c0>
+stack = array([[1., 2., 3.]]), first_line = 0.0
+
+    def stackplot(axes, x, *args,
+                  labels=(), colors=None, baseline='zero',
+                  **kwargs):
+        """
+        Draw a stacked area plot.
+    
+        Parameters
+        ----------
+        x : (N,) array-like
+    
+        y : (M, N) array-like
+            The data is assumed to be unstacked. Each of the following
+            calls is legal::
+    
+                stackplot(x, y)           # where y has shape (M, N)
+                stackplot(x, y1, y2, y3)  # where y1, y2, y3, y4 have length N
+    
+        baseline : {'zero', 'sym', 'wiggle', 'weighted_wiggle'}
+            Method used to calculate the baseline:
+    
+            - ``'zero'``: Constant zero baseline, i.e. a simple stacked plot.
+            - ``'sym'``:  Symmetric around zero and is sometimes called
+              'ThemeRiver'.
+            - ``'wiggle'``: Minimizes the sum of the squared slopes.
+            - ``'weighted_wiggle'``: Does the same but weights to account for
+              size of each layer. It is also called 'Streamgraph'-layout. More
+              details can be found at http://leebyron.com/streamgraph/.
+    
+        labels : list of str, optional
+            A sequence of labels to assign to each data series. If unspecified,
+            then no labels will be applied to artists.
+    
+        colors : list of color, optional
+            A sequence of colors to be cycled through and used to color the stacked
+            areas. The sequence need not be exactly the same length as the number
+            of provided *y*, in which case the colors will repeat from the
+            beginning.
+    
+            If not specified, the colors from the Axes property cycle will be used.
+    
+        data : indexable object, optional
+            DATA_PARAMETER_PLACEHOLDER
+    
+        **kwargs
+            All other keyword arguments are passed to `.Axes.fill_between`.
+    
+        Returns
+        -------
+        list of `.PolyCollection`
+            A list of `.PolyCollection` instances, one for each element in the
+            stacked area plot.
+        """
+    
+        y = np.row_stack(args)
+    
+        labels = iter(labels)
+        prop_cycler = axes._get_lines.prop_cycler
+        if colors is not None:
+            # Colors may be cycle references (e.g. 'C0'), which the Axes prop
+            # cycler rejects; cycle through them locally instead of mutating the
+            # Axes' prop cycle.
+            prop_cycler = iter(
+                {'facecolor': color} for color in islice(cycle(colors), len(y)))
+    
+        # Assume data passed has not been 'stacked', so stack it here.
+        # We'll need a float buffer for the upcoming calculations.
+        stack = np.cumsum(y, axis=0, dtype=np.promote_types(y.dtype, np.float32))
+    
+        _api.check_in_list(['zero', 'sym', 'wiggle', 'weighted_wiggle'],
+                           baseline=baseline)
+        if baseline == 'zero':
+            first_line = 0.
+    
+        elif baseline == 'sym':
+            first_line = -np.sum(y, 0) * 0.5
+            stack += first_line[None, :]
+    
+        elif baseline == 'wiggle':
+            m = y.shape[0]
+            first_line = (y * (m - 0.5 - np.arange(m)[:, None])).sum(0)
+            first_line /= -m
+            stack += first_line
+    
+        elif baseline == 'weighted_wiggle':
+            total = np.sum(y, 0)
+            # multiply by 1/total (or zero) to avoid infinities in the division:
+            inv_total = np.zeros_like(total)
+            mask = total > 0
+            inv_total[mask] = 1.0 / total[mask]
+            increase = np.hstack((y[:, 0:1], np.diff(y)))
+            below_size = total - stack
+            below_size += 0.5 * y
+            move_up = below_size * inv_total
+            move_up[:, 0] = 0.5
+            center = (move_up - 0.5) * increase
+            center = np.cumsum(center.sum(0))
+            first_line = center - 0.5 * total
+            stack += first_line
+    
+        # Color between x = 0 and the first array.
+>       color = next(prop_cycler)['facecolor']
+E       KeyError: 'facecolor'
+
+lib/matplotlib/stackplot.py:118: KeyError
+=========================== short test summary info ============================
+SKIPPED [2] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+FAILED lib/matplotlib/tests/test_axes.py::test_stackplot[png] - KeyError: 'fa...
+FAILED lib/matplotlib/tests/test_axes.py::test_stackplot[pdf] - KeyError: 'fa...
+FAILED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[png] - KeyE...
+FAILED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[pdf] - KeyE...
+FAILED lib/matplotlib/tests/test_axes.py::test_stackplot_cycle_reference - At...
+FAILED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png] - KeyE...
+FAILED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke - KeyError: ...
+================= 7 failed, 2 skipped, 825 deselected in 4.41s =================
+
+===== exit code 1 at 2026-12-23T12:58:21Z
+
+===== 2026-12-23T12:58:45Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k stackplot lib/matplotlib/tests/test_legend.py::test_legend_stackplot lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 834 items / 825 deselected / 9 selected
+
+lib/matplotlib/tests/test_axes.py ..s..sF                                [ 77%]
+lib/matplotlib/tests/test_legend.py .                                    [ 88%]
+lib/matplotlib/tests/test_pyplot.py .                                    [100%]
+
+=================================== FAILURES ===================================
+________________________ test_stackplot_cycle_reference ________________________
+
+    def test_stackplot_cycle_reference():
+        # stackplot must accept cycler colors (e.g. 'C2') without raising and
+        # without mutating the Axes' prop cycle (see gh-14221).
+        my_data = np.array([[1, 1, 1], [1, 2, 3], [4, 3, 2]])
+        fig, ax = plt.subplots()
+        ax.plot([1, 3], [1, 3], color='C0')
+>       old_cycler = str(ax.get_prop_cycle())
+E       AttributeError: 'AxesSubplot' object has no attribute 'get_prop_cycle'
+
+lib/matplotlib/tests/test_axes.py:2901: AttributeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+SKIPPED [2] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+FAILED lib/matplotlib/tests/test_axes.py::test_stackplot_cycle_reference - At...
+============ 1 failed, 6 passed, 2 skipped, 825 deselected in 4.58s ============
+
+===== exit code 1 at 2026-12-23T12:58:51Z
+
+===== 2026-12-23T12:59:11Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k stackplot lib/matplotlib/tests/test_legend.py::test_legend_stackplot lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 834 items / 825 deselected / 9 selected
+
+lib/matplotlib/tests/test_axes.py ..s..sF                                [ 77%]
+lib/matplotlib/tests/test_legend.py .                                    [ 88%]
+lib/matplotlib/tests/test_pyplot.py .                                    [100%]
+
+=================================== FAILURES ===================================
+________________________ test_stackplot_cycle_reference ________________________
+
+    def test_stackplot_cycle_reference():
+        # stackplot must accept cycler colors (e.g. 'C2') without raising and
+        # without mutating the Axes' prop cycle (see gh-14221).
+        my_data = np.array([[1, 1, 1], [1, 2, 3], [4, 3, 2]])
+        fig, ax = plt.subplots()
+        ax.plot([1, 3], [1, 3], color='C0')
+        before_colors = [ax.plot([], [])[0].get_color() for _ in range(2)]
+>       ret = ax.stackplot([1, 2, 3], my_data, colors=['C2', 'C3', 'C4'])
+
+lib/matplotlib/tests/test_axes.py:2902: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/__init__.py:1423: in inner
+    return func(ax, *map(sanitize_sequence, args), **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+axes = <AxesSubplot: >, x = [1, 2, 3]
+labels = <tuple_iterator object at 0x7f8f95526290>, colors = ['C2', 'C3', 'C4']
+baseline = 'zero'
+args = (array([[1, 1, 1],
+       [1, 2, 3],
+       [4, 3, 2]]),), kwargs = {}
+y = array([[1, 1, 1],
+       [1, 2, 3],
+       [4, 3, 2]])
+prop_cycler = <generator object stackplot.<locals>.<genexpr> at 0x7f8f9587ab50>
+stack = array([[1., 1., 1.],
+       [2., 3., 4.],
+       [6., 6., 6.]])
+first_line = 0.0
+
+    def stackplot(axes, x, *args,
+                  labels=(), colors=None, baseline='zero',
+                  **kwargs):
+        """
+        Draw a stacked area plot.
+    
+        Parameters
+        ----------
+        x : (N,) array-like
+    
+        y : (M, N) array-like
+            The data is assumed to be unstacked. Each of the following
+            calls is legal::
+    
+                stackplot(x, y)           # where y has shape (M, N)
+                stackplot(x, y1, y2, y3)  # where y1, y2, y3, y4 have length N
+    
+        baseline : {'zero', 'sym', 'wiggle', 'weighted_wiggle'}
+            Method used to calculate the baseline:
+    
+            - ``'zero'``: Constant zero baseline, i.e. a simple stacked plot.
+            - ``'sym'``:  Symmetric around zero and is sometimes called
+              'ThemeRiver'.
+            - ``'wiggle'``: Minimizes the sum of the squared slopes.
+            - ``'weighted_wiggle'``: Does the same but weights to account for
+              size of each layer. It is also called 'Streamgraph'-layout. More
+              details can be found at http://leebyron.com/streamgraph/.
+    
+        labels : list of str, optional
+            A sequence of labels to assign to each data series. If unspecified,
+            then no labels will be applied to artists.
+    
+        colors : list of color, optional
+            A sequence of colors to be cycled through and used to color the stacked
+            areas. The sequence need not be exactly the same length as the number
+            of provided *y*, in which case the colors will repeat from the
+            beginning.
+    
+            If not specified, the colors from the Axes property cycle will be used.
+    
+        data : indexable object, optional
+            DATA_PARAMETER_PLACEHOLDER
+    
+        **kwargs
+            All other keyword arguments are passed to `.Axes.fill_between`.
+    
+        Returns
+        -------
+        list of `.PolyCollection`
+            A list of `.PolyCollection` instances, one for each element in the
+            stacked area plot.
+        """
+    
+        y = np.row_stack(args)
+    
+        labels = iter(labels)
+        prop_cycler = axes._get_lines.prop_cycler
+        if colors is not None:
+            # Colors may be cycle references (e.g. 'C0'), which the Axes prop
+            # cycler rejects; cycle through them locally instead of mutating the
+            # Axes' prop cycle.
+            prop_cycler = iter(
+                {'facecolor': color} for color in islice(cycle(colors), len(y)))
+    
+        # Assume data passed has not been 'stacked', so stack it here.
+        # We'll need a float buffer for the upcoming calculations.
+        stack = np.cumsum(y, axis=0, dtype=np.promote_types(y.dtype, np.float32))
+    
+        _api.check_in_list(['zero', 'sym', 'wiggle', 'weighted_wiggle'],
+                           baseline=baseline)
+        if baseline == 'zero':
+            first_line = 0.
+    
+        elif baseline == 'sym':
+            first_line = -np.sum(y, 0) * 0.5
+            stack += first_line[None, :]
+    
+        elif baseline == 'wiggle':
+            m = y.shape[0]
+            first_line = (y * (m - 0.5 - np.arange(m)[:, None])).sum(0)
+            first_line /= -m
+            stack += first_line
+    
+        elif baseline == 'weighted_wiggle':
+            total = np.sum(y, 0)
+            # multiply by 1/total (or zero) to avoid infinities in the division:
+            inv_total = np.zeros_like(total)
+            mask = total > 0
+            inv_total[mask] = 1.0 / total[mask]
+            increase = np.hstack((y[:, 0:1], np.diff(y)))
+            below_size = total - stack
+            below_size += 0.5 * y
+            move_up = below_size * inv_total
+            move_up[:, 0] = 0.5
+            center = (move_up - 0.5) * increase
+            center = np.cumsum(center.sum(0))
+            first_line = center - 0.5 * total
+            stack += first_line
+    
+        # Color between x = 0 and the first array.
+>       color = next(prop_cycler)['color']
+E       KeyError: 'color'
+
+lib/matplotlib/stackplot.py:118: KeyError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+SKIPPED [2] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+FAILED lib/matplotlib/tests/test_axes.py::test_stackplot_cycle_reference - Ke...
+============ 1 failed, 6 passed, 2 skipped, 825 deselected in 4.45s ============
+
+===== exit code 1 at 2026-12-23T12:59:17Z
+
+===== 2026-12-23T12:59:28Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k stackplot lib/matplotlib/tests/test_legend.py::test_legend_stackplot lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 834 items / 825 deselected / 9 selected
+
+lib/matplotlib/tests/test_axes.py ..s..sF                                [ 77%]
+lib/matplotlib/tests/test_legend.py .                                    [ 88%]
+lib/matplotlib/tests/test_pyplot.py .                                    [100%]
+
+=================================== FAILURES ===================================
+________________________ test_stackplot_cycle_reference ________________________
+
+    def test_stackplot_cycle_reference():
+        # stackplot must accept cycler colors (e.g. 'C2') without raising and
+        # without mutating the Axes' prop cycle (see gh-14221).
+        my_data = np.array([[1, 1, 1], [1, 2, 3], [4, 3, 2]])
+        fig, ax = plt.subplots()
+        ax.plot([1, 3], [1, 3], color='C0')
+        before_colors = [ax.plot([], [])[0].get_color() for _ in range(2)]
+        ret = ax.stackplot([1, 2, 3], my_data, colors=['C2', 'C3', 'C4'])
+        assert len(ret) == 3
+        expected_rgba = [mcolors.to_rgba(f'C{n}') for n in (2, 3, 4)]
+        for coll, expected in zip(ret, expected_rgba):
+            assert np.allclose(coll.get_facecolor(), expected)
+        # The Axes prop cycle must be untouched: subsequent plot() calls continue
+        # with the default cycler colors ('C0', 'C1').
+        after_colors = [ax.plot([], [])[0].get_color() for _ in range(2)]
+>       assert after_colors == before_colors == ['C0', 'C1']
+E       AssertionError: assert ['r', 'c'] == ['b', 'g']
+E         
+E         At index 0 diff: 'r' != 'b'
+E         Use -v to get more diff
+
+lib/matplotlib/tests/test_axes.py:2910: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+SKIPPED [2] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+FAILED lib/matplotlib/tests/test_axes.py::test_stackplot_cycle_reference - As...
+============ 1 failed, 6 passed, 2 skipped, 825 deselected in 4.51s ============
+
+===== exit code 1 at 2026-12-23T12:59:35Z
+
+===== 2026-12-23T12:59:55Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k stackplot lib/matplotlib/tests/test_legend.py::test_legend_stackplot lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 834 items / 825 deselected / 9 selected
+
+lib/matplotlib/tests/test_axes.py ..s..sF                                [ 77%]
+lib/matplotlib/tests/test_legend.py .                                    [ 88%]
+lib/matplotlib/tests/test_pyplot.py .                                    [100%]
+
+=================================== FAILURES ===================================
+________________________ test_stackplot_cycle_reference ________________________
+
+    def test_stackplot_cycle_reference():
+        # stackplot must accept cycler colors (e.g. 'C2') without raising and
+        # without mutating the Axes' prop cycle (see gh-14221).
+        my_data = np.array([[1, 1, 1], [1, 2, 3], [4, 3, 2]])
+        fig, ax = plt.subplots()
+        ax.plot([1, 3], [1, 3], color='C0')
+        def next_plot_colors(n):
+            return [ax.plot([], [])[0].get_color() for _ in range(n)]
+    
+        before_colors = next_plot_colors(2)
+        ret = ax.stackplot([1, 2, 3], my_data, colors=['C2', 'C3', 'C4'])
+        assert len(ret) == 3
+        expected_rgba = [mcolors.to_rgba(f'C{n}') for n in (2, 3, 4)]
+        for coll, expected in zip(ret, expected_rgba):
+            assert np.allclose(coll.get_facecolor(), expected)
+        # The Axes prop cycle must be untouched: subsequent plot() calls continue
+        # exactly where they left off.
+        after_colors = next_plot_colors(2)
+>       assert after_colors == before_colors
+E       AssertionError: assert ['r', 'c'] == ['b', 'g']
+E         
+E         At index 0 diff: 'r' != 'b'
+E         Use -v to get more diff
+
+lib/matplotlib/tests/test_axes.py:2913: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+SKIPPED [2] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+FAILED lib/matplotlib/tests/test_axes.py::test_stackplot_cycle_reference - As...
+============ 1 failed, 6 passed, 2 skipped, 825 deselected in 4.44s ============
+
+===== exit code 1 at 2026-12-23T13:00:01Z
+
+===== 2026-12-23T13:00:35Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k stackplot lib/matplotlib/tests/test_legend.py::test_legend_stackplot lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 834 items / 825 deselected / 9 selected
+
+lib/matplotlib/tests/test_axes.py ..s..s.                                [ 77%]
+lib/matplotlib/tests/test_legend.py .                                    [ 88%]
+lib/matplotlib/tests/test_pyplot.py .                                    [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_cycle_reference
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+SKIPPED [2] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+================= 7 passed, 2 skipped, 825 deselected in 4.19s =================
+
+===== exit code 0 at 2026-12-23T13:00:40Z
+
+===== 2026-12-23T13:00:43Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k fill_between lib/matplotlib/tests/test_cycler.py
+ERROR: file or directory not found: lib/matplotlib/tests/test_cycler.py
+
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 0 items
+
+============================ no tests ran in 0.01s =============================
+
+===== exit code 4 at 2026-12-23T13:00:44Z
+
+===== 2026-12-23T13:00:47Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k fill_between lib/matplotlib/tests/test_colors.py::test_color_cycle_validation
+ERROR: not found: /testbed/lib/matplotlib/tests/test_colors.py::test_color_cycle_validation
+(no match in any of [<Module test_colors.py>])
+
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 0 items
+
+============================ no tests ran in 0.58s =============================
+
+===== exit code 4 at 2026-12-23T13:00:49Z
+
+===== 2026-12-23T13:00:53Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k fill_between lib/matplotlib/tests/test_colors.py -k cycle
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 1083 items / 1075 deselected / 8 selected
+
+lib/matplotlib/tests/test_axes.py ....s...                               [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_cycle_reference
+PASSED lib/matplotlib/tests/test_axes.py::test_errorbar_colorcycle
+PASSED lib/matplotlib/tests/test_axes.py::test_errorbar_cycle_ecolor[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_errorbar_cycle_ecolor[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_errorbar_with_prop_cycle[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_bar_color_cycle
+PASSED lib/matplotlib/tests/test_axes.py::test_fillbetween_cycle
+SKIPPED [1] lib/matplotlib/testing/compare.py:285: Don't know how to convert .svg files to png
+================ 7 passed, 1 skipped, 1075 deselected in 2.92s =================
+
+===== exit code 0 at 2026-12-23T13:00:58Z
+
+===== 2026-12-23T13:01:23Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k stackplot lib/matplotlib/tests/test_legend.py::test_legend_stackplot lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke lib/matplotlib/tests/test_axes.py::test_fillbetween_cycle
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 3 items / 1 deselected / 2 selected
+
+lib/matplotlib/tests/test_legend.py .                                    [ 50%]
+lib/matplotlib/tests/test_pyplot.py .                                    [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+======================= 2 passed, 1 deselected in 3.09s ========================
+
+===== exit code 0 at 2026-12-23T13:01:27Z
+
+===== 2026-12-23T13:01:31Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k 'stackplot or fillbetween'
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 832 items / 824 deselected / 8 selected
+
+lib/matplotlib/tests/test_axes.py ..s..s..                               [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_cycle_reference
+PASSED lib/matplotlib/tests/test_axes.py::test_fillbetween_cycle
+SKIPPED [2] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+================= 6 passed, 2 skipped, 824 deselected in 2.51s =================
+
+===== exit code 0 at 2026-12-23T13:01:35Z
+
+===== 2026-12-23T13:01:41Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_colors.py -k cycle
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 251 items / 251 deselected / 0 selected
+
+=========================== 251 deselected in 0.42s ============================
+
+===== exit code 5 at 2026-12-23T13:01:43Z
+
+===== 2026-12-23T13:01:52Z  container=qwen-268  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k 'stackplot or fillbetween' lib/matplotlib/tests/test_legend.py::test_legend_stackplot lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 834 items / 824 deselected / 10 selected
+
+lib/matplotlib/tests/test_axes.py ..s..s..                               [ 80%]
+lib/matplotlib/tests/test_legend.py .                                    [ 90%]
+lib/matplotlib/tests/test_pyplot.py .                                    [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_baseline[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_stackplot_cycle_reference
+PASSED lib/matplotlib/tests/test_axes.py::test_fillbetween_cycle
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+SKIPPED [2] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+================= 8 passed, 2 skipped, 824 deselected in 4.12s =================
+
+===== exit code 0 at 2026-12-23T13:01:58Z
