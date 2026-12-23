@@ -1,0 +1,47 @@
+diff --git a/lib/matplotlib/dates.py b/lib/matplotlib/dates.py
+index 4d8ddf3..80a5fb8 100644
+--- a/lib/matplotlib/dates.py
++++ b/lib/matplotlib/dates.py
+@@ -796,8 +796,10 @@ class ConciseDateFormatter(ticker.Formatter):
+         # mostly 0: years,  1: months,  2: days,
+         # 3: hours, 4: minutes, 5: seconds, 6: microseconds
+         for level in range(5, -1, -1):
+-            if len(np.unique(tickdate[:, level])) > 1:
+-                if level < 2:
++            unique = np.unique(tickdate[:, level])
++            if len(unique) > 1:
++                # if 1 is included in unique, the year is shown in the ticks
++                if level < 2 and np.any(unique == 1):
+                     show_offset = False
+                 break
+             elif level == 0:
+diff --git a/lib/matplotlib/tests/test_dates.py b/lib/matplotlib/tests/test_dates.py
+index a78c39c..c1a5e3f 100644
+--- a/lib/matplotlib/tests/test_dates.py
++++ b/lib/matplotlib/tests/test_dates.py
+@@ -635,6 +635,25 @@ def test_offset_changes():
+     assert formatter.get_offset() == ''
+ 
+ 
++def test_concise_formatter_show_offset_when_year_not_in_ticks():
++    # Bug report: when plotting less than a year and no tick falls in
++    # January, the year was not shown anywhere. It must appear in the
++    # offset instead.
++    d1 = datetime.datetime(1997, 2, 1)
++
++    fig, ax = plt.subplots()
++    locator = mdates.AutoDateLocator()
++    formatter = mdates.ConciseDateFormatter(locator)
++    ax.xaxis.set_major_locator(locator)
++    ax.xaxis.set_major_formatter(formatter)
++    ax.plot([d1, d1 + datetime.timedelta(weeks=10)], [0, 0])
++    ax.set_xlim(d1 + datetime.timedelta(weeks=1),
++                d1 + datetime.timedelta(weeks=10))
++    fig.draw_without_rendering()
++    # the year must appear in the offset (previously no offset was shown)
++    assert formatter.get_offset() == '1997-Apr'
++
++
+ @pytest.mark.parametrize('t_delta, expected', [
+     (datetime.timedelta(weeks=52 * 200),
+      range(1980, 2201, 20)),
