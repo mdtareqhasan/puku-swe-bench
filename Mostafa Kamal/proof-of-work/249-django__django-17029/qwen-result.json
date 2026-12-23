@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "Apps.clear_cache() is documented as clearing all internal caches of the app registry, but it only cleared get_models.cache_clear() and per-model meta caches. Apps.get_swappable_settings_name() is decorated with functools.cache, so its memoized results survived clear_cache(), leaving stale swappable-setting lookups after the registry was altered or reset.",
+  "solution_summary": "django/apps/registry.py: added self.get_swappable_settings_name.cache_clear() inside Apps.clear_cache(), right after self.get_models.cache_clear(). tests/apps/tests.py: added one new regression test AppsTests.test_clear_cache_clears_swappable_settings_name_cache which builds a fresh Apps registry, confirms calling get_swappable_settings_name() fills the cache (currsize == 1), calls clear_cache(), and asserts the cache is empty afterwards.",
+  "tests_summary": "Baseline before editing: apps.tests ran 43 tests, OK (no pre-existing failures). After the fix: apps.tests ran 44 tests, OK (new regression test passes). Related suites re-run after the fix: migrations.test_autodetector, field_deconstruction.tests, migrations.test_executor, migrations.test_writer -> 286 tests, OK. All runs executed via python3 /home/punisher/swe/pb/qwen_workflow.py test 249 '<labels>' inside the official container.",
+  "error_message": "N/A",
+  "notes": "Two early baseline invocations used invalid Django labels ('apps.test_apps', 'apps.registry_tests') producing unittest loader ModuleNotFoundError noise; corrected to the real label 'apps.tests'. The first draft of the regression test asserted a truthy swappable result for auth.user and failed because get_swappable_settings_name returns None for non-swapped models in that configuration; the final version avoids relying on that value and verifies cache population/clearing instead. No commits made; working tree contains only the two intended file changes."
+}

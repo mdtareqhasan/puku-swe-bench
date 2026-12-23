@@ -1,0 +1,40 @@
+diff --git a/django/apps/registry.py b/django/apps/registry.py
+index 0683f3a..481dd1f 100644
+--- a/django/apps/registry.py
++++ b/django/apps/registry.py
+@@ -376,6 +376,7 @@ class Apps:
+         # Call expire cache on each model. This will purge
+         # the relation tree and the fields cache.
+         self.get_models.cache_clear()
++        self.get_swappable_settings_name.cache_clear()
+         if self.ready:
+             # Circumvent self.get_models() to prevent that the cache is refilled.
+             # This particularly prevents that an empty value is cached while cloning.
+diff --git a/tests/apps/tests.py b/tests/apps/tests.py
+index 9f989c5..09169d6 100644
+--- a/tests/apps/tests.py
++++ b/tests/apps/tests.py
+@@ -237,6 +237,23 @@ class AppsTests(SimpleTestCase):
+             new_apps.get_model("apps", "TotallyNormal")
+         self.assertEqual(new_apps.get_model("apps", "SoAlternative"), SoAlternative)
+ 
++    def test_clear_cache_clears_swappable_settings_name_cache(self):
++        """
++        Apps.clear_cache() also clears the cached swappable settings names.
++        """
++        registry = Apps(SOME_INSTALLED_APPS_NAMES)
++        self.assertEqual(
++            registry.get_swappable_settings_name.cache_info().currsize, 0
++        )
++        result = registry.get_swappable_settings_name("auth.user")
++        self.assertEqual(result, None)
++        cache_info_after_call = registry.get_swappable_settings_name.cache_info()
++        self.assertEqual(cache_info_after_call.currsize, 1)
++        registry.clear_cache()
++        self.assertEqual(
++            registry.get_swappable_settings_name.cache_info().currsize, 0
++        )
++
+     def test_models_not_loaded(self):
+         """
+         apps.get_models() raises an exception if apps.models_ready isn't True.

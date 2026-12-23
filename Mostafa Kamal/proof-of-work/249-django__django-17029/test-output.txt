@@ -1,0 +1,1493 @@
+
+===== 2026-12-23T06:04:38Z  container=qwen-249  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 apps.test_apps registry_tests tests.app_registry_defaults migrations.test_autodetector field_deconstruction
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application migrations
+Importing application apps
+Importing application field_deconstruction
+Found 213 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: apps, auth, contenttypes, field_deconstruction, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table apps_totallynormal
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_apps (unittest.loader._FailedTest.test_apps) ... ERROR
+registry_tests (unittest.loader._FailedTest.registry_tests) ... ERROR
+tests (unittest.loader._FailedTest.tests) ... ERROR
+test_add_field_and_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_add_field_and_index_together)
+Added fields will be created before using them in index_together. ... ok
+test_add_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_add_index_together) ... ok
+test_add_model_order_with_respect_to_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_add_model_order_with_respect_to_index_together) ... ok
+test_alter_field_and_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_alter_field_and_index_together)
+Fields are altered after deleting some index_together. ... ok
+test_create_model_and_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_create_model_and_index_together) ... ok
+test_empty_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_empty_index_together)
+Empty index_together shouldn't generate a migration. ... ok
+test_index_together_no_changes (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_index_together_no_changes)
+index_together doesn't generate a migration if no changes have been ... ok
+test_index_together_ordering (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_index_together_ordering)
+index_together triggers on ordering changes. ... ok
+test_index_together_remove_fk (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_index_together_remove_fk) ... ok
+test_partly_alter_index_together_decrease (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_partly_alter_index_together_decrease) ... ok
+test_partly_alter_index_together_increase (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_partly_alter_index_together_increase) ... ok
+test_remove_field_and_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_remove_field_and_index_together)
+Removed fields will be removed after updating index_together. ... ok
+test_remove_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_remove_index_together) ... ok
+test_rename_field_and_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_rename_field_and_index_together)
+Fields are renamed before updating index_together. ... ok
+test_rename_index_together_to_index (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_rename_index_together_to_index) ... ok
+test_rename_index_together_to_index_extra_options (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_rename_index_together_to_index_extra_options) ... ok
+test_rename_index_together_to_index_order_fields (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_rename_index_together_to_index_order_fields) ... ok
+test_set_alter_order_with_respect_to_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_set_alter_order_with_respect_to_index_together) ... ok
+test_add_alter_order_with_respect_to (migrations.test_autodetector.AutodetectorTests.test_add_alter_order_with_respect_to)
+Setting order_with_respect_to when adding the FK too does ... ok
+test_add_blank_textfield_and_charfield (migrations.test_autodetector.AutodetectorTests.test_add_blank_textfield_and_charfield)
+#23405 - Adding a NOT NULL and blank `CharField` or `TextField` ... ok
+test_add_constraints (migrations.test_autodetector.AutodetectorTests.test_add_constraints)
+Test change detection of new constraints. ... ok
+test_add_constraints_with_new_model (migrations.test_autodetector.AutodetectorTests.test_add_constraints_with_new_model) ... ok
+test_add_custom_fk_with_hardcoded_to (migrations.test_autodetector.AutodetectorTests.test_add_custom_fk_with_hardcoded_to) ... ok
+test_add_date_fields_with_auto_now_add_asking_for_default (migrations.test_autodetector.AutodetectorTests.test_add_date_fields_with_auto_now_add_asking_for_default) ... ok
+test_add_date_fields_with_auto_now_add_not_asking_for_null_addition (migrations.test_autodetector.AutodetectorTests.test_add_date_fields_with_auto_now_add_not_asking_for_null_addition) ... ok
+test_add_date_fields_with_auto_now_not_asking_for_default (migrations.test_autodetector.AutodetectorTests.test_add_date_fields_with_auto_now_not_asking_for_default) ... ok
+test_add_field (migrations.test_autodetector.AutodetectorTests.test_add_field)
+Tests autodetection of new fields. ... ok
+test_add_field_and_unique_together (migrations.test_autodetector.AutodetectorTests.test_add_field_and_unique_together)
+Added fields will be created before using them in unique_together. ... ok
+test_add_field_with_default (migrations.test_autodetector.AutodetectorTests.test_add_field_with_default)
+#22030 - Adding a field with a default should work. ... ok
+test_add_index_with_new_model (migrations.test_autodetector.AutodetectorTests.test_add_index_with_new_model) ... ok
+test_add_indexes (migrations.test_autodetector.AutodetectorTests.test_add_indexes)
+Test change detection of new indexes. ... ok
+test_add_many_to_many (migrations.test_autodetector.AutodetectorTests.test_add_many_to_many)
+#22435 - Adding a ManyToManyField should not prompt for a default. ... ok
+test_add_model_order_with_respect_to (migrations.test_autodetector.AutodetectorTests.test_add_model_order_with_respect_to)
+Setting order_with_respect_to when adding the whole model ... ok
+test_add_model_order_with_respect_to_constraint (migrations.test_autodetector.AutodetectorTests.test_add_model_order_with_respect_to_constraint) ... ok
+test_add_model_order_with_respect_to_index (migrations.test_autodetector.AutodetectorTests.test_add_model_order_with_respect_to_index) ... ok
+test_add_model_order_with_respect_to_unique_together (migrations.test_autodetector.AutodetectorTests.test_add_model_order_with_respect_to_unique_together) ... ok
+test_add_model_with_field_removed_from_base_model (migrations.test_autodetector.AutodetectorTests.test_add_model_with_field_removed_from_base_model)
+Removing a base field takes place before adding a new inherited model ... ok
+test_add_non_blank_textfield_and_charfield (migrations.test_autodetector.AutodetectorTests.test_add_non_blank_textfield_and_charfield)
+#23405 - Adding a NOT NULL and non-blank `CharField` or `TextField` ... ok
+test_add_not_null_field_with_db_default (migrations.test_autodetector.AutodetectorTests.test_add_not_null_field_with_db_default) ... ok
+test_add_unique_together (migrations.test_autodetector.AutodetectorTests.test_add_unique_together)
+Tests unique_together detection. ... ok
+test_alter_db_table_add (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_add)
+Tests detection for adding db_table in model's options. ... ok
+test_alter_db_table_change (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_change)
+Tests detection for changing db_table in model's options'. ... ok
+test_alter_db_table_comment_add (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_add) ... ok
+test_alter_db_table_comment_change (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_change) ... ok
+test_alter_db_table_comment_no_changes (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_no_changes) ... ok
+test_alter_db_table_comment_remove (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_remove) ... ok
+test_alter_db_table_no_changes (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_no_changes)
+Alter_db_table doesn't generate a migration if no changes have been made. ... ok
+test_alter_db_table_remove (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_remove)
+Tests detection for removing db_table in model's options. ... ok
+test_alter_db_table_with_model_change (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_with_model_change)
+Tests when model and db_table changes, autodetector must create two ... ok
+test_alter_field (migrations.test_autodetector.AutodetectorTests.test_alter_field)
+Tests autodetection of new fields. ... ok
+test_alter_field_and_unique_together (migrations.test_autodetector.AutodetectorTests.test_alter_field_and_unique_together)
+Fields are altered after deleting some unique_together. ... ok
+test_alter_field_to_fk_dependency_other_app (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_fk_dependency_other_app) ... ok
+test_alter_field_to_not_null_oneoff_default (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_not_null_oneoff_default)
+#23609 - Tests autodetection of nullable to non-nullable alterations. ... ok
+test_alter_field_to_not_null_with_db_default (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_not_null_with_db_default) ... ok
+test_alter_field_to_not_null_with_default (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_not_null_with_default)
+#23609 - Tests autodetection of nullable to non-nullable alterations. ... ok
+test_alter_field_to_not_null_without_default (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_not_null_without_default)
+#23609 - Tests autodetection of nullable to non-nullable alterations. ... ok
+test_alter_fk_before_model_deletion (migrations.test_autodetector.AutodetectorTests.test_alter_fk_before_model_deletion)
+ForeignKeys are altered _before_ the model they used to ... ok
+test_alter_many_to_many (migrations.test_autodetector.AutodetectorTests.test_alter_many_to_many) ... ok
+test_alter_model_managers (migrations.test_autodetector.AutodetectorTests.test_alter_model_managers)
+Changing the model managers adds a new operation. ... ok
+test_alter_model_options (migrations.test_autodetector.AutodetectorTests.test_alter_model_options)
+Changing a model's options should make a change. ... ok
+test_alter_model_options_proxy (migrations.test_autodetector.AutodetectorTests.test_alter_model_options_proxy)
+Changing a proxy model's options should also make a change. ... ok
+test_alter_regex_string_to_compiled_regex (migrations.test_autodetector.AutodetectorTests.test_alter_regex_string_to_compiled_regex) ... ok
+test_alter_unique_together_fk_to_m2m (migrations.test_autodetector.AutodetectorTests.test_alter_unique_together_fk_to_m2m) ... ok
+test_arrange_for_graph (migrations.test_autodetector.AutodetectorTests.test_arrange_for_graph)
+Tests auto-naming of migrations for graph matching. ... ok
+test_arrange_for_graph_with_multiple_initial (migrations.test_autodetector.AutodetectorTests.test_arrange_for_graph_with_multiple_initial) ... ok
+test_bases_first (migrations.test_autodetector.AutodetectorTests.test_bases_first)
+Bases of other models come first. ... ok
+test_bases_first_mixed_case_app_label (migrations.test_autodetector.AutodetectorTests.test_bases_first_mixed_case_app_label) ... ok
+test_circular_dependency_mixed_addcreate (migrations.test_autodetector.AutodetectorTests.test_circular_dependency_mixed_addcreate)
+#23315 - The dependency resolver knows to put all CreateModel ... ok
+test_circular_dependency_swappable (migrations.test_autodetector.AutodetectorTests.test_circular_dependency_swappable)
+#23322 - The dependency resolver knows to explicitly resolve ... ok
+test_circular_dependency_swappable2 (migrations.test_autodetector.AutodetectorTests.test_circular_dependency_swappable2)
+#23322 - The dependency resolver knows to explicitly resolve ... ok
+test_circular_dependency_swappable_self (migrations.test_autodetector.AutodetectorTests.test_circular_dependency_swappable_self)
+#23322 - The dependency resolver knows to explicitly resolve ... ok
+test_circular_fk_dependency (migrations.test_autodetector.AutodetectorTests.test_circular_fk_dependency)
+Having a circular ForeignKey dependency automatically ... ok
+test_concrete_field_changed_to_many_to_many (migrations.test_autodetector.AutodetectorTests.test_concrete_field_changed_to_many_to_many)
+#23938 - Changing a concrete field into a ManyToManyField ... ok
+test_create_model_and_unique_together (migrations.test_autodetector.AutodetectorTests.test_create_model_and_unique_together) ... ok
+test_create_model_with_check_constraint (migrations.test_autodetector.AutodetectorTests.test_create_model_with_check_constraint)
+Test creation of new model with constraints already defined. ... ok
+test_create_model_with_indexes (migrations.test_autodetector.AutodetectorTests.test_create_model_with_indexes)
+Test creation of new model with indexes already defined. ... ok
+test_create_with_through_model (migrations.test_autodetector.AutodetectorTests.test_create_with_through_model)
+Adding a m2m with a through model and the models that use it should be ... ok
+test_create_with_through_model_separate_apps (migrations.test_autodetector.AutodetectorTests.test_create_with_through_model_separate_apps) ... ok
+test_custom_deconstructible (migrations.test_autodetector.AutodetectorTests.test_custom_deconstructible)
+Two instances which deconstruct to the same value aren't considered a ... ok
+test_custom_migration_name (migrations.test_autodetector.AutodetectorTests.test_custom_migration_name)
+Tests custom naming of migrations for graph matching. ... ok
+test_deconstruct_field_kwarg (migrations.test_autodetector.AutodetectorTests.test_deconstruct_field_kwarg)
+Field instances are handled correctly by nested deconstruction. ... ok
+test_deconstruct_type (migrations.test_autodetector.AutodetectorTests.test_deconstruct_type)
+#22951 -- Uninstantiated classes with deconstruct are correctly returned ... ok
+test_deconstructible_dict (migrations.test_autodetector.AutodetectorTests.test_deconstructible_dict)
+Nested deconstruction descends into dict values. ... ok
+test_deconstructible_list (migrations.test_autodetector.AutodetectorTests.test_deconstructible_list)
+Nested deconstruction descends into lists. ... ok
+test_deconstructible_tuple (migrations.test_autodetector.AutodetectorTests.test_deconstructible_tuple)
+Nested deconstruction descends into tuples. ... ok
+test_default_related_name_option (migrations.test_autodetector.AutodetectorTests.test_default_related_name_option) ... ok
+test_different_regex_does_alter (migrations.test_autodetector.AutodetectorTests.test_different_regex_does_alter) ... ok
+test_empty_unique_together (migrations.test_autodetector.AutodetectorTests.test_empty_unique_together)
+Empty unique_together shouldn't generate a migration. ... ok
+test_first_dependency (migrations.test_autodetector.AutodetectorTests.test_first_dependency)
+A dependency to an app with no migrations uses __first__. ... ok
+test_fk_dependency (migrations.test_autodetector.AutodetectorTests.test_fk_dependency)
+Having a ForeignKey automatically adds a dependency. ... ok
+test_fk_dependency_other_app (migrations.test_autodetector.AutodetectorTests.test_fk_dependency_other_app)
+#23100 - ForeignKeys correctly depend on other apps' models. ... ok
+test_foreign_key_removed_before_target_model (migrations.test_autodetector.AutodetectorTests.test_foreign_key_removed_before_target_model)
+Removing an FK and the model it targets in the same change must remove ... ok
+test_identical_regex_doesnt_alter (migrations.test_autodetector.AutodetectorTests.test_identical_regex_doesnt_alter) ... ok
+test_keep_db_table_with_model_change (migrations.test_autodetector.AutodetectorTests.test_keep_db_table_with_model_change)
+Tests when model changes but db_table stays as-is, autodetector must not ... ok
+test_last_dependency (migrations.test_autodetector.AutodetectorTests.test_last_dependency)
+A dependency to an app with existing migrations uses the ... ok
+test_m2m_w_through_multistep_remove (migrations.test_autodetector.AutodetectorTests.test_m2m_w_through_multistep_remove)
+A model with a m2m field that specifies a "through" model cannot be ... ok
+test_managed_to_unmanaged (migrations.test_autodetector.AutodetectorTests.test_managed_to_unmanaged) ... ok
+test_many_to_many_changed_to_concrete_field (migrations.test_autodetector.AutodetectorTests.test_many_to_many_changed_to_concrete_field)
+#23938 - Changing a ManyToManyField into a concrete field ... ok
+test_many_to_many_removed_before_through_model (migrations.test_autodetector.AutodetectorTests.test_many_to_many_removed_before_through_model)
+Removing a ManyToManyField and the "through" model in the same change ... ok
+test_many_to_many_removed_before_through_model_2 (migrations.test_autodetector.AutodetectorTests.test_many_to_many_removed_before_through_model_2)
+Removing a model that contains a ManyToManyField and the "through" model ... ok
+test_mti_inheritance_model_removal (migrations.test_autodetector.AutodetectorTests.test_mti_inheritance_model_removal) ... ok
+test_multiple_bases (migrations.test_autodetector.AutodetectorTests.test_multiple_bases)
+Inheriting models doesn't move *_ptr fields into AddField operations. ... ok
+test_nested_deconstructible_objects (migrations.test_autodetector.AutodetectorTests.test_nested_deconstructible_objects)
+Nested deconstruction is applied recursively to the args/kwargs of ... ok
+test_new_model (migrations.test_autodetector.AutodetectorTests.test_new_model)
+Tests autodetection of new models. ... ok
+test_non_circular_foreignkey_dependency_removal (migrations.test_autodetector.AutodetectorTests.test_non_circular_foreignkey_dependency_removal)
+If two models with a ForeignKey from one to the other are removed at the ... ok
+test_old_model (migrations.test_autodetector.AutodetectorTests.test_old_model)
+Tests deletion of old models. ... ok
+test_order_fields_indexes (migrations.test_autodetector.AutodetectorTests.test_order_fields_indexes)
+Test change detection of reordering of fields in indexes. ... ok
+test_parse_number (migrations.test_autodetector.AutodetectorTests.test_parse_number) ... ok
+test_partly_alter_unique_together_decrease (migrations.test_autodetector.AutodetectorTests.test_partly_alter_unique_together_decrease) ... ok
+test_partly_alter_unique_together_increase (migrations.test_autodetector.AutodetectorTests.test_partly_alter_unique_together_increase) ... ok
+test_pk_fk_included (migrations.test_autodetector.AutodetectorTests.test_pk_fk_included)
+A relation used as the primary key is kept as part of CreateModel. ... ok
+test_proxy (migrations.test_autodetector.AutodetectorTests.test_proxy)
+The autodetector correctly deals with proxy models. ... ok
+test_proxy_bases_first (migrations.test_autodetector.AutodetectorTests.test_proxy_bases_first)
+Bases of proxies come first. ... ok
+test_proxy_custom_pk (migrations.test_autodetector.AutodetectorTests.test_proxy_custom_pk)
+#23415 - The autodetector must correctly deal with custom FK on proxy ... ok
+test_proxy_fk_dependency (migrations.test_autodetector.AutodetectorTests.test_proxy_fk_dependency)
+FK dependencies still work on proxy models. ... ok
+test_proxy_non_model_parent (migrations.test_autodetector.AutodetectorTests.test_proxy_non_model_parent) ... ok
+test_proxy_to_mti_with_fk_to_proxy (migrations.test_autodetector.AutodetectorTests.test_proxy_to_mti_with_fk_to_proxy) ... ok
+test_proxy_to_mti_with_fk_to_proxy_proxy (migrations.test_autodetector.AutodetectorTests.test_proxy_to_mti_with_fk_to_proxy_proxy) ... ok
+test_remove_alter_order_with_respect_to (migrations.test_autodetector.AutodetectorTests.test_remove_alter_order_with_respect_to)
+Removing order_with_respect_to when removing the FK too does ... ok
+test_remove_constraints (migrations.test_autodetector.AutodetectorTests.test_remove_constraints)
+Test change detection of removed constraints. ... ok
+test_remove_field (migrations.test_autodetector.AutodetectorTests.test_remove_field)
+Tests autodetection of removed fields. ... ok
+test_remove_field_and_unique_together (migrations.test_autodetector.AutodetectorTests.test_remove_field_and_unique_together)
+Removed fields will be removed after updating unique_together. ... ok
+test_remove_indexes (migrations.test_autodetector.AutodetectorTests.test_remove_indexes)
+Test change detection of removed indexes. ... ok
+test_remove_unique_together (migrations.test_autodetector.AutodetectorTests.test_remove_unique_together)
+Tests unique_together detection. ... ok
+test_rename_field (migrations.test_autodetector.AutodetectorTests.test_rename_field)
+Tests autodetection of renamed fields. ... ok
+test_rename_field_and_unique_together (migrations.test_autodetector.AutodetectorTests.test_rename_field_and_unique_together)
+Fields are renamed before updating unique_together. ... ok
+test_rename_field_foreign_key_to_field (migrations.test_autodetector.AutodetectorTests.test_rename_field_foreign_key_to_field) ... ok
+test_rename_field_preserved_db_column (migrations.test_autodetector.AutodetectorTests.test_rename_field_preserved_db_column)
+RenameField is used if a field is renamed and db_column equal to the ... ok
+test_rename_field_with_renamed_model (migrations.test_autodetector.AutodetectorTests.test_rename_field_with_renamed_model) ... ok
+test_rename_foreign_object_fields (migrations.test_autodetector.AutodetectorTests.test_rename_foreign_object_fields) ... ok
+test_rename_indexes (migrations.test_autodetector.AutodetectorTests.test_rename_indexes) ... ok
+test_rename_m2m_through_model (migrations.test_autodetector.AutodetectorTests.test_rename_m2m_through_model)
+Tests autodetection of renamed models that are used in M2M relations as ... ok
+test_rename_model (migrations.test_autodetector.AutodetectorTests.test_rename_model)
+Tests autodetection of renamed models. ... ok
+test_rename_model_case (migrations.test_autodetector.AutodetectorTests.test_rename_model_case)
+Model name is case-insensitive. Changing case doesn't lead to any ... ok
+test_rename_model_reverse_relation_dependencies (migrations.test_autodetector.AutodetectorTests.test_rename_model_reverse_relation_dependencies)
+The migration to rename a model pointed to by a foreign key in another ... ok
+test_rename_model_with_fks_in_different_position (migrations.test_autodetector.AutodetectorTests.test_rename_model_with_fks_in_different_position)
+#24537 - The order of fields in a model does not influence ... ok
+test_rename_model_with_renamed_rel_field (migrations.test_autodetector.AutodetectorTests.test_rename_model_with_renamed_rel_field)
+Tests autodetection of renamed models while simultaneously renaming one ... ok
+test_rename_referenced_primary_key (migrations.test_autodetector.AutodetectorTests.test_rename_referenced_primary_key) ... ok
+test_rename_related_field_preserved_db_column (migrations.test_autodetector.AutodetectorTests.test_rename_related_field_preserved_db_column) ... ok
+test_renamed_referenced_m2m_model_case (migrations.test_autodetector.AutodetectorTests.test_renamed_referenced_m2m_model_case) ... ok
+test_replace_string_with_foreignkey (migrations.test_autodetector.AutodetectorTests.test_replace_string_with_foreignkey)
+#22300 - Adding an FK in the same "spot" as a deleted CharField should ... ok
+test_same_app_circular_fk_dependency (migrations.test_autodetector.AutodetectorTests.test_same_app_circular_fk_dependency)
+A migration with a FK between two models of the same app does ... ok
+test_same_app_circular_fk_dependency_with_unique_together_and_indexes (migrations.test_autodetector.AutodetectorTests.test_same_app_circular_fk_dependency_with_unique_together_and_indexes)
+#22275 - A migration with circular FK dependency does not try ... ok
+test_same_app_no_fk_dependency (migrations.test_autodetector.AutodetectorTests.test_same_app_no_fk_dependency)
+A migration with a FK between two models of the same app ... ok
+test_set_alter_order_with_respect_to (migrations.test_autodetector.AutodetectorTests.test_set_alter_order_with_respect_to)
+Setting order_with_respect_to adds a field. ... ok
+test_set_alter_order_with_respect_to_index_constraint_unique_together (migrations.test_autodetector.AutodetectorTests.test_set_alter_order_with_respect_to_index_constraint_unique_together) ... ok
+test_supports_functools_partial (migrations.test_autodetector.AutodetectorTests.test_supports_functools_partial) ... ok
+test_swappable (migrations.test_autodetector.AutodetectorTests.test_swappable) ... ok
+test_swappable_changed (migrations.test_autodetector.AutodetectorTests.test_swappable_changed) ... ok
+test_swappable_circular_multi_mti (migrations.test_autodetector.AutodetectorTests.test_swappable_circular_multi_mti) ... ok
+test_swappable_first_inheritance (migrations.test_autodetector.AutodetectorTests.test_swappable_first_inheritance)
+Swappable models get their CreateModel first. ... ok
+test_swappable_first_setting (migrations.test_autodetector.AutodetectorTests.test_swappable_first_setting)
+Swappable models get their CreateModel first. ... ok
+test_swappable_lowercase (migrations.test_autodetector.AutodetectorTests.test_swappable_lowercase) ... ok
+test_swappable_many_to_many_model_case (migrations.test_autodetector.AutodetectorTests.test_swappable_many_to_many_model_case) ... ok
+test_trim_apps (migrations.test_autodetector.AutodetectorTests.test_trim_apps)
+Trim does not remove dependencies but does remove unwanted apps. ... ok
+test_unique_together_no_changes (migrations.test_autodetector.AutodetectorTests.test_unique_together_no_changes)
+unique_together doesn't generate a migration if no ... ok
+test_unique_together_ordering (migrations.test_autodetector.AutodetectorTests.test_unique_together_ordering)
+unique_together also triggers on ordering changes. ... ok
+test_unique_together_remove_fk (migrations.test_autodetector.AutodetectorTests.test_unique_together_remove_fk)
+Tests unique_together and field removal detection & ordering ... ok
+test_unmanaged_create (migrations.test_autodetector.AutodetectorTests.test_unmanaged_create)
+The autodetector correctly deals with managed models. ... ok
+test_unmanaged_custom_pk (migrations.test_autodetector.AutodetectorTests.test_unmanaged_custom_pk)
+#23415 - The autodetector must correctly deal with custom FK on ... ok
+test_unmanaged_delete (migrations.test_autodetector.AutodetectorTests.test_unmanaged_delete) ... ok
+test_unmanaged_to_managed (migrations.test_autodetector.AutodetectorTests.test_unmanaged_to_managed) ... ok
+test_auto (migrations.test_autodetector.MigrationSuggestNameTests.test_auto) ... ok
+test_many_operations_suffix (migrations.test_autodetector.MigrationSuggestNameTests.test_many_operations_suffix) ... ok
+test_no_operations (migrations.test_autodetector.MigrationSuggestNameTests.test_no_operations) ... ok
+test_no_operations_initial (migrations.test_autodetector.MigrationSuggestNameTests.test_no_operations_initial) ... ok
+test_none_name (migrations.test_autodetector.MigrationSuggestNameTests.test_none_name) ... ok
+test_none_name_with_initial_true (migrations.test_autodetector.MigrationSuggestNameTests.test_none_name_with_initial_true) ... ok
+test_operation_with_invalid_chars_in_suggested_name (migrations.test_autodetector.MigrationSuggestNameTests.test_operation_with_invalid_chars_in_suggested_name) ... ok
+test_operation_with_no_suggested_name (migrations.test_autodetector.MigrationSuggestNameTests.test_operation_with_no_suggested_name) ... ok
+test_single_operation (migrations.test_autodetector.MigrationSuggestNameTests.test_single_operation) ... ok
+test_single_operation_long_name (migrations.test_autodetector.MigrationSuggestNameTests.test_single_operation_long_name) ... ok
+test_two_create_models (migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models) ... ok
+test_two_create_models_with_initial_true (migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models_with_initial_true) ... ok
+test_two_operations (migrations.test_autodetector.MigrationSuggestNameTests.test_two_operations) ... ok
+test_auto_field (field_deconstruction.tests.FieldDeconstructionTests.test_auto_field) ... ok
+test_big_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_big_integer_field) ... ok
+test_binary_field (field_deconstruction.tests.FieldDeconstructionTests.test_binary_field) ... ok
+test_boolean_field (field_deconstruction.tests.FieldDeconstructionTests.test_boolean_field) ... ok
+test_char_field (field_deconstruction.tests.FieldDeconstructionTests.test_char_field) ... ok
+test_char_field_choices (field_deconstruction.tests.FieldDeconstructionTests.test_char_field_choices) ... ok
+test_csi_field (field_deconstruction.tests.FieldDeconstructionTests.test_csi_field) ... ok
+test_date_field (field_deconstruction.tests.FieldDeconstructionTests.test_date_field) ... ok
+test_datetime_field (field_deconstruction.tests.FieldDeconstructionTests.test_datetime_field) ... ok
+test_db_tablespace (field_deconstruction.tests.FieldDeconstructionTests.test_db_tablespace) ... ok
+test_decimal_field (field_deconstruction.tests.FieldDeconstructionTests.test_decimal_field) ... ok
+test_decimal_field_0_decimal_places (field_deconstruction.tests.FieldDeconstructionTests.test_decimal_field_0_decimal_places)
+A DecimalField with decimal_places=0 should work (#22272). ... ok
+test_email_field (field_deconstruction.tests.FieldDeconstructionTests.test_email_field) ... ok
+test_file_field (field_deconstruction.tests.FieldDeconstructionTests.test_file_field) ... ok
+test_file_path_field (field_deconstruction.tests.FieldDeconstructionTests.test_file_path_field) ... ok
+test_float_field (field_deconstruction.tests.FieldDeconstructionTests.test_float_field) ... ok
+test_foreign_key (field_deconstruction.tests.FieldDeconstructionTests.test_foreign_key) ... ok
+test_foreign_key_swapped (field_deconstruction.tests.FieldDeconstructionTests.test_foreign_key_swapped) ... ok
+test_generic_ip_address_field (field_deconstruction.tests.FieldDeconstructionTests.test_generic_ip_address_field) ... ok
+test_image_field (field_deconstruction.tests.FieldDeconstructionTests.test_image_field) ... ok
+test_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_integer_field) ... ok
+test_ip_address_field (field_deconstruction.tests.FieldDeconstructionTests.test_ip_address_field) ... ok
+test_many_to_many_field (field_deconstruction.tests.FieldDeconstructionTests.test_many_to_many_field) ... ok
+test_many_to_many_field_related_name (field_deconstruction.tests.FieldDeconstructionTests.test_many_to_many_field_related_name) ... ok
+test_many_to_many_field_swapped (field_deconstruction.tests.FieldDeconstructionTests.test_many_to_many_field_swapped) ... ok
+test_name (field_deconstruction.tests.FieldDeconstructionTests.test_name)
+Tests the outputting of the correct name if assigned one. ... ok
+test_one_to_one (field_deconstruction.tests.FieldDeconstructionTests.test_one_to_one) ... ok
+test_positive_big_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_positive_big_integer_field) ... ok
+test_positive_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_positive_integer_field) ... ok
+test_positive_small_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_positive_small_integer_field) ... ok
+test_slug_field (field_deconstruction.tests.FieldDeconstructionTests.test_slug_field) ... ok
+test_small_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_small_integer_field) ... ok
+test_text_field (field_deconstruction.tests.FieldDeconstructionTests.test_text_field) ... ok
+test_time_field (field_deconstruction.tests.FieldDeconstructionTests.test_time_field) ... ok
+test_url_field (field_deconstruction.tests.FieldDeconstructionTests.test_url_field) ... ok
+
+======================================================================
+ERROR: test_apps (unittest.loader._FailedTest.test_apps)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_apps
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'apps.test_apps'
+
+
+======================================================================
+ERROR: registry_tests (unittest.loader._FailedTest.registry_tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: registry_tests
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'registry_tests'
+
+
+======================================================================
+ERROR: tests (unittest.loader._FailedTest.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests'
+
+
+----------------------------------------------------------------------
+Ran 213 tests in 0.315s
+
+FAILED (errors=3)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T06:04:40Z
+
+===== 2026-12-23T06:04:56Z  container=qwen-249  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 apps.registry_tests apps.test_apps migrations.test_executor
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application migrations
+Importing application apps
+Found 26 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: apps, auth, contenttypes, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table apps_totallynormal
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: apps, auth, contenttypes, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Creating table apps_totallynormal
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+registry_tests (unittest.loader._FailedTest.registry_tests) ... ERROR
+test_apps (unittest.loader._FailedTest.test_apps) ... ERROR
+test_alter_id_type_with_fk (migrations.test_executor.ExecutorTests.test_alter_id_type_with_fk) ... ok
+test_apply_all_replaced_marks_replacement_as_applied (migrations.test_executor.ExecutorTests.test_apply_all_replaced_marks_replacement_as_applied)
+Applying all replaced migrations marks replacement as applied (#24628). ... ok
+test_atomic_operation_in_non_atomic_migration (migrations.test_executor.ExecutorTests.test_atomic_operation_in_non_atomic_migration)
+An atomic operation is properly rolled back inside a non-atomic ... ok
+test_custom_user (migrations.test_executor.ExecutorTests.test_custom_user)
+Regression test for #22325 - references to a custom user model defined in the ... ok
+test_detect_soft_applied_add_field_manytomanyfield (migrations.test_executor.ExecutorTests.test_detect_soft_applied_add_field_manytomanyfield)
+executor.detect_soft_applied() detects ManyToManyField tables from an ... ok
+test_empty_plan (migrations.test_executor.ExecutorTests.test_empty_plan)
+Re-planning a full migration of a fully-migrated set doesn't ... ok
+test_migrate_backward_to_squashed_migration (migrations.test_executor.ExecutorTests.test_migrate_backward_to_squashed_migration) ... ok
+test_migrate_marks_replacement_applied_even_if_it_did_nothing (migrations.test_executor.ExecutorTests.test_migrate_marks_replacement_applied_even_if_it_did_nothing)
+A new squash migration will be marked as applied even if all its ... ok
+test_migrate_marks_replacement_unapplied (migrations.test_executor.ExecutorTests.test_migrate_marks_replacement_unapplied) ... ok
+test_migrate_skips_schema_creation (migrations.test_executor.ExecutorTests.test_migrate_skips_schema_creation)
+The django_migrations table is not created if there are no migrations ... ok
+test_migrations_applied_and_recorded_atomically (migrations.test_executor.ExecutorTests.test_migrations_applied_and_recorded_atomically)
+Migrations are applied and recorded atomically. ... ok
+test_migrations_not_applied_on_deferred_sql_failure (migrations.test_executor.ExecutorTests.test_migrations_not_applied_on_deferred_sql_failure)
+Migrations are not recorded if deferred SQL application fails. ... ok
+test_mixed_plan_not_supported (migrations.test_executor.ExecutorTests.test_mixed_plan_not_supported)
+Although the MigrationExecutor interfaces allows for mixed migration ... ok
+test_non_atomic_migration (migrations.test_executor.ExecutorTests.test_non_atomic_migration)
+Applying a non-atomic migration works as expected. ... ok
+test_process_callback (migrations.test_executor.ExecutorTests.test_process_callback)
+#24129 - Tests callback process ... ok
+test_run (migrations.test_executor.ExecutorTests.test_run)
+Tests running a simple set of migrations. ... ok
+test_run_with_squashed (migrations.test_executor.ExecutorTests.test_run_with_squashed)
+Tests running a squashed migration from zero (should ignore what it replaces) ... ok
+test_soft_apply (migrations.test_executor.ExecutorTests.test_soft_apply)
+Tests detection of initial migrations already having been applied. ... ok
+test_unrelated_applied_migrations_mutate_state (migrations.test_executor.ExecutorTests.test_unrelated_applied_migrations_mutate_state)
+#26647 - Unrelated applied migrations should be part of the final ... ok
+test_unrelated_model_lookups_backwards (migrations.test_executor.ExecutorTests.test_unrelated_model_lookups_backwards)
+#24123 - All models of apps being unapplied which are ... ok
+test_unrelated_model_lookups_forwards (migrations.test_executor.ExecutorTests.test_unrelated_model_lookups_forwards)
+#24123 - All models of apps already applied which are ... ok
+test_backwards_nothing_to_do (migrations.test_executor.ExecutorUnitTests.test_backwards_nothing_to_do)
+If the current state satisfies the given target, do nothing. ... ok
+test_minimize_rollbacks (migrations.test_executor.ExecutorUnitTests.test_minimize_rollbacks)
+Minimize unnecessary rollbacks in connected apps. ... ok
+test_minimize_rollbacks_branchy (migrations.test_executor.ExecutorUnitTests.test_minimize_rollbacks_branchy)
+Minimize rollbacks when target has multiple in-app children. ... ok
+
+======================================================================
+ERROR: registry_tests (unittest.loader._FailedTest.registry_tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: registry_tests
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'apps.registry_tests'
+
+
+======================================================================
+ERROR: test_apps (unittest.loader._FailedTest.test_apps)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_apps
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'apps.test_apps'
+
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.206s
+
+FAILED (errors=2)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T06:04:59Z
+
+===== 2026-12-23T06:05:12Z  container=qwen-249  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 apps.tests
+Testing against Django installed in '/testbed/django'
+Importing application apps
+Found 43 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_app_default_auto_field (apps.tests.AppConfigTests.test_app_default_auto_field) ... ok
+test_default_auto_field_setting (apps.tests.AppConfigTests.test_default_auto_field_setting) ... ok
+test_dunder_path (apps.tests.AppConfigTests.test_dunder_path)
+If single element in __path__, use it (in preference to __file__). ... ok
+test_duplicate_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_duplicate_dunder_path_no_dunder_file)
+If the __path__ attr contains duplicate paths and there is no ... ok
+test_empty_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_empty_dunder_path_fallback_to_dunder_file)
+If the __path__ attr is empty, use __file__ if set. ... ok
+test_empty_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_empty_dunder_path_no_dunder_file)
+If the __path__ attr is empty and there is no __file__, raise. ... ok
+test_explicit_path_overrides (apps.tests.AppConfigTests.test_explicit_path_overrides)
+If path set as class attr, overrides __path__ and __file__. ... ok
+test_invalid_label (apps.tests.AppConfigTests.test_invalid_label) ... ok
+test_multiple_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_multiple_dunder_path_fallback_to_dunder_file)
+If the __path__ attr is length>1, use __file__ if set. ... ok
+test_multiple_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_multiple_dunder_path_no_dunder_file)
+If the __path__ attr is length>1 and there is no __file__, raise. ... ok
+test_no_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_no_dunder_path_fallback_to_dunder_file)
+If there is no __path__ attr, use __file__. ... ok
+test_no_dunder_path_or_dunder_file (apps.tests.AppConfigTests.test_no_dunder_path_or_dunder_file)
+If there is no __path__ or __file__, raise ImproperlyConfigured. ... ok
+test_path_set_explicitly (apps.tests.AppConfigTests.test_path_set_explicitly)
+If subclass sets path as class attr, no module attributes needed. ... ok
+test_repr (apps.tests.AppConfigTests.test_repr) ... ok
+test_bad_app_config (apps.tests.AppsTests.test_bad_app_config)
+Tests when INSTALLED_APPS contains an incorrect app config. ... ok
+test_duplicate_labels (apps.tests.AppsTests.test_duplicate_labels) ... ok
+test_duplicate_names (apps.tests.AppsTests.test_duplicate_names) ... ok
+test_dynamic_load (apps.tests.AppsTests.test_dynamic_load)
+Makes a new model at runtime and ensures it goes into the right place. ... ok
+test_get_app_config (apps.tests.AppsTests.test_get_app_config)
+Tests apps.get_app_config(). ... ok
+test_get_app_configs (apps.tests.AppsTests.test_get_app_configs)
+Tests apps.get_app_configs(). ... ok
+test_get_containing_app_config_apps_not_ready (apps.tests.AppsTests.test_get_containing_app_config_apps_not_ready)
+apps.get_containing_app_config() should raise an exception if ... ok
+test_get_model (apps.tests.AppsTests.test_get_model)
+Tests apps.get_model(). ... ok
+test_import_exception_is_not_masked (apps.tests.AppsTests.test_import_exception_is_not_masked)
+App discovery should preserve stack traces. Regression test for #22920. ... ok
+test_is_installed (apps.tests.AppsTests.test_is_installed)
+Tests apps.is_installed(). ... ok
+test_lazy_model_operation (apps.tests.AppsTests.test_lazy_model_operation)
+Tests apps.lazy_model_operation(). ... ok
+test_model_clash (apps.tests.AppsTests.test_model_clash)
+Test for behavior when two models clash in the app registry. ... ok
+test_models_not_loaded (apps.tests.AppsTests.test_models_not_loaded)
+apps.get_models() raises an exception if apps.models_ready isn't True. ... ok
+test_models_py (apps.tests.AppsTests.test_models_py)
+The models in the models.py file were loaded correctly. ... ok
+test_no_config_app (apps.tests.AppsTests.test_no_config_app)
+Load an app that doesn't provide an AppConfig class. ... ok
+test_no_such_app (apps.tests.AppsTests.test_no_such_app)
+Tests when INSTALLED_APPS contains an app that doesn't exist, either ... ok
+test_no_such_app_config (apps.tests.AppsTests.test_no_such_app_config) ... ok
+test_no_such_app_config_with_choices (apps.tests.AppsTests.test_no_such_app_config_with_choices) ... ok
+test_not_an_app_config (apps.tests.AppsTests.test_not_an_app_config)
+Tests when INSTALLED_APPS contains a class that isn't an app config. ... ok
+test_one_config_app (apps.tests.AppsTests.test_one_config_app)
+Load an app that provides an AppConfig class. ... ok
+test_ready (apps.tests.AppsTests.test_ready)
+Tests the ready property of the main registry. ... ok
+test_relabeling (apps.tests.AppsTests.test_relabeling) ... ok
+test_singleton_main (apps.tests.AppsTests.test_singleton_main)
+Only one main registry can exist. ... ok
+test_two_configs_app (apps.tests.AppsTests.test_two_configs_app)
+Load an app that provides two AppConfig classes. ... ok
+test_two_configs_one_default_app (apps.tests.AppsTests.test_two_configs_one_default_app)
+Load an app that provides two AppConfig classes, one being the default. ... ok
+test_two_default_configs_app (apps.tests.AppsTests.test_two_default_configs_app)
+Load an app that provides two default AppConfig classes. ... ok
+test_multiple_paths (apps.tests.NamespacePackageAppTests.test_multiple_paths)
+A Py3.3+ namespace package with multiple locations cannot be an app. ... ok
+test_multiple_paths_explicit_path (apps.tests.NamespacePackageAppTests.test_multiple_paths_explicit_path)
+Multiple locations are ok only if app-config has explicit path. ... ok
+test_single_path (apps.tests.NamespacePackageAppTests.test_single_path)
+A Py3.3+ namespace package can be an app if it has only one path. ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.032s
+
+OK
+
+===== exit code 0 at 2026-12-23T06:05:13Z
+
+===== 2026-12-23T06:05:52Z  container=qwen-249  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 apps.tests
+Testing against Django installed in '/testbed/django'
+Importing application apps
+Found 44 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_app_default_auto_field (apps.tests.AppConfigTests.test_app_default_auto_field) ... ok
+test_default_auto_field_setting (apps.tests.AppConfigTests.test_default_auto_field_setting) ... ok
+test_dunder_path (apps.tests.AppConfigTests.test_dunder_path)
+If single element in __path__, use it (in preference to __file__). ... ok
+test_duplicate_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_duplicate_dunder_path_no_dunder_file)
+If the __path__ attr contains duplicate paths and there is no ... ok
+test_empty_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_empty_dunder_path_fallback_to_dunder_file)
+If the __path__ attr is empty, use __file__ if set. ... ok
+test_empty_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_empty_dunder_path_no_dunder_file)
+If the __path__ attr is empty and there is no __file__, raise. ... ok
+test_explicit_path_overrides (apps.tests.AppConfigTests.test_explicit_path_overrides)
+If path set as class attr, overrides __path__ and __file__. ... ok
+test_invalid_label (apps.tests.AppConfigTests.test_invalid_label) ... ok
+test_multiple_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_multiple_dunder_path_fallback_to_dunder_file)
+If the __path__ attr is length>1, use __file__ if set. ... ok
+test_multiple_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_multiple_dunder_path_no_dunder_file)
+If the __path__ attr is length>1 and there is no __file__, raise. ... ok
+test_no_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_no_dunder_path_fallback_to_dunder_file)
+If there is no __path__ attr, use __file__. ... ok
+test_no_dunder_path_or_dunder_file (apps.tests.AppConfigTests.test_no_dunder_path_or_dunder_file)
+If there is no __path__ or __file__, raise ImproperlyConfigured. ... ok
+test_path_set_explicitly (apps.tests.AppConfigTests.test_path_set_explicitly)
+If subclass sets path as class attr, no module attributes needed. ... ok
+test_repr (apps.tests.AppConfigTests.test_repr) ... ok
+test_bad_app_config (apps.tests.AppsTests.test_bad_app_config)
+Tests when INSTALLED_APPS contains an incorrect app config. ... ok
+test_clear_cache_clears_swappable_settings_name_cache (apps.tests.AppsTests.test_clear_cache_clears_swappable_settings_name_cache)
+Apps.clear_cache() also clears the cached swappable settings names. ... FAIL
+test_duplicate_labels (apps.tests.AppsTests.test_duplicate_labels) ... ok
+test_duplicate_names (apps.tests.AppsTests.test_duplicate_names) ... ok
+test_dynamic_load (apps.tests.AppsTests.test_dynamic_load)
+Makes a new model at runtime and ensures it goes into the right place. ... ok
+test_get_app_config (apps.tests.AppsTests.test_get_app_config)
+Tests apps.get_app_config(). ... ok
+test_get_app_configs (apps.tests.AppsTests.test_get_app_configs)
+Tests apps.get_app_configs(). ... ok
+test_get_containing_app_config_apps_not_ready (apps.tests.AppsTests.test_get_containing_app_config_apps_not_ready)
+apps.get_containing_app_config() should raise an exception if ... ok
+test_get_model (apps.tests.AppsTests.test_get_model)
+Tests apps.get_model(). ... ok
+test_import_exception_is_not_masked (apps.tests.AppsTests.test_import_exception_is_not_masked)
+App discovery should preserve stack traces. Regression test for #22920. ... ok
+test_is_installed (apps.tests.AppsTests.test_is_installed)
+Tests apps.is_installed(). ... ok
+test_lazy_model_operation (apps.tests.AppsTests.test_lazy_model_operation)
+Tests apps.lazy_model_operation(). ... ok
+test_model_clash (apps.tests.AppsTests.test_model_clash)
+Test for behavior when two models clash in the app registry. ... ok
+test_models_not_loaded (apps.tests.AppsTests.test_models_not_loaded)
+apps.get_models() raises an exception if apps.models_ready isn't True. ... ok
+test_models_py (apps.tests.AppsTests.test_models_py)
+The models in the models.py file were loaded correctly. ... ok
+test_no_config_app (apps.tests.AppsTests.test_no_config_app)
+Load an app that doesn't provide an AppConfig class. ... ok
+test_no_such_app (apps.tests.AppsTests.test_no_such_app)
+Tests when INSTALLED_APPS contains an app that doesn't exist, either ... ok
+test_no_such_app_config (apps.tests.AppsTests.test_no_such_app_config) ... ok
+test_no_such_app_config_with_choices (apps.tests.AppsTests.test_no_such_app_config_with_choices) ... ok
+test_not_an_app_config (apps.tests.AppsTests.test_not_an_app_config)
+Tests when INSTALLED_APPS contains a class that isn't an app config. ... ok
+test_one_config_app (apps.tests.AppsTests.test_one_config_app)
+Load an app that provides an AppConfig class. ... ok
+test_ready (apps.tests.AppsTests.test_ready)
+Tests the ready property of the main registry. ... ok
+test_relabeling (apps.tests.AppsTests.test_relabeling) ... ok
+test_singleton_main (apps.tests.AppsTests.test_singleton_main)
+Only one main registry can exist. ... ok
+test_two_configs_app (apps.tests.AppsTests.test_two_configs_app)
+Load an app that provides two AppConfig classes. ... ok
+test_two_configs_one_default_app (apps.tests.AppsTests.test_two_configs_one_default_app)
+Load an app that provides two AppConfig classes, one being the default. ... ok
+test_two_default_configs_app (apps.tests.AppsTests.test_two_default_configs_app)
+Load an app that provides two default AppConfig classes. ... ok
+test_multiple_paths (apps.tests.NamespacePackageAppTests.test_multiple_paths)
+A Py3.3+ namespace package with multiple locations cannot be an app. ... ok
+test_multiple_paths_explicit_path (apps.tests.NamespacePackageAppTests.test_multiple_paths_explicit_path)
+Multiple locations are ok only if app-config has explicit path. ... ok
+test_single_path (apps.tests.NamespacePackageAppTests.test_single_path)
+A Py3.3+ namespace package can be an app if it has only one path. ... ok
+
+======================================================================
+FAIL: test_clear_cache_clears_swappable_settings_name_cache (apps.tests.AppsTests.test_clear_cache_clears_swappable_settings_name_cache)
+Apps.clear_cache() also clears the cached swappable settings names.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/apps/tests.py", line 248, in test_clear_cache_clears_swappable_settings_name_cache
+    self.assertTrue(registry.get_swappable_settings_name("auth.user"))
+AssertionError: None is not true
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.040s
+
+FAILED (failures=1)
+
+===== exit code 1 at 2026-12-23T06:05:53Z
+
+===== 2026-12-23T06:06:21Z  container=qwen-249  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 apps.tests
+Testing against Django installed in '/testbed/django'
+Importing application apps
+Found 44 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_app_default_auto_field (apps.tests.AppConfigTests.test_app_default_auto_field) ... ok
+test_default_auto_field_setting (apps.tests.AppConfigTests.test_default_auto_field_setting) ... ok
+test_dunder_path (apps.tests.AppConfigTests.test_dunder_path)
+If single element in __path__, use it (in preference to __file__). ... ok
+test_duplicate_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_duplicate_dunder_path_no_dunder_file)
+If the __path__ attr contains duplicate paths and there is no ... ok
+test_empty_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_empty_dunder_path_fallback_to_dunder_file)
+If the __path__ attr is empty, use __file__ if set. ... ok
+test_empty_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_empty_dunder_path_no_dunder_file)
+If the __path__ attr is empty and there is no __file__, raise. ... ok
+test_explicit_path_overrides (apps.tests.AppConfigTests.test_explicit_path_overrides)
+If path set as class attr, overrides __path__ and __file__. ... ok
+test_invalid_label (apps.tests.AppConfigTests.test_invalid_label) ... ok
+test_multiple_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_multiple_dunder_path_fallback_to_dunder_file)
+If the __path__ attr is length>1, use __file__ if set. ... ok
+test_multiple_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_multiple_dunder_path_no_dunder_file)
+If the __path__ attr is length>1 and there is no __file__, raise. ... ok
+test_no_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_no_dunder_path_fallback_to_dunder_file)
+If there is no __path__ attr, use __file__. ... ok
+test_no_dunder_path_or_dunder_file (apps.tests.AppConfigTests.test_no_dunder_path_or_dunder_file)
+If there is no __path__ or __file__, raise ImproperlyConfigured. ... ok
+test_path_set_explicitly (apps.tests.AppConfigTests.test_path_set_explicitly)
+If subclass sets path as class attr, no module attributes needed. ... ok
+test_repr (apps.tests.AppConfigTests.test_repr) ... ok
+test_bad_app_config (apps.tests.AppsTests.test_bad_app_config)
+Tests when INSTALLED_APPS contains an incorrect app config. ... ok
+test_clear_cache_clears_swappable_settings_name_cache (apps.tests.AppsTests.test_clear_cache_clears_swappable_settings_name_cache)
+Apps.clear_cache() also clears the cached swappable settings names. ... FAIL
+test_duplicate_labels (apps.tests.AppsTests.test_duplicate_labels) ... ok
+test_duplicate_names (apps.tests.AppsTests.test_duplicate_names) ... ok
+test_dynamic_load (apps.tests.AppsTests.test_dynamic_load)
+Makes a new model at runtime and ensures it goes into the right place. ... ok
+test_get_app_config (apps.tests.AppsTests.test_get_app_config)
+Tests apps.get_app_config(). ... ok
+test_get_app_configs (apps.tests.AppsTests.test_get_app_configs)
+Tests apps.get_app_configs(). ... ok
+test_get_containing_app_config_apps_not_ready (apps.tests.AppsTests.test_get_containing_app_config_apps_not_ready)
+apps.get_containing_app_config() should raise an exception if ... ok
+test_get_model (apps.tests.AppsTests.test_get_model)
+Tests apps.get_model(). ... ok
+test_import_exception_is_not_masked (apps.tests.AppsTests.test_import_exception_is_not_masked)
+App discovery should preserve stack traces. Regression test for #22920. ... ok
+test_is_installed (apps.tests.AppsTests.test_is_installed)
+Tests apps.is_installed(). ... ok
+test_lazy_model_operation (apps.tests.AppsTests.test_lazy_model_operation)
+Tests apps.lazy_model_operation(). ... ok
+test_model_clash (apps.tests.AppsTests.test_model_clash)
+Test for behavior when two models clash in the app registry. ... ok
+test_models_not_loaded (apps.tests.AppsTests.test_models_not_loaded)
+apps.get_models() raises an exception if apps.models_ready isn't True. ... ok
+test_models_py (apps.tests.AppsTests.test_models_py)
+The models in the models.py file were loaded correctly. ... ok
+test_no_config_app (apps.tests.AppsTests.test_no_config_app)
+Load an app that doesn't provide an AppConfig class. ... ok
+test_no_such_app (apps.tests.AppsTests.test_no_such_app)
+Tests when INSTALLED_APPS contains an app that doesn't exist, either ... ok
+test_no_such_app_config (apps.tests.AppsTests.test_no_such_app_config) ... ok
+test_no_such_app_config_with_choices (apps.tests.AppsTests.test_no_such_app_config_with_choices) ... ok
+test_not_an_app_config (apps.tests.AppsTests.test_not_an_app_config)
+Tests when INSTALLED_APPS contains a class that isn't an app config. ... ok
+test_one_config_app (apps.tests.AppsTests.test_one_config_app)
+Load an app that provides an AppConfig class. ... ok
+test_ready (apps.tests.AppsTests.test_ready)
+Tests the ready property of the main registry. ... ok
+test_relabeling (apps.tests.AppsTests.test_relabeling) ... ok
+test_singleton_main (apps.tests.AppsTests.test_singleton_main)
+Only one main registry can exist. ... ok
+test_two_configs_app (apps.tests.AppsTests.test_two_configs_app)
+Load an app that provides two AppConfig classes. ... ok
+test_two_configs_one_default_app (apps.tests.AppsTests.test_two_configs_one_default_app)
+Load an app that provides two AppConfig classes, one being the default. ... ok
+test_two_default_configs_app (apps.tests.AppsTests.test_two_default_configs_app)
+Load an app that provides two default AppConfig classes. ... ok
+test_multiple_paths (apps.tests.NamespacePackageAppTests.test_multiple_paths)
+A Py3.3+ namespace package with multiple locations cannot be an app. ... ok
+test_multiple_paths_explicit_path (apps.tests.NamespacePackageAppTests.test_multiple_paths_explicit_path)
+Multiple locations are ok only if app-config has explicit path. ... ok
+test_single_path (apps.tests.NamespacePackageAppTests.test_single_path)
+A Py3.3+ namespace package can be an app if it has only one path. ... ok
+
+======================================================================
+FAIL: test_clear_cache_clears_swappable_settings_name_cache (apps.tests.AppsTests.test_clear_cache_clears_swappable_settings_name_cache)
+Apps.clear_cache() also clears the cached swappable settings names.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/apps/tests.py", line 248, in test_clear_cache_clears_swappable_settings_name_cache
+    self.assertEqual(registry.get_swappable_settings_name("myauth.user"), "AUTH_USER_MODEL")
+AssertionError: None != 'AUTH_USER_MODEL'
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.034s
+
+FAILED (failures=1)
+
+===== exit code 1 at 2026-12-23T06:06:23Z
+
+===== 2026-12-23T06:06:32Z  container=qwen-249  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 apps.tests.AppsTests.test_clear_cache_clears_swappable_settings_name_cache apps.tests
+Testing against Django installed in '/testbed/django'
+Importing application apps
+Found 44 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_clear_cache_clears_swappable_settings_name_cache (apps.tests.AppsTests.test_clear_cache_clears_swappable_settings_name_cache)
+Apps.clear_cache() also clears the cached swappable settings names. ... ERROR
+test_bad_app_config (apps.tests.AppsTests.test_bad_app_config)
+Tests when INSTALLED_APPS contains an incorrect app config. ... ok
+test_duplicate_labels (apps.tests.AppsTests.test_duplicate_labels) ... ok
+test_duplicate_names (apps.tests.AppsTests.test_duplicate_names) ... ok
+test_dynamic_load (apps.tests.AppsTests.test_dynamic_load)
+Makes a new model at runtime and ensures it goes into the right place. ... ok
+test_get_app_config (apps.tests.AppsTests.test_get_app_config)
+Tests apps.get_app_config(). ... ok
+test_get_app_configs (apps.tests.AppsTests.test_get_app_configs)
+Tests apps.get_app_configs(). ... ok
+test_get_containing_app_config_apps_not_ready (apps.tests.AppsTests.test_get_containing_app_config_apps_not_ready)
+apps.get_containing_app_config() should raise an exception if ... ok
+test_get_model (apps.tests.AppsTests.test_get_model)
+Tests apps.get_model(). ... ok
+test_import_exception_is_not_masked (apps.tests.AppsTests.test_import_exception_is_not_masked)
+App discovery should preserve stack traces. Regression test for #22920. ... ok
+test_is_installed (apps.tests.AppsTests.test_is_installed)
+Tests apps.is_installed(). ... ok
+test_lazy_model_operation (apps.tests.AppsTests.test_lazy_model_operation)
+Tests apps.lazy_model_operation(). ... ok
+test_model_clash (apps.tests.AppsTests.test_model_clash)
+Test for behavior when two models clash in the app registry. ... ok
+test_models_not_loaded (apps.tests.AppsTests.test_models_not_loaded)
+apps.get_models() raises an exception if apps.models_ready isn't True. ... ok
+test_models_py (apps.tests.AppsTests.test_models_py)
+The models in the models.py file were loaded correctly. ... ok
+test_no_config_app (apps.tests.AppsTests.test_no_config_app)
+Load an app that doesn't provide an AppConfig class. ... ok
+test_no_such_app (apps.tests.AppsTests.test_no_such_app)
+Tests when INSTALLED_APPS contains an app that doesn't exist, either ... ok
+test_no_such_app_config (apps.tests.AppsTests.test_no_such_app_config) ... ok
+test_no_such_app_config_with_choices (apps.tests.AppsTests.test_no_such_app_config_with_choices) ... ok
+test_not_an_app_config (apps.tests.AppsTests.test_not_an_app_config)
+Tests when INSTALLED_APPS contains a class that isn't an app config. ... ok
+test_one_config_app (apps.tests.AppsTests.test_one_config_app)
+Load an app that provides an AppConfig class. ... ok
+test_ready (apps.tests.AppsTests.test_ready)
+Tests the ready property of the main registry. ... ok
+test_relabeling (apps.tests.AppsTests.test_relabeling) ... ok
+test_singleton_main (apps.tests.AppsTests.test_singleton_main)
+Only one main registry can exist. ... ok
+test_two_configs_app (apps.tests.AppsTests.test_two_configs_app)
+Load an app that provides two AppConfig classes. ... ok
+test_two_configs_one_default_app (apps.tests.AppsTests.test_two_configs_one_default_app)
+Load an app that provides two AppConfig classes, one being the default. ... ok
+test_two_default_configs_app (apps.tests.AppsTests.test_two_default_configs_app)
+Load an app that provides two default AppConfig classes. ... ok
+test_app_default_auto_field (apps.tests.AppConfigTests.test_app_default_auto_field) ... ok
+test_default_auto_field_setting (apps.tests.AppConfigTests.test_default_auto_field_setting) ... ok
+test_dunder_path (apps.tests.AppConfigTests.test_dunder_path)
+If single element in __path__, use it (in preference to __file__). ... ok
+test_duplicate_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_duplicate_dunder_path_no_dunder_file)
+If the __path__ attr contains duplicate paths and there is no ... ok
+test_empty_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_empty_dunder_path_fallback_to_dunder_file)
+If the __path__ attr is empty, use __file__ if set. ... ok
+test_empty_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_empty_dunder_path_no_dunder_file)
+If the __path__ attr is empty and there is no __file__, raise. ... ok
+test_explicit_path_overrides (apps.tests.AppConfigTests.test_explicit_path_overrides)
+If path set as class attr, overrides __path__ and __file__. ... ok
+test_invalid_label (apps.tests.AppConfigTests.test_invalid_label) ... ok
+test_multiple_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_multiple_dunder_path_fallback_to_dunder_file)
+If the __path__ attr is length>1, use __file__ if set. ... ok
+test_multiple_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_multiple_dunder_path_no_dunder_file)
+If the __path__ attr is length>1 and there is no __file__, raise. ... ok
+test_no_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_no_dunder_path_fallback_to_dunder_file)
+If there is no __path__ attr, use __file__. ... ok
+test_no_dunder_path_or_dunder_file (apps.tests.AppConfigTests.test_no_dunder_path_or_dunder_file)
+If there is no __path__ or __file__, raise ImproperlyConfigured. ... ok
+test_path_set_explicitly (apps.tests.AppConfigTests.test_path_set_explicitly)
+If subclass sets path as class attr, no module attributes needed. ... ok
+test_repr (apps.tests.AppConfigTests.test_repr) ... ok
+test_multiple_paths (apps.tests.NamespacePackageAppTests.test_multiple_paths)
+A Py3.3+ namespace package with multiple locations cannot be an app. ... ok
+test_multiple_paths_explicit_path (apps.tests.NamespacePackageAppTests.test_multiple_paths_explicit_path)
+Multiple locations are ok only if app-config has explicit path. ... ok
+test_single_path (apps.tests.NamespacePackageAppTests.test_single_path)
+A Py3.3+ namespace package can be an app if it has only one path. ... ok
+
+======================================================================
+ERROR: test_clear_cache_clears_swappable_settings_name_cache (apps.tests.AppsTests.test_clear_cache_clears_swappable_settings_name_cache)
+Apps.clear_cache() also clears the cached swappable settings names.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/apps/tests.py", line 244, in test_clear_cache_clears_swappable_settings_name_cache
+    registry = Apps(["auth"])
+               ^^^^^^^^^^^^^^
+  File "/testbed/django/apps/registry.py", line 59, in __init__
+    self.populate(installed_apps)
+  File "/testbed/django/apps/registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/django/apps/config.py", line 193, in create
+    import_module(entry)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'auth'
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.029s
+
+FAILED (errors=1)
+
+===== exit code 1 at 2026-12-23T06:06:33Z
+
+===== 2026-12-23T06:06:39Z  container=qwen-249  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 apps.tests
+Testing against Django installed in '/testbed/django'
+Importing application apps
+Found 44 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_app_default_auto_field (apps.tests.AppConfigTests.test_app_default_auto_field) ... ok
+test_default_auto_field_setting (apps.tests.AppConfigTests.test_default_auto_field_setting) ... ok
+test_dunder_path (apps.tests.AppConfigTests.test_dunder_path)
+If single element in __path__, use it (in preference to __file__). ... ok
+test_duplicate_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_duplicate_dunder_path_no_dunder_file)
+If the __path__ attr contains duplicate paths and there is no ... ok
+test_empty_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_empty_dunder_path_fallback_to_dunder_file)
+If the __path__ attr is empty, use __file__ if set. ... ok
+test_empty_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_empty_dunder_path_no_dunder_file)
+If the __path__ attr is empty and there is no __file__, raise. ... ok
+test_explicit_path_overrides (apps.tests.AppConfigTests.test_explicit_path_overrides)
+If path set as class attr, overrides __path__ and __file__. ... ok
+test_invalid_label (apps.tests.AppConfigTests.test_invalid_label) ... ok
+test_multiple_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_multiple_dunder_path_fallback_to_dunder_file)
+If the __path__ attr is length>1, use __file__ if set. ... ok
+test_multiple_dunder_path_no_dunder_file (apps.tests.AppConfigTests.test_multiple_dunder_path_no_dunder_file)
+If the __path__ attr is length>1 and there is no __file__, raise. ... ok
+test_no_dunder_path_fallback_to_dunder_file (apps.tests.AppConfigTests.test_no_dunder_path_fallback_to_dunder_file)
+If there is no __path__ attr, use __file__. ... ok
+test_no_dunder_path_or_dunder_file (apps.tests.AppConfigTests.test_no_dunder_path_or_dunder_file)
+If there is no __path__ or __file__, raise ImproperlyConfigured. ... ok
+test_path_set_explicitly (apps.tests.AppConfigTests.test_path_set_explicitly)
+If subclass sets path as class attr, no module attributes needed. ... ok
+test_repr (apps.tests.AppConfigTests.test_repr) ... ok
+test_bad_app_config (apps.tests.AppsTests.test_bad_app_config)
+Tests when INSTALLED_APPS contains an incorrect app config. ... ok
+test_clear_cache_clears_swappable_settings_name_cache (apps.tests.AppsTests.test_clear_cache_clears_swappable_settings_name_cache)
+Apps.clear_cache() also clears the cached swappable settings names. ... ok
+test_duplicate_labels (apps.tests.AppsTests.test_duplicate_labels) ... ok
+test_duplicate_names (apps.tests.AppsTests.test_duplicate_names) ... ok
+test_dynamic_load (apps.tests.AppsTests.test_dynamic_load)
+Makes a new model at runtime and ensures it goes into the right place. ... ok
+test_get_app_config (apps.tests.AppsTests.test_get_app_config)
+Tests apps.get_app_config(). ... ok
+test_get_app_configs (apps.tests.AppsTests.test_get_app_configs)
+Tests apps.get_app_configs(). ... ok
+test_get_containing_app_config_apps_not_ready (apps.tests.AppsTests.test_get_containing_app_config_apps_not_ready)
+apps.get_containing_app_config() should raise an exception if ... ok
+test_get_model (apps.tests.AppsTests.test_get_model)
+Tests apps.get_model(). ... ok
+test_import_exception_is_not_masked (apps.tests.AppsTests.test_import_exception_is_not_masked)
+App discovery should preserve stack traces. Regression test for #22920. ... ok
+test_is_installed (apps.tests.AppsTests.test_is_installed)
+Tests apps.is_installed(). ... ok
+test_lazy_model_operation (apps.tests.AppsTests.test_lazy_model_operation)
+Tests apps.lazy_model_operation(). ... ok
+test_model_clash (apps.tests.AppsTests.test_model_clash)
+Test for behavior when two models clash in the app registry. ... ok
+test_models_not_loaded (apps.tests.AppsTests.test_models_not_loaded)
+apps.get_models() raises an exception if apps.models_ready isn't True. ... ok
+test_models_py (apps.tests.AppsTests.test_models_py)
+The models in the models.py file were loaded correctly. ... ok
+test_no_config_app (apps.tests.AppsTests.test_no_config_app)
+Load an app that doesn't provide an AppConfig class. ... ok
+test_no_such_app (apps.tests.AppsTests.test_no_such_app)
+Tests when INSTALLED_APPS contains an app that doesn't exist, either ... ok
+test_no_such_app_config (apps.tests.AppsTests.test_no_such_app_config) ... ok
+test_no_such_app_config_with_choices (apps.tests.AppsTests.test_no_such_app_config_with_choices) ... ok
+test_not_an_app_config (apps.tests.AppsTests.test_not_an_app_config)
+Tests when INSTALLED_APPS contains a class that isn't an app config. ... ok
+test_one_config_app (apps.tests.AppsTests.test_one_config_app)
+Load an app that provides an AppConfig class. ... ok
+test_ready (apps.tests.AppsTests.test_ready)
+Tests the ready property of the main registry. ... ok
+test_relabeling (apps.tests.AppsTests.test_relabeling) ... ok
+test_singleton_main (apps.tests.AppsTests.test_singleton_main)
+Only one main registry can exist. ... ok
+test_two_configs_app (apps.tests.AppsTests.test_two_configs_app)
+Load an app that provides two AppConfig classes. ... ok
+test_two_configs_one_default_app (apps.tests.AppsTests.test_two_configs_one_default_app)
+Load an app that provides two AppConfig classes, one being the default. ... ok
+test_two_default_configs_app (apps.tests.AppsTests.test_two_default_configs_app)
+Load an app that provides two default AppConfig classes. ... ok
+test_multiple_paths (apps.tests.NamespacePackageAppTests.test_multiple_paths)
+A Py3.3+ namespace package with multiple locations cannot be an app. ... ok
+test_multiple_paths_explicit_path (apps.tests.NamespacePackageAppTests.test_multiple_paths_explicit_path)
+Multiple locations are ok only if app-config has explicit path. ... ok
+test_single_path (apps.tests.NamespacePackageAppTests.test_single_path)
+A Py3.3+ namespace package can be an app if it has only one path. ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.036s
+
+OK
+
+===== exit code 0 at 2026-12-23T06:06:40Z
+
+===== 2026-12-23T06:06:43Z  container=qwen-249  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 migrations.test_autodetector field_deconstruction.tests migrations.test_executor migrations.test_writer
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application migrations
+Importing application field_deconstruction
+Found 286 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, field_deconstruction, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, field_deconstruction, messages, migrations, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table migrations_modelwithcustombase
+    Creating table migrations_unmigratedmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_add_field_and_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_add_field_and_index_together)
+Added fields will be created before using them in index_together. ... ok
+test_add_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_add_index_together) ... ok
+test_add_model_order_with_respect_to_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_add_model_order_with_respect_to_index_together) ... ok
+test_alter_field_and_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_alter_field_and_index_together)
+Fields are altered after deleting some index_together. ... ok
+test_create_model_and_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_create_model_and_index_together) ... ok
+test_empty_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_empty_index_together)
+Empty index_together shouldn't generate a migration. ... ok
+test_index_together_no_changes (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_index_together_no_changes)
+index_together doesn't generate a migration if no changes have been ... ok
+test_index_together_ordering (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_index_together_ordering)
+index_together triggers on ordering changes. ... ok
+test_index_together_remove_fk (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_index_together_remove_fk) ... ok
+test_partly_alter_index_together_decrease (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_partly_alter_index_together_decrease) ... ok
+test_partly_alter_index_together_increase (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_partly_alter_index_together_increase) ... ok
+test_remove_field_and_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_remove_field_and_index_together)
+Removed fields will be removed after updating index_together. ... ok
+test_remove_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_remove_index_together) ... ok
+test_rename_field_and_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_rename_field_and_index_together)
+Fields are renamed before updating index_together. ... ok
+test_rename_index_together_to_index (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_rename_index_together_to_index) ... ok
+test_rename_index_together_to_index_extra_options (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_rename_index_together_to_index_extra_options) ... ok
+test_rename_index_together_to_index_order_fields (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_rename_index_together_to_index_order_fields) ... ok
+test_set_alter_order_with_respect_to_index_together (migrations.test_autodetector.AutodetectorIndexTogetherTests.test_set_alter_order_with_respect_to_index_together) ... ok
+test_add_alter_order_with_respect_to (migrations.test_autodetector.AutodetectorTests.test_add_alter_order_with_respect_to)
+Setting order_with_respect_to when adding the FK too does ... ok
+test_add_blank_textfield_and_charfield (migrations.test_autodetector.AutodetectorTests.test_add_blank_textfield_and_charfield)
+#23405 - Adding a NOT NULL and blank `CharField` or `TextField` ... ok
+test_add_constraints (migrations.test_autodetector.AutodetectorTests.test_add_constraints)
+Test change detection of new constraints. ... ok
+test_add_constraints_with_new_model (migrations.test_autodetector.AutodetectorTests.test_add_constraints_with_new_model) ... ok
+test_add_custom_fk_with_hardcoded_to (migrations.test_autodetector.AutodetectorTests.test_add_custom_fk_with_hardcoded_to) ... ok
+test_add_date_fields_with_auto_now_add_asking_for_default (migrations.test_autodetector.AutodetectorTests.test_add_date_fields_with_auto_now_add_asking_for_default) ... ok
+test_add_date_fields_with_auto_now_add_not_asking_for_null_addition (migrations.test_autodetector.AutodetectorTests.test_add_date_fields_with_auto_now_add_not_asking_for_null_addition) ... ok
+test_add_date_fields_with_auto_now_not_asking_for_default (migrations.test_autodetector.AutodetectorTests.test_add_date_fields_with_auto_now_not_asking_for_default) ... ok
+test_add_field (migrations.test_autodetector.AutodetectorTests.test_add_field)
+Tests autodetection of new fields. ... ok
+test_add_field_and_unique_together (migrations.test_autodetector.AutodetectorTests.test_add_field_and_unique_together)
+Added fields will be created before using them in unique_together. ... ok
+test_add_field_with_default (migrations.test_autodetector.AutodetectorTests.test_add_field_with_default)
+#22030 - Adding a field with a default should work. ... ok
+test_add_index_with_new_model (migrations.test_autodetector.AutodetectorTests.test_add_index_with_new_model) ... ok
+test_add_indexes (migrations.test_autodetector.AutodetectorTests.test_add_indexes)
+Test change detection of new indexes. ... ok
+test_add_many_to_many (migrations.test_autodetector.AutodetectorTests.test_add_many_to_many)
+#22435 - Adding a ManyToManyField should not prompt for a default. ... ok
+test_add_model_order_with_respect_to (migrations.test_autodetector.AutodetectorTests.test_add_model_order_with_respect_to)
+Setting order_with_respect_to when adding the whole model ... ok
+test_add_model_order_with_respect_to_constraint (migrations.test_autodetector.AutodetectorTests.test_add_model_order_with_respect_to_constraint) ... ok
+test_add_model_order_with_respect_to_index (migrations.test_autodetector.AutodetectorTests.test_add_model_order_with_respect_to_index) ... ok
+test_add_model_order_with_respect_to_unique_together (migrations.test_autodetector.AutodetectorTests.test_add_model_order_with_respect_to_unique_together) ... ok
+test_add_model_with_field_removed_from_base_model (migrations.test_autodetector.AutodetectorTests.test_add_model_with_field_removed_from_base_model)
+Removing a base field takes place before adding a new inherited model ... ok
+test_add_non_blank_textfield_and_charfield (migrations.test_autodetector.AutodetectorTests.test_add_non_blank_textfield_and_charfield)
+#23405 - Adding a NOT NULL and non-blank `CharField` or `TextField` ... ok
+test_add_not_null_field_with_db_default (migrations.test_autodetector.AutodetectorTests.test_add_not_null_field_with_db_default) ... ok
+test_add_unique_together (migrations.test_autodetector.AutodetectorTests.test_add_unique_together)
+Tests unique_together detection. ... ok
+test_alter_db_table_add (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_add)
+Tests detection for adding db_table in model's options. ... ok
+test_alter_db_table_change (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_change)
+Tests detection for changing db_table in model's options'. ... ok
+test_alter_db_table_comment_add (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_add) ... ok
+test_alter_db_table_comment_change (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_change) ... ok
+test_alter_db_table_comment_no_changes (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_no_changes) ... ok
+test_alter_db_table_comment_remove (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_comment_remove) ... ok
+test_alter_db_table_no_changes (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_no_changes)
+Alter_db_table doesn't generate a migration if no changes have been made. ... ok
+test_alter_db_table_remove (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_remove)
+Tests detection for removing db_table in model's options. ... ok
+test_alter_db_table_with_model_change (migrations.test_autodetector.AutodetectorTests.test_alter_db_table_with_model_change)
+Tests when model and db_table changes, autodetector must create two ... ok
+test_alter_field (migrations.test_autodetector.AutodetectorTests.test_alter_field)
+Tests autodetection of new fields. ... ok
+test_alter_field_and_unique_together (migrations.test_autodetector.AutodetectorTests.test_alter_field_and_unique_together)
+Fields are altered after deleting some unique_together. ... ok
+test_alter_field_to_fk_dependency_other_app (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_fk_dependency_other_app) ... ok
+test_alter_field_to_not_null_oneoff_default (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_not_null_oneoff_default)
+#23609 - Tests autodetection of nullable to non-nullable alterations. ... ok
+test_alter_field_to_not_null_with_db_default (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_not_null_with_db_default) ... ok
+test_alter_field_to_not_null_with_default (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_not_null_with_default)
+#23609 - Tests autodetection of nullable to non-nullable alterations. ... ok
+test_alter_field_to_not_null_without_default (migrations.test_autodetector.AutodetectorTests.test_alter_field_to_not_null_without_default)
+#23609 - Tests autodetection of nullable to non-nullable alterations. ... ok
+test_alter_fk_before_model_deletion (migrations.test_autodetector.AutodetectorTests.test_alter_fk_before_model_deletion)
+ForeignKeys are altered _before_ the model they used to ... ok
+test_alter_many_to_many (migrations.test_autodetector.AutodetectorTests.test_alter_many_to_many) ... ok
+test_alter_model_managers (migrations.test_autodetector.AutodetectorTests.test_alter_model_managers)
+Changing the model managers adds a new operation. ... ok
+test_alter_model_options (migrations.test_autodetector.AutodetectorTests.test_alter_model_options)
+Changing a model's options should make a change. ... ok
+test_alter_model_options_proxy (migrations.test_autodetector.AutodetectorTests.test_alter_model_options_proxy)
+Changing a proxy model's options should also make a change. ... ok
+test_alter_regex_string_to_compiled_regex (migrations.test_autodetector.AutodetectorTests.test_alter_regex_string_to_compiled_regex) ... ok
+test_alter_unique_together_fk_to_m2m (migrations.test_autodetector.AutodetectorTests.test_alter_unique_together_fk_to_m2m) ... ok
+test_arrange_for_graph (migrations.test_autodetector.AutodetectorTests.test_arrange_for_graph)
+Tests auto-naming of migrations for graph matching. ... ok
+test_arrange_for_graph_with_multiple_initial (migrations.test_autodetector.AutodetectorTests.test_arrange_for_graph_with_multiple_initial) ... ok
+test_bases_first (migrations.test_autodetector.AutodetectorTests.test_bases_first)
+Bases of other models come first. ... ok
+test_bases_first_mixed_case_app_label (migrations.test_autodetector.AutodetectorTests.test_bases_first_mixed_case_app_label) ... ok
+test_circular_dependency_mixed_addcreate (migrations.test_autodetector.AutodetectorTests.test_circular_dependency_mixed_addcreate)
+#23315 - The dependency resolver knows to put all CreateModel ... ok
+test_circular_dependency_swappable (migrations.test_autodetector.AutodetectorTests.test_circular_dependency_swappable)
+#23322 - The dependency resolver knows to explicitly resolve ... ok
+test_circular_dependency_swappable2 (migrations.test_autodetector.AutodetectorTests.test_circular_dependency_swappable2)
+#23322 - The dependency resolver knows to explicitly resolve ... ok
+test_circular_dependency_swappable_self (migrations.test_autodetector.AutodetectorTests.test_circular_dependency_swappable_self)
+#23322 - The dependency resolver knows to explicitly resolve ... ok
+test_circular_fk_dependency (migrations.test_autodetector.AutodetectorTests.test_circular_fk_dependency)
+Having a circular ForeignKey dependency automatically ... ok
+test_concrete_field_changed_to_many_to_many (migrations.test_autodetector.AutodetectorTests.test_concrete_field_changed_to_many_to_many)
+#23938 - Changing a concrete field into a ManyToManyField ... ok
+test_create_model_and_unique_together (migrations.test_autodetector.AutodetectorTests.test_create_model_and_unique_together) ... ok
+test_create_model_with_check_constraint (migrations.test_autodetector.AutodetectorTests.test_create_model_with_check_constraint)
+Test creation of new model with constraints already defined. ... ok
+test_create_model_with_indexes (migrations.test_autodetector.AutodetectorTests.test_create_model_with_indexes)
+Test creation of new model with indexes already defined. ... ok
+test_create_with_through_model (migrations.test_autodetector.AutodetectorTests.test_create_with_through_model)
+Adding a m2m with a through model and the models that use it should be ... ok
+test_create_with_through_model_separate_apps (migrations.test_autodetector.AutodetectorTests.test_create_with_through_model_separate_apps) ... ok
+test_custom_deconstructible (migrations.test_autodetector.AutodetectorTests.test_custom_deconstructible)
+Two instances which deconstruct to the same value aren't considered a ... ok
+test_custom_migration_name (migrations.test_autodetector.AutodetectorTests.test_custom_migration_name)
+Tests custom naming of migrations for graph matching. ... ok
+test_deconstruct_field_kwarg (migrations.test_autodetector.AutodetectorTests.test_deconstruct_field_kwarg)
+Field instances are handled correctly by nested deconstruction. ... ok
+test_deconstruct_type (migrations.test_autodetector.AutodetectorTests.test_deconstruct_type)
+#22951 -- Uninstantiated classes with deconstruct are correctly returned ... ok
+test_deconstructible_dict (migrations.test_autodetector.AutodetectorTests.test_deconstructible_dict)
+Nested deconstruction descends into dict values. ... ok
+test_deconstructible_list (migrations.test_autodetector.AutodetectorTests.test_deconstructible_list)
+Nested deconstruction descends into lists. ... ok
+test_deconstructible_tuple (migrations.test_autodetector.AutodetectorTests.test_deconstructible_tuple)
+Nested deconstruction descends into tuples. ... ok
+test_default_related_name_option (migrations.test_autodetector.AutodetectorTests.test_default_related_name_option) ... ok
+test_different_regex_does_alter (migrations.test_autodetector.AutodetectorTests.test_different_regex_does_alter) ... ok
+test_empty_unique_together (migrations.test_autodetector.AutodetectorTests.test_empty_unique_together)
+Empty unique_together shouldn't generate a migration. ... ok
+test_first_dependency (migrations.test_autodetector.AutodetectorTests.test_first_dependency)
+A dependency to an app with no migrations uses __first__. ... ok
+test_fk_dependency (migrations.test_autodetector.AutodetectorTests.test_fk_dependency)
+Having a ForeignKey automatically adds a dependency. ... ok
+test_fk_dependency_other_app (migrations.test_autodetector.AutodetectorTests.test_fk_dependency_other_app)
+#23100 - ForeignKeys correctly depend on other apps' models. ... ok
+test_foreign_key_removed_before_target_model (migrations.test_autodetector.AutodetectorTests.test_foreign_key_removed_before_target_model)
+Removing an FK and the model it targets in the same change must remove ... ok
+test_identical_regex_doesnt_alter (migrations.test_autodetector.AutodetectorTests.test_identical_regex_doesnt_alter) ... ok
+test_keep_db_table_with_model_change (migrations.test_autodetector.AutodetectorTests.test_keep_db_table_with_model_change)
+Tests when model changes but db_table stays as-is, autodetector must not ... ok
+test_last_dependency (migrations.test_autodetector.AutodetectorTests.test_last_dependency)
+A dependency to an app with existing migrations uses the ... ok
+test_m2m_w_through_multistep_remove (migrations.test_autodetector.AutodetectorTests.test_m2m_w_through_multistep_remove)
+A model with a m2m field that specifies a "through" model cannot be ... ok
+test_managed_to_unmanaged (migrations.test_autodetector.AutodetectorTests.test_managed_to_unmanaged) ... ok
+test_many_to_many_changed_to_concrete_field (migrations.test_autodetector.AutodetectorTests.test_many_to_many_changed_to_concrete_field)
+#23938 - Changing a ManyToManyField into a concrete field ... ok
+test_many_to_many_removed_before_through_model (migrations.test_autodetector.AutodetectorTests.test_many_to_many_removed_before_through_model)
+Removing a ManyToManyField and the "through" model in the same change ... ok
+test_many_to_many_removed_before_through_model_2 (migrations.test_autodetector.AutodetectorTests.test_many_to_many_removed_before_through_model_2)
+Removing a model that contains a ManyToManyField and the "through" model ... ok
+test_mti_inheritance_model_removal (migrations.test_autodetector.AutodetectorTests.test_mti_inheritance_model_removal) ... ok
+test_multiple_bases (migrations.test_autodetector.AutodetectorTests.test_multiple_bases)
+Inheriting models doesn't move *_ptr fields into AddField operations. ... ok
+test_nested_deconstructible_objects (migrations.test_autodetector.AutodetectorTests.test_nested_deconstructible_objects)
+Nested deconstruction is applied recursively to the args/kwargs of ... ok
+test_new_model (migrations.test_autodetector.AutodetectorTests.test_new_model)
+Tests autodetection of new models. ... ok
+test_non_circular_foreignkey_dependency_removal (migrations.test_autodetector.AutodetectorTests.test_non_circular_foreignkey_dependency_removal)
+If two models with a ForeignKey from one to the other are removed at the ... ok
+test_old_model (migrations.test_autodetector.AutodetectorTests.test_old_model)
+Tests deletion of old models. ... ok
+test_order_fields_indexes (migrations.test_autodetector.AutodetectorTests.test_order_fields_indexes)
+Test change detection of reordering of fields in indexes. ... ok
+test_parse_number (migrations.test_autodetector.AutodetectorTests.test_parse_number) ... ok
+test_partly_alter_unique_together_decrease (migrations.test_autodetector.AutodetectorTests.test_partly_alter_unique_together_decrease) ... ok
+test_partly_alter_unique_together_increase (migrations.test_autodetector.AutodetectorTests.test_partly_alter_unique_together_increase) ... ok
+test_pk_fk_included (migrations.test_autodetector.AutodetectorTests.test_pk_fk_included)
+A relation used as the primary key is kept as part of CreateModel. ... ok
+test_proxy (migrations.test_autodetector.AutodetectorTests.test_proxy)
+The autodetector correctly deals with proxy models. ... ok
+test_proxy_bases_first (migrations.test_autodetector.AutodetectorTests.test_proxy_bases_first)
+Bases of proxies come first. ... ok
+test_proxy_custom_pk (migrations.test_autodetector.AutodetectorTests.test_proxy_custom_pk)
+#23415 - The autodetector must correctly deal with custom FK on proxy ... ok
+test_proxy_fk_dependency (migrations.test_autodetector.AutodetectorTests.test_proxy_fk_dependency)
+FK dependencies still work on proxy models. ... ok
+test_proxy_non_model_parent (migrations.test_autodetector.AutodetectorTests.test_proxy_non_model_parent) ... ok
+test_proxy_to_mti_with_fk_to_proxy (migrations.test_autodetector.AutodetectorTests.test_proxy_to_mti_with_fk_to_proxy) ... ok
+test_proxy_to_mti_with_fk_to_proxy_proxy (migrations.test_autodetector.AutodetectorTests.test_proxy_to_mti_with_fk_to_proxy_proxy) ... ok
+test_remove_alter_order_with_respect_to (migrations.test_autodetector.AutodetectorTests.test_remove_alter_order_with_respect_to)
+Removing order_with_respect_to when removing the FK too does ... ok
+test_remove_constraints (migrations.test_autodetector.AutodetectorTests.test_remove_constraints)
+Test change detection of removed constraints. ... ok
+test_remove_field (migrations.test_autodetector.AutodetectorTests.test_remove_field)
+Tests autodetection of removed fields. ... ok
+test_remove_field_and_unique_together (migrations.test_autodetector.AutodetectorTests.test_remove_field_and_unique_together)
+Removed fields will be removed after updating unique_together. ... ok
+test_remove_indexes (migrations.test_autodetector.AutodetectorTests.test_remove_indexes)
+Test change detection of removed indexes. ... ok
+test_remove_unique_together (migrations.test_autodetector.AutodetectorTests.test_remove_unique_together)
+Tests unique_together detection. ... ok
+test_rename_field (migrations.test_autodetector.AutodetectorTests.test_rename_field)
+Tests autodetection of renamed fields. ... ok
+test_rename_field_and_unique_together (migrations.test_autodetector.AutodetectorTests.test_rename_field_and_unique_together)
+Fields are renamed before updating unique_together. ... ok
+test_rename_field_foreign_key_to_field (migrations.test_autodetector.AutodetectorTests.test_rename_field_foreign_key_to_field) ... ok
+test_rename_field_preserved_db_column (migrations.test_autodetector.AutodetectorTests.test_rename_field_preserved_db_column)
+RenameField is used if a field is renamed and db_column equal to the ... ok
+test_rename_field_with_renamed_model (migrations.test_autodetector.AutodetectorTests.test_rename_field_with_renamed_model) ... ok
+test_rename_foreign_object_fields (migrations.test_autodetector.AutodetectorTests.test_rename_foreign_object_fields) ... ok
+test_rename_indexes (migrations.test_autodetector.AutodetectorTests.test_rename_indexes) ... ok
+test_rename_m2m_through_model (migrations.test_autodetector.AutodetectorTests.test_rename_m2m_through_model)
+Tests autodetection of renamed models that are used in M2M relations as ... ok
+test_rename_model (migrations.test_autodetector.AutodetectorTests.test_rename_model)
+Tests autodetection of renamed models. ... ok
+test_rename_model_case (migrations.test_autodetector.AutodetectorTests.test_rename_model_case)
+Model name is case-insensitive. Changing case doesn't lead to any ... ok
+test_rename_model_reverse_relation_dependencies (migrations.test_autodetector.AutodetectorTests.test_rename_model_reverse_relation_dependencies)
+The migration to rename a model pointed to by a foreign key in another ... ok
+test_rename_model_with_fks_in_different_position (migrations.test_autodetector.AutodetectorTests.test_rename_model_with_fks_in_different_position)
+#24537 - The order of fields in a model does not influence ... ok
+test_rename_model_with_renamed_rel_field (migrations.test_autodetector.AutodetectorTests.test_rename_model_with_renamed_rel_field)
+Tests autodetection of renamed models while simultaneously renaming one ... ok
+test_rename_referenced_primary_key (migrations.test_autodetector.AutodetectorTests.test_rename_referenced_primary_key) ... ok
+test_rename_related_field_preserved_db_column (migrations.test_autodetector.AutodetectorTests.test_rename_related_field_preserved_db_column) ... ok
+test_renamed_referenced_m2m_model_case (migrations.test_autodetector.AutodetectorTests.test_renamed_referenced_m2m_model_case) ... ok
+test_replace_string_with_foreignkey (migrations.test_autodetector.AutodetectorTests.test_replace_string_with_foreignkey)
+#22300 - Adding an FK in the same "spot" as a deleted CharField should ... ok
+test_same_app_circular_fk_dependency (migrations.test_autodetector.AutodetectorTests.test_same_app_circular_fk_dependency)
+A migration with a FK between two models of the same app does ... ok
+test_same_app_circular_fk_dependency_with_unique_together_and_indexes (migrations.test_autodetector.AutodetectorTests.test_same_app_circular_fk_dependency_with_unique_together_and_indexes)
+#22275 - A migration with circular FK dependency does not try ... ok
+test_same_app_no_fk_dependency (migrations.test_autodetector.AutodetectorTests.test_same_app_no_fk_dependency)
+A migration with a FK between two models of the same app ... ok
+test_set_alter_order_with_respect_to (migrations.test_autodetector.AutodetectorTests.test_set_alter_order_with_respect_to)
+Setting order_with_respect_to adds a field. ... ok
+test_set_alter_order_with_respect_to_index_constraint_unique_together (migrations.test_autodetector.AutodetectorTests.test_set_alter_order_with_respect_to_index_constraint_unique_together) ... ok
+test_supports_functools_partial (migrations.test_autodetector.AutodetectorTests.test_supports_functools_partial) ... ok
+test_swappable (migrations.test_autodetector.AutodetectorTests.test_swappable) ... ok
+test_swappable_changed (migrations.test_autodetector.AutodetectorTests.test_swappable_changed) ... ok
+test_swappable_circular_multi_mti (migrations.test_autodetector.AutodetectorTests.test_swappable_circular_multi_mti) ... ok
+test_swappable_first_inheritance (migrations.test_autodetector.AutodetectorTests.test_swappable_first_inheritance)
+Swappable models get their CreateModel first. ... ok
+test_swappable_first_setting (migrations.test_autodetector.AutodetectorTests.test_swappable_first_setting)
+Swappable models get their CreateModel first. ... ok
+test_swappable_lowercase (migrations.test_autodetector.AutodetectorTests.test_swappable_lowercase) ... ok
+test_swappable_many_to_many_model_case (migrations.test_autodetector.AutodetectorTests.test_swappable_many_to_many_model_case) ... ok
+test_trim_apps (migrations.test_autodetector.AutodetectorTests.test_trim_apps)
+Trim does not remove dependencies but does remove unwanted apps. ... ok
+test_unique_together_no_changes (migrations.test_autodetector.AutodetectorTests.test_unique_together_no_changes)
+unique_together doesn't generate a migration if no ... ok
+test_unique_together_ordering (migrations.test_autodetector.AutodetectorTests.test_unique_together_ordering)
+unique_together also triggers on ordering changes. ... ok
+test_unique_together_remove_fk (migrations.test_autodetector.AutodetectorTests.test_unique_together_remove_fk)
+Tests unique_together and field removal detection & ordering ... ok
+test_unmanaged_create (migrations.test_autodetector.AutodetectorTests.test_unmanaged_create)
+The autodetector correctly deals with managed models. ... ok
+test_unmanaged_custom_pk (migrations.test_autodetector.AutodetectorTests.test_unmanaged_custom_pk)
+#23415 - The autodetector must correctly deal with custom FK on ... ok
+test_unmanaged_delete (migrations.test_autodetector.AutodetectorTests.test_unmanaged_delete) ... ok
+test_unmanaged_to_managed (migrations.test_autodetector.AutodetectorTests.test_unmanaged_to_managed) ... ok
+test_auto (migrations.test_autodetector.MigrationSuggestNameTests.test_auto) ... ok
+test_many_operations_suffix (migrations.test_autodetector.MigrationSuggestNameTests.test_many_operations_suffix) ... ok
+test_no_operations (migrations.test_autodetector.MigrationSuggestNameTests.test_no_operations) ... ok
+test_no_operations_initial (migrations.test_autodetector.MigrationSuggestNameTests.test_no_operations_initial) ... ok
+test_none_name (migrations.test_autodetector.MigrationSuggestNameTests.test_none_name) ... ok
+test_none_name_with_initial_true (migrations.test_autodetector.MigrationSuggestNameTests.test_none_name_with_initial_true) ... ok
+test_operation_with_invalid_chars_in_suggested_name (migrations.test_autodetector.MigrationSuggestNameTests.test_operation_with_invalid_chars_in_suggested_name) ... ok
+test_operation_with_no_suggested_name (migrations.test_autodetector.MigrationSuggestNameTests.test_operation_with_no_suggested_name) ... ok
+test_single_operation (migrations.test_autodetector.MigrationSuggestNameTests.test_single_operation) ... ok
+test_single_operation_long_name (migrations.test_autodetector.MigrationSuggestNameTests.test_single_operation_long_name) ... ok
+test_two_create_models (migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models) ... ok
+test_two_create_models_with_initial_true (migrations.test_autodetector.MigrationSuggestNameTests.test_two_create_models_with_initial_true) ... ok
+test_two_operations (migrations.test_autodetector.MigrationSuggestNameTests.test_two_operations) ... ok
+test_auto_field (field_deconstruction.tests.FieldDeconstructionTests.test_auto_field) ... ok
+test_big_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_big_integer_field) ... ok
+test_binary_field (field_deconstruction.tests.FieldDeconstructionTests.test_binary_field) ... ok
+test_boolean_field (field_deconstruction.tests.FieldDeconstructionTests.test_boolean_field) ... ok
+test_char_field (field_deconstruction.tests.FieldDeconstructionTests.test_char_field) ... ok
+test_char_field_choices (field_deconstruction.tests.FieldDeconstructionTests.test_char_field_choices) ... ok
+test_csi_field (field_deconstruction.tests.FieldDeconstructionTests.test_csi_field) ... ok
+test_date_field (field_deconstruction.tests.FieldDeconstructionTests.test_date_field) ... ok
+test_datetime_field (field_deconstruction.tests.FieldDeconstructionTests.test_datetime_field) ... ok
+test_db_tablespace (field_deconstruction.tests.FieldDeconstructionTests.test_db_tablespace) ... ok
+test_decimal_field (field_deconstruction.tests.FieldDeconstructionTests.test_decimal_field) ... ok
+test_decimal_field_0_decimal_places (field_deconstruction.tests.FieldDeconstructionTests.test_decimal_field_0_decimal_places)
+A DecimalField with decimal_places=0 should work (#22272). ... ok
+test_email_field (field_deconstruction.tests.FieldDeconstructionTests.test_email_field) ... ok
+test_file_field (field_deconstruction.tests.FieldDeconstructionTests.test_file_field) ... ok
+test_file_path_field (field_deconstruction.tests.FieldDeconstructionTests.test_file_path_field) ... ok
+test_float_field (field_deconstruction.tests.FieldDeconstructionTests.test_float_field) ... ok
+test_foreign_key (field_deconstruction.tests.FieldDeconstructionTests.test_foreign_key) ... ok
+test_foreign_key_swapped (field_deconstruction.tests.FieldDeconstructionTests.test_foreign_key_swapped) ... ok
+test_generic_ip_address_field (field_deconstruction.tests.FieldDeconstructionTests.test_generic_ip_address_field) ... ok
+test_image_field (field_deconstruction.tests.FieldDeconstructionTests.test_image_field) ... ok
+test_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_integer_field) ... ok
+test_ip_address_field (field_deconstruction.tests.FieldDeconstructionTests.test_ip_address_field) ... ok
+test_many_to_many_field (field_deconstruction.tests.FieldDeconstructionTests.test_many_to_many_field) ... ok
+test_many_to_many_field_related_name (field_deconstruction.tests.FieldDeconstructionTests.test_many_to_many_field_related_name) ... ok
+test_many_to_many_field_swapped (field_deconstruction.tests.FieldDeconstructionTests.test_many_to_many_field_swapped) ... ok
+test_name (field_deconstruction.tests.FieldDeconstructionTests.test_name)
+Tests the outputting of the correct name if assigned one. ... ok
+test_one_to_one (field_deconstruction.tests.FieldDeconstructionTests.test_one_to_one) ... ok
+test_positive_big_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_positive_big_integer_field) ... ok
+test_positive_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_positive_integer_field) ... ok
+test_positive_small_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_positive_small_integer_field) ... ok
+test_slug_field (field_deconstruction.tests.FieldDeconstructionTests.test_slug_field) ... ok
+test_small_integer_field (field_deconstruction.tests.FieldDeconstructionTests.test_small_integer_field) ... ok
+test_text_field (field_deconstruction.tests.FieldDeconstructionTests.test_text_field) ... ok
+test_time_field (field_deconstruction.tests.FieldDeconstructionTests.test_time_field) ... ok
+test_url_field (field_deconstruction.tests.FieldDeconstructionTests.test_url_field) ... ok
+test_alter_id_type_with_fk (migrations.test_executor.ExecutorTests.test_alter_id_type_with_fk) ... ok
+test_apply_all_replaced_marks_replacement_as_applied (migrations.test_executor.ExecutorTests.test_apply_all_replaced_marks_replacement_as_applied)
+Applying all replaced migrations marks replacement as applied (#24628). ... ok
+test_atomic_operation_in_non_atomic_migration (migrations.test_executor.ExecutorTests.test_atomic_operation_in_non_atomic_migration)
+An atomic operation is properly rolled back inside a non-atomic ... ok
+test_custom_user (migrations.test_executor.ExecutorTests.test_custom_user)
+Regression test for #22325 - references to a custom user model defined in the ... ok
+test_detect_soft_applied_add_field_manytomanyfield (migrations.test_executor.ExecutorTests.test_detect_soft_applied_add_field_manytomanyfield)
+executor.detect_soft_applied() detects ManyToManyField tables from an ... ok
+test_empty_plan (migrations.test_executor.ExecutorTests.test_empty_plan)
+Re-planning a full migration of a fully-migrated set doesn't ... ok
+test_migrate_backward_to_squashed_migration (migrations.test_executor.ExecutorTests.test_migrate_backward_to_squashed_migration) ... ok
+test_migrate_marks_replacement_applied_even_if_it_did_nothing (migrations.test_executor.ExecutorTests.test_migrate_marks_replacement_applied_even_if_it_did_nothing)
+A new squash migration will be marked as applied even if all its ... ok
+test_migrate_marks_replacement_unapplied (migrations.test_executor.ExecutorTests.test_migrate_marks_replacement_unapplied) ... ok
+test_migrate_skips_schema_creation (migrations.test_executor.ExecutorTests.test_migrate_skips_schema_creation)
+The django_migrations table is not created if there are no migrations ... ok
+test_migrations_applied_and_recorded_atomically (migrations.test_executor.ExecutorTests.test_migrations_applied_and_recorded_atomically)
+Migrations are applied and recorded atomically. ... ok
+test_migrations_not_applied_on_deferred_sql_failure (migrations.test_executor.ExecutorTests.test_migrations_not_applied_on_deferred_sql_failure)
+Migrations are not recorded if deferred SQL application fails. ... ok
+test_mixed_plan_not_supported (migrations.test_executor.ExecutorTests.test_mixed_plan_not_supported)
+Although the MigrationExecutor interfaces allows for mixed migration ... ok
+test_non_atomic_migration (migrations.test_executor.ExecutorTests.test_non_atomic_migration)
+Applying a non-atomic migration works as expected. ... ok
+test_process_callback (migrations.test_executor.ExecutorTests.test_process_callback)
+#24129 - Tests callback process ... ok
+test_run (migrations.test_executor.ExecutorTests.test_run)
+Tests running a simple set of migrations. ... ok
+test_run_with_squashed (migrations.test_executor.ExecutorTests.test_run_with_squashed)
+Tests running a squashed migration from zero (should ignore what it replaces) ... ok
+test_soft_apply (migrations.test_executor.ExecutorTests.test_soft_apply)
+Tests detection of initial migrations already having been applied. ... ok
+test_unrelated_applied_migrations_mutate_state (migrations.test_executor.ExecutorTests.test_unrelated_applied_migrations_mutate_state)
+#26647 - Unrelated applied migrations should be part of the final ... ok
+test_unrelated_model_lookups_backwards (migrations.test_executor.ExecutorTests.test_unrelated_model_lookups_backwards)
+#24123 - All models of apps being unapplied which are ... ok
+test_unrelated_model_lookups_forwards (migrations.test_executor.ExecutorTests.test_unrelated_model_lookups_forwards)
+#24123 - All models of apps already applied which are ... ok
+test_backwards_nothing_to_do (migrations.test_executor.ExecutorUnitTests.test_backwards_nothing_to_do)
+If the current state satisfies the given target, do nothing. ... ok
+test_minimize_rollbacks (migrations.test_executor.ExecutorUnitTests.test_minimize_rollbacks)
+Minimize unnecessary rollbacks in connected apps. ... ok
+test_minimize_rollbacks_branchy (migrations.test_executor.ExecutorUnitTests.test_minimize_rollbacks_branchy)
+Minimize rollbacks when target has multiple in-app children. ... ok
+test_args_kwargs_signature (migrations.test_writer.OperationWriterTests.test_args_kwargs_signature) ... ok
+test_args_signature (migrations.test_writer.OperationWriterTests.test_args_signature) ... ok
+test_empty_signature (migrations.test_writer.OperationWriterTests.test_empty_signature) ... ok
+test_expand_args_signature (migrations.test_writer.OperationWriterTests.test_expand_args_signature) ... ok
+test_kwargs_signature (migrations.test_writer.OperationWriterTests.test_kwargs_signature) ... ok
+test_multiline_args_signature (migrations.test_writer.OperationWriterTests.test_multiline_args_signature) ... ok
+test_nested_args_signature (migrations.test_writer.OperationWriterTests.test_nested_args_signature) ... ok
+test_nested_operation_expand_args_signature (migrations.test_writer.OperationWriterTests.test_nested_operation_expand_args_signature) ... ok
+test_custom_operation (migrations.test_writer.WriterTests.test_custom_operation) ... ok
+test_deconstruct_class_arguments (migrations.test_writer.WriterTests.test_deconstruct_class_arguments) ... ok
+test_migration_file_header_comments (migrations.test_writer.WriterTests.test_migration_file_header_comments)
+Test comments at top of file. ... ok
+test_migration_path (migrations.test_writer.WriterTests.test_migration_path) ... ok
+test_models_import_omitted (migrations.test_writer.WriterTests.test_models_import_omitted)
+django.db.models shouldn't be imported if unused. ... ok
+test_register_non_serializer (migrations.test_writer.WriterTests.test_register_non_serializer) ... ok
+test_register_serializer (migrations.test_writer.WriterTests.test_register_serializer) ... ok
+test_serialize_builtin_types (migrations.test_writer.WriterTests.test_serialize_builtin_types) ... ok
+test_serialize_builtins (migrations.test_writer.WriterTests.test_serialize_builtins) ... ok
+test_serialize_choices (migrations.test_writer.WriterTests.test_serialize_choices) ... ok
+test_serialize_class_based_validators (migrations.test_writer.WriterTests.test_serialize_class_based_validators)
+Ticket #22943: Test serialization of class-based validators, including ... ok
+test_serialize_collections (migrations.test_writer.WriterTests.test_serialize_collections) ... ok
+test_serialize_compiled_regex (migrations.test_writer.WriterTests.test_serialize_compiled_regex)
+Make sure compiled regex can be serialized. ... ok
+test_serialize_complex_func_index (migrations.test_writer.WriterTests.test_serialize_complex_func_index) ... ok
+test_serialize_constants (migrations.test_writer.WriterTests.test_serialize_constants) ... ok
+test_serialize_datetime (migrations.test_writer.WriterTests.test_serialize_datetime) ... ok
+test_serialize_empty_nonempty_tuple (migrations.test_writer.WriterTests.test_serialize_empty_nonempty_tuple)
+Ticket #22679: makemigrations generates invalid code for (an empty ... ok
+test_serialize_enum_flags (migrations.test_writer.WriterTests.test_serialize_enum_flags) ... ok
+test_serialize_enums (migrations.test_writer.WriterTests.test_serialize_enums) ... ok
+test_serialize_fields (migrations.test_writer.WriterTests.test_serialize_fields) ... ok
+test_serialize_frozensets (migrations.test_writer.WriterTests.test_serialize_frozensets) ... ok
+test_serialize_functions (migrations.test_writer.WriterTests.test_serialize_functions) ... ok
+test_serialize_functools_partial (migrations.test_writer.WriterTests.test_serialize_functools_partial) ... ok
+test_serialize_functools_partialmethod (migrations.test_writer.WriterTests.test_serialize_functools_partialmethod) ... ok
+test_serialize_iterators (migrations.test_writer.WriterTests.test_serialize_iterators) ... ok
+test_serialize_lazy_objects (migrations.test_writer.WriterTests.test_serialize_lazy_objects) ... ok
+test_serialize_local_function_reference (migrations.test_writer.WriterTests.test_serialize_local_function_reference)
+A reference in a local scope can't be serialized. ... ok
+test_serialize_managers (migrations.test_writer.WriterTests.test_serialize_managers) ... ok
+test_serialize_multiline_strings (migrations.test_writer.WriterTests.test_serialize_multiline_strings) ... ok
+test_serialize_nested_class (migrations.test_writer.WriterTests.test_serialize_nested_class) ... ok
+test_serialize_numbers (migrations.test_writer.WriterTests.test_serialize_numbers) ... ok
+test_serialize_path_like (migrations.test_writer.WriterTests.test_serialize_path_like) ... ok
+test_serialize_pathlib (migrations.test_writer.WriterTests.test_serialize_pathlib) ... ok
+test_serialize_range (migrations.test_writer.WriterTests.test_serialize_range) ... ok
+test_serialize_set (migrations.test_writer.WriterTests.test_serialize_set) ... ok
+test_serialize_settings (migrations.test_writer.WriterTests.test_serialize_settings) ... ok
+test_serialize_strings (migrations.test_writer.WriterTests.test_serialize_strings) ... ok
+test_serialize_timedelta (migrations.test_writer.WriterTests.test_serialize_timedelta) ... ok
+test_serialize_type_model (migrations.test_writer.WriterTests.test_serialize_type_model) ... ok
+test_serialize_type_none (migrations.test_writer.WriterTests.test_serialize_type_none) ... ok
+test_serialize_unbound_method_reference (migrations.test_writer.WriterTests.test_serialize_unbound_method_reference)
+An unbound method used within a class body can be serialized. ... ok
+test_serialize_uuid (migrations.test_writer.WriterTests.test_serialize_uuid) ... ok
+test_simple_migration (migrations.test_writer.WriterTests.test_simple_migration)
+Tests serializing a simple migration. ... ok
+test_sorted_imports (migrations.test_writer.WriterTests.test_sorted_imports)
+#24155 - Tests ordering of imports. ... ok
+
+----------------------------------------------------------------------
+Ran 286 tests in 1.574s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T06:06:46Z
