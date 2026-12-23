@@ -1,0 +1,89 @@
+diff --git a/xarray/core/variable.py b/xarray/core/variable.py
+index 45553eb..6710b98 100644
+--- a/xarray/core/variable.py
++++ b/xarray/core/variable.py
+@@ -177,6 +177,32 @@ def _maybe_wrap_data(data):
+     return data
+ 
+ 
++def _as_setitem_value(value):
++    """Convert a RHS of Variable.__setitem__ without unwrapping objects.
++
++    Unlike as_compatible_data, this does not replace objects that expose a
++    .values attribute (e.g. lmfit ModelResult) with that attribute, so
++    arbitrary objects keep their identity when assigned into
++    dtype=object arrays. Only Timestamp/timedelta scalars and datetime-like
++    object arrays are converted, as needed to store them back into the
++    underlying array.
++    """
++    if isinstance(value, pd.Timestamp):
++        value = np.datetime64(value.value, "ns")
++    elif isinstance(value, timedelta):
++        value = np.timedelta64(getattr(value, "value", value), "ns")
++    else:
++        # do not unwrap arbitrary objects with a .values attribute
++        # (e.g. lmfit ModelResult); np.asarray stores them as-is in
++        # dtype=object arrays
++        value = duck_array_ops.asarray(value)
++
++    if isinstance(value, np.ndarray) and value.dtype.kind in "OMm":
++        value = _possibly_convert_objects(value)
++
++    return value
++
++
+ def _possibly_convert_objects(values):
+     """Convert arrays of datetime.datetime and datetime.timedelta objects into
+     datetime64 and timedelta64, according to the pandas convention. Also used for
+@@ -855,7 +881,10 @@ class Variable(
+         dims, index_tuple, new_order = self._broadcast_indexes(key)
+ 
+         if not isinstance(value, Variable):
+-            value = as_compatible_data(value)
++            # avoid as_compatible_data: it unwraps any object with a
++            # .values attribute (e.g. lmfit ModelResult), corrupting the
++            # assigned value (see GH issue on __setitem__ coercion).
++            value = _as_setitem_value(value)
+             if value.ndim > len(dims):
+                 raise ValueError(
+                     "shape mismatch: value array of shape %s could not be "
+@@ -863,9 +892,9 @@ class Variable(
+                     % (value.shape, len(dims))
+                 )
+             if value.ndim == 0:
+-                value = Variable((), value)
++                value = Variable((), value, fastpath=True)
+             else:
+-                value = Variable(dims[-value.ndim :], value)
++                value = Variable(dims[-value.ndim :], value, fastpath=True)
+         # broadcast to become assignable
+         value = value.set_dims(dims).data
+ 
+diff --git a/xarray/tests/test_variable.py b/xarray/tests/test_variable.py
+index e1ae3e1..4904c71 100644
+--- a/xarray/tests/test_variable.py
++++ b/xarray/tests/test_variable.py
+@@ -1779,6 +1779,23 @@ class TestVariable(VariableSubclassobjects):
+         v[dict(x=[True, False], y=[False, True, False])] = 1
+         assert v[0, 1] == 1
+ 
++    def test_setitem_0d_object_has_values(self):
++        # regression test for GH issue: objects with a .values property
++        # (e.g. lmfit ModelResult) should not be coerced on setitem
++        class HasValues(object):
++            values = 5
++
++        obj = HasValues()
++        v = Variable(["x"], np.array([None], dtype=object))
++        v[0] = obj
++        assert v.values[0] is obj
++
++        # objects with a .values property also survive non-scalar
++        # (broadcast) assignment into dtype=object arrays
++        v = Variable(["x", "y"], np.array([[None, None], [None, None]], dtype=object))
++        v[dict(x=[0, 1])] = np.array([HasValues(), HasValues()], dtype=object)
++        assert all(isinstance(item, HasValues) for item in v.values.ravel())
++
+     def test_setitem_fancy(self):
+         # assignment which should work as np.ndarray does
+         def assert_assigned_2d(array, key_x, key_y, values):
