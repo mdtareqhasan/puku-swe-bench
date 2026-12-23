@@ -1,0 +1,74 @@
+diff --git a/lib/matplotlib/axes/_base.py b/lib/matplotlib/axes/_base.py
+index 90b0bf1..4305716 100644
+--- a/lib/matplotlib/axes/_base.py
++++ b/lib/matplotlib/axes/_base.py
+@@ -1195,6 +1195,27 @@ class _AxesBase(martist.Artist):
+         if a.get_mouseover():
+             self._mouseover_set.add(a)
+ 
++    def _deparent_children(self):
++        """Detach all child artists from this Axes.
++
++        Dropping the children without doing so would leave their ``.axes`` and
++        ``.figure`` attributes pointing at (parts of) this Axes, which must not
++        happen after the Axes has been cleared or removed from its Figure.
++        """
++        for container in tuple(getattr(self, 'containers', ())):
++            try:
++                container.remove()
++            except NotImplementedError:  # already deparented by the user
++                pass
++        children = tuple(getattr(self, '_children', ())) + tuple(
++            getattr(self, 'child_axes', ()))
++        for child in children:
++            if isinstance(child, martist.Artist):
++                try:
++                    child.remove()
++                except NotImplementedError:  # already deparented by the user
++                    pass
++
+     def _gen_axes_patch(self):
+         """
+         Returns
+@@ -1308,6 +1329,9 @@ class _AxesBase(martist.Artist):
+         self._get_patches_for_fill = _process_plot_var_args(self, 'fill')
+ 
+         self._gridOn = mpl.rcParams['axes.grid']
++        # Deparent the children before dropping them, so that they do not keep
++        # referencing (parts of) this Axes via their .axes/.figure attributes.
++        self._deparent_children()
+         self._children = []
+         self._mouseover_set = _OrderedSet()
+         self.child_axes = []
+diff --git a/lib/matplotlib/tests/test_figure.py b/lib/matplotlib/tests/test_figure.py
+index e38a772..75b607d 100644
+--- a/lib/matplotlib/tests/test_figure.py
++++ b/lib/matplotlib/tests/test_figure.py
+@@ -160,6 +160,27 @@ def test_clf_keyword():
+     assert [t.get_text() for t in fig2.texts] == []
+ 
+ 
++def test_clf_unsets_artist_axes_and_figure():
++    # GH issue: cla()/clf() must deparent the artists it drops, just like
++    # Artist.remove() does.
++    fig, ax = plt.subplots()
++    line, = ax.plot([1, 2])
++    bars = ax.bar([0], [1])
++    patch = mpl.patches.Rectangle((0, 0), 1, 1)
++    ax.add_patch(patch)
++    assert line.axes is ax
++    assert line.figure is fig
++
++    fig.clear()
++    assert line.axes is None
++    assert line.figure is None
++    assert patch.axes is None
++    assert patch.figure is None
++    for bar in bars:
++        assert bar.axes is None
++        assert bar.figure is None
++
++
+ @image_comparison(['figure_today'])
+ def test_figure():
+     # named figure support

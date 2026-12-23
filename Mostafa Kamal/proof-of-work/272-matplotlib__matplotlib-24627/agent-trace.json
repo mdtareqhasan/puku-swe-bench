@@ -1,0 +1,19 @@
+{
+ "task": "272",
+ "models": {
+  "or-qwen4-35b-a3b": 329
+ },
+ "tools": {
+  "(shell command)": 17,
+  "grep_search": 24,
+  "read_file": 51,
+  "replace_string_in_file": 2,
+  "apply_patch": 13,
+  "file_search": 1,
+  "get_errors": 1,
+  "create_file": 1
+ },
+ "flags": [],
+ "start": 1798037495.132,
+ "end": 1798038070.27
+}

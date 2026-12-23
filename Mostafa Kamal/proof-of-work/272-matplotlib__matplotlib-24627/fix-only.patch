@@ -1,0 +1,42 @@
+diff --git a/lib/matplotlib/axes/_base.py b/lib/matplotlib/axes/_base.py
+index 90b0bf1..4305716 100644
+--- a/lib/matplotlib/axes/_base.py
++++ b/lib/matplotlib/axes/_base.py
+@@ -1195,6 +1195,27 @@ class _AxesBase(martist.Artist):
+         if a.get_mouseover():
+             self._mouseover_set.add(a)
+ 
++    def _deparent_children(self):
++        """Detach all child artists from this Axes.
++
++        Dropping the children without doing so would leave their ``.axes`` and
++        ``.figure`` attributes pointing at (parts of) this Axes, which must not
++        happen after the Axes has been cleared or removed from its Figure.
++        """
++        for container in tuple(getattr(self, 'containers', ())):
++            try:
++                container.remove()
++            except NotImplementedError:  # already deparented by the user
++                pass
++        children = tuple(getattr(self, '_children', ())) + tuple(
++            getattr(self, 'child_axes', ()))
++        for child in children:
++            if isinstance(child, martist.Artist):
++                try:
++                    child.remove()
++                except NotImplementedError:  # already deparented by the user
++                    pass
++
+     def _gen_axes_patch(self):
+         """
+         Returns
+@@ -1308,6 +1329,9 @@ class _AxesBase(martist.Artist):
+         self._get_patches_for_fill = _process_plot_var_args(self, 'fill')
+ 
+         self._gridOn = mpl.rcParams['axes.grid']
++        # Deparent the children before dropping them, so that they do not keep
++        # referencing (parts of) this Axes via their .axes/.figure attributes.
++        self._deparent_children()
+         self._children = []
+         self._mouseover_set = _OrderedSet()
+         self.child_axes = []
