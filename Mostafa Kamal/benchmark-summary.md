@@ -3,8 +3,8 @@
 
 <p align="center">
   <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-68%25-orange?style=for-the-badge">
-  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-51%20of%2075-success?style=for-the-badge">
-  <img alt="Tested" src="https://img.shields.io/badge/Tested-75%20of%20100-blue?style=for-the-badge">
+  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-52%20of%2076-success?style=for-the-badge">
+  <img alt="Tested" src="https://img.shields.io/badge/Tested-76%20of%20100-blue?style=for-the-badge">
   <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-informational?style=for-the-badge">
   <img alt="Model" src="https://img.shields.io/badge/Model-Puku--ai%202.8%20Auto%20+%20Qwen%204%20+%20puku--ai--2.8%20(chat%20log)%20--%20NOT%20Qwen%204-purple?style=for-the-badge">
 </p>
@@ -14,9 +14,9 @@
 
 ## Progress
 
-`▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱▱` **75 / 100** tested
+`▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱▱` **76 / 100** tested
 
-🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟥🟥🟥🟩🟥🟩🟥🟥🟩🟩🟩🟥🟩🟩🟩🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟩🟩🟩🟥🟩🟩🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟥🟥🟥🟩🟥🟩🟥🟥🟩🟩🟩🟥🟩🟩🟩🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 
 🟩 resolved · 🟥 unresolved · 🟧 error / timed out / blocked · ⬜ not run yet (first 30 shown)
 
@@ -24,12 +24,12 @@
 
 | | Count |
 |---|---:|
-| ✅ Resolved | **51** |
+| ✅ Resolved | **52** |
 | ❌ Unresolved | **24** |
 | ⚠️ Error / Timed out / Blocked | **0** |
 | 🚫 Invalid attempts (setup mistakes, not counted) | **1** |
-| 🧭 Unaided runs (no upstream-fix lookup) | **57** of 75 |
-| ⏱️ Average time per task | **8m 26s** |
+| 🧭 Unaided runs (no upstream-fix lookup) | **58** of 76 |
+| ⏱️ Average time per task | **8m 30s** |
 | ⚡ Fastest / slowest | 1m 16s / 30m 16s |
 
 ## Task board
@@ -111,6 +111,7 @@
 | 297 | `psf__requests-5414` | ✅ Resolved | 1/1 | 130/130 | 2m 16s | no | [open](proof-of-work/297-psf__requests-5414/report.md) |
 | 298 | `psf__requests-6028` | ✅ Resolved | 2/2 | 185/185 | 2m 46s | no | [open](proof-of-work/298-psf__requests-6028/report.md) |
 | 299 | `pydata__xarray-2905` | ❌ Unresolved | 0/1 | 364/364 | 8m 26s | yes | [open](proof-of-work/299-pydata__xarray-2905/report.md) |
+| 300 | `pydata__xarray-3095` | ✅ Resolved | 1/1 | 253/253 | 13m 17s | yes | [open](proof-of-work/300-pydata__xarray-3095/report.md) |
 
 ## By project
 
@@ -119,7 +120,7 @@
 | `django/django` | 51 | 33 |
 | `matplotlib/matplotlib` | 20 | 16 |
 | `psf/requests` | 3 | 2 |
-| `pydata/xarray` | 1 | 0 |
+| `pydata/xarray` | 2 | 1 |
 
 ## Incidents (kept for transparency)
 
