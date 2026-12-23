@@ -64,9 +64,9 @@ The evaluation exercises:
 - File used: `data/test-00000-of-00001.parquet` (split `test`, 500 rows)
 - Allocation: positions **401–500** (1-based) of the dataset's `instance_id`
   sorted order — the final 100 tasks:
-  - **Positions 401–429 — executed and published** (29 tasks: 25 ×
-    `sphinx-doc/sphinx`, 4 × `sympy/sympy`; results below).
-  - **Positions 430–500 — newly allocated, NOT started** (71 tasks: 71 ×
+  - **Positions 401–430 — executed and published** (30 tasks: 25 ×
+    `sphinx-doc/sphinx`, 5 × `sympy/sympy`; results below).
+  - **Positions 431–500 — newly allocated, NOT started** (70 tasks: 70 ×
     `sympy/sympy`). Metadata only — collected,
     verified against the official dataset, and documented; no task in this
     block has been executed or solved. See
@@ -191,7 +191,7 @@ The task report PDFs live at the repository root with consistent names
 ## H. Completed Benchmark Reports
 
 All data below is taken verbatim from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
-and the published reports. All 29 executed tasks: repositories
+and the published reports. All 30 executed tasks: repositories
 `sphinx-doc/sphinx` and `sympy/sympy`, execution outcome **Finished**, official verifier result
 **N/A** (harness unavailable). These are the only benchmark *results* in this
 repository — positions 421–500 are allocated but not started and are listed
@@ -227,7 +227,8 @@ only as metadata.
 | 426 | sympy__sympy-11618 | `360290c4c401` | Finished | N/A | [task-427-Report.pdf](task-427-Report.pdf) |
 | 427 | sympy__sympy-12096 | `d7c304511569` | Finished | N/A | [SWE-bench-Verified_sympy__sympy-12096_Puku-Editor-Report.pdf](SWE-bench-Verified_sympy__sympy-12096_Puku-Editor-Report.pdf) |
 | 428 | sympy__sympy-12419 | `479939f8c65c` | Finished | N/A | [SWE-bench-Verified_sympy__sympy-12419_Puku-Editor-Report.pdf](task-428-Report.pdf) — later renamed externally; history preserved |
-| 429 | sympy__sympy-12481 | `c807dfe75696` | Finished | N/A | [SWE-bench-Verified_sympy__sympy-12481_Puku-Editor-Report.pdf](SWE-bench-Verified_sympy__sympy-12481_Puku-Editor-Report.pdf) |
+| 429 | sympy__sympy-12481 | `c807dfe75696` | Finished | N/A | [SWE-bench-Verified_sympy__sympy-12481_Puku-Editor-Report.pdf](task-429-Report.pdf) — later renamed externally; history preserved |
+| 430 | sympy__sympy-12489 | `aa9780761ad8` | Finished | N/A | [SWE-bench-Verified_sympy__sympy-12489_Puku-Editor-Report.pdf](SWE-bench-Verified_sympy__sympy-12489_Puku-Editor-Report.pdf) |
 
 Execution times range from 2m27s (task-403) to 31m24s (task-419) excluding task-424
 (8h03m17s total, dominated by a host-reboot interruption ~04:13–11:13 UTC that wiped /tmp;
@@ -235,18 +236,18 @@ active solve and verification before and after the reboot); full
 start/end timestamps per task are in [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
 and [`workspaces-tanim/`](workspaces-tanim/).
 
-### Allocated but not started (positions 430–500)
+### Allocated but not started (positions 431–500)
 
-71 additional tasks have been allocated and their metadata collected and
+70 additional tasks have been allocated and their metadata collected and
 verified against the official dataset, but **none has been executed**. They
-are documented as an allocation block — 71 × `sympy/sympy`
-(positions 430–500) — in
+are documented as an allocation block — 70 × `sympy/sympy`
+(positions 431–500) — in
 [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), with verbatim problem statements
 in [`dataset-tanim/PROBLEM_STATEMENTS_421_500.md`](dataset-tanim/PROBLEM_STATEMENTS_421_500.md)
 and machine-readable metadata in
 [`dataset-tanim/TASK_METADATA_421_500.json`](dataset-tanim/TASK_METADATA_421_500.json).
 All remaining entries carry execution status **Not Started**, verifier result **N/A**,
-report filename **Pending**, publication status **Not Started** (positions 421–429 are
+report filename **Pending**, publication status **Not Started** (positions 421–430 are
 excepted — executed and published above).
 
 ## I. Reproduction Guide
