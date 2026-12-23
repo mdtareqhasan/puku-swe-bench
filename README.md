@@ -62,15 +62,24 @@ The evaluation exercises:
 - Framework and evaluation harness:
   [SWE-bench](https://github.com/SWE-bench/SWE-bench)
 - File used: `data/test-00000-of-00001.parquet` (split `test`, 500 rows)
-- Allocation: positions **401–420** (1-based) of the dataset's `instance_id`
-  sorted order — the first 20 tasks within the final 100.
+- Allocation: positions **401–500** (1-based) of the dataset's `instance_id`
+  sorted order — the final 100 tasks:
+  - **Positions 401–420 — executed and published** (20 tasks, all
+    `sphinx-doc/sphinx`; results below).
+  - **Positions 421–500 — newly allocated, NOT started** (80 tasks: 5 ×
+    `sphinx-doc/sphinx`, 75 × `sympy/sympy`). Metadata only — collected,
+    verified against the official dataset, and documented; no task in this
+    block has been executed or solved. See
+    [`dataset-tanim/TASK_METADATA_421_500.json`](dataset-tanim/TASK_METADATA_421_500.json)
+    and
+    [`dataset-tanim/PROBLEM_STATEMENTS_421_500.md`](dataset-tanim/PROBLEM_STATEMENTS_421_500.md).
 
 Each instance carries `instance_id`, `repo`, `base_commit`,
 `problem_statement`, `FAIL_TO_PASS`, `PASS_TO_PASS`, `test_patch`, and more.
-All 20 allocated tasks come from `sphinx-doc/sphinx`; the complete per-task
-metadata (base commits, verification notes, execution timestamps) is in
-[`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), and locally mirrored problem
-statements and official test patches are in [`dataset-tanim/`](dataset-tanim/).
+The complete per-task metadata (base commits, verification notes, execution
+timestamps) for all 100 allocated positions is in
+[`TASK_ALLOCATION.md`](TASK_ALLOCATION.md); locally mirrored problem statements
+and official test patches are in [`dataset-tanim/`](dataset-tanim/).
 
 ## D. Testing Environment
 
@@ -181,9 +190,11 @@ The 20 task report PDFs live at the repository root with consistent names
 ## H. Completed Benchmark Reports
 
 All data below is taken verbatim from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
-and the published reports. All 20 tasks: repository `sphinx-doc/sphinx`,
-execution outcome **Finished**, official verifier result **N/A** (harness
-unavailable).
+and the published reports. All 20 executed tasks: repository
+`sphinx-doc/sphinx`, execution outcome **Finished**, official verifier result
+**N/A** (harness unavailable). These are the only benchmark *results* in this
+repository — positions 421–500 are allocated but not started and are listed
+only as metadata.
 
 | # | Instance ID | Base commit (short) | Outcome | Verifier | Report |
 |---|---|---|---|---|---|
@@ -211,6 +222,19 @@ unavailable).
 Execution times range from 2m27s (task-403) to 31m24s (task-419); full
 start/end timestamps per task are in [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
 and [`workspaces-tanim/`](workspaces-tanim/).
+
+### Allocated but not started (positions 421–500)
+
+80 additional tasks have been allocated and their metadata collected and
+verified against the official dataset, but **none has been executed**. They
+are documented as a single allocation block — 5 × `sphinx-doc/sphinx`
+(positions 421–425) and 75 × `sympy/sympy` (positions 426–500) — in
+[`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), with verbatim problem statements
+in [`dataset-tanim/PROBLEM_STATEMENTS_421_500.md`](dataset-tanim/PROBLEM_STATEMENTS_421_500.md)
+and machine-readable metadata in
+[`dataset-tanim/TASK_METADATA_421_500.json`](dataset-tanim/TASK_METADATA_421_500.json).
+All entries carry execution status **Not Started**, verifier result **N/A**,
+report filename **Pending**, publication status **Not Started**.
 
 ## I. Reproduction Guide
 
@@ -257,8 +281,10 @@ and [`workspaces-tanim/`](workspaces-tanim/).
 
 ## K. Future Work
 
-- Extend the allocation toward the full 500-task SWE-bench Verified dataset
-  (next block: positions 421–500, then earlier blocks).
+- Execute the already-allocated positions 421–500 (80 tasks across
+  `sphinx-doc/sphinx` and `sympy/sympy`) with Puku Agent.
+- After reaching 100 tasks, extend toward earlier dataset blocks for broader
+  repository coverage.
 - Integrate the official SWE-bench Docker evaluation harness to produce real
   `resolved` verdicts.
 - Track uniform telemetry (model, effort, timing) per task in a structured

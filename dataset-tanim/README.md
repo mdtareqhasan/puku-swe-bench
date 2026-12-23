@@ -20,7 +20,8 @@ benchmark, plus the per-task extracts actually submitted to the agent.
 
 The official dataset rows are stored sorted by `instance_id` (verified: the raw row
 order equals lexicographic instance_id order across all 500 unique IDs). Allocation
-positions 401–420 therefore correspond to the 20 instances listed in
+positions 401–420 therefore correspond to the 20 executed instances, and positions
+421–500 to the 80 newly allocated (Not Started) instances listed in
 [`../TASK_ALLOCATION.md`](../TASK_ALLOCATION.md).
 
 ## Contents of this directory
@@ -30,6 +31,8 @@ positions 401–420 therefore correspond to the 20 instances listed in
 | `problem_statement_<NNNN>.txt` | Verbatim original problem statement extracted from the official dataset for each task whose statement was mirrored locally (10 tasks: 8120, 8265, 8269, 8459, 8475, 8548, 8551, 8593, 9461, 9591). For every task the complete statement was taken verbatim from the dataset; the full 500-row source is reproducible from the official dataset. |
 | `test_patch_<NNNN>.diff` | Official `test_patch` field extracted verbatim from the dataset for tasks where the test patch was mirrored locally (10 tasks). Used to run the official FAIL_TO_PASS / PASS_TO_PASS tests where noted in the reports. |
 | `generate_report_<NNNN>.py` | The reportlab generator script used to produce each task's PDF report, kept for reproducibility of the report documents. |
+| `TASK_METADATA_421_500.json` | Machine-readable metadata for the newly allocated positions 421–500 (80 tasks): instance ID, repository, issue number, base commit, verbatim problem statement (+ sha256), FAIL_TO_PASS / PASS_TO_PASS identifiers, test-patch presence flag, and per-task verification notes. Allocation/metadata only — these tasks have NOT been executed. |
+| `PROBLEM_STATEMENTS_421_500.md` | Human-readable verbatim problem statements for positions 421–500, delimited per instance ID. Byte-exact copies of the official dataset values (including original line endings). |
 
 ## Extraction method
 
