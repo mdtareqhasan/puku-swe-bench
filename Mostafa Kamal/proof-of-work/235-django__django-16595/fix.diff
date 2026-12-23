@@ -1,0 +1,68 @@
+diff --git a/django/db/migrations/operations/fields.py b/django/db/migrations/operations/fields.py
+index cd3aab4..12c988c 100644
+--- a/django/db/migrations/operations/fields.py
++++ b/django/db/migrations/operations/fields.py
+@@ -247,7 +247,11 @@ class AlterField(FieldOperation):
+         return "alter_%s_%s" % (self.model_name_lower, self.name_lower)
+ 
+     def reduce(self, operation, app_label):
+-        if isinstance(operation, RemoveField) and self.is_same_field_operation(
++        if isinstance(operation, AlterField) and self.is_same_field_operation(
++            operation
++        ):
++            return [operation]
++        elif isinstance(operation, RemoveField) and self.is_same_field_operation(
+             operation
+         ):
+             return [operation]
+diff --git a/tests/migrations/test_optimizer.py b/tests/migrations/test_optimizer.py
+index 6485009..c2cfe8b 100644
+--- a/tests/migrations/test_optimizer.py
++++ b/tests/migrations/test_optimizer.py
+@@ -48,6 +48,46 @@ class OptimizerTests(SimpleTestCase):
+         with self.assertRaisesMessage(TypeError, "app_label must be a str"):
+             optimizer.optimize([], None)
+ 
++    def test_alter_field_multiple(self):
++        """
++        A sequence of AlterFields on the same field collapses into the last
++        one, even when no AddField/CreateModel precedes them.
++        """
++        operations = [
++            migrations.AlterField(
++                model_name="book",
++                name="title",
++                field=models.CharField(max_length=256, null=True),
++            ),
++            migrations.AlterField(
++                model_name="book",
++                name="title",
++                field=models.CharField(max_length=128, null=True),
++            ),
++            migrations.AlterField(
++                model_name="book",
++                name="title",
++                field=models.CharField(
++                    max_length=128, null=True, help_text="help"
++                ),
++            ),
++            migrations.AlterField(
++                model_name="book",
++                name="title",
++                field=models.CharField(
++                    max_length=128, null=True, help_text="help", default=None
++                ),
++            ),
++        ]
++        initial_operations = len(operations)
++        optimized_operations, _ = self.optimize(operations, "books")
++        optimized_count = len(optimized_operations)
++        msg = (
++            "Optimized count is %d (started from %d).\nExpected: 1\nGot: %d"
++            % (optimized_count, initial_operations, optimized_count)
++        )
++        self.assertEqual(1, optimized_count, msg=msg)
++
+     def test_single(self):
+         """
+         The optimizer does nothing on a single operation,
