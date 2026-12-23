@@ -1,0 +1,2446 @@
+
+===== 2026-12-23T00:46:14Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 87 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_html_autocomplete_attributes (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_missing_passwords (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_non_matching_passwords (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_one_password (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_success (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_custom_login_allowed_policy (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_get_invalid_login_error (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_inactive_user (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_inactive_user_i18n (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_inactive_user_incorrect_password (auth_tests.test_forms.AuthenticationFormTest)
+An invalid login doesn't leak the inactive status of a user. ... ok
+test_integer_username (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_invalid_username (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_login_failed (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_no_password (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_success (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_unicode_username (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_autocapitalize_none (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_label (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_label_empty_string (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_label_not_set (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_max_length_defaults_to_254 (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_max_length_matches_user_model (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_field_order (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_incorrect_password (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_password_verification (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_success (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_cleaned_data (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_custom_email_constructor (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_custom_email_field (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_custom_email_subject (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_inactive_user (auth_tests.test_forms.PasswordResetFormTest)
+Inactive user cannot receive password reset email. ... ok
+test_invalid_email (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_nonexistent_email (auth_tests.test_forms.PasswordResetFormTest)
+Test nonexistent email address. This should not fail because it would ... ok
+test_preserve_username_case (auth_tests.test_forms.PasswordResetFormTest)
+Preserve the case of the user name (before the @ in the email address) ... ok
+test_save_html_email_template_name (auth_tests.test_forms.PasswordResetFormTest)
+Test the PasswordResetForm.save() method with html_email_template_name ... ok
+test_save_plaintext_email (auth_tests.test_forms.PasswordResetFormTest)
+Test the PasswordResetForm.save() method with no html_email_template_name ... ok
+test_unusable_password (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_user_email_domain_unicode_collision (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_user_email_domain_unicode_collision_nonexistent (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_user_email_unicode_collision (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_user_email_unicode_collision_nonexistent (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_help_text_translation (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_no_password (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_password_verification (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_success (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_validates_password (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_bug_14242 (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_bug_17944_empty_password (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_bug_17944_unknown_password_algorithm (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_bug_17944_unmanageable_password (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_bug_19133 (auth_tests.test_forms.UserChangeFormTest)
+The change form does not return the password value ... ok
+test_bug_19349_bound_password_field (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_custom_form (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_link_to_password_reset_in_helptext_via_to_field (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_password_excluded (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_unusable_password (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_username_field_autocapitalize_none (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_username_validity (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_both_passwords (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_hidden_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_different_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_duplicate_normalized_unicode (auth_tests.test_forms.UserCreationFormTest)
+To prevent almost identical usernames, visually identical but differing ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_invalid_data (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_normalize_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_help_text (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_verification (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_success (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_unicode_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_already_exists (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_create_form_validates_password_with_all_data (auth_tests.test_forms.UserCreationFormTest)
+UserCreationForm password validation uses all of the form's data. ... ok
+test_username_field_autocapitalize_none (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_validates_password (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_bug_19349_render_with_none_value (auth_tests.test_forms.ReadOnlyPasswordHashTest) ... ok
+test_label (auth_tests.test_forms.ReadOnlyPasswordHashTest)
+ReadOnlyPasswordHashWidget doesn't contain a for attribute in the ... ok
+test_readonly_field_has_changed (auth_tests.test_forms.ReadOnlyPasswordHashTest) ... ok
+test_render (auth_tests.test_forms.ReadOnlyPasswordHashTest) ... ok
+
+----------------------------------------------------------------------
+Ran 87 tests in 0.448s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T00:46:17Z
+
+===== 2026-12-23T00:46:57Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 18 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_both_passwords (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_hidden_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_different_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... ERROR
+test_duplicate_normalized_unicode (auth_tests.test_forms.UserCreationFormTest)
+To prevent almost identical usernames, visually identical but differing ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_invalid_data (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_normalize_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_help_text (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_verification (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_success (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_unicode_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_already_exists (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_create_form_validates_password_with_all_data (auth_tests.test_forms.UserCreationFormTest)
+UserCreationForm password validation uses all of the form's data. ... ok
+test_username_field_autocapitalize_none (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_validates_password (auth_tests.test_forms.UserCreationFormTest) ... ok
+
+======================================================================
+ERROR: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/django/test/utils.py", line 460, in inner
+    return func(*args, **kwargs)
+  File "/testbed/tests/auth_tests/test_forms.py", line 261, in test_custom_form_with_many_to_many_field
+    self.assertTrue(form.is_valid())
+  File "/testbed/django/forms/forms.py", line 201, in is_valid
+    return self.is_bound and not self.errors
+  File "/testbed/django/forms/forms.py", line 196, in errors
+    self.full_clean()
+  File "/testbed/django/forms/forms.py", line 433, in full_clean
+    self._clean_fields()
+  File "/testbed/django/forms/forms.py", line 438, in _clean_fields
+    for name, bf in self._bound_items():
+  File "/testbed/django/forms/forms.py", line 168, in _bound_items
+    yield name, self[name]
+  File "/testbed/django/forms/forms.py", line 189, in __getitem__
+    self._bound_fields_cache[name] = field.get_bound_field(self, name)
+  File "/testbed/django/forms/fields.py", line 248, in get_bound_field
+    return BoundField(form, self, field_name)
+  File "/testbed/django/forms/boundfield.py", line 28, in __init__
+    self.help_text = field.help_text or ""
+  File "/testbed/django/utils/functional.py", line 149, in __wrapper__
+    res = func(*self.__args, **self.__kw)
+  File "/testbed/django/contrib/auth/password_validation.py", line 89, in _password_validators_help_text_html
+    help_texts = password_validators_help_texts(password_validators)
+  File "/testbed/django/contrib/auth/password_validation.py", line 78, in password_validators_help_texts
+    password_validators = get_default_password_validators()
+  File "/testbed/django/contrib/auth/password_validation.py", line 22, in get_default_password_validators
+    return get_password_validators(settings.AUTH_PASSWORD_VALIDATORS)
+  File "/testbed/django/contrib/auth/password_validation.py", line 36, in get_password_validators
+    validators.append(klass(**validator.get("OPTIONS", {})))
+TypeError: __init__() got an unexpected keyword argument 'minimum_length'
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.060s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:46:59Z
+
+===== 2026-12-23T00:47:06Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 18 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_both_passwords (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_hidden_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_different_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... ERROR
+test_duplicate_normalized_unicode (auth_tests.test_forms.UserCreationFormTest)
+To prevent almost identical usernames, visually identical but differing ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_invalid_data (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_normalize_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_help_text (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_verification (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_success (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_unicode_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_already_exists (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_create_form_validates_password_with_all_data (auth_tests.test_forms.UserCreationFormTest)
+UserCreationForm password validation uses all of the form's data. ... ok
+test_username_field_autocapitalize_none (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_validates_password (auth_tests.test_forms.UserCreationFormTest) ... ok
+
+======================================================================
+ERROR: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/django/test/utils.py", line 460, in inner
+    return func(*args, **kwargs)
+  File "/testbed/tests/auth_tests/test_forms.py", line 255, in test_custom_form_with_many_to_many_field
+    self.assertTrue(form.is_valid())
+  File "/testbed/django/forms/forms.py", line 201, in is_valid
+    return self.is_bound and not self.errors
+  File "/testbed/django/forms/forms.py", line 196, in errors
+    self.full_clean()
+  File "/testbed/django/forms/forms.py", line 435, in full_clean
+    self._post_clean()
+  File "/testbed/django/contrib/auth/forms.py", line 129, in _post_clean
+    super()._post_clean()
+  File "/testbed/django/forms/models.py", line 486, in _post_clean
+    self.instance.full_clean(exclude=exclude, validate_unique=False)
+  File "/testbed/django/db/models/base.py", line 1474, in full_clean
+    self.clean()
+  File "/testbed/django/contrib/auth/models.py", line 387, in clean
+    self.email = self.__class__.objects.normalize_email(self.email)
+  File "/testbed/django/db/models/manager.py", line 196, in __get__
+    raise AttributeError(
+AttributeError: Manager isn't available; 'auth.User' has been swapped for 'auth_tests.CustomUserWithM2M'
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.058s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:47:07Z
+
+===== 2026-12-23T00:47:45Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 18 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_both_passwords (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_hidden_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_different_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... ERROR
+test_duplicate_normalized_unicode (auth_tests.test_forms.UserCreationFormTest)
+To prevent almost identical usernames, visually identical but differing ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_invalid_data (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_normalize_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_help_text (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_verification (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_success (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_unicode_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_already_exists (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_create_form_validates_password_with_all_data (auth_tests.test_forms.UserCreationFormTest)
+UserCreationForm password validation uses all of the form's data. ... ok
+test_username_field_autocapitalize_none (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_validates_password (auth_tests.test_forms.UserCreationFormTest) ... ok
+
+======================================================================
+ERROR: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/django/test/utils.py", line 460, in inner
+    return func(*args, **kwargs)
+  File "/testbed/tests/auth_tests/test_forms.py", line 255, in test_custom_form_with_many_to_many_field
+    self.assertTrue(form.is_valid())
+  File "/testbed/django/forms/forms.py", line 201, in is_valid
+    return self.is_bound and not self.errors
+  File "/testbed/django/forms/forms.py", line 196, in errors
+    self.full_clean()
+  File "/testbed/django/forms/forms.py", line 435, in full_clean
+    self._post_clean()
+  File "/testbed/django/contrib/auth/forms.py", line 129, in _post_clean
+    super()._post_clean()
+  File "/testbed/django/forms/models.py", line 486, in _post_clean
+    self.instance.full_clean(exclude=exclude, validate_unique=False)
+  File "/testbed/django/db/models/base.py", line 1474, in full_clean
+    self.clean()
+  File "/testbed/django/contrib/auth/models.py", line 387, in clean
+    self.email = self.__class__.objects.normalize_email(self.email)
+  File "/testbed/django/db/models/manager.py", line 196, in __get__
+    raise AttributeError(
+AttributeError: Manager isn't available; 'auth.User' has been swapped for 'auth_tests.CustomUserWithM2M'
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.065s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:47:46Z
+
+===== 2026-12-23T00:48:32Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest.test_custom_form_with_many_to_many_field
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 1 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... ERROR
+
+======================================================================
+ERROR: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/django/test/utils.py", line 460, in inner
+    return func(*args, **kwargs)
+  File "/testbed/tests/auth_tests/test_forms.py", line 255, in test_custom_form_with_many_to_many_field
+    self.assertTrue(form.is_valid())
+  File "/testbed/django/forms/forms.py", line 201, in is_valid
+    return self.is_bound and not self.errors
+  File "/testbed/django/forms/forms.py", line 196, in errors
+    self.full_clean()
+  File "/testbed/django/forms/forms.py", line 435, in full_clean
+    self._post_clean()
+  File "/testbed/django/contrib/auth/forms.py", line 129, in _post_clean
+    super()._post_clean()
+  File "/testbed/django/forms/models.py", line 486, in _post_clean
+    self.instance.full_clean(exclude=exclude, validate_unique=False)
+  File "/testbed/django/db/models/base.py", line 1474, in full_clean
+    self.clean()
+  File "/testbed/django/contrib/auth/models.py", line 387, in clean
+    self.email = self.__class__.objects.normalize_email(self.email)
+  File "/testbed/django/db/models/manager.py", line 196, in __get__
+    raise AttributeError(
+AttributeError: Manager isn't available; 'auth.User' has been swapped for 'auth_tests.CustomUserWithM2M'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:48:34Z
+
+===== 2026-12-23T00:49:08Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest.test_custom_form_with_many_to_many_field
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 1 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... ERROR
+
+======================================================================
+ERROR: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/django/test/utils.py", line 460, in inner
+    return func(*args, **kwargs)
+  File "/testbed/tests/auth_tests/test_forms.py", line 257, in test_custom_form_with_many_to_many_field
+    self.assertEqual(user.orgs.count(), 0)
+AttributeError: 'User' object has no attribute 'orgs'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:49:09Z
+
+===== 2026-12-23T00:49:19Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 18 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_both_passwords (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_hidden_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_different_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... FAIL
+test_duplicate_normalized_unicode (auth_tests.test_forms.UserCreationFormTest)
+To prevent almost identical usernames, visually identical but differing ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_invalid_data (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_normalize_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_help_text (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_verification (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_success (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_unicode_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_already_exists (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_create_form_validates_password_with_all_data (auth_tests.test_forms.UserCreationFormTest)
+UserCreationForm password validation uses all of the form's data. ... ok
+test_username_field_autocapitalize_none (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_validates_password (auth_tests.test_forms.UserCreationFormTest) ... ok
+
+======================================================================
+FAIL: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/auth_tests/test_forms.py", line 257, in test_custom_form_with_many_to_many_field
+    self.assertTrue(form.is_valid())
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.054s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:49:20Z
+
+===== 2026-12-23T00:49:25Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest.test_custom_form_with_many_to_many_field
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 1 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... FAIL
+
+======================================================================
+FAIL: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/auth_tests/test_forms.py", line 257, in test_custom_form_with_many_to_many_field
+    self.assertTrue(
+AssertionError: False is not true : <ul class="errorlist"><li>orgs<ul class="errorlist"><li>This field is required.</li></ul></li></ul>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:49:27Z
+
+===== 2026-12-23T00:49:33Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest.test_custom_form_with_many_to_many_field
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 1 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... FAIL
+
+======================================================================
+FAIL: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/auth_tests/test_forms.py", line 257, in test_custom_form_with_many_to_many_field
+    self.assertTrue(form.is_valid(), msg=str(getattr(form, "errors", "")))
+AssertionError: False is not true : <ul class="errorlist"><li>orgs<ul class="errorlist"><li>“” is not a valid value.</li></ul></li></ul>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:49:34Z
+
+===== 2026-12-23T00:49:54Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest.test_custom_form_with_many_to_many_field
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 1 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... FAIL
+
+======================================================================
+FAIL: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/auth_tests/test_forms.py", line 258, in test_custom_form_with_many_to_many_field
+    self.assertTrue(form.is_valid(), msg=str(getattr(form, "errors", "")))
+AssertionError: False is not true : <ul class="errorlist"><li>orgs<ul class="errorlist"><li>“” is not a valid value.</li></ul></li></ul>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:49:56Z
+
+===== 2026-12-23T00:50:01Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest.test_custom_form_with_many_to_many_field
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 1 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... FAIL
+
+======================================================================
+FAIL: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/auth_tests/test_forms.py", line 258, in test_custom_form_with_many_to_many_field
+    self.assertTrue(form.is_valid(), msg=str(getattr(form, "errors", "")))
+AssertionError: False is not true : <ul class="errorlist"><li>orgs<ul class="errorlist"><li>This field is required.</li></ul></li></ul>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:50:03Z
+
+===== 2026-12-23T00:50:34Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest.test_custom_form_with_many_to_many_field
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 1 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.015s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T00:50:35Z
+
+===== 2026-12-23T00:50:39Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms.UserCreationFormTest.test_custom_form_with_many_to_many_field
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 1 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... FAIL
+
+======================================================================
+FAIL: test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/auth_tests/test_forms.py", line 261, in test_custom_form_with_many_to_many_field
+    self.assertCountEqual(user.orgs.all(), [org, org2])
+AssertionError: Element counts were not equal:
+First has 0, Second has 1:  <Organization: Organization object (1)>
+First has 0, Second has 1:  <Organization: Organization object (2)>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:50:41Z
+
+===== 2026-12-23T00:51:00Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_forms
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 88 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_html_autocomplete_attributes (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_missing_passwords (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_non_matching_passwords (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_one_password (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_success (auth_tests.test_forms.AdminPasswordChangeFormTest) ... ok
+test_custom_login_allowed_policy (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_get_invalid_login_error (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_inactive_user (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_inactive_user_i18n (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_inactive_user_incorrect_password (auth_tests.test_forms.AuthenticationFormTest)
+An invalid login doesn't leak the inactive status of a user. ... ok
+test_integer_username (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_invalid_username (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_login_failed (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_no_password (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_success (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_unicode_username (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_autocapitalize_none (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_label (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_label_empty_string (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_label_not_set (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_max_length_defaults_to_254 (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_username_field_max_length_matches_user_model (auth_tests.test_forms.AuthenticationFormTest) ... ok
+test_field_order (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_incorrect_password (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_password_verification (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_success (auth_tests.test_forms.PasswordChangeFormTest) ... ok
+test_cleaned_data (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_custom_email_constructor (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_custom_email_field (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_custom_email_subject (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_inactive_user (auth_tests.test_forms.PasswordResetFormTest)
+Inactive user cannot receive password reset email. ... ok
+test_invalid_email (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_nonexistent_email (auth_tests.test_forms.PasswordResetFormTest)
+Test nonexistent email address. This should not fail because it would ... ok
+test_preserve_username_case (auth_tests.test_forms.PasswordResetFormTest)
+Preserve the case of the user name (before the @ in the email address) ... ok
+test_save_html_email_template_name (auth_tests.test_forms.PasswordResetFormTest)
+Test the PasswordResetForm.save() method with html_email_template_name ... ok
+test_save_plaintext_email (auth_tests.test_forms.PasswordResetFormTest)
+Test the PasswordResetForm.save() method with no html_email_template_name ... ok
+test_unusable_password (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_user_email_domain_unicode_collision (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_user_email_domain_unicode_collision_nonexistent (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_user_email_unicode_collision (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_user_email_unicode_collision_nonexistent (auth_tests.test_forms.PasswordResetFormTest) ... ok
+test_help_text_translation (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_no_password (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_password_verification (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_success (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_validates_password (auth_tests.test_forms.SetPasswordFormTest) ... ok
+test_bug_14242 (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_bug_17944_empty_password (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_bug_17944_unknown_password_algorithm (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_bug_17944_unmanageable_password (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_bug_19133 (auth_tests.test_forms.UserChangeFormTest)
+The change form does not return the password value ... ok
+test_bug_19349_bound_password_field (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_custom_form (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_link_to_password_reset_in_helptext_via_to_field (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_password_excluded (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_unusable_password (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_username_field_autocapitalize_none (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_username_validity (auth_tests.test_forms.UserChangeFormTest) ... ok
+test_both_passwords (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_hidden_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_different_username_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_custom_form_with_many_to_many_field (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_duplicate_normalized_unicode (auth_tests.test_forms.UserCreationFormTest)
+To prevent almost identical usernames, visually identical but differing ... ok
+test_html_autocomplete_attributes (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_invalid_data (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_normalize_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_help_text (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_verification (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_password_whitespace_not_stripped (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_success (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_unicode_username (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_already_exists (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_user_create_form_validates_password_with_all_data (auth_tests.test_forms.UserCreationFormTest)
+UserCreationForm password validation uses all of the form's data. ... ok
+test_username_field_autocapitalize_none (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_validates_password (auth_tests.test_forms.UserCreationFormTest) ... ok
+test_bug_19349_render_with_none_value (auth_tests.test_forms.ReadOnlyPasswordHashTest) ... ok
+test_label (auth_tests.test_forms.ReadOnlyPasswordHashTest)
+ReadOnlyPasswordHashWidget doesn't contain a for attribute in the ... ok
+test_readonly_field_has_changed (auth_tests.test_forms.ReadOnlyPasswordHashTest) ... ok
+test_render (auth_tests.test_forms.ReadOnlyPasswordHashTest) ... ok
+
+----------------------------------------------------------------------
+Ran 88 tests in 0.415s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T00:51:02Z
+
+===== 2026-12-23T00:51:04Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_views.test_auth
+test_auth (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_auth (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_auth
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'admin_views.test_auth'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Testing against Django installed in '/testbed/django'
+Importing application admin_views
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (1 silenced).
+
+===== exit code 1 at 2026-12-23T00:51:05Z
+
+===== 2026-12-23T00:51:11Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 auth_tests.test_management auth_tests.test_views
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+Found 178 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+Creating test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: auth, auth_tests, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table auth_tests_customuser
+    Creating table auth_tests_customuserwithoutisactivefield
+    Creating table auth_tests_extensionuser
+    Creating table auth_tests_custompermissionsuser
+    Creating table auth_tests_customusernonuniqueusername
+    Creating table auth_tests_isactivetestuser1
+    Creating table auth_tests_minimaluser
+    Creating table auth_tests_nopassworduser
+    Creating table auth_tests_concrete
+    Creating table auth_tests_uuiduser
+    Creating table auth_tests_customemailfield
+    Creating table auth_tests_email
+    Creating table auth_tests_customuserwithfk
+    Creating table auth_tests_integerusernameuser
+    Creating table auth_tests_userwithdisabledlastloginfield
+    Creating table auth_tests_organization
+    Creating table auth_tests_customuserwithm2m
+    Creating table auth_tests_customuserwithm2mthrough
+    Creating table auth_tests_membership
+    Creating table auth_tests_customuserwithuniqueconstraint
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_get_pass (auth_tests.test_management.ChangepasswordManagementCommandTestCase) ... ok
+test_get_pass_no_input (auth_tests.test_management.ChangepasswordManagementCommandTestCase) ... ok
+test_nonexistent_username (auth_tests.test_management.ChangepasswordManagementCommandTestCase) ... ok
+test_password_validation (auth_tests.test_management.ChangepasswordManagementCommandTestCase)
+A CommandError should be raised if the user enters in passwords which ... ok
+test_system_username (auth_tests.test_management.ChangepasswordManagementCommandTestCase)
+The system username is used if --username isn't provided. ... ok
+test_that_changepassword_command_changes_joes_password (auth_tests.test_management.ChangepasswordManagementCommandTestCase)
+Executing the changepassword management command should change joe's password ... ok
+test_that_changepassword_command_works_with_nonascii_output (auth_tests.test_management.ChangepasswordManagementCommandTestCase)
+#21627 -- Executing the changepassword management command should allow ... ok
+test_that_max_tries_exits_1 (auth_tests.test_management.ChangepasswordManagementCommandTestCase)
+A CommandError should be thrown by handle() if the user enters in ... ok
+test_create_permissions_checks_contenttypes_created (auth_tests.test_management.CreatePermissionsTests)
+`post_migrate` handler ordering isn't guaranteed. Simulate a case ... ok
+test_default_permissions (auth_tests.test_management.CreatePermissionsTests) ... ok
+test_permission_with_proxy_content_type_created (auth_tests.test_management.CreatePermissionsTests)
+A proxy model's permissions use its own content type rather than the ... ok
+test_unavailable_models (auth_tests.test_management.CreatePermissionsTests)
+#24075 - Permissions shouldn't be created or deleted if the ContentType ... ok
+test_basic_usage (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+Check the operation of the createsuperuser management command ... ok
+test_blank_username (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+Creation fails if --username is blank. ... ok
+test_blank_username_non_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_default_username (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+createsuperuser uses a default username when one isn't provided. ... ok
+test_email_in_username (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_environment_variable_m2m_non_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_environment_variable_non_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_existing_username (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+Creation fails if the username already exists. ... ok
+test_existing_username_meta_unique_constraint (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+Creation fails if the username already exists and a custom user model ... ok
+test_existing_username_non_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+Creation fails if the username already exists. ... ok
+test_existing_username_provided_via_option_and_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+call_command() gets username='janet' and interactive=True. ... ok
+test_fields_with_fk (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_fields_with_fk_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_fields_with_fk_via_option_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_fields_with_m2m (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_fields_with_m2m_and_through (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_fields_with_m2m_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_fields_with_m2m_interactive_blank (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_ignore_environment_variable_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_ignore_environment_variable_non_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_invalid_username (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+Creation fails if the username fails validation. ... ok
+test_keyboard_interrupt (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_no_email_argument (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_non_ascii_verbose_name (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_passing_stdin (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+You can pass a stdin object as an option and it should be ... ok
+test_password_validation (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+Creation should fail if the password fails validation. ... ok
+test_password_validation_bypass (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+Password validation can be bypassed by entering 'y' at the prompt. ... ok
+test_skip_if_not_in_TTY (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+If the command is not called from a TTY, it should be skipped and a ... ok
+test_swappable_user (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+A superuser can be created when a custom user model is in use ... ok
+test_swappable_user_missing_required_field (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+A Custom superuser won't be created when a required field isn't provided ... ok
+test_swappable_user_username_non_unique (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_usermodel_without_password (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_usermodel_without_password_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_validate_fk (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_validate_fk_environment_variable (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_validate_fk_via_option_interactive (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_validate_password_against_required_fields (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_validate_password_against_required_fields_via_option (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_validate_password_against_username (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_validate_username (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_validation_blank_password_entered (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+Creation should fail if the user enters blank passwords. ... ok
+test_validation_mismatched_passwords (auth_tests.test_management.CreatesuperuserManagementCommandTestCase)
+Creation should fail if the user enters mismatched passwords. ... ok
+test_verbosity_zero (auth_tests.test_management.CreatesuperuserManagementCommandTestCase) ... ok
+test_actual_implementation (auth_tests.test_management.GetDefaultUsernameTestCase) ... ok
+test_existing (auth_tests.test_management.GetDefaultUsernameTestCase) ... ok
+test_i18n (auth_tests.test_management.GetDefaultUsernameTestCase) ... ok
+test_simple (auth_tests.test_management.GetDefaultUsernameTestCase) ... ok
+test_with_database (auth_tests.test_management.GetDefaultUsernameTestCase) ... ok
+test_input_not_found (auth_tests.test_management.MockInputTests) ... ok
+test_that_changepassword_command_with_database_option_uses_given_db (auth_tests.test_management.MultiDBChangepasswordManagementCommandTestCase)
+changepassword --database should operate on the specified DB. ... ok
+test_createsuperuser_command_suggested_username_with_database_option (auth_tests.test_management.MultiDBCreatesuperuserTestCase) ... ok
+test_createsuperuser_command_with_database_option (auth_tests.test_management.MultiDBCreatesuperuserTestCase)
+createsuperuser --database should operate on the specified DB. ... ok
+test_named_urls (auth_tests.test_views.AuthViewNamedURLTests)
+Named URLs should be reversible ... ok
+test_password_change_done_fails (auth_tests.test_views.ChangePasswordTest) ... ok
+test_password_change_done_succeeds (auth_tests.test_views.ChangePasswordTest) ... ok
+test_password_change_fails_with_invalid_old_password (auth_tests.test_views.ChangePasswordTest) ... ok
+test_password_change_fails_with_mismatched_passwords (auth_tests.test_views.ChangePasswordTest) ... ok
+test_password_change_redirect_custom (auth_tests.test_views.ChangePasswordTest) ... ok
+test_password_change_redirect_custom_named (auth_tests.test_views.ChangePasswordTest) ... ok
+test_password_change_redirect_default (auth_tests.test_views.ChangePasswordTest) ... ok
+test_password_change_succeeds (auth_tests.test_views.ChangePasswordTest) ... ok
+test_changelist_disallows_password_lookups (auth_tests.test_views.ChangelistTests) ... ok
+test_password_change_bad_url (auth_tests.test_views.ChangelistTests) ... ok
+test_user_change_different_user_password (auth_tests.test_views.ChangelistTests) ... ok
+test_user_change_email (auth_tests.test_views.ChangelistTests) ... ok
+test_user_change_password (auth_tests.test_views.ChangelistTests) ... ok
+test_user_change_password_passes_user_to_has_change_permission (auth_tests.test_views.ChangelistTests) ... ok
+test_user_not_change (auth_tests.test_views.ChangelistTests) ... ok
+test_view_user_password_is_readonly (auth_tests.test_views.ChangelistTests) ... ok
+test_confirm_valid_custom_user (auth_tests.test_views.CustomUserPasswordResetTest) ... ok
+test_default (auth_tests.test_views.LoginRedirectAuthenticatedUser)
+Stay on the login page by default. ... ok
+test_guest (auth_tests.test_views.LoginRedirectAuthenticatedUser)
+If not logged in, stay on the same page. ... ok
+test_permission_required_logged_in (auth_tests.test_views.LoginRedirectAuthenticatedUser) ... ok
+test_permission_required_not_logged_in (auth_tests.test_views.LoginRedirectAuthenticatedUser) ... ok
+test_redirect (auth_tests.test_views.LoginRedirectAuthenticatedUser)
+If logged in, go to default redirected URL. ... ok
+test_redirect_loop (auth_tests.test_views.LoginRedirectAuthenticatedUser)
+Detect a redirect loop if LOGIN_REDIRECT_URL is not correctly set, ... ok
+test_redirect_param (auth_tests.test_views.LoginRedirectAuthenticatedUser)
+If next is specified as a GET parameter, go there. ... ok
+test_redirect_url (auth_tests.test_views.LoginRedirectAuthenticatedUser)
+If logged in, go to custom redirected URL. ... ok
+test_custom (auth_tests.test_views.LoginRedirectUrlTest) ... ok
+test_default (auth_tests.test_views.LoginRedirectUrlTest) ... ok
+test_named (auth_tests.test_views.LoginRedirectUrlTest) ... ok
+test_remote (auth_tests.test_views.LoginRedirectUrlTest) ... ok
+test_success_url_allowed_hosts_safe_host (auth_tests.test_views.LoginSuccessURLAllowedHostsTest) ... ok
+test_success_url_allowed_hosts_same_host (auth_tests.test_views.LoginSuccessURLAllowedHostsTest) ... ok
+test_success_url_allowed_hosts_unsafe_host (auth_tests.test_views.LoginSuccessURLAllowedHostsTest) ... ok
+test_current_site_in_context_after_login (auth_tests.test_views.LoginTest) ... ok
+test_login_csrf_rotate (auth_tests.test_views.LoginTest)
+Makes sure that a login rotates the currently-used CSRF token. ... ok
+test_login_form_contains_request (auth_tests.test_views.LoginTest) ... ok
+test_login_get_default_redirect_url (auth_tests.test_views.LoginTest) ... ok
+test_login_named_next_page_named (auth_tests.test_views.LoginTest) ... ok
+test_login_next_page (auth_tests.test_views.LoginTest) ... ok
+test_login_next_page_overrides_login_redirect_url_setting (auth_tests.test_views.LoginTest) ... ok
+test_login_redirect_url_overrides_get_default_redirect_url (auth_tests.test_views.LoginTest) ... ok
+test_login_redirect_url_overrides_next_page (auth_tests.test_views.LoginTest) ... ok
+test_login_session_without_hash_session_key (auth_tests.test_views.LoginTest)
+Session without django.contrib.auth.HASH_SESSION_KEY should login ... ok
+test_security_check (auth_tests.test_views.LoginTest) ... ok
+test_security_check_https (auth_tests.test_views.LoginTest) ... ok
+test_session_key_flushed_on_login (auth_tests.test_views.LoginTest)
+To avoid reusing another user's session, ensure a new, empty session is ... ok
+test_session_key_flushed_on_login_after_password_change (auth_tests.test_views.LoginTest)
+As above, but same user logging in after a password change. ... ok
+test_https_login_url (auth_tests.test_views.LoginURLSettings) ... ok
+test_lazy_login_url (auth_tests.test_views.LoginURLSettings) ... ok
+test_login_url_with_querystring (auth_tests.test_views.LoginURLSettings) ... ok
+test_named_login_url (auth_tests.test_views.LoginURLSettings) ... ok
+test_remote_login_url (auth_tests.test_views.LoginURLSettings) ... ok
+test_remote_login_url_with_next_querystring (auth_tests.test_views.LoginURLSettings) ... ok
+test_standard_login_url (auth_tests.test_views.LoginURLSettings) ... ok
+test_14377 (auth_tests.test_views.LogoutTest) ... ok
+test_logout_default (auth_tests.test_views.LogoutTest)
+Logout without next_page option renders the default template ... ok
+test_logout_doesnt_cache (auth_tests.test_views.LogoutTest)
+The logout() view should send "no-cache" headers for reasons described ... ok
+test_logout_preserve_language (auth_tests.test_views.LogoutTest)
+Language is preserved after logout. ... ok
+test_logout_redirect_url_named_setting (auth_tests.test_views.LogoutTest) ... ok
+test_logout_redirect_url_setting (auth_tests.test_views.LogoutTest) ... ok
+test_logout_redirect_url_setting_allowed_hosts_unsafe_host (auth_tests.test_views.LogoutTest) ... ok
+test_logout_with_custom_redirect_argument (auth_tests.test_views.LogoutTest)
+Logout with custom query string redirects to specified resource ... ok
+test_logout_with_get_raises_deprecation_warning (auth_tests.test_views.LogoutTest) ... ok
+test_logout_with_named_redirect (auth_tests.test_views.LogoutTest)
+Logout resolves names or URLs passed as next_page. ... ok
+test_logout_with_next_page_specified (auth_tests.test_views.LogoutTest)
+Logout with next_page option given redirects to specified resource ... ok
+test_logout_with_overridden_redirect_url (auth_tests.test_views.LogoutTest) ... ok
+test_logout_with_post (auth_tests.test_views.LogoutTest) ... ok
+test_logout_with_redirect_argument (auth_tests.test_views.LogoutTest)
+Logout with query string redirects to specified resource ... ok
+test_security_check (auth_tests.test_views.LogoutTest) ... ok
+test_security_check_https (auth_tests.test_views.LogoutTest) ... ok
+test_success_url_allowed_hosts_safe_host (auth_tests.test_views.LogoutTest) ... ok
+test_success_url_allowed_hosts_same_host (auth_tests.test_views.LogoutTest) ... ok
+test_success_url_allowed_hosts_unsafe_host (auth_tests.test_views.LogoutTest) ... ok
+test_default_logout_then_login (auth_tests.test_views.LogoutThenLoginTests) ... ok
+test_default_logout_then_login_get (auth_tests.test_views.LogoutThenLoginTests) ... ok
+test_logout_then_login_with_custom_login (auth_tests.test_views.LogoutThenLoginTests) ... ok
+test_confirm_complete (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_custom_reset_url_token (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_custom_reset_url_token_link_redirects_to_set_password_page (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_different_passwords (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_display_user_from_form (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_invalid (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_invalid_hash (auth_tests.test_views.PasswordResetTest)
+A POST with an invalid token is rejected. ... ok
+test_confirm_invalid_post (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_invalid_user (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_link_redirects_to_set_password_page (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_login_post_reset (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_login_post_reset_already_logged_in (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_login_post_reset_custom_backend (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_overflow_user (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_redirect_custom (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_redirect_custom_named (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_redirect_default (auth_tests.test_views.PasswordResetTest) ... ok
+test_confirm_valid (auth_tests.test_views.PasswordResetTest) ... ok
+test_email_found (auth_tests.test_views.PasswordResetTest)
+Email is sent if a valid email address is provided for password reset ... ok
+test_email_found_custom_from (auth_tests.test_views.PasswordResetTest)
+Email is sent if a valid email address is provided for password reset ... ok
+test_email_not_found (auth_tests.test_views.PasswordResetTest)
+If the provided email is not registered, don't raise any error but ... ok
+test_extra_email_context (auth_tests.test_views.PasswordResetTest)
+extra_email_context should be available in the email template context. ... ok
+test_html_mail_template (auth_tests.test_views.PasswordResetTest)
+A multipart email with text/plain and text/html is sent ... ok
+test_invalid_link_if_going_directly_to_the_final_reset_password_url (auth_tests.test_views.PasswordResetTest) ... ok
+test_missing_kwargs (auth_tests.test_views.PasswordResetTest) ... ok
+test_poisoned_http_host (auth_tests.test_views.PasswordResetTest)
+Poisoned HTTP_HOST headers can't be used for reset emails ... ok
+test_poisoned_http_host_admin_site (auth_tests.test_views.PasswordResetTest)
+Poisoned HTTP_HOST headers can't be used for reset emails on admin views ... ok
+test_reset_custom_redirect (auth_tests.test_views.PasswordResetTest) ... ok
+test_reset_custom_redirect_named (auth_tests.test_views.PasswordResetTest) ... ok
+test_reset_redirect_default (auth_tests.test_views.PasswordResetTest) ... ok
+test_redirect_to_login_with_lazy (auth_tests.test_views.RedirectToLoginTests) ... ok
+test_redirect_to_login_with_lazy_and_unicode (auth_tests.test_views.RedirectToLoginTests) ... ok
+test_get_default_redirect_url_next_page (auth_tests.test_views.RedirectURLMixinTests) ... ok
+test_get_default_redirect_url_no_next_page (auth_tests.test_views.RedirectURLMixinTests) ... ok
+test_user_password_change_updates_session (auth_tests.test_views.SessionAuthenticationTests)
+#21649 - Ensure contrib.auth.views.password_change updates the user's ... ok
+test_confirm_invalid_uuid (auth_tests.test_views.UUIDUserPasswordResetTest)
+A uidb64 that decodes to a non-UUID doesn't crash. ... ok
+test_confirm_valid_custom_user (auth_tests.test_views.UUIDUserPasswordResetTest) ... ok
+test_admin_password_change (auth_tests.test_views.UUIDUserTests) ... ok
+
+----------------------------------------------------------------------
+Ran 178 tests in 2.751s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'other' ('file:memorydb_other?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T00:51:15Z
+
+===== 2026-12-23T00:51:18Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 model_formtests modeltests.validations
+model_formtests (unittest.loader._FailedTest) ... ERROR
+modeltests (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: model_formtests (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: model_formtests
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'model_formtests'
+
+
+======================================================================
+ERROR: modeltests (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: modeltests
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'modeltests'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)
+Testing against Django installed in '/testbed/django'
+Found 2 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-23T00:51:19Z
+
+===== 2026-12-23T00:51:25Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 model_forms model_formsets
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application model_formsets
+Importing application model_forms
+Found 253 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, model_forms, model_formsets, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table model_formsets_author
+    Creating table model_formsets_betterauthor
+    Creating table model_formsets_book
+    Creating table model_formsets_bookwithcustompk
+    Creating table model_formsets_editor
+    Creating table model_formsets_bookwithoptionalalteditor
+    Creating table model_formsets_alternatebook
+    Creating table model_formsets_authormeeting
+    Creating table model_formsets_customprimarykey
+    Creating table model_formsets_place
+    Creating table model_formsets_owner
+    Creating table model_formsets_location
+    Creating table model_formsets_ownerprofile
+    Creating table model_formsets_restaurant
+    Creating table model_formsets_product
+    Creating table model_formsets_price
+    Creating table model_formsets_mexicanrestaurant
+    Creating table model_formsets_classymexicanrestaurant
+    Creating table model_formsets_repository
+    Creating table model_formsets_revision
+    Creating table model_formsets_person
+    Creating table model_formsets_membership
+    Creating table model_formsets_team
+    Creating table model_formsets_player
+    Creating table model_formsets_poet
+    Creating table model_formsets_poem
+    Creating table model_formsets_post
+    Creating table model_formsets_uuidpkparent
+    Creating table model_formsets_uuidpkchild
+    Creating table model_formsets_childwitheditablepk
+    Creating table model_formsets_autopkchildofuuidpkparent
+    Creating table model_formsets_autopkparent
+    Creating table model_formsets_uuidpkchildofautopkparent
+    Creating table model_formsets_parentwithuuidalternatekey
+    Creating table model_formsets_childrelatedviaak
+    Creating table model_forms_person
+    Creating table model_forms_category
+    Creating table model_forms_writer
+    Creating table model_forms_article
+    Creating table model_forms_improvedarticle
+    Creating table model_forms_improvedarticlewithparentlink
+    Creating table model_forms_betterwriter
+    Creating table model_forms_publication
+    Creating table model_forms_publicationdefaults
+    Creating table model_forms_author
+    Creating table model_forms_author1
+    Creating table model_forms_writerprofile
+    Creating table model_forms_document
+    Creating table model_forms_textfile
+    Creating table model_forms_customff
+    Creating table model_forms_filepathmodel
+    Creating table model_forms_imagefile
+    Creating table model_forms_optionalimagefile
+    Creating table model_forms_noextensionimagefile
+    Creating table model_forms_homepage
+    Creating table model_forms_product
+    Creating table model_forms_price
+    Creating table model_forms_triple
+    Creating table model_forms_articlestatus
+    Creating table model_forms_inventory
+    Creating table model_forms_book
+    Creating table model_forms_derivedbook
+    Creating table model_forms_explicitpk
+    Creating table model_forms_post
+    Creating table model_forms_datetimepost
+    Creating table model_forms_derivedpost
+    Creating table model_forms_bigint
+    Creating table model_forms_customfieldforexclusionmodel
+    Creating table model_forms_flexibledatepost
+    Creating table model_forms_colour
+    Creating table model_forms_colourfulitem
+    Creating table model_forms_customerrormessage
+    Creating table model_forms_character
+    Creating table model_forms_stumpjoke
+    Creating table model_forms_student
+    Creating table model_forms_photo
+    Creating table model_forms_uuidpk
+    Creating table model_forms_strictassignmentfieldspecific
+    Creating table model_forms_strictassignmentall
+    Creating table model_forms_award
+    Creating table model_forms_nullableuniquecharfieldmodel
+    Creating table model_forms_number
+    Creating table model_forms_numberstodice
+    Creating table model_forms_dice
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (1 silenced).
+test_basics (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_choice_iterator_passes_model_to_widget (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_choice_value_hash (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_choices (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_choices_bool (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_choices_bool_empty_label (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_choices_freshness (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_choices_not_fetched_when_not_rendering (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_clean_model_instance (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_clean_to_field_name (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_custom_choice_iterator_passes_model_to_widget (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_deepcopies_widget (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_disabled_modelchoicefield (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_disabled_modelchoicefield_has_changed (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_disabled_modelchoicefield_initial_model_instance (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_disabled_modelmultiplechoicefield_has_changed (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_disabled_multiplemodelchoicefield (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_no_extra_query_when_accessing_attrs (model_forms.test_modelchoicefield.ModelChoiceFieldTests)
+ModelChoiceField with RadioSelect widget doesn't produce unnecessary ... ok
+test_num_queries (model_forms.test_modelchoicefield.ModelChoiceFieldTests)
+Widgets that render multiple subwidgets shouldn't make more than one ... ok
+test_overridable_choice_iterator (model_forms.test_modelchoicefield.ModelChoiceFieldTests)
+Iterator defaults to ModelChoiceIterator and can be overridden with ... ok
+test_queryset_manager (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_queryset_none (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_result_cache_not_shared (model_forms.test_modelchoicefield.ModelChoiceFieldTests) ... ok
+test_create_save_error (model_forms.test_uuid.ModelFormBaseTest) ... ok
+test_model_multiple_choice_field_uuid_pk (model_forms.test_uuid.ModelFormBaseTest) ... ok
+test_update_save_error (model_forms.test_uuid.ModelFormBaseTest) ... ok
+test_model_form_clean_applies_to_model (model_forms.tests.CustomCleanTests)
+Regression test for #12960. Make sure the cleaned_data returned from ... ok
+test_override_clean (model_forms.tests.CustomCleanTests)
+Regression for #12596: Calling super from ModelForm.clean() should be ... ok
+test_clean_false (model_forms.tests.FileAndImageFieldTests)
+If the ``clean`` method on a non-required FileField receives False as ... ok
+test_clean_false_required (model_forms.tests.FileAndImageFieldTests)
+If the ``clean`` method on a required FileField receives False as the ... ok
+test_clear_and_file_contradiction (model_forms.tests.FileAndImageFieldTests)
+If the user submits a new file upload AND checks the clear checkbox, ... ok
+test_custom_file_field_save (model_forms.tests.FileAndImageFieldTests)
+Regression for #11149: save_form_data should be called only once ... ok
+test_file_field_data (model_forms.tests.FileAndImageFieldTests) ... ok
+test_file_field_multiple_save (model_forms.tests.FileAndImageFieldTests)
+Simulate a file upload and check how many times Model.save() gets ... ok
+test_file_path_field_blank (model_forms.tests.FileAndImageFieldTests)
+FilePathField(blank=True) includes the empty option. ... ok
+test_filefield_required_false (model_forms.tests.FileAndImageFieldTests) ... ok
+test_full_clear (model_forms.tests.FileAndImageFieldTests)
+Integration happy-path test that a model FileField can actually be set ... ok
+test_image_field (model_forms.tests.FileAndImageFieldTests) ... ok
+test_render_empty_file_field (model_forms.tests.FileAndImageFieldTests) ... ok
+test_callable_called_each_time_form_is_instantiated (model_forms.tests.LimitChoicesToTests) ... ok
+test_custom_field_with_queryset_but_no_limit_choices_to (model_forms.tests.LimitChoicesToTests)
+A custom field with a `queryset` attribute but no `limit_choices_to` ... ok
+test_fields_for_model_applies_limit_choices_to (model_forms.tests.LimitChoicesToTests) ... ok
+test_limit_choices_to_callable_for_fk_rel (model_forms.tests.LimitChoicesToTests)
+A ForeignKey can use limit_choices_to as a callable (#2554). ... ok
+test_limit_choices_to_callable_for_m2m_rel (model_forms.tests.LimitChoicesToTests)
+A ManyToManyField can use limit_choices_to as a callable (#2554). ... ok
+test_limit_choices_to_m2m_through (model_forms.tests.LimitChoicesToTests) ... ok
+test_limit_choices_to_no_duplicates (model_forms.tests.LimitChoicesToTests) ... ok
+test_model_form_applies_localize_to_all_fields (model_forms.tests.LocalizedModelFormTest) ... ok
+test_model_form_applies_localize_to_some_fields (model_forms.tests.LocalizedModelFormTest) ... ok
+test_model_form_refuses_arbitrary_string (model_forms.tests.LocalizedModelFormTest) ... ok
+test_article_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_bad_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_base_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_blank_false_with_null_true_foreign_key_field (model_forms.tests.ModelFormBaseTest)
+A ModelForm with a model having ForeignKey(blank=False, null=True) ... ok
+test_blank_foreign_key_with_radio (model_forms.tests.ModelFormBaseTest) ... ok
+test_blank_with_null_foreign_key_field (model_forms.tests.ModelFormBaseTest)
+#13776 -- ModelForm's with models having a FK set to null=False and ... ok
+test_confused_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_default_filefield (model_forms.tests.ModelFormBaseTest) ... ok
+test_default_not_populated_on_checkboxselectmultiple (model_forms.tests.ModelFormBaseTest) ... ok
+test_default_not_populated_on_non_empty_value_in_cleaned_data (model_forms.tests.ModelFormBaseTest) ... ok
+test_default_not_populated_on_optional_checkbox_input (model_forms.tests.ModelFormBaseTest) ... ok
+test_default_not_populated_on_selectmultiple (model_forms.tests.ModelFormBaseTest) ... ok
+test_default_populated_on_optional_field (model_forms.tests.ModelFormBaseTest) ... ok
+test_default_selectdatewidget (model_forms.tests.ModelFormBaseTest) ... ok
+test_default_splitdatetime_field (model_forms.tests.ModelFormBaseTest) ... ok
+test_empty_fields_on_modelform (model_forms.tests.ModelFormBaseTest)
+No fields on a ModelForm should actually result in no fields. ... ok
+test_empty_fields_to_construct_instance (model_forms.tests.ModelFormBaseTest)
+No fields should be set on a model instance if construct_instance ... ok
+test_empty_fields_to_fields_for_model (model_forms.tests.ModelFormBaseTest)
+An argument of fields=() to fields_for_model should return an empty dictionary ... ok
+test_exclude_and_validation (model_forms.tests.ModelFormBaseTest) ... ok
+test_exclude_fields (model_forms.tests.ModelFormBaseTest) ... ok
+test_exclude_fields_with_string (model_forms.tests.ModelFormBaseTest) ... ok
+test_exclude_nonexistent_field (model_forms.tests.ModelFormBaseTest) ... ok
+test_extra_declared_field_model_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_extra_field_model_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_extra_field_modelform_factory (model_forms.tests.ModelFormBaseTest) ... ok
+test_extra_fields (model_forms.tests.ModelFormBaseTest) ... ok
+test_invalid_meta_model (model_forms.tests.ModelFormBaseTest) ... ok
+test_limit_fields_with_string (model_forms.tests.ModelFormBaseTest) ... ok
+test_limit_nonexistent_field (model_forms.tests.ModelFormBaseTest) ... ok
+test_missing_fields_attribute (model_forms.tests.ModelFormBaseTest) ... ok
+test_mixmodel_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_no_model_class (model_forms.tests.ModelFormBaseTest) ... ok
+test_non_blank_foreign_key_with_radio (model_forms.tests.ModelFormBaseTest) ... ok
+test_orderfields2_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_orderfields_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_override_field (model_forms.tests.ModelFormBaseTest) ... ok
+test_prefixed_form_with_default_field (model_forms.tests.ModelFormBaseTest) ... ok
+test_renderer_kwarg (model_forms.tests.ModelFormBaseTest) ... ok
+test_replace_field (model_forms.tests.ModelFormBaseTest) ... ok
+test_replace_field_variant_2 (model_forms.tests.ModelFormBaseTest) ... ok
+test_replace_field_variant_3 (model_forms.tests.ModelFormBaseTest) ... ok
+test_save_blank_false_with_required_false (model_forms.tests.ModelFormBaseTest)
+A ModelForm with a model with a field set to blank=False and the form ... ok
+test_save_blank_null_unique_charfield_saves_null (model_forms.tests.ModelFormBaseTest) ... ok
+test_subcategory_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_subclassmeta_form (model_forms.tests.ModelFormBaseTest) ... ok
+test_auto_id (model_forms.tests.ModelFormBasicTests) ... ok
+test_base_form (model_forms.tests.ModelFormBasicTests) ... ok
+test_basic_creation (model_forms.tests.ModelFormBasicTests) ... ok
+test_custom_form_fields (model_forms.tests.ModelFormBasicTests) ... ok
+test_initial_values (model_forms.tests.ModelFormBasicTests) ... ok
+test_m2m_editing (model_forms.tests.ModelFormBasicTests) ... ok
+test_m2m_initial_callable (model_forms.tests.ModelFormBasicTests)
+A callable can be provided as the initial value for an m2m field. ... ok
+test_multi_fields (model_forms.tests.ModelFormBasicTests) ... ok
+test_recleaning_model_form_instance (model_forms.tests.ModelFormBasicTests)
+Re-cleaning an instance that was added via a ModelForm shouldn't raise ... ok
+test_runtime_choicefield_populated (model_forms.tests.ModelFormBasicTests) ... ok
+test_save_commit_false (model_forms.tests.ModelFormBasicTests) ... ok
+test_save_with_data_errors (model_forms.tests.ModelFormBasicTests) ... ok
+test_subset_fields (model_forms.tests.ModelFormBasicTests) ... ok
+test_validate_foreign_key_to_model_with_overridden_manager (model_forms.tests.ModelFormBasicTests) ... ok
+test_validate_foreign_key_uses_default_manager (model_forms.tests.ModelFormBasicTests) ... ok
+test_clean_does_deduplicate_values (model_forms.tests.ModelMultipleChoiceFieldTests) ... ok
+test_model_multiple_choice_field (model_forms.tests.ModelMultipleChoiceFieldTests) ... ok
+test_model_multiple_choice_field_22745 (model_forms.tests.ModelMultipleChoiceFieldTests)
+#22745 -- Make sure that ModelMultipleChoiceField with ... ok
+test_model_multiple_choice_number_of_queries (model_forms.tests.ModelMultipleChoiceFieldTests)
+ModelMultipleChoiceField does O(1) queries instead of O(n) (#10156). ... ok
+test_model_multiple_choice_required_false (model_forms.tests.ModelMultipleChoiceFieldTests) ... ok
+test_model_multiple_choice_run_validators (model_forms.tests.ModelMultipleChoiceFieldTests)
+ModelMultipleChoiceField run given validators (#14144). ... ok
+test_model_multiple_choice_show_hidden_initial (model_forms.tests.ModelMultipleChoiceFieldTests)
+Test support of show_hidden_initial by ModelMultipleChoiceField. ... ok
+test_show_hidden_initial_changed_queries_efficiently (model_forms.tests.ModelMultipleChoiceFieldTests) ... ok
+test_to_field_name_with_initial_data (model_forms.tests.ModelMultipleChoiceFieldTests) ... ok
+test_assignment_of_none (model_forms.tests.ModelOneToOneFieldTests) ... ok
+test_assignment_of_none_null_false (model_forms.tests.ModelOneToOneFieldTests) ... ok
+test_modelform_onetoonefield (model_forms.tests.ModelOneToOneFieldTests) ... ok
+test_modelform_subclassed_model (model_forms.tests.ModelOneToOneFieldTests) ... ok
+test_onetoonefield (model_forms.tests.ModelOneToOneFieldTests) ... ok
+test_many_to_many (model_forms.tests.ModelToDictTests)
+Data for a ManyToManyField is a list rather than a lazy QuerySet. ... ok
+test_callable_field_default (model_forms.tests.OtherModelFormTests) ... ok
+test_choices_type (model_forms.tests.OtherModelFormTests) ... ok
+test_foreignkeys_which_use_to_field (model_forms.tests.OtherModelFormTests) ... ok
+test_iterable_model_m2m (model_forms.tests.OtherModelFormTests) ... ok
+test_media_on_modelform (model_forms.tests.OtherModelFormTests) ... ok
+test_model_field_that_returns_none_to_exclude_itself_with_explicit_fields (model_forms.tests.OtherModelFormTests) ... ok
+test_prefetch_related_queryset (model_forms.tests.OtherModelFormTests)
+ModelChoiceField should respect a prefetch_related() on its queryset. ... ok
+test_abstract_inherited_unique (model_forms.tests.UniqueTest) ... ok
+test_abstract_inherited_unique_together (model_forms.tests.UniqueTest) ... ok
+test_explicitpk_unique (model_forms.tests.UniqueTest)
+Ensure keys and blank character strings are tested for uniqueness. ... ok
+test_explicitpk_unspecified (model_forms.tests.UniqueTest)
+Test for primary_key being in the form and failing validation. ... ok
+test_inherited_unique (model_forms.tests.UniqueTest) ... ok
+test_inherited_unique_for_date (model_forms.tests.UniqueTest) ... ok
+test_inherited_unique_together (model_forms.tests.UniqueTest) ... ok
+test_multiple_field_unique_together (model_forms.tests.UniqueTest)
+When the same field is involved in multiple unique_together ... ok
+test_override_unique_for_date_message (model_forms.tests.UniqueTest) ... ok
+test_override_unique_message (model_forms.tests.UniqueTest) ... ok
+test_override_unique_together_message (model_forms.tests.UniqueTest) ... ok
+test_simple_unique (model_forms.tests.UniqueTest) ... ok
+test_unique_for_date (model_forms.tests.UniqueTest) ... ok
+test_unique_for_date_in_exclude (model_forms.tests.UniqueTest)
+If the date for unique_for_* constraints is excluded from the ... ok
+test_unique_for_date_with_nullable_date (model_forms.tests.UniqueTest) ... ok
+test_unique_null (model_forms.tests.UniqueTest) ... ok
+test_unique_together (model_forms.tests.UniqueTest)
+ModelForm test of unique_together constraint ... ok
+test_unique_together_exclusion (model_forms.tests.UniqueTest)
+Forms don't validate unique_together constraints when only part of the ... ok
+test_inlineformset_factory_ignores_default_pks_on_submit (model_formsets.test_uuid.InlineFormsetTests)
+#24377 - Inlines with a model field default should ignore that default ... ok
+test_inlineformset_factory_nulls_default_pks (model_formsets.test_uuid.InlineFormsetTests)
+#24377 - If we're adding a new object, a parent's auto-generated pk ... ok
+test_inlineformset_factory_nulls_default_pks_alternate_key_relation (model_formsets.test_uuid.InlineFormsetTests)
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+test_inlineformset_factory_nulls_default_pks_auto_parent_uuid_child (model_formsets.test_uuid.InlineFormsetTests)
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+test_inlineformset_factory_nulls_default_pks_child_editable_pk (model_formsets.test_uuid.InlineFormsetTests)
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+test_inlineformset_factory_nulls_default_pks_uuid_parent_auto_child (model_formsets.test_uuid.InlineFormsetTests)
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+test_add_form_deletion_when_invalid (model_formsets.tests.DeletionTests)
+Make sure that an add form that is filled out, but marked for deletion ... ok
+test_change_form_deletion_when_invalid (model_formsets.tests.DeletionTests)
+Make sure that a change form that is filled out, but marked for deletion ... ok
+test_deletion (model_formsets.tests.DeletionTests) ... ok
+test_outdated_deletion (model_formsets.tests.DeletionTests) ... ok
+test_callable_defaults (model_formsets.tests.ModelFormsetTest) ... ok
+test_commit_false (model_formsets.tests.ModelFormsetTest) ... ok
+test_custom_form (model_formsets.tests.ModelFormsetTest)
+model_formset_factory() respects fields and exclude parameters of a ... ok
+test_custom_pk (model_formsets.tests.ModelFormsetTest) ... ok
+test_custom_queryset_init (model_formsets.tests.ModelFormsetTest)
+A queryset can be overridden in the formset's __init__() method. ... ok
+test_custom_save_method (model_formsets.tests.ModelFormsetTest) ... ok
+test_edit_only (model_formsets.tests.ModelFormsetTest) ... ok
+test_edit_only_formset_factory_with_basemodelformset (model_formsets.tests.ModelFormsetTest) ... ok
+test_edit_only_inlineformset_factory (model_formsets.tests.ModelFormsetTest) ... ok
+test_edit_only_object_outside_of_queryset (model_formsets.tests.ModelFormsetTest) ... ok
+test_foreign_keys_in_parents (model_formsets.tests.ModelFormsetTest) ... ok
+test_initial_form_count_empty_data (model_formsets.tests.ModelFormsetTest) ... ok
+test_inline_formsets (model_formsets.tests.ModelFormsetTest) ... ok
+test_inline_formsets_save_as_new (model_formsets.tests.ModelFormsetTest) ... ok
+test_inline_formsets_with_custom_pk (model_formsets.tests.ModelFormsetTest) ... ok
+test_inline_formsets_with_custom_save_method (model_formsets.tests.ModelFormsetTest) ... ok
+test_inline_formsets_with_custom_save_method_related_instance (model_formsets.tests.ModelFormsetTest)
+The ModelForm.save() method should be able to access the related object ... ok
+test_inline_formsets_with_multi_table_inheritance (model_formsets.tests.ModelFormsetTest) ... ok
+test_inline_formsets_with_nullable_unique_together (model_formsets.tests.ModelFormsetTest) ... ok
+test_inline_formsets_with_wrong_fk_name (model_formsets.tests.ModelFormsetTest)
+Regression for #23451 ... ok
+test_inlineformset_factory_with_null_fk (model_formsets.tests.ModelFormsetTest) ... ok
+test_inlineformset_with_arrayfield (model_formsets.tests.ModelFormsetTest) ... ok
+test_max_num (model_formsets.tests.ModelFormsetTest) ... ok
+test_min_num (model_formsets.tests.ModelFormsetTest) ... ok
+test_min_num_with_existing (model_formsets.tests.ModelFormsetTest) ... ok
+test_model_formset_with_custom_pk (model_formsets.tests.ModelFormsetTest) ... ok
+test_model_formset_with_initial_model_instance (model_formsets.tests.ModelFormsetTest) ... ok
+test_model_formset_with_initial_queryset (model_formsets.tests.ModelFormsetTest) ... ok
+test_model_inheritance (model_formsets.tests.ModelFormsetTest) ... ok
+test_modelformset_factory_without_fields (model_formsets.tests.ModelFormsetTest)
+Regression for #19733 ... ok
+test_modelformset_min_num_equals_max_num_less_than (model_formsets.tests.ModelFormsetTest) ... ok
+test_modelformset_min_num_equals_max_num_more_than (model_formsets.tests.ModelFormsetTest) ... ok
+test_modelformset_validate_max_flag (model_formsets.tests.ModelFormsetTest) ... ok
+test_prevent_change_outer_model_and_create_invalid_data (model_formsets.tests.ModelFormsetTest) ... ok
+test_prevent_duplicates_from_with_the_same_formset (model_formsets.tests.ModelFormsetTest) ... ok
+test_simple_save (model_formsets.tests.ModelFormsetTest) ... ok
+test_unique_together_validation (model_formsets.tests.ModelFormsetTest) ... ok
+test_unique_together_with_inlineformset_factory (model_formsets.tests.ModelFormsetTest) ... ok
+test_unique_true_enforces_max_num_one (model_formsets.tests.ModelFormsetTest) ... ok
+test_unique_validation (model_formsets.tests.ModelFormsetTest) ... ok
+test_validation_with_child_model_without_id (model_formsets.tests.ModelFormsetTest) ... ok
+test_validation_with_invalid_id (model_formsets.tests.ModelFormsetTest) ... ok
+test_validation_with_nonexistent_id (model_formsets.tests.ModelFormsetTest) ... ok
+test_validation_without_id (model_formsets.tests.ModelFormsetTest) ... ok
+test_inlineformset_factory_absolute_max (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_inlineformset_factory_absolute_max_with_max_num (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_inlineformset_factory_can_delete_extra (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_inlineformset_factory_can_not_delete_extra (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_inlineformset_factory_error_messages_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_inlineformset_factory_field_class_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_inlineformset_factory_help_text_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_inlineformset_factory_labels_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_inlineformset_factory_passes_renderer (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_inlineformset_factory_widgets (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelformset_factory_absolute_max (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelformset_factory_absolute_max_with_max_num (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelformset_factory_can_delete_extra (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelformset_factory_disable_delete_extra (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelformset_factory_error_messages_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelformset_factory_field_class_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelformset_factory_help_text_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelformset_factory_labels_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelformset_factory_passes_renderer (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelformset_factory_widgets (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta) ... ok
+test_modelform_factory_metaclass (model_forms.tests.CustomMetaclassTestCase) ... ok
+test_bad_callback (model_forms.tests.FormFieldCallbackTests) ... ok
+test_baseform_with_widgets_in_meta (model_forms.tests.FormFieldCallbackTests)
+Using base forms with widgets defined in Meta should not raise errors. ... ok
+test_custom_callback (model_forms.tests.FormFieldCallbackTests)
+A custom formfield_callback is used if provided ... ok
+test_custom_callback_from_base_form_meta (model_forms.tests.FormFieldCallbackTests) ... ok
+test_custom_callback_in_meta (model_forms.tests.FormFieldCallbackTests) ... ok
+test_factory_with_widget_argument (model_forms.tests.FormFieldCallbackTests)
+Regression for #15315: modelform_factory should accept widgets ... ok
+test_inherit_after_custom_callback (model_forms.tests.FormFieldCallbackTests) ... ok
+test_modelform_factory_with_all_fields (model_forms.tests.FormFieldCallbackTests)
+Regression for #19733 ... ok
+test_modelform_factory_without_fields (model_forms.tests.FormFieldCallbackTests)
+Regression for #19733 ... ok
+test_custom_error_messages (model_forms.tests.ModelFormCustomErrorTests) ... ok
+test_model_clean_error_messages (model_forms.tests.ModelFormCustomErrorTests) ... ok
+test_field_removal (model_forms.tests.ModelFormInheritanceTests) ... ok
+test_field_removal_name_clashes (model_forms.tests.ModelFormInheritanceTests)
+Form fields can be removed in subclasses by setting them to None ... ok
+test_form_subclass_inheritance (model_forms.tests.ModelFormInheritanceTests) ... ok
+test_big_integer_field (model_forms.tests.ModelOtherFieldTests) ... ok
+test_http_prefixing (model_forms.tests.ModelOtherFieldTests)
+If the http:// prefix is omitted on form input, the field adds it again. ... ok
+test_modelform_non_editable_field (model_forms.tests.ModelOtherFieldTests)
+When explicitly including a non-editable field in a ModelForm, the ... ok
+test_url_on_modelform (model_forms.tests.ModelOtherFieldTests)
+Check basic URL field validation on model forms ... ok
+test_setattr_raises_validation_error_field_specific (model_forms.tests.StrictAssignmentTests)
+A model ValidationError using the dict form should put the error ... ok
+test_setattr_raises_validation_error_non_field (model_forms.tests.StrictAssignmentTests)
+A model ValidationError not using the dict form should put the error ... ok
+test_error_messages_overrides (model_forms.tests.TestFieldOverridesByFormMeta) ... ok
+test_field_type_overrides (model_forms.tests.TestFieldOverridesByFormMeta) ... ok
+test_help_text_overrides (model_forms.tests.TestFieldOverridesByFormMeta) ... ok
+test_label_overrides (model_forms.tests.TestFieldOverridesByFormMeta) ... ok
+test_widget_overrides (model_forms.tests.TestFieldOverridesByFormMeta) ... ok
+test_notrequired_overrides_notblank (model_forms.tests.ValidationTest) ... ok
+test_validates_with_replaced_field_excluded (model_forms.tests.ValidationTest) ... ok
+test_validates_with_replaced_field_not_specified (model_forms.tests.ValidationTest) ... ok
+
+----------------------------------------------------------------------
+Ran 253 tests in 2.275s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T00:51:29Z
+
+===== 2026-12-23T00:51:32Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_views.test_user_admin validation
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application admin_views
+Importing application validation
+Found 62 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: admin_views, auth, contenttypes, messages, sessions, staticfiles, validation
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table admin_views_section
+    Creating table admin_views_article
+    Creating table admin_views_book
+    Creating table admin_views_promo
+    Creating table admin_views_chapter
+    Creating table admin_views_chapterxtra1
+    Creating table admin_views_chapterxtra2
+    Creating table admin_views_rowlevelchangepermissionmodel
+    Creating table admin_views_customarticle
+    Creating table admin_views_modelwithstringprimarykey
+    Creating table admin_views_color
+    Creating table admin_views_thing
+    Creating table admin_views_actor
+    Creating table admin_views_inquisition
+    Creating table admin_views_sketch
+    Creating table admin_views_character
+    Creating table admin_views_stumpjoke
+    Creating table admin_views_fabric
+    Creating table admin_views_person
+    Creating table admin_views_persona
+    Creating table admin_views_account
+    Creating table admin_views_fooaccount
+    Creating table admin_views_baraccount
+    Creating table admin_views_subscriber
+    Creating table admin_views_externalsubscriber
+    Creating table admin_views_oldsubscriber
+    Creating table admin_views_media
+    Creating table admin_views_podcast
+    Creating table admin_views_vodcast
+    Creating table admin_views_parent
+    Creating table admin_views_child
+    Creating table admin_views_pkchild
+    Creating table admin_views_toy
+    Creating table admin_views_emptymodel
+    Creating table admin_views_gallery
+    Creating table admin_views_picture
+    Creating table admin_views_language
+    Creating table admin_views_title
+    Creating table admin_views_titletranslation
+    Creating table admin_views_recommender
+    Creating table admin_views_recommendation
+    Creating table admin_views_collector
+    Creating table admin_views_widget
+    Creating table admin_views_doohickey
+    Creating table admin_views_grommet
+    Creating table admin_views_whatsit
+    Creating table admin_views_doodad
+    Creating table admin_views_fancydoodad
+    Creating table admin_views_category
+    Creating table admin_views_link
+    Creating table admin_views_prepopulatedpost
+    Creating table admin_views_prepopulatedsubpost
+    Creating table admin_views_post
+    Creating table admin_views_gadget
+    Creating table admin_views_villain
+    Creating table admin_views_supervillain
+    Creating table admin_views_funkytag
+    Creating table admin_views_plot
+    Creating table admin_views_plotdetails
+    Creating table admin_views_secrethideout
+    Creating table admin_views_supersecrethideout
+    Creating table admin_views_bookmark
+    Creating table admin_views_cyclicone
+    Creating table admin_views_cyclictwo
+    Creating table admin_views_topping
+    Creating table admin_views_pizza
+    Creating table admin_views_album
+    Creating table admin_views_song
+    Creating table admin_views_employee
+    Creating table admin_views_workhour
+    Creating table admin_views_manager
+    Creating table admin_views_bonus
+    Creating table admin_views_question
+    Creating table admin_views_answer
+    Creating table admin_views_reservation
+    Creating table admin_views_fooddelivery
+    Creating table admin_views_coverletter
+    Creating table admin_views_paper
+    Creating table admin_views_shortmessage
+    Creating table admin_views_telegram
+    Creating table admin_views_story
+    Creating table admin_views_otherstory
+    Creating table admin_views_complexsortedperson
+    Creating table admin_views_pluggablesearchperson
+    Creating table admin_views_prepopulatedpostlargeslug
+    Creating table admin_views_adminorderedfield
+    Creating table admin_views_adminorderedmodelmethod
+    Creating table admin_views_adminorderedadminmethod
+    Creating table admin_views_adminorderedcallable
+    Creating table admin_views_report
+    Creating table admin_views_mainprepopulated
+    Creating table admin_views_relatedprepopulated
+    Creating table admin_views_unorderedobject
+    Creating table admin_views_undeletableobject
+    Creating table admin_views_unchangeableobject
+    Creating table admin_views_usermessenger
+    Creating table admin_views_simple
+    Creating table admin_views_choice
+    Creating table admin_views_parentwithdependentchildren
+    Creating table admin_views_dependentchild
+    Creating table admin_views_filteredmanager
+    Creating table admin_views_emptymodelvisible
+    Creating table admin_views_emptymodelhidden
+    Creating table admin_views_emptymodelmixin
+    Creating table admin_views_state
+    Creating table admin_views_city
+    Creating table admin_views_restaurant
+    Creating table admin_views_worker
+    Creating table admin_views_referencedbyparent
+    Creating table admin_views_parentwithfk
+    Creating table admin_views_childofreferer
+    Creating table admin_views_inlinereferer
+    Creating table admin_views_referencedbyinline
+    Creating table admin_views_inlinereference
+    Creating table admin_views_recipe
+    Creating table admin_views_ingredient
+    Creating table admin_views_recipeingredient
+    Creating table admin_views_notreferenced
+    Creating table admin_views_explicitlyprovidedpk
+    Creating table admin_views_implicitlygeneratedpk
+    Creating table admin_views_referencedbygenrel
+    Creating table admin_views_genrelreference
+    Creating table admin_views_parentwithuuidpk
+    Creating table admin_views_relatedwithuuidpkmodel
+    Creating table admin_views_author
+    Creating table admin_views_authorship
+    Creating table admin_views_readonlyrelatedfield
+    Creating table admin_views_héllo
+    Creating table admin_views_box
+    Creating table admin_views_country
+    Creating table admin_views_traveler
+    Creating table validation_modeltovalidate
+    Creating table validation_uniquefieldsmodel
+    Creating table validation_custompkmodel
+    Creating table validation_uniquetogethermodel
+    Creating table validation_uniquefordatemodel
+    Creating table validation_custommessagesmodel
+    Creating table validation_author
+    Creating table validation_article
+    Creating table validation_post
+    Creating table validation_flexibledatepost
+    Creating table validation_uniqueerrorsmodel
+    Creating table validation_genericipaddresstestmodel
+    Creating table validation_genericipaddrunpackuniquetest
+    Creating table validation_uniquefuncconstraintmodel
+    Creating table validation_product
+    Creating table validation_childproduct
+    Creating table validation_uniqueconstraintproduct
+    Creating table validation_childuniqueconstraintproduct
+    Creating table validation_uniqueconstraintconditionproduct
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (1 silenced).
+test_user_admin (unittest.loader._FailedTest) ... ERROR
+test_full_clean_with_check_constraints (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_check_constraints_disabled (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_check_constraints_on_child_model (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_partial_unique_constraints (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_partial_unique_constraints_disabled (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_unique_constraints (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_full_clean_with_unique_constraints_disabled (validation.test_constraints.PerformConstraintChecksTest) ... ok
+test_primary_key_unique_check_not_performed_when_adding_and_pk_not_specified (validation.test_unique.PerformUniqueChecksTest) ... ok
+test_primary_key_unique_check_not_performed_when_not_adding (validation.test_unique.PerformUniqueChecksTest) ... ok
+test_primary_key_unique_check_performed_when_adding_and_pk_specified (validation.test_unique.PerformUniqueChecksTest) ... ok
+test_unique_errors (validation.test_unique.PerformUniqueChecksTest) ... ok
+test_unique_for_date (validation.test_unique.PerformUniqueChecksTest) ... ok
+test_unique_for_date_with_nullable_date (validation.test_unique.PerformUniqueChecksTest)
+unique_for_date/year/month checks shouldn't trigger when the ... ok
+test_FK_validates_using_base_manager (validation.tests.BaseModelValidationTests) ... ok
+test_correct_FK_value_validates (validation.tests.BaseModelValidationTests) ... ok
+test_correct_email_value_passes (validation.tests.BaseModelValidationTests) ... ok
+test_custom_validate_method (validation.tests.BaseModelValidationTests) ... ok
+test_full_clean_does_not_mutate_exclude (validation.tests.BaseModelValidationTests) ... ok
+test_limited_FK_raises_error (validation.tests.BaseModelValidationTests) ... ok
+test_malformed_slug_raises_error (validation.tests.BaseModelValidationTests) ... ok
+test_missing_required_field_raises_error (validation.tests.BaseModelValidationTests) ... ok
+test_text_greater_that_charfields_max_length_raises_errors (validation.tests.BaseModelValidationTests) ... ok
+test_with_correct_value_model_validates (validation.tests.BaseModelValidationTests) ... ok
+test_wrong_FK_value_raises_error (validation.tests.BaseModelValidationTests) ... ok
+test_wrong_email_value_raises_error (validation.tests.BaseModelValidationTests) ... ok
+test_wrong_url_value_raises_error (validation.tests.BaseModelValidationTests) ... ok
+test_correct_generic_ip_passes (validation.tests.GenericIPAddressFieldTests) ... ok
+test_correct_v4_ip_passes (validation.tests.GenericIPAddressFieldTests) ... ok
+test_correct_v6_ip_passes (validation.tests.GenericIPAddressFieldTests) ... ok
+test_empty_generic_ip_passes (validation.tests.GenericIPAddressFieldTests) ... ok
+test_invalid_generic_ip_raises_error (validation.tests.GenericIPAddressFieldTests) ... ok
+test_invalid_v4_ip_raises_error (validation.tests.GenericIPAddressFieldTests) ... ok
+test_invalid_v6_ip_raises_error (validation.tests.GenericIPAddressFieldTests) ... ok
+test_v4_unpack_uniqueness_detection (validation.tests.GenericIPAddressFieldTests) ... ok
+test_v6_uniqueness_detection (validation.tests.GenericIPAddressFieldTests) ... ok
+test_partial_validation (validation.tests.ModelFormsTests) ... ok
+test_validation_with_empty_blank_field (validation.tests.ModelFormsTests) ... ok
+test_validation_with_invalid_blank_field (validation.tests.ModelFormsTests) ... ok
+test_custom_null_message (validation.test_custom_messages.CustomMessagesTests) ... ok
+test_custom_simple_validator_message (validation.test_custom_messages.CustomMessagesTests) ... ok
+test_custom_validator_passes_for_correct_value (validation.test_validators.TestModelsWithValidators) ... ok
+test_custom_validator_raises_error_for_incorrect_value (validation.test_validators.TestModelsWithValidators) ... ok
+test_field_validators_can_be_any_iterable (validation.test_validators.TestModelsWithValidators) ... ok
+test_autofield_field_raises_error_message (validation.test_error_messages.ValidationMessagesTest) ... ok
+test_boolean_field_raises_error_message (validation.test_error_messages.ValidationMessagesTest) ... ok
+test_date_field_raises_error_message (validation.test_error_messages.ValidationMessagesTest) ... ok
+test_datetime_field_raises_error_message (validation.test_error_messages.ValidationMessagesTest) ... ok
+test_decimal_field_raises_error_message (validation.test_error_messages.ValidationMessagesTest) ... ok
+test_float_field_raises_error_message (validation.test_error_messages.ValidationMessagesTest) ... ok
+test_integer_field_raises_error_message (validation.test_error_messages.ValidationMessagesTest) ... ok
+test_null_boolean_field_raises_error_message (validation.test_error_messages.ValidationMessagesTest) ... ok
+test_nullable_boolean_field_raises_error_message (validation.test_error_messages.ValidationMessagesTest) ... ok
+test_time_field_raises_error_message (validation.test_error_messages.ValidationMessagesTest) ... ok
+test_validationerror_is_picklable (validation.test_picklable.PickableValidationErrorTestCase) ... ok
+test_func_unique_constraint_ignored (validation.test_unique.GetUniqueCheckTests) ... ok
+test_primary_key_is_considered_unique (validation.test_unique.GetUniqueCheckTests) ... ok
+test_unique_fields_get_collected (validation.test_unique.GetUniqueCheckTests) ... ok
+test_unique_for_date_exclusion (validation.test_unique.GetUniqueCheckTests) ... ok
+test_unique_for_date_gets_picked_up (validation.test_unique.GetUniqueCheckTests) ... ok
+test_unique_together_gets_picked_up_and_converted_to_tuple (validation.test_unique.GetUniqueCheckTests) ... ok
+test_unique_together_normalization (validation.test_unique.GetUniqueCheckTests)
+Test the Meta.unique_together normalization with different sorts of ... ok
+
+======================================================================
+ERROR: test_user_admin (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_user_admin
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'admin_views.test_user_admin'
+
+
+----------------------------------------------------------------------
+Ran 62 tests in 0.134s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:51:35Z
+
+===== 2026-12-23T00:52:06Z  container=qwen-226  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_views.tests.UserAdminTest
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application admin_views
+Found 9 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: admin_views, auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table admin_views_section
+    Creating table admin_views_article
+    Creating table admin_views_book
+    Creating table admin_views_promo
+    Creating table admin_views_chapter
+    Creating table admin_views_chapterxtra1
+    Creating table admin_views_chapterxtra2
+    Creating table admin_views_rowlevelchangepermissionmodel
+    Creating table admin_views_customarticle
+    Creating table admin_views_modelwithstringprimarykey
+    Creating table admin_views_color
+    Creating table admin_views_thing
+    Creating table admin_views_actor
+    Creating table admin_views_inquisition
+    Creating table admin_views_sketch
+    Creating table admin_views_character
+    Creating table admin_views_stumpjoke
+    Creating table admin_views_fabric
+    Creating table admin_views_person
+    Creating table admin_views_persona
+    Creating table admin_views_account
+    Creating table admin_views_fooaccount
+    Creating table admin_views_baraccount
+    Creating table admin_views_subscriber
+    Creating table admin_views_externalsubscriber
+    Creating table admin_views_oldsubscriber
+    Creating table admin_views_media
+    Creating table admin_views_podcast
+    Creating table admin_views_vodcast
+    Creating table admin_views_parent
+    Creating table admin_views_child
+    Creating table admin_views_pkchild
+    Creating table admin_views_toy
+    Creating table admin_views_emptymodel
+    Creating table admin_views_gallery
+    Creating table admin_views_picture
+    Creating table admin_views_language
+    Creating table admin_views_title
+    Creating table admin_views_titletranslation
+    Creating table admin_views_recommender
+    Creating table admin_views_recommendation
+    Creating table admin_views_collector
+    Creating table admin_views_widget
+    Creating table admin_views_doohickey
+    Creating table admin_views_grommet
+    Creating table admin_views_whatsit
+    Creating table admin_views_doodad
+    Creating table admin_views_fancydoodad
+    Creating table admin_views_category
+    Creating table admin_views_link
+    Creating table admin_views_prepopulatedpost
+    Creating table admin_views_prepopulatedsubpost
+    Creating table admin_views_post
+    Creating table admin_views_gadget
+    Creating table admin_views_villain
+    Creating table admin_views_supervillain
+    Creating table admin_views_funkytag
+    Creating table admin_views_plot
+    Creating table admin_views_plotdetails
+    Creating table admin_views_secrethideout
+    Creating table admin_views_supersecrethideout
+    Creating table admin_views_bookmark
+    Creating table admin_views_cyclicone
+    Creating table admin_views_cyclictwo
+    Creating table admin_views_topping
+    Creating table admin_views_pizza
+    Creating table admin_views_album
+    Creating table admin_views_song
+    Creating table admin_views_employee
+    Creating table admin_views_workhour
+    Creating table admin_views_manager
+    Creating table admin_views_bonus
+    Creating table admin_views_question
+    Creating table admin_views_answer
+    Creating table admin_views_reservation
+    Creating table admin_views_fooddelivery
+    Creating table admin_views_coverletter
+    Creating table admin_views_paper
+    Creating table admin_views_shortmessage
+    Creating table admin_views_telegram
+    Creating table admin_views_story
+    Creating table admin_views_otherstory
+    Creating table admin_views_complexsortedperson
+    Creating table admin_views_pluggablesearchperson
+    Creating table admin_views_prepopulatedpostlargeslug
+    Creating table admin_views_adminorderedfield
+    Creating table admin_views_adminorderedmodelmethod
+    Creating table admin_views_adminorderedadminmethod
+    Creating table admin_views_adminorderedcallable
+    Creating table admin_views_report
+    Creating table admin_views_mainprepopulated
+    Creating table admin_views_relatedprepopulated
+    Creating table admin_views_unorderedobject
+    Creating table admin_views_undeletableobject
+    Creating table admin_views_unchangeableobject
+    Creating table admin_views_usermessenger
+    Creating table admin_views_simple
+    Creating table admin_views_choice
+    Creating table admin_views_parentwithdependentchildren
+    Creating table admin_views_dependentchild
+    Creating table admin_views_filteredmanager
+    Creating table admin_views_emptymodelvisible
+    Creating table admin_views_emptymodelhidden
+    Creating table admin_views_emptymodelmixin
+    Creating table admin_views_state
+    Creating table admin_views_city
+    Creating table admin_views_restaurant
+    Creating table admin_views_worker
+    Creating table admin_views_referencedbyparent
+    Creating table admin_views_parentwithfk
+    Creating table admin_views_childofreferer
+    Creating table admin_views_inlinereferer
+    Creating table admin_views_referencedbyinline
+    Creating table admin_views_inlinereference
+    Creating table admin_views_recipe
+    Creating table admin_views_ingredient
+    Creating table admin_views_recipeingredient
+    Creating table admin_views_notreferenced
+    Creating table admin_views_explicitlyprovidedpk
+    Creating table admin_views_implicitlygeneratedpk
+    Creating table admin_views_referencedbygenrel
+    Creating table admin_views_genrelreference
+    Creating table admin_views_parentwithuuidpk
+    Creating table admin_views_relatedwithuuidpkmodel
+    Creating table admin_views_author
+    Creating table admin_views_authorship
+    Creating table admin_views_readonlyrelatedfield
+    Creating table admin_views_héllo
+    Creating table admin_views_box
+    Creating table admin_views_country
+    Creating table admin_views_traveler
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (1 silenced).
+test_form_url_present_in_context (admin_views.tests.UserAdminTest) ... ok
+test_password_mismatch (admin_views.tests.UserAdminTest) ... ok
+test_save_add_another_button (admin_views.tests.UserAdminTest) ... ok
+test_save_button (admin_views.tests.UserAdminTest) ... ok
+test_save_continue_editing_button (admin_views.tests.UserAdminTest) ... ok
+test_user_fk_add_popup (admin_views.tests.UserAdminTest)
+User addition through a FK popup should return the appropriate ... ok
+test_user_fk_change_popup (admin_views.tests.UserAdminTest)
+User change through a FK popup should return the appropriate JavaScript ... ok
+test_user_fk_delete_popup (admin_views.tests.UserAdminTest)
+User deletion through a FK popup should return the appropriate ... ok
+test_user_permission_performance (admin_views.tests.UserAdminTest) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.024s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T00:52:10Z
