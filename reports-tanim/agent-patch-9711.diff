@@ -1,0 +1,33 @@
+diff --git a/sphinx/extension.py b/sphinx/extension.py
+index 7ec6c8518..904fc9b3c 100644
+--- a/sphinx/extension.py
++++ b/sphinx/extension.py
+@@ -8,6 +8,7 @@
+     :license: BSD, see LICENSE for details.
+ """
+ 
++from packaging.version import InvalidVersion, Version
+ from typing import TYPE_CHECKING, Any, Dict
+ 
+ from sphinx.config import Config
+@@ -51,7 +52,19 @@ def verify_needs_extensions(app: "Sphinx", config: Config) -> None:
+                               'but it is not loaded.'), extname)
+             continue
+ 
+-        if extension.version == 'unknown version' or reqversion > extension.version:
++        if extension.version == 'unknown version':
++            raise VersionRequirementError(__('This project needs the extension %s at least in '
++                                             'version %s and therefore cannot be built with '
++                                             'the loaded version (%s).') %
++                                          (extname, reqversion, extension.version))
++
++        try:
++            satisfied = Version(reqversion) <= Version(extension.version)
++        except InvalidVersion:
++            # Fall back to the legacy string comparison when either version
++            # cannot be parsed by PEP 440.
++            satisfied = not (reqversion > extension.version)
++        if not satisfied:
+             raise VersionRequirementError(__('This project needs the extension %s at least in '
+                                              'version %s and therefore cannot be built with '
+                                              'the loaded version (%s).') %
