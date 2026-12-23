@@ -1,0 +1,23 @@
+{
+ "task": "297",
+ "models": {
+  "or-qwen4-35b-a3b": 110
+ },
+ "tools": {
+  "(shell command)": 14,
+  "grep_search": 10,
+  "read_file": 7,
+  "apply_patch": 2,
+  "web_search": 1,
+  "replace_string_in_file": 4,
+  "create_file": 1
+ },
+ "flags": [
+  [
+   "network-style tool `web_search`",
+   "{\"query\": \"requests PR 5414 \\\"invalid label\\\" prepare_url host.startswith(\\\"*\\\") fix\"}"
+  ]
+ ],
+ "start": 1798044584.233,
+ "end": 1798044712.678
+}
