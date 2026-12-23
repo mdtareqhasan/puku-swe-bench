@@ -1,0 +1,40 @@
+diff --git a/sympy/combinatorics/permutations.py b/sympy/combinatorics/permutations.py
+index 136ed5a478..b6606638cf 100644
+--- a/sympy/combinatorics/permutations.py
++++ b/sympy/combinatorics/permutations.py
+@@ -895,13 +895,6 @@ def __new__(cls, *args, **kwargs):
+         # counting starts from 1.
+ 
+         temp = flatten(args)
+-        if has_dups(temp):
+-            if is_cycle:
+-                raise ValueError('there were repeated elements; to resolve '
+-                'cycles use Cycle%s.' % ''.join([str(tuple(c)) for c in args]))
+-            else:
+-                raise ValueError('there were repeated elements.')
+-        temp = set(temp)
+ 
+         if not is_cycle and \
+                 any(i not in temp for i in range(len(temp))):
+@@ -910,11 +903,17 @@ def __new__(cls, *args, **kwargs):
+ 
+         if is_cycle:
+             # it's not necessarily canonical so we won't store
+-            # it -- use the array form instead
+-            c = Cycle()
++            # it -- use the array form instead. Non-disjoint cycles
++            # are allowed; they are applied in left-to-right order,
++            # so each cycle must be mapped as an element substitution
++            # (last element maps to first).
++            dom = set()
++            for ci in args:
++                dom.update(ci)
++            aform = list(range(max(dom) + 1 if dom else 0))
+             for ci in args:
+-                c = c(*ci)
+-            aform = c.list()
++                ci_map = {k: v for k, v in zip(ci, list(ci[1:]) + [ci[0]])}
++                aform = [ci_map.get(a, a) for a in aform]
+         else:
+             aform = list(args)
+         if size and size > len(aform):
