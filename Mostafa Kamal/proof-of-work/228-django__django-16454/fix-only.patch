@@ -1,0 +1,31 @@
+diff --git a/django/core/management/base.py b/django/core/management/base.py
+index abc6f79..e804220 100644
+--- a/django/core/management/base.py
++++ b/django/core/management/base.py
+@@ -71,6 +71,26 @@ class CommandParser(ArgumentParser):
+         else:
+             raise CommandError("Error: %s" % message)
+ 
++    def add_subparsers(self, *args, **kwargs):
++        """
++        Wrapper around ``ArgumentParser.add_subparsers()`` to ensure that the
++        subactions of returned parsers can parse arguments with the custom
++        error formatting used by commands.
++        """
++        subparsers = super().add_subparsers(*args, **kwargs)
++        original_add_parser_method = subparsers.add_parser
++
++        def new_add_parser(*args, **kwargs):
++            kwargs["formatter_class"] = DjangoHelpFormatter
++            kwargs.setdefault(
++                "called_from_command_line", self.called_from_command_line
++            )
++            parser = original_add_parser_method(*args, **kwargs)
++            return parser
++
++        subparsers.add_parser = new_add_parser
++        return subparsers
++
+ 
+ def handle_default_options(options):
+     """

@@ -1,0 +1,767 @@
+
+===== 2026-12-23T01:02:24Z  container=qwen-228  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 user_commands.tests.CommandTests.test_subparser user_commands.tests.CommandTests.test_subparser_dest_args user_commands.tests.CommandTests.test_subparser_dest_required_args user_commands.tests.CommandTests.test_subparser_invalid_option
+Testing against Django installed in '/testbed/django'
+Importing application user_commands
+Found 4 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_subparser (user_commands.tests.CommandTests.test_subparser) ... ok
+test_subparser_dest_args (user_commands.tests.CommandTests.test_subparser_dest_args) ... ok
+test_subparser_dest_required_args (user_commands.tests.CommandTests.test_subparser_dest_required_args) ... ok
+test_subparser_invalid_option (user_commands.tests.CommandTests.test_subparser_invalid_option) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.016s
+
+OK
+
+===== exit code 0 at 2026-12-23T01:02:26Z
+
+===== 2026-12-23T01:04:31Z  container=qwen-228  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 user_commands core_management.tests.test_base_command
+Testing against Django installed in '/testbed/django'
+Importing application user_commands
+Found 46 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+core_management (unittest.loader._FailedTest.core_management) ... ERROR
+test_disallowed_abbreviated_options (user_commands.tests.CommandRunTests.test_disallowed_abbreviated_options)
+To avoid conflicts with custom options, commands don't allow ... ok
+test_script_prefix_set_in_commands (user_commands.tests.CommandRunTests.test_script_prefix_set_in_commands) ... ok
+test_skip_checks (user_commands.tests.CommandRunTests.test_skip_checks) ... ok
+test_call_command_no_checks (user_commands.tests.CommandTests.test_call_command_no_checks)
+By default, call_command should not trigger the check framework, unless ... ok
+test_call_command_option_parsing (user_commands.tests.CommandTests.test_call_command_option_parsing)
+When passing the long option name to call_command, the available option ... ok
+test_call_command_option_parsing_non_string_arg (user_commands.tests.CommandTests.test_call_command_option_parsing_non_string_arg)
+It should be possible to pass non-string arguments to call_command. ... ok
+test_call_command_unrecognized_option (user_commands.tests.CommandTests.test_call_command_unrecognized_option) ... ok
+test_call_command_with_required_parameters_in_mixed_options (user_commands.tests.CommandTests.test_call_command_with_required_parameters_in_mixed_options) ... ok
+test_call_command_with_required_parameters_in_options (user_commands.tests.CommandTests.test_call_command_with_required_parameters_in_options) ... ok
+test_calling_a_command_with_no_app_labels_and_parameters_raise_command_error (user_commands.tests.CommandTests.test_calling_a_command_with_no_app_labels_and_parameters_raise_command_error) ... ok
+test_calling_a_command_with_only_empty_parameter_should_ends_gracefully (user_commands.tests.CommandTests.test_calling_a_command_with_only_empty_parameter_should_ends_gracefully) ... ok
+test_calling_command_with_app_labels_and_parameters_should_be_ok (user_commands.tests.CommandTests.test_calling_command_with_app_labels_and_parameters_should_be_ok) ... ok
+test_calling_command_with_parameters_and_app_labels_at_the_end_should_be_ok (user_commands.tests.CommandTests.test_calling_command_with_parameters_and_app_labels_at_the_end_should_be_ok) ... ok
+test_check_migrations (user_commands.tests.CommandTests.test_check_migrations) ... ok
+test_command (user_commands.tests.CommandTests.test_command) ... ok
+test_command_add_arguments_after_common_arguments (user_commands.tests.CommandTests.test_command_add_arguments_after_common_arguments) ... ok
+test_command_style (user_commands.tests.CommandTests.test_command_style) ... ok
+test_create_parser_kwargs (user_commands.tests.CommandTests.test_create_parser_kwargs)
+BaseCommand.create_parser() passes kwargs to CommandParser. ... ok
+test_discover_commands_in_eggs (user_commands.tests.CommandTests.test_discover_commands_in_eggs)
+Management commands can also be loaded from Python eggs. ... ok
+test_explode (user_commands.tests.CommandTests.test_explode)
+An unknown command raises CommandError ... ok
+test_find_command_without_PATH (user_commands.tests.CommandTests.test_find_command_without_PATH)
+find_command should still work when the PATH environment variable ... ok
+test_language_preserved (user_commands.tests.CommandTests.test_language_preserved) ... ok
+test_mutually_exclusive_group_required_const_options (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_const_options) ... ok
+test_mutually_exclusive_group_required_options (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_options) ... ok
+test_mutually_exclusive_group_required_with_same_dest_args (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_with_same_dest_args) ... ok
+test_mutually_exclusive_group_required_with_same_dest_options (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_with_same_dest_options) ... ok
+test_no_translations_deactivate_translations (user_commands.tests.CommandTests.test_no_translations_deactivate_translations)
+When the Command handle method is decorated with @no_translations, ... ok
+test_output_transaction (user_commands.tests.CommandTests.test_output_transaction) ... ok
+test_outputwrapper_flush (user_commands.tests.CommandTests.test_outputwrapper_flush) ... ok
+test_required_const_options (user_commands.tests.CommandTests.test_required_const_options) ... ok
+test_required_list_option (user_commands.tests.CommandTests.test_required_list_option) ... ok
+test_requires_system_checks_empty (user_commands.tests.CommandTests.test_requires_system_checks_empty) ... ok
+test_requires_system_checks_invalid (user_commands.tests.CommandTests.test_requires_system_checks_invalid) ... ok
+test_requires_system_checks_specific (user_commands.tests.CommandTests.test_requires_system_checks_specific) ... ok
+test_subparser (user_commands.tests.CommandTests.test_subparser) ... ok
+test_subparser_dest_args (user_commands.tests.CommandTests.test_subparser_dest_args) ... ok
+test_subparser_dest_required_args (user_commands.tests.CommandTests.test_subparser_dest_required_args) ... ok
+test_subparser_invalid_option (user_commands.tests.CommandTests.test_subparser_invalid_option) ... ok
+test_subparser_missing_required_arg (user_commands.tests.CommandTests.test_subparser_missing_required_arg)
+Missing required arguments to a subparser are formatted as errors. ... FAIL
+test_system_exit (user_commands.tests.CommandTests.test_system_exit)
+Exception raised in a command should raise CommandError with ... ok
+test_get_random_secret_key (user_commands.tests.UtilsTests.test_get_random_secret_key) ... ok
+test_is_ignored_path_false (user_commands.tests.UtilsTests.test_is_ignored_path_false) ... ok
+test_is_ignored_path_true (user_commands.tests.UtilsTests.test_is_ignored_path_true) ... ok
+test_no_existent_external_program (user_commands.tests.UtilsTests.test_no_existent_external_program) ... ok
+test_normalize_path_patterns_truncates_wildcard_base (user_commands.tests.UtilsTests.test_normalize_path_patterns_truncates_wildcard_base) ... ok
+
+======================================================================
+ERROR: core_management (unittest.loader._FailedTest.core_management)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: core_management
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'core_management'
+
+
+======================================================================
+FAIL: test_subparser_missing_required_arg (user_commands.tests.CommandTests.test_subparser_missing_required_arg)
+Missing required arguments to a subparser are formatted as errors.
+----------------------------------------------------------------------
+django.core.management.base.CommandError: Error: the following arguments are required: subcommand
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/tests/user_commands/tests.py", line 412, in test_subparser_missing_required_arg
+    with self.assertRaisesMessage(
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/testbed/django/test/testcases.py", line 741, in _assert_raises_or_warns_cm
+    self.assertIn(expected_message, str(getattr(cm, cm_attr)))
+AssertionError: 'Error: the following arguments are required: name' not found in 'Error: the following arguments are required: subcommand'
+
+----------------------------------------------------------------------
+Ran 46 tests in 1.177s
+
+FAILED (failures=1, errors=1)
+
+===== exit code 1 at 2026-12-23T01:04:33Z
+
+===== 2026-12-23T01:04:42Z  container=qwen-228  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 user_commands.tests
+Testing against Django installed in '/testbed/django'
+Importing application user_commands
+Found 45 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_disallowed_abbreviated_options (user_commands.tests.CommandRunTests.test_disallowed_abbreviated_options)
+To avoid conflicts with custom options, commands don't allow ... ok
+test_script_prefix_set_in_commands (user_commands.tests.CommandRunTests.test_script_prefix_set_in_commands) ... ok
+test_skip_checks (user_commands.tests.CommandRunTests.test_skip_checks) ... ok
+test_call_command_no_checks (user_commands.tests.CommandTests.test_call_command_no_checks)
+By default, call_command should not trigger the check framework, unless ... ok
+test_call_command_option_parsing (user_commands.tests.CommandTests.test_call_command_option_parsing)
+When passing the long option name to call_command, the available option ... ok
+test_call_command_option_parsing_non_string_arg (user_commands.tests.CommandTests.test_call_command_option_parsing_non_string_arg)
+It should be possible to pass non-string arguments to call_command. ... ok
+test_call_command_unrecognized_option (user_commands.tests.CommandTests.test_call_command_unrecognized_option) ... ok
+test_call_command_with_required_parameters_in_mixed_options (user_commands.tests.CommandTests.test_call_command_with_required_parameters_in_mixed_options) ... ok
+test_call_command_with_required_parameters_in_options (user_commands.tests.CommandTests.test_call_command_with_required_parameters_in_options) ... ok
+test_calling_a_command_with_no_app_labels_and_parameters_raise_command_error (user_commands.tests.CommandTests.test_calling_a_command_with_no_app_labels_and_parameters_raise_command_error) ... ok
+test_calling_a_command_with_only_empty_parameter_should_ends_gracefully (user_commands.tests.CommandTests.test_calling_a_command_with_only_empty_parameter_should_ends_gracefully) ... ok
+test_calling_command_with_app_labels_and_parameters_should_be_ok (user_commands.tests.CommandTests.test_calling_command_with_app_labels_and_parameters_should_be_ok) ... ok
+test_calling_command_with_parameters_and_app_labels_at_the_end_should_be_ok (user_commands.tests.CommandTests.test_calling_command_with_parameters_and_app_labels_at_the_end_should_be_ok) ... ok
+test_check_migrations (user_commands.tests.CommandTests.test_check_migrations) ... ok
+test_command (user_commands.tests.CommandTests.test_command) ... ok
+test_command_add_arguments_after_common_arguments (user_commands.tests.CommandTests.test_command_add_arguments_after_common_arguments) ... ok
+test_command_style (user_commands.tests.CommandTests.test_command_style) ... ok
+test_create_parser_kwargs (user_commands.tests.CommandTests.test_create_parser_kwargs)
+BaseCommand.create_parser() passes kwargs to CommandParser. ... ok
+test_discover_commands_in_eggs (user_commands.tests.CommandTests.test_discover_commands_in_eggs)
+Management commands can also be loaded from Python eggs. ... ok
+test_explode (user_commands.tests.CommandTests.test_explode)
+An unknown command raises CommandError ... ok
+test_find_command_without_PATH (user_commands.tests.CommandTests.test_find_command_without_PATH)
+find_command should still work when the PATH environment variable ... ok
+test_language_preserved (user_commands.tests.CommandTests.test_language_preserved) ... ok
+test_mutually_exclusive_group_required_const_options (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_const_options) ... ok
+test_mutually_exclusive_group_required_options (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_options) ... ok
+test_mutually_exclusive_group_required_with_same_dest_args (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_with_same_dest_args) ... ok
+test_mutually_exclusive_group_required_with_same_dest_options (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_with_same_dest_options) ... ok
+test_no_translations_deactivate_translations (user_commands.tests.CommandTests.test_no_translations_deactivate_translations)
+When the Command handle method is decorated with @no_translations, ... ok
+test_output_transaction (user_commands.tests.CommandTests.test_output_transaction) ... ok
+test_outputwrapper_flush (user_commands.tests.CommandTests.test_outputwrapper_flush) ... ok
+test_required_const_options (user_commands.tests.CommandTests.test_required_const_options) ... ok
+test_required_list_option (user_commands.tests.CommandTests.test_required_list_option) ... ok
+test_requires_system_checks_empty (user_commands.tests.CommandTests.test_requires_system_checks_empty) ... ok
+test_requires_system_checks_invalid (user_commands.tests.CommandTests.test_requires_system_checks_invalid) ... ok
+test_requires_system_checks_specific (user_commands.tests.CommandTests.test_requires_system_checks_specific) ... ok
+test_subparser (user_commands.tests.CommandTests.test_subparser) ... ok
+test_subparser_dest_args (user_commands.tests.CommandTests.test_subparser_dest_args) ... ok
+test_subparser_dest_required_args (user_commands.tests.CommandTests.test_subparser_dest_required_args) ... ok
+test_subparser_invalid_option (user_commands.tests.CommandTests.test_subparser_invalid_option) ... ok
+test_subparser_missing_required_arg (user_commands.tests.CommandTests.test_subparser_missing_required_arg)
+Missing required arguments to a subparser raise CommandError. ... ok
+test_system_exit (user_commands.tests.CommandTests.test_system_exit)
+Exception raised in a command should raise CommandError with ... ok
+test_get_random_secret_key (user_commands.tests.UtilsTests.test_get_random_secret_key) ... ok
+test_is_ignored_path_false (user_commands.tests.UtilsTests.test_is_ignored_path_false) ... ok
+test_is_ignored_path_true (user_commands.tests.UtilsTests.test_is_ignored_path_true) ... ok
+test_no_existent_external_program (user_commands.tests.UtilsTests.test_no_existent_external_program) ... ok
+test_normalize_path_patterns_truncates_wildcard_base (user_commands.tests.UtilsTests.test_normalize_path_patterns_truncates_wildcard_base) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 1.144s
+
+OK
+
+===== exit code 0 at 2026-12-23T01:04:44Z
+
+===== 2026-12-23T01:05:03Z  container=qwen-228  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 core_management base_commands
+Testing against Django installed in '/testbed/django'
+Found 2 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+core_management (unittest.loader._FailedTest.core_management) ... ERROR
+base_commands (unittest.loader._FailedTest.base_commands) ... ERROR
+
+======================================================================
+ERROR: core_management (unittest.loader._FailedTest.core_management)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: core_management
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'core_management'
+
+
+======================================================================
+ERROR: base_commands (unittest.loader._FailedTest.base_commands)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: base_commands
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'base_commands'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)
+
+===== exit code 1 at 2026-12-23T01:05:05Z
+
+===== 2026-12-23T01:05:28Z  container=qwen-228  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 management_case shell bash_completion
+Testing against Django installed in '/testbed/django'
+Importing application bash_completion
+Importing application shell
+Found 16 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+management_case (unittest.loader._FailedTest.management_case) ... ERROR
+test_command_option (shell.tests.ShellCommandTestCase.test_command_option) ... ok
+test_command_option_globals (shell.tests.ShellCommandTestCase.test_command_option_globals) ... ok
+test_command_option_inline_function_call (shell.tests.ShellCommandTestCase.test_command_option_inline_function_call) ... ok
+test_shell_with_bpython_not_installed (shell.tests.ShellCommandTestCase.test_shell_with_bpython_not_installed) ... ok
+test_shell_with_ipython_not_installed (shell.tests.ShellCommandTestCase.test_shell_with_ipython_not_installed) ... ok
+test_stdin_read (shell.tests.ShellCommandTestCase.test_stdin_read) ... ok
+test_stdin_read_globals (shell.tests.ShellCommandTestCase.test_stdin_read_globals) ... ok
+test_stdin_read_inline_function_call (shell.tests.ShellCommandTestCase.test_stdin_read_inline_function_call) ... ok
+test_app_completion (bash_completion.tests.BashCompletionTests.test_app_completion)
+Application names will be autocompleted for an AppCommand ... ok
+test_completed_subcommand (bash_completion.tests.BashCompletionTests.test_completed_subcommand)
+Show option flags in case a subcommand is completed ... ok
+test_custom_command (bash_completion.tests.BashCompletionTests.test_custom_command)
+A custom command can autocomplete option flags ... ok
+test_django_admin_py (bash_completion.tests.BashCompletionTests.test_django_admin_py)
+django_admin.py will autocomplete option flags ... ok
+test_help (bash_completion.tests.BashCompletionTests.test_help)
+No errors, just an empty list if there are no autocomplete options ... ok
+test_manage_py (bash_completion.tests.BashCompletionTests.test_manage_py)
+manage.py will autocomplete option flags ... ok
+test_subcommands (bash_completion.tests.BashCompletionTests.test_subcommands)
+Subcommands can be autocompleted ... ok
+
+======================================================================
+ERROR: management_case (unittest.loader._FailedTest.management_case)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: management_case
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'management_case'
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.048s
+
+FAILED (errors=1)
+
+===== exit code 1 at 2026-12-23T01:05:29Z
+
+===== 2026-12-23T01:05:49Z  container=qwen-228  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_scripts bash_completion user_commands shell
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application bash_completion
+Importing application user_commands
+Importing application admin_scripts
+Importing application shell
+Found 270 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: admin_scripts, auth, bash_completion, contenttypes, messages, sessions, shell, staticfiles, user_commands
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_migration_warning_multiple_apps (admin_scripts.tests.ManageRunserverMigrationWarning.test_migration_warning_multiple_apps) ... ok
+test_migration_warning_one_app (admin_scripts.tests.ManageRunserverMigrationWarning.test_migration_warning_one_app) ... ok
+test_option_then_setting (admin_scripts.tests.ArgumentOrder.test_option_then_setting)
+Options passed before settings are correctly handled. ... ok
+test_option_then_setting_then_option (admin_scripts.tests.ArgumentOrder.test_option_then_setting_then_option)
+Options are correctly handled when they are passed before and after ... ok
+test_setting_then_option (admin_scripts.tests.ArgumentOrder.test_setting_then_option)
+Options passed after settings are correctly handled. ... ok
+test_setting_then_short_option (admin_scripts.tests.ArgumentOrder.test_setting_then_short_option)
+Short options passed after settings are correctly handled. ... ok
+test_short_option_then_setting (admin_scripts.tests.ArgumentOrder.test_short_option_then_setting)
+Short options passed before settings are correctly handled. ... ok
+test_app_command (admin_scripts.tests.CommandTypes.test_app_command)
+User AppCommands can execute when a single app name is provided ... ok
+test_app_command_invalid_app_label (admin_scripts.tests.CommandTypes.test_app_command_invalid_app_label)
+User AppCommands can execute when a single app name is provided ... ok
+test_app_command_multiple_apps (admin_scripts.tests.CommandTypes.test_app_command_multiple_apps)
+User AppCommands raise an error when multiple app names are provided ... ok
+test_app_command_no_apps (admin_scripts.tests.CommandTypes.test_app_command_no_apps)
+User AppCommands raise an error when no app name is provided ... ok
+test_app_command_some_invalid_app_labels (admin_scripts.tests.CommandTypes.test_app_command_some_invalid_app_labels)
+User AppCommands can execute when some of the provided app names are invalid ... ok
+test_base_command (admin_scripts.tests.CommandTypes.test_base_command)
+User BaseCommands can execute when a label is provided ... ok
+test_base_command_multiple_label (admin_scripts.tests.CommandTypes.test_base_command_multiple_label)
+User BaseCommands can execute when no labels are provided ... ok
+test_base_command_no_label (admin_scripts.tests.CommandTypes.test_base_command_no_label)
+User BaseCommands can execute when no labels are provided ... ok
+test_base_command_with_option (admin_scripts.tests.CommandTypes.test_base_command_with_option)
+User BaseCommands can execute with options when a label is provided ... ok
+test_base_command_with_options (admin_scripts.tests.CommandTypes.test_base_command_with_options)
+User BaseCommands can execute with multiple options when a label is provided ... ok
+test_base_command_with_wrong_option (admin_scripts.tests.CommandTypes.test_base_command_with_wrong_option)
+User BaseCommands outputs command usage when wrong option is specified ... ok
+test_base_run_from_argv (admin_scripts.tests.CommandTypes.test_base_run_from_argv)
+Test run_from_argv properly terminates even with custom execute() (#19665) ... ok
+test_color_style (admin_scripts.tests.CommandTypes.test_color_style) ... ok
+test_command_color (admin_scripts.tests.CommandTypes.test_command_color) ... ok
+test_command_no_color (admin_scripts.tests.CommandTypes.test_command_no_color)
+--no-color prevent colorization of the output ... ok
+test_custom_stderr (admin_scripts.tests.CommandTypes.test_custom_stderr) ... ok
+test_custom_stdout (admin_scripts.tests.CommandTypes.test_custom_stdout) ... ok
+test_force_color_command_init (admin_scripts.tests.CommandTypes.test_force_color_command_init) ... ok
+test_force_color_execute (admin_scripts.tests.CommandTypes.test_force_color_execute) ... ok
+test_help (admin_scripts.tests.CommandTypes.test_help)
+help is handled as a special case ... ok
+test_help_alternative (admin_scripts.tests.CommandTypes.test_help_alternative)
+--help is equivalent to help ... ok
+test_help_commands (admin_scripts.tests.CommandTypes.test_help_commands)
+help --commands shows the list of all available commands ... ok
+test_help_default_options_with_custom_arguments (admin_scripts.tests.CommandTypes.test_help_default_options_with_custom_arguments) ... ok
+test_help_short_altert (admin_scripts.tests.CommandTypes.test_help_short_altert)
+-h is handled as a short form of --help ... ok
+test_label_command (admin_scripts.tests.CommandTypes.test_label_command)
+User LabelCommands can execute when a label is provided ... ok
+test_label_command_multiple_label (admin_scripts.tests.CommandTypes.test_label_command_multiple_label)
+User LabelCommands are executed multiple times if multiple labels are provided ... ok
+test_label_command_no_label (admin_scripts.tests.CommandTypes.test_label_command_no_label)
+User LabelCommands raise an error if no label is provided ... ok
+test_no_color_force_color_mutually_exclusive_command_init (admin_scripts.tests.CommandTypes.test_no_color_force_color_mutually_exclusive_command_init) ... ok
+test_no_color_force_color_mutually_exclusive_execute (admin_scripts.tests.CommandTypes.test_no_color_force_color_mutually_exclusive_execute) ... ok
+test_noargs (admin_scripts.tests.CommandTypes.test_noargs)
+NoArg Commands can be executed ... ok
+test_noargs_with_args (admin_scripts.tests.CommandTypes.test_noargs_with_args)
+NoArg Commands raise an error if an argument is provided ... ok
+test_run_from_argv_closes_connections (admin_scripts.tests.CommandTypes.test_run_from_argv_closes_connections)
+A command called from the command line should close connections after ... ok
+test_run_from_argv_non_ascii_error (admin_scripts.tests.CommandTypes.test_run_from_argv_non_ascii_error)
+Non-ASCII message of CommandError does not raise any ... ok
+test_specific_help (admin_scripts.tests.CommandTypes.test_specific_help)
+--help can be used on a specific command ... ok
+test_suppress_base_options_command_defaults (admin_scripts.tests.CommandTypes.test_suppress_base_options_command_defaults) ... ok
+test_suppress_base_options_command_help (admin_scripts.tests.CommandTypes.test_suppress_base_options_command_help) ... ok
+test_version (admin_scripts.tests.CommandTypes.test_version)
+version is handled as a special case ... ok
+test_version_alternative (admin_scripts.tests.CommandTypes.test_version_alternative)
+--version is equivalent to version ... ok
+test_all (admin_scripts.tests.DiffSettings.test_all)
+The all option also shows settings with the default value. ... ok
+test_basic (admin_scripts.tests.DiffSettings.test_basic)
+Runs without error and emits settings diff. ... ok
+test_custom_default (admin_scripts.tests.DiffSettings.test_custom_default)
+The --default option specifies an alternate settings module for ... ok
+test_dynamic_settings_configured (admin_scripts.tests.DiffSettings.test_dynamic_settings_configured) ... ok
+test_settings_configured (admin_scripts.tests.DiffSettings.test_settings_configured) ... ok
+test_unified (admin_scripts.tests.DiffSettings.test_unified)
+--output=unified emits settings diff in unified mode. ... ok
+test_unified_all (admin_scripts.tests.DiffSettings.test_unified_all)
+--output=unified --all emits settings diff in unified mode and includes ... ok
+test_precedence (admin_scripts.tests.Discovery.test_precedence)
+Apps listed first in INSTALLED_APPS have precedence. ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminAlternateSettings.test_builtin_command)
+alternate: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminAlternateSettings.test_builtin_with_bad_environment)
+alternate: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminAlternateSettings.test_builtin_with_bad_settings)
+alternate: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminAlternateSettings.test_builtin_with_environment)
+alternate: django-admin builtin commands succeed if settings are ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminAlternateSettings.test_builtin_with_settings)
+alternate: django-admin builtin commands succeed if settings are ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminAlternateSettings.test_custom_command)
+alternate: django-admin can't execute user commands unless settings ... ok
+test_custom_command_with_environment (admin_scripts.tests.DjangoAdminAlternateSettings.test_custom_command_with_environment)
+alternate: django-admin can execute user commands if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.DjangoAdminAlternateSettings.test_custom_command_with_settings)
+alternate: django-admin can execute user commands if settings are ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminDefaultSettings.test_builtin_command)
+default: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminDefaultSettings.test_builtin_with_bad_environment)
+default: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminDefaultSettings.test_builtin_with_bad_settings)
+default: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminDefaultSettings.test_builtin_with_environment)
+default: django-admin builtin commands succeed if settings are provided ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminDefaultSettings.test_builtin_with_settings)
+default: django-admin builtin commands succeed if settings are provided ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminDefaultSettings.test_custom_command)
+default: django-admin can't execute user commands if it isn't provided ... ok
+test_custom_command_with_environment (admin_scripts.tests.DjangoAdminDefaultSettings.test_custom_command_with_environment)
+default: django-admin can execute user commands if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.DjangoAdminDefaultSettings.test_custom_command_with_settings)
+default: django-admin can execute user commands if settings are ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminFullPathDefaultSettings.test_builtin_command)
+fulldefault: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminFullPathDefaultSettings.test_builtin_with_bad_environment)
+fulldefault: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminFullPathDefaultSettings.test_builtin_with_bad_settings)
+fulldefault: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminFullPathDefaultSettings.test_builtin_with_environment)
+fulldefault: django-admin builtin commands succeed if the environment ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminFullPathDefaultSettings.test_builtin_with_settings)
+fulldefault: django-admin builtin commands succeed if a settings file ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminFullPathDefaultSettings.test_custom_command)
+fulldefault: django-admin can't execute user commands unless settings ... ok
+test_custom_command_with_environment (admin_scripts.tests.DjangoAdminFullPathDefaultSettings.test_custom_command_with_environment)
+fulldefault: django-admin can execute user commands if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.DjangoAdminFullPathDefaultSettings.test_custom_command_with_settings)
+fulldefault: django-admin can execute user commands if settings are ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminMinimalSettings.test_builtin_command)
+minimal: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminMinimalSettings.test_builtin_with_bad_environment)
+minimal: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminMinimalSettings.test_builtin_with_bad_settings)
+minimal: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminMinimalSettings.test_builtin_with_environment)
+minimal: django-admin builtin commands fail if settings are provided in ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminMinimalSettings.test_builtin_with_settings)
+minimal: django-admin builtin commands fail if settings are provided as ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminMinimalSettings.test_custom_command)
+minimal: django-admin can't execute user commands unless settings are provided ... ok
+test_custom_command_with_environment (admin_scripts.tests.DjangoAdminMinimalSettings.test_custom_command_with_environment)
+minimal: django-admin can't execute user commands, even if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.DjangoAdminMinimalSettings.test_custom_command_with_settings)
+minimal: django-admin can't execute user commands, even if settings are ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminMultipleSettings.test_builtin_command)
+alternate: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminMultipleSettings.test_builtin_with_bad_environment)
+alternate: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminMultipleSettings.test_builtin_with_bad_settings)
+alternate: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminMultipleSettings.test_builtin_with_environment)
+alternate: django-admin builtin commands succeed if settings are ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminMultipleSettings.test_builtin_with_settings)
+alternate: django-admin builtin commands succeed if settings are ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminMultipleSettings.test_custom_command)
+alternate: django-admin can't execute user commands unless settings are ... ok
+test_custom_command_with_environment (admin_scripts.tests.DjangoAdminMultipleSettings.test_custom_command_with_environment)
+alternate: django-admin can execute user commands if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.DjangoAdminMultipleSettings.test_custom_command_with_settings)
+alternate: django-admin can execute user commands if settings are ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminNoSettings.test_builtin_command)
+no settings: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminNoSettings.test_builtin_with_bad_environment)
+no settings: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminNoSettings.test_builtin_with_bad_settings)
+no settings: django-admin builtin commands fail if settings file (from ... ok
+test_commands_with_invalid_settings (admin_scripts.tests.DjangoAdminNoSettings.test_commands_with_invalid_settings)
+Commands that don't require settings succeed if the settings file ... ok
+test_builtin_command (admin_scripts.tests.DjangoAdminSettingsDirectory.test_builtin_command)
+directory: django-admin builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.DjangoAdminSettingsDirectory.test_builtin_with_bad_environment)
+directory: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.DjangoAdminSettingsDirectory.test_builtin_with_bad_settings)
+directory: django-admin builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.DjangoAdminSettingsDirectory.test_builtin_with_environment)
+directory: django-admin builtin commands succeed if settings are ... ok
+test_builtin_with_settings (admin_scripts.tests.DjangoAdminSettingsDirectory.test_builtin_with_settings)
+directory: django-admin builtin commands succeed if settings are ... ok
+test_custom_command (admin_scripts.tests.DjangoAdminSettingsDirectory.test_custom_command)
+directory: django-admin can't execute user commands unless settings are ... ok
+test_setup_environ (admin_scripts.tests.DjangoAdminSettingsDirectory.test_setup_environ)
+directory: startapp creates the correct directory ... ok
+test_setup_environ_custom_template (admin_scripts.tests.DjangoAdminSettingsDirectory.test_setup_environ_custom_template)
+directory: startapp creates the correct directory with a custom template ... ok
+test_startapp_unicode_name (admin_scripts.tests.DjangoAdminSettingsDirectory.test_startapp_unicode_name)
+startapp creates the correct directory with Unicode characters. ... ok
+test_no_suggestions (admin_scripts.tests.DjangoAdminSuggestions.test_no_suggestions) ... ok
+test_suggestions (admin_scripts.tests.DjangoAdminSuggestions.test_suggestions) ... ok
+test_pks_parsing (admin_scripts.tests.Dumpdata.test_pks_parsing)
+Regression for #20509 ... ok
+test_program_name_from_argv (admin_scripts.tests.ExecuteFromCommandLine.test_program_name_from_argv)
+Program name is computed from the execute_from_command_line()'s argv ... ok
+test_program_name_in_help (admin_scripts.tests.MainModule.test_program_name_in_help) ... ok
+test_builtin_command (admin_scripts.tests.ManageAlternateSettings.test_builtin_command)
+alternate: manage.py builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageAlternateSettings.test_builtin_with_bad_environment)
+alternate: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageAlternateSettings.test_builtin_with_bad_settings)
+alternate: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.ManageAlternateSettings.test_builtin_with_environment)
+alternate: manage.py builtin commands work if settings are provided in ... ok
+test_builtin_with_settings (admin_scripts.tests.ManageAlternateSettings.test_builtin_with_settings)
+alternate: manage.py builtin commands work with settings provided as argument ... ok
+test_custom_command (admin_scripts.tests.ManageAlternateSettings.test_custom_command)
+alternate: manage.py can't execute user commands without settings ... ok
+test_custom_command_output_color (admin_scripts.tests.ManageAlternateSettings.test_custom_command_output_color)
+alternate: manage.py output syntax color can be deactivated with the ... ok
+test_custom_command_with_environment (admin_scripts.tests.ManageAlternateSettings.test_custom_command_with_environment)
+alternate: manage.py can execute user commands if settings are provided ... ok
+test_custom_command_with_settings (admin_scripts.tests.ManageAlternateSettings.test_custom_command_with_settings)
+alternate: manage.py can execute user commands if settings are provided ... ok
+test_app_with_import (admin_scripts.tests.ManageCheck.test_app_with_import)
+manage.py check does not raise errors when an app imports a base ... ok
+test_broken_app (admin_scripts.tests.ManageCheck.test_broken_app)
+manage.py check reports an ImportError if an app's models.py ... ok
+test_complex_app (admin_scripts.tests.ManageCheck.test_complex_app)
+manage.py check does not raise an ImportError validating a ... ok
+test_nonexistent_app (admin_scripts.tests.ManageCheck.test_nonexistent_app)
+check reports an error on a nonexistent app in INSTALLED_APPS. ... ok
+test_output_format (admin_scripts.tests.ManageCheck.test_output_format)
+All errors/warnings should be sorted by level and by message. ... ok
+test_warning_does_not_halt (admin_scripts.tests.ManageCheck.test_warning_does_not_halt)
+When there are only warnings or less serious messages, then Django ... ok
+test_builtin_command (admin_scripts.tests.ManageDefaultSettings.test_builtin_command)
+default: manage.py builtin commands succeed when default settings are ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageDefaultSettings.test_builtin_with_bad_environment)
+default: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageDefaultSettings.test_builtin_with_bad_settings)
+default: manage.py builtin commands succeed if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.ManageDefaultSettings.test_builtin_with_environment)
+default: manage.py builtin commands succeed if settings are provided in ... ok
+test_builtin_with_settings (admin_scripts.tests.ManageDefaultSettings.test_builtin_with_settings)
+default: manage.py builtin commands succeed if settings are provided as ... ok
+test_custom_command (admin_scripts.tests.ManageDefaultSettings.test_custom_command)
+default: manage.py can execute user commands when default settings are ... ok
+test_custom_command_with_environment (admin_scripts.tests.ManageDefaultSettings.test_custom_command_with_environment)
+default: manage.py can execute user commands when settings are provided ... ok
+test_custom_command_with_settings (admin_scripts.tests.ManageDefaultSettings.test_custom_command_with_settings)
+default: manage.py can execute user commands when settings are provided ... ok
+test_builtin_command (admin_scripts.tests.ManageFullPathDefaultSettings.test_builtin_command)
+fulldefault: manage.py builtin commands succeed when default settings ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageFullPathDefaultSettings.test_builtin_with_bad_environment)
+fulldefault: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageFullPathDefaultSettings.test_builtin_with_bad_settings)
+fulldefault: manage.py builtin commands succeed if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.ManageFullPathDefaultSettings.test_builtin_with_environment)
+fulldefault: manage.py builtin commands succeed if settings are ... ok
+test_builtin_with_settings (admin_scripts.tests.ManageFullPathDefaultSettings.test_builtin_with_settings)
+fulldefault: manage.py builtin commands succeed if settings are ... ok
+test_custom_command (admin_scripts.tests.ManageFullPathDefaultSettings.test_custom_command)
+fulldefault: manage.py can execute user commands when default settings ... ok
+test_custom_command_with_environment (admin_scripts.tests.ManageFullPathDefaultSettings.test_custom_command_with_environment)
+fulldefault: manage.py can execute user commands when settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.ManageFullPathDefaultSettings.test_custom_command_with_settings)
+fulldefault: manage.py can execute user commands when settings are ... ok
+test_non_existent_command_output (admin_scripts.tests.ManageManuallyConfiguredSettings.test_non_existent_command_output) ... ok
+test_builtin_command (admin_scripts.tests.ManageMinimalSettings.test_builtin_command)
+minimal: manage.py builtin commands fail with an error when no settings ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageMinimalSettings.test_builtin_with_bad_environment)
+minimal: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageMinimalSettings.test_builtin_with_bad_settings)
+minimal: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.ManageMinimalSettings.test_builtin_with_environment)
+minimal: manage.py builtin commands fail if settings are provided in ... ok
+test_builtin_with_settings (admin_scripts.tests.ManageMinimalSettings.test_builtin_with_settings)
+minimal: manage.py builtin commands fail if settings are provided as argument ... ok
+test_custom_command (admin_scripts.tests.ManageMinimalSettings.test_custom_command)
+minimal: manage.py can't execute user commands without appropriate settings ... ok
+test_custom_command_with_environment (admin_scripts.tests.ManageMinimalSettings.test_custom_command_with_environment)
+minimal: manage.py can't execute user commands, even if settings are ... ok
+test_custom_command_with_settings (admin_scripts.tests.ManageMinimalSettings.test_custom_command_with_settings)
+minimal: manage.py can't execute user commands, even if settings are ... ok
+test_builtin_command (admin_scripts.tests.ManageMultipleSettings.test_builtin_command)
+multiple: manage.py builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageMultipleSettings.test_builtin_with_bad_environment)
+multiple: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageMultipleSettings.test_builtin_with_bad_settings)
+multiple: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_environment (admin_scripts.tests.ManageMultipleSettings.test_builtin_with_environment)
+multiple: manage.py can execute builtin commands if settings are ... ok
+test_builtin_with_settings (admin_scripts.tests.ManageMultipleSettings.test_builtin_with_settings)
+multiple: manage.py builtin commands succeed if settings are provided ... ok
+test_custom_command (admin_scripts.tests.ManageMultipleSettings.test_custom_command)
+multiple: manage.py can't execute user commands using default settings ... ok
+test_custom_command_with_environment (admin_scripts.tests.ManageMultipleSettings.test_custom_command_with_environment)
+multiple: manage.py can execute user commands if settings are provided ... ok
+test_custom_command_with_settings (admin_scripts.tests.ManageMultipleSettings.test_custom_command_with_settings)
+multiple: manage.py can execute user commands if settings are provided ... ok
+test_builtin_command (admin_scripts.tests.ManageNoSettings.test_builtin_command)
+no settings: manage.py builtin commands fail with an error when no ... ok
+test_builtin_with_bad_environment (admin_scripts.tests.ManageNoSettings.test_builtin_with_bad_environment)
+no settings: manage.py builtin commands fail if settings file (from ... ok
+test_builtin_with_bad_settings (admin_scripts.tests.ManageNoSettings.test_builtin_with_bad_settings)
+no settings: manage.py builtin commands fail if settings file (from ... ok
+test_no_database (admin_scripts.tests.ManageRunserver.test_no_database)
+Ensure runserver.check_migrations doesn't choke on empty DATABASES. ... ok
+test_readonly_database (admin_scripts.tests.ManageRunserver.test_readonly_database)
+runserver.check_migrations() doesn't choke when a database is read-only. ... ok
+test_runner_addrport_ipv6 (admin_scripts.tests.ManageRunserver.test_runner_addrport_ipv6) ... ok
+test_runner_ambiguous (admin_scripts.tests.ManageRunserver.test_runner_ambiguous) ... ok
+test_runner_custom_defaults (admin_scripts.tests.ManageRunserver.test_runner_custom_defaults) ... ok
+test_runner_custom_defaults_ipv6 (admin_scripts.tests.ManageRunserver.test_runner_custom_defaults_ipv6) ... ok
+test_runner_hostname (admin_scripts.tests.ManageRunserver.test_runner_hostname) ... ok
+test_runner_hostname_ipv6 (admin_scripts.tests.ManageRunserver.test_runner_hostname_ipv6) ... ok
+test_runserver_addrport (admin_scripts.tests.ManageRunserver.test_runserver_addrport) ... ok
+test_skip_checks (admin_scripts.tests.ManageRunserver.test_skip_checks) ... ok
+test_zero_ip_addr (admin_scripts.tests.ManageRunserver.test_zero_ip_addr) ... ok
+test_empty_allowed_hosts_error (admin_scripts.tests.ManageRunserverEmptyAllowedHosts.test_empty_allowed_hosts_error) ... ok
+test_suppressed_options (admin_scripts.tests.ManageRunserverHelpOutput.test_suppressed_options)
+runserver doesn't support --verbosity and --trackback options. ... ok
+test_attribute_error (admin_scripts.tests.ManageSettingsWithSettingsErrors.test_attribute_error)
+manage.py builtin commands does not swallow attribute error due to bad ... ok
+test_help (admin_scripts.tests.ManageSettingsWithSettingsErrors.test_help)
+Test listing available commands output note when only core commands are ... ok
+test_import_error (admin_scripts.tests.ManageSettingsWithSettingsErrors.test_import_error)
+import error: manage.py builtin commands shows useful diagnostic info ... ok
+test_key_error (admin_scripts.tests.ManageSettingsWithSettingsErrors.test_key_error) ... ok
+test_params_to_runserver (admin_scripts.tests.ManageTestserver.test_params_to_runserver) ... ok
+test_testserver_handle_params (admin_scripts.tests.ManageTestserver.test_testserver_handle_params) ... ok
+test_importable_name (admin_scripts.tests.StartApp.test_importable_name)
+startapp validates that app name doesn't clash with existing Python ... ok
+test_importable_target_name (admin_scripts.tests.StartApp.test_importable_target_name) ... ok
+test_invalid_name (admin_scripts.tests.StartApp.test_invalid_name)
+startapp validates that app name is a valid Python identifier. ... ok
+test_invalid_target_name (admin_scripts.tests.StartApp.test_invalid_target_name) ... ok
+test_overlaying_app (admin_scripts.tests.StartApp.test_overlaying_app) ... ok
+test_template (admin_scripts.tests.StartApp.test_template) ... ok
+test_trailing_slash_in_target_app_directory_name (admin_scripts.tests.StartApp.test_trailing_slash_in_target_app_directory_name) ... ok
+test_custom_project_destination_missing (admin_scripts.tests.StartProject.test_custom_project_destination_missing)
+Make sure an exception is raised when the provided ... ok
+test_custom_project_template (admin_scripts.tests.StartProject.test_custom_project_template)
+The startproject management command is able to use a different project ... ok
+test_custom_project_template_context_variables (admin_scripts.tests.StartProject.test_custom_project_template_context_variables)
+Make sure template context variables are rendered with proper values ... ok
+test_custom_project_template_exclude_directory (admin_scripts.tests.StartProject.test_custom_project_template_exclude_directory)
+Excluded directories (in addition to .git and __pycache__) are not ... ok
+test_custom_project_template_from_tarball_by_path (admin_scripts.tests.StartProject.test_custom_project_template_from_tarball_by_path)
+The startproject management command is able to use a different project ... ok
+test_custom_project_template_from_tarball_by_url (admin_scripts.tests.StartProject.test_custom_project_template_from_tarball_by_url)
+The startproject management command is able to use a different project ... ok
+test_custom_project_template_from_tarball_by_url_django_user_agent (admin_scripts.tests.StartProject.test_custom_project_template_from_tarball_by_url_django_user_agent) ... ok
+test_custom_project_template_from_tarball_to_alternative_location (admin_scripts.tests.StartProject.test_custom_project_template_from_tarball_to_alternative_location)
+Startproject can use a project template from a tarball and create it in ... ok
+test_custom_project_template_hidden_directory_default_excluded (admin_scripts.tests.StartProject.test_custom_project_template_hidden_directory_default_excluded)
+Hidden directories are excluded by default. ... ok
+test_custom_project_template_hidden_directory_included (admin_scripts.tests.StartProject.test_custom_project_template_hidden_directory_included)
+Template context variables in hidden directories are rendered, if not ... ok
+test_custom_project_template_non_python_files_not_formatted (admin_scripts.tests.StartProject.test_custom_project_template_non_python_files_not_formatted) ... ok
+test_custom_project_template_with_non_ascii_templates (admin_scripts.tests.StartProject.test_custom_project_template_with_non_ascii_templates)
+The startproject management command is able to render templates with ... ok
+test_file_without_extension (admin_scripts.tests.StartProject.test_file_without_extension)
+Make sure the startproject management command is able to render custom files ... ok
+test_honor_umask (admin_scripts.tests.StartProject.test_honor_umask) ... ok
+test_importable_project_name (admin_scripts.tests.StartProject.test_importable_project_name)
+startproject validates that project name doesn't clash with existing ... ok
+test_invalid_project_name (admin_scripts.tests.StartProject.test_invalid_project_name)
+Make sure the startproject management command validates a project name ... ok
+test_no_escaping_of_project_variables (admin_scripts.tests.StartProject.test_no_escaping_of_project_variables)
+Make sure template context variables are not html escaped ... ok
+test_project_template_tarball_url (admin_scripts.tests.StartProject.test_project_template_tarball_url)
+" ... ok
+test_simple_project (admin_scripts.tests.StartProject.test_simple_project)
+Make sure the startproject management command creates a project ... ok
+test_simple_project_different_directory (admin_scripts.tests.StartProject.test_simple_project_different_directory)
+The startproject management command creates a project in a specific ... ok
+test_template_dir_with_trailing_slash (admin_scripts.tests.StartProject.test_template_dir_with_trailing_slash)
+Ticket 17475: Template dir passed has a trailing path separator ... ok
+test_wrong_args (admin_scripts.tests.StartProject.test_wrong_args)
+Passing the wrong kinds of arguments outputs an error and prints usage. ... ok
+test_disallowed_abbreviated_options (user_commands.tests.CommandRunTests.test_disallowed_abbreviated_options)
+To avoid conflicts with custom options, commands don't allow ... ok
+test_script_prefix_set_in_commands (user_commands.tests.CommandRunTests.test_script_prefix_set_in_commands) ... ok
+test_skip_checks (user_commands.tests.CommandRunTests.test_skip_checks) ... ok
+test_call_command_no_checks (user_commands.tests.CommandTests.test_call_command_no_checks)
+By default, call_command should not trigger the check framework, unless ... ok
+test_call_command_option_parsing (user_commands.tests.CommandTests.test_call_command_option_parsing)
+When passing the long option name to call_command, the available option ... ok
+test_call_command_option_parsing_non_string_arg (user_commands.tests.CommandTests.test_call_command_option_parsing_non_string_arg)
+It should be possible to pass non-string arguments to call_command. ... ok
+test_call_command_unrecognized_option (user_commands.tests.CommandTests.test_call_command_unrecognized_option) ... ok
+test_call_command_with_required_parameters_in_mixed_options (user_commands.tests.CommandTests.test_call_command_with_required_parameters_in_mixed_options) ... ok
+test_call_command_with_required_parameters_in_options (user_commands.tests.CommandTests.test_call_command_with_required_parameters_in_options) ... ok
+test_calling_a_command_with_no_app_labels_and_parameters_raise_command_error (user_commands.tests.CommandTests.test_calling_a_command_with_no_app_labels_and_parameters_raise_command_error) ... ok
+test_calling_a_command_with_only_empty_parameter_should_ends_gracefully (user_commands.tests.CommandTests.test_calling_a_command_with_only_empty_parameter_should_ends_gracefully) ... ok
+test_calling_command_with_app_labels_and_parameters_should_be_ok (user_commands.tests.CommandTests.test_calling_command_with_app_labels_and_parameters_should_be_ok) ... ok
+test_calling_command_with_parameters_and_app_labels_at_the_end_should_be_ok (user_commands.tests.CommandTests.test_calling_command_with_parameters_and_app_labels_at_the_end_should_be_ok) ... ok
+test_check_migrations (user_commands.tests.CommandTests.test_check_migrations) ... ok
+test_command (user_commands.tests.CommandTests.test_command) ... ok
+test_command_add_arguments_after_common_arguments (user_commands.tests.CommandTests.test_command_add_arguments_after_common_arguments) ... ok
+test_command_style (user_commands.tests.CommandTests.test_command_style) ... ok
+test_create_parser_kwargs (user_commands.tests.CommandTests.test_create_parser_kwargs)
+BaseCommand.create_parser() passes kwargs to CommandParser. ... ok
+test_discover_commands_in_eggs (user_commands.tests.CommandTests.test_discover_commands_in_eggs)
+Management commands can also be loaded from Python eggs. ... ok
+test_explode (user_commands.tests.CommandTests.test_explode)
+An unknown command raises CommandError ... ok
+test_find_command_without_PATH (user_commands.tests.CommandTests.test_find_command_without_PATH)
+find_command should still work when the PATH environment variable ... ok
+test_language_preserved (user_commands.tests.CommandTests.test_language_preserved) ... ok
+test_mutually_exclusive_group_required_const_options (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_const_options) ... ok
+test_mutually_exclusive_group_required_options (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_options) ... ok
+test_mutually_exclusive_group_required_with_same_dest_args (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_with_same_dest_args) ... ok
+test_mutually_exclusive_group_required_with_same_dest_options (user_commands.tests.CommandTests.test_mutually_exclusive_group_required_with_same_dest_options) ... ok
+test_no_translations_deactivate_translations (user_commands.tests.CommandTests.test_no_translations_deactivate_translations)
+When the Command handle method is decorated with @no_translations, ... ok
+test_output_transaction (user_commands.tests.CommandTests.test_output_transaction) ... ok
+test_outputwrapper_flush (user_commands.tests.CommandTests.test_outputwrapper_flush) ... ok
+test_required_const_options (user_commands.tests.CommandTests.test_required_const_options) ... ok
+test_required_list_option (user_commands.tests.CommandTests.test_required_list_option) ... ok
+test_requires_system_checks_empty (user_commands.tests.CommandTests.test_requires_system_checks_empty) ... ok
+test_requires_system_checks_invalid (user_commands.tests.CommandTests.test_requires_system_checks_invalid) ... ok
+test_requires_system_checks_specific (user_commands.tests.CommandTests.test_requires_system_checks_specific) ... ok
+test_subparser (user_commands.tests.CommandTests.test_subparser) ... ok
+test_subparser_dest_args (user_commands.tests.CommandTests.test_subparser_dest_args) ... ok
+test_subparser_dest_required_args (user_commands.tests.CommandTests.test_subparser_dest_required_args) ... ok
+test_subparser_invalid_option (user_commands.tests.CommandTests.test_subparser_invalid_option) ... ok
+test_subparser_missing_required_arg (user_commands.tests.CommandTests.test_subparser_missing_required_arg)
+Missing required arguments to a subparser raise CommandError. ... ok
+test_system_exit (user_commands.tests.CommandTests.test_system_exit)
+Exception raised in a command should raise CommandError with ... ok
+test_get_random_secret_key (user_commands.tests.UtilsTests.test_get_random_secret_key) ... ok
+test_is_ignored_path_false (user_commands.tests.UtilsTests.test_is_ignored_path_false) ... ok
+test_is_ignored_path_true (user_commands.tests.UtilsTests.test_is_ignored_path_true) ... ok
+test_no_existent_external_program (user_commands.tests.UtilsTests.test_no_existent_external_program) ... ok
+test_normalize_path_patterns_truncates_wildcard_base (user_commands.tests.UtilsTests.test_normalize_path_patterns_truncates_wildcard_base) ... ok
+test_command_option (shell.tests.ShellCommandTestCase.test_command_option) ... ok
+test_command_option_globals (shell.tests.ShellCommandTestCase.test_command_option_globals) ... ok
+test_command_option_inline_function_call (shell.tests.ShellCommandTestCase.test_command_option_inline_function_call) ... ok
+test_shell_with_bpython_not_installed (shell.tests.ShellCommandTestCase.test_shell_with_bpython_not_installed) ... ok
+test_shell_with_ipython_not_installed (shell.tests.ShellCommandTestCase.test_shell_with_ipython_not_installed) ... ok
+test_stdin_read (shell.tests.ShellCommandTestCase.test_stdin_read) ... ok
+test_stdin_read_globals (shell.tests.ShellCommandTestCase.test_stdin_read_globals) ... ok
+test_stdin_read_inline_function_call (shell.tests.ShellCommandTestCase.test_stdin_read_inline_function_call) ... ok
+test_app_completion (bash_completion.tests.BashCompletionTests.test_app_completion)
+Application names will be autocompleted for an AppCommand ... ok
+test_completed_subcommand (bash_completion.tests.BashCompletionTests.test_completed_subcommand)
+Show option flags in case a subcommand is completed ... ok
+test_custom_command (bash_completion.tests.BashCompletionTests.test_custom_command)
+A custom command can autocomplete option flags ... ok
+test_django_admin_py (bash_completion.tests.BashCompletionTests.test_django_admin_py)
+django_admin.py will autocomplete option flags ... ok
+test_help (bash_completion.tests.BashCompletionTests.test_help)
+No errors, just an empty list if there are no autocomplete options ... ok
+test_manage_py (bash_completion.tests.BashCompletionTests.test_manage_py)
+manage.py will autocomplete option flags ... ok
+test_subcommands (bash_completion.tests.BashCompletionTests.test_subcommands)
+Subcommands can be autocompleted ... ok
+
+----------------------------------------------------------------------
+Ran 270 tests in 67.595s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T01:06:58Z

@@ -1,0 +1,76 @@
+diff --git a/django/core/management/base.py b/django/core/management/base.py
+index abc6f79..e804220 100644
+--- a/django/core/management/base.py
++++ b/django/core/management/base.py
+@@ -71,6 +71,26 @@ class CommandParser(ArgumentParser):
+         else:
+             raise CommandError("Error: %s" % message)
+ 
++    def add_subparsers(self, *args, **kwargs):
++        """
++        Wrapper around ``ArgumentParser.add_subparsers()`` to ensure that the
++        subactions of returned parsers can parse arguments with the custom
++        error formatting used by commands.
++        """
++        subparsers = super().add_subparsers(*args, **kwargs)
++        original_add_parser_method = subparsers.add_parser
++
++        def new_add_parser(*args, **kwargs):
++            kwargs["formatter_class"] = DjangoHelpFormatter
++            kwargs.setdefault(
++                "called_from_command_line", self.called_from_command_line
++            )
++            parser = original_add_parser_method(*args, **kwargs)
++            return parser
++
++        subparsers.add_parser = new_add_parser
++        return subparsers
++
+ 
+ def handle_default_options(options):
+     """
+diff --git a/tests/user_commands/management/commands/subparser_required_dest.py b/tests/user_commands/management/commands/subparser_required_dest.py
+new file mode 100644
+index 0000000..3520c87
+--- /dev/null
++++ b/tests/user_commands/management/commands/subparser_required_dest.py
+@@ -0,0 +1,11 @@
++from django.core.management.base import BaseCommand
++
++
++class Command(BaseCommand):
++    def add_arguments(self, parser):
++        subparsers = parser.add_subparsers(dest="subcommand", required=True)
++        create = subparsers.add_parser("create")
++        create.add_argument("name", type=int)
++
++    def handle(self, *args, **options):
++        self.stdout.write(str(options["name"]))
+\ No newline at end of file
+diff --git a/tests/user_commands/tests.py b/tests/user_commands/tests.py
+index e406323..a7443b3 100644
+--- a/tests/user_commands/tests.py
++++ b/tests/user_commands/tests.py
+@@ -406,6 +406,22 @@ class CommandTests(SimpleTestCase):
+         with self.assertRaisesMessage(CommandError, msg):
+             management.call_command("subparser_dest", subcommand="foo", bar=12)
+ 
++    def test_subparser_missing_required_arg(self):
++        """Missing required arguments to a subparser raise CommandError."""
++        out = StringIO()
++        # Omitting both the subcommand and its required argument reports the
++        # subcommand first; this matches normal argparse behavior.
++        with self.assertRaisesMessage(
++            CommandError, "Error: the following arguments are required: subcommand"
++        ):
++            management.call_command("subparser_required_dest", stdout=out)
++        with self.assertRaisesMessage(
++            CommandError, "Error: the following arguments are required: name"
++        ):
++            management.call_command(
++                "subparser_required_dest", "create", stdout=out
++            )
++
+     def test_create_parser_kwargs(self):
+         """BaseCommand.create_parser() passes kwargs to CommandParser."""
+         epilog = "some epilog text"
