@@ -1,0 +1,734 @@
+
+===== 2026-12-23T07:15:59Z  container=qwen-253  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 pagination
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_first_page (pagination.tests.ModelPaginationTests) ... ok
+test_last_page (pagination.tests.ModelPaginationTests) ... ok
+test_page_getitem (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_empty_queryset_does_not_warn (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_unordered_object_list_raises_warning (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_unordered_queryset_raises_warning (pagination.tests.ModelPaginationTests) ... ok
+test_count_does_not_silence_attribute_error (pagination.tests.PaginationTests) ... ok
+test_count_does_not_silence_type_error (pagination.tests.PaginationTests) ... ok
+test_float_integer_page (pagination.tests.PaginationTests) ... ok
+test_get_page (pagination.tests.PaginationTests) ... ok
+test_get_page_empty_object_list (pagination.tests.PaginationTests)
+Paginator.get_page() with an empty object_list. ... ok
+test_get_page_empty_object_list_and_allow_empty_first_page_false (pagination.tests.PaginationTests) ... ok
+test_get_page_hook (pagination.tests.PaginationTests) ... ok
+test_invalid_page_number (pagination.tests.PaginationTests) ... ok
+test_no_content_allow_empty_first_page (pagination.tests.PaginationTests) ... ok
+test_page_indexes (pagination.tests.PaginationTests) ... ok
+test_page_range_iterator (pagination.tests.PaginationTests) ... ok
+test_page_sequence (pagination.tests.PaginationTests) ... ok
+test_paginate_misc_classes (pagination.tests.PaginationTests) ... ok
+test_paginator (pagination.tests.PaginationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.025s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application pagination
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, pagination, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table pagination_article
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-23T07:16:02Z
+
+===== 2026-12-23T07:16:22Z  container=qwen-253  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 pagination views.test_pagination
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_first_page (pagination.tests.ModelPaginationTests) ... ok
+test_last_page (pagination.tests.ModelPaginationTests) ... ok
+test_page_getitem (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_empty_queryset_does_not_warn (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_unordered_object_list_raises_warning (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_unordered_queryset_raises_warning (pagination.tests.ModelPaginationTests) ... ok
+test_count_does_not_silence_attribute_error (pagination.tests.PaginationTests) ... ok
+test_count_does_not_silence_type_error (pagination.tests.PaginationTests) ... ok
+test_float_integer_page (pagination.tests.PaginationTests) ... ok
+test_get_page (pagination.tests.PaginationTests) ... ok
+test_get_page_empty_object_list (pagination.tests.PaginationTests)
+Paginator.get_page() with an empty object_list. ... ok
+test_get_page_empty_object_list_and_allow_empty_first_page_false (pagination.tests.PaginationTests) ... ok
+test_get_page_hook (pagination.tests.PaginationTests) ... ok
+test_invalid_page_number (pagination.tests.PaginationTests) ... ok
+test_no_content_allow_empty_first_page (pagination.tests.PaginationTests) ... ok
+test_page_indexes (pagination.tests.PaginationTests) ... ok
+test_page_range_iterator (pagination.tests.PaginationTests) ... ok
+test_page_sequence (pagination.tests.PaginationTests) ... ok
+test_paginate_misc_classes (pagination.tests.PaginationTests) ... ok
+test_paginator (pagination.tests.PaginationTests) ... ok
+test_paginator_is_iterable (pagination.tests.PaginationTests) ... FAIL
+views (unittest.loader._FailedTest) ... Testing against Django installed in '/testbed/django'
+Importing application pagination
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, pagination, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table pagination_article
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+ERROR
+
+======================================================================
+ERROR: views (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: views
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.6/unittest/loader.py", line 153, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'views'
+
+
+======================================================================
+FAIL: test_paginator_is_iterable (pagination.tests.PaginationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/testbed/tests/pagination/tests.py", line 279, in test_paginator_is_iterable
+    self.assertEqual(list(Paginator([], 2)), [])
+AssertionError: Lists differ: [<Page 1 of 1>] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+<Page 1 of 1>
+
+- [<Page 1 of 1>]
++ []
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.023s
+
+FAILED (failures=1, errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T07:16:23Z
+
+===== 2026-12-23T07:16:29Z  container=qwen-253  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 pagination
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_first_page (pagination.tests.ModelPaginationTests) ... ok
+test_last_page (pagination.tests.ModelPaginationTests) ... ok
+test_page_getitem (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_empty_queryset_does_not_warn (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_unordered_object_list_raises_warning (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_unordered_queryset_raises_warning (pagination.tests.ModelPaginationTests) ... ok
+test_count_does_not_silence_attribute_error (pagination.tests.PaginationTests) ... ok
+test_count_does_not_silence_type_error (pagination.tests.PaginationTests) ... ok
+test_float_integer_page (pagination.tests.PaginationTests) ... ok
+test_get_page (pagination.tests.PaginationTests) ... ok
+test_get_page_empty_object_list (pagination.tests.PaginationTests)
+Paginator.get_page() with an empty object_list. ... ok
+test_get_page_empty_object_list_and_allow_empty_first_page_false (pagination.tests.PaginationTests) ... ok
+test_get_page_hook (pagination.tests.PaginationTests) ... ok
+test_invalid_page_number (pagination.tests.PaginationTests) ... ok
+test_no_content_allow_empty_first_page (pagination.tests.PaginationTests) ... ok
+test_page_indexes (pagination.tests.PaginationTests) ... ok
+test_page_range_iterator (pagination.tests.PaginationTests) ... ok
+test_page_sequence (pagination.tests.PaginationTests) ... ok
+test_paginate_misc_classes (pagination.tests.PaginationTests) ... ok
+test_paginator (pagination.tests.PaginationTests) ... ok
+test_paginator_is_iterable (pagination.tests.PaginationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.022s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application pagination
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, pagination, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table pagination_article
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-23T07:16:31Z
+
+===== 2026-12-23T07:16:35Z  container=qwen-253  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 views.test_basic_pagination, pagination.tests
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_first_page (pagination.tests.ModelPaginationTests) ... ok
+test_last_page (pagination.tests.ModelPaginationTests) ... ok
+test_page_getitem (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_empty_queryset_does_not_warn (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_unordered_object_list_raises_warning (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_unordered_queryset_raises_warning (pagination.tests.ModelPaginationTests) ... ok
+test_count_does_not_silence_attribute_error (pagination.tests.PaginationTests) ... ok
+test_count_does_not_silence_type_error (pagination.tests.PaginationTests) ... ok
+test_float_integer_page (pagination.tests.PaginationTests) ... ok
+test_get_page (pagination.tests.PaginationTests) ... ok
+test_get_page_empty_object_list (pagination.tests.PaginationTests)
+Paginator.get_page() with an empty object_list. ... ok
+test_get_page_empty_object_list_and_allow_empty_first_page_false (pagination.tests.PaginationTests) ... ok
+test_get_page_hook (pagination.tests.PaginationTests) ... ok
+test_invalid_page_number (pagination.tests.PaginationTests) ... ok
+test_no_content_allow_empty_first_page (pagination.tests.PaginationTests) ... ok
+test_page_indexes (pagination.tests.PaginationTests) ... ok
+test_page_range_iterator (pagination.tests.PaginationTests) ... ok
+test_page_sequence (pagination.tests.PaginationTests) ... ok
+test_paginate_misc_classes (pagination.tests.PaginationTests) ... ok
+test_paginator (pagination.tests.PaginationTests) ... ok
+test_paginator_is_iterable (pagination.tests.PaginationTests) ... ok
+views (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: views (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: views
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.6/unittest/loader.py", line 153, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'views'
+
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.018s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application pagination
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, pagination, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table pagination_article
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-23T07:16:37Z
+
+===== 2026-12-23T07:16:40Z  container=qwen-253  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 views.test_basic_pagination,pagination.tests
+views (unittest.loader._FailedTest) ... Testing against Django installed in '/testbed/django'
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ERROR
+
+======================================================================
+ERROR: views (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: views
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.6/unittest/loader.py", line 153, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'views'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+===== exit code 1 at 2026-12-23T07:16:41Z
+
+===== 2026-12-23T07:17:19Z  container=qwen-253  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 generic_views,admin_changelist,pagination.tests
+generic_views,admin_changelist,pagination (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: generic_views,admin_changelist,pagination (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: generic_views,admin_changelist,pagination
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.6/unittest/loader.py", line 153, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'generic_views,admin_changelist,pagination'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Testing against Django installed in '/testbed/django'
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+===== exit code 1 at 2026-12-23T07:17:20Z
+
+===== 2026-12-23T07:17:23Z  container=qwen-253  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 generic_views
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_allow_empty_archive_view (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_archive_view (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_archive_view_by_month (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_archive_view_context_object_name (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_archive_view_custom_sorting (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_archive_view_custom_sorting_dec (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_archive_view_invalid (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_archive_view_template (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_archive_view_template_suffix (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_archive_view_without_date_field (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_aware_datetime_archive_view (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_date_list_order (generic_views.test_dates.ArchiveIndexViewTests)
+date_list should be sorted descending in index ... ok
+test_datetime_archive_view (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_empty_archive_view (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_no_duplicate_query (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_paginated_archive_view (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_paginated_archive_view_does_not_load_entire_table (generic_views.test_dates.ArchiveIndexViewTests) ... ok
+test_aware_datetime_date_detail (generic_views.test_dates.DateDetailViewTests) ... ok
+test_date_detail_allow_future (generic_views.test_dates.DateDetailViewTests) ... ok
+test_date_detail_by_pk (generic_views.test_dates.DateDetailViewTests) ... ok
+test_date_detail_by_slug (generic_views.test_dates.DateDetailViewTests) ... ok
+test_date_detail_custom_month_format (generic_views.test_dates.DateDetailViewTests) ... ok
+test_datetime_date_detail (generic_views.test_dates.DateDetailViewTests) ... ok
+test_get_object_custom_queryset (generic_views.test_dates.DateDetailViewTests) ... ok
+test_get_object_custom_queryset_numqueries (generic_views.test_dates.DateDetailViewTests) ... ok
+test_invalid_url (generic_views.test_dates.DateDetailViewTests) ... ok
+test_year_out_of_range (generic_views.test_dates.DateDetailViewTests) ... ok
+test_aware_datetime_day_view (generic_views.test_dates.DayArchiveViewTests) ... ok
+test_custom_month_format (generic_views.test_dates.DayArchiveViewTests) ... ok
+test_datetime_day_view (generic_views.test_dates.DayArchiveViewTests) ... ok
+test_day_view (generic_views.test_dates.DayArchiveViewTests) ... ok
+test_day_view_allow_empty (generic_views.test_dates.DayArchiveViewTests) ... ok
+test_day_view_allow_future (generic_views.test_dates.DayArchiveViewTests) ... ok
+test_day_view_invalid_pattern (generic_views.test_dates.DayArchiveViewTests) ... ok
+test_day_view_paginated (generic_views.test_dates.DayArchiveViewTests) ... ok
+test_next_prev_context (generic_views.test_dates.DayArchiveViewTests) ... ok
+test_today_view (generic_views.test_dates.DayArchiveViewTests) ... ok
+test_aware_datetime_month_view (generic_views.test_dates.MonthArchiveViewTests) ... ok
+test_custom_month_format (generic_views.test_dates.MonthArchiveViewTests) ... ok
+test_date_list_order (generic_views.test_dates.MonthArchiveViewTests)
+date_list should be sorted ascending in month view ... ok
+test_datetime_month_view (generic_views.test_dates.MonthArchiveViewTests) ... ok
+test_month_view (generic_views.test_dates.MonthArchiveViewTests) ... ok
+test_month_view_allow_empty (generic_views.test_dates.MonthArchiveViewTests) ... ok
+test_month_view_allow_future (generic_views.test_dates.MonthArchiveViewTests) ... ok
+test_month_view_get_month_from_request (generic_views.test_dates.MonthArchiveViewTests) ... ok
+test_month_view_invalid_pattern (generic_views.test_dates.MonthArchiveViewTests) ... ok
+test_month_view_paginated (generic_views.test_dates.MonthArchiveViewTests) ... ok
+test_month_view_without_month_in_url (generic_views.test_dates.MonthArchiveViewTests) ... ok
+test_previous_month_without_content (generic_views.test_dates.MonthArchiveViewTests)
+Content can exist on any day of the previous month. Refs #14711 ... ok
+test_aware_datetime_week_view (generic_views.test_dates.WeekArchiveViewTests) ... ok
+test_datetime_week_view (generic_views.test_dates.WeekArchiveViewTests) ... ok
+test_unknown_week_format (generic_views.test_dates.WeekArchiveViewTests) ... ok
+test_week_start_Monday (generic_views.test_dates.WeekArchiveViewTests) ... ok
+test_week_view (generic_views.test_dates.WeekArchiveViewTests) ... ok
+test_week_view_allow_empty (generic_views.test_dates.WeekArchiveViewTests) ... ok
+test_week_view_allow_future (generic_views.test_dates.WeekArchiveViewTests) ... ok
+test_week_view_invalid_pattern (generic_views.test_dates.WeekArchiveViewTests) ... ok
+test_week_view_paginated (generic_views.test_dates.WeekArchiveViewTests) ... ok
+test_aware_datetime_year_view (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_date_list_order (generic_views.test_dates.YearArchiveViewTests)
+date_list should be sorted ascending in year view ... ok
+test_datetime_year_view (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_get_context_data_receives_extra_context (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_get_dated_items_not_implemented (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_no_duplicate_query (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_year_view (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_year_view_allow_future (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_year_view_custom_sort_order (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_year_view_empty (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_year_view_invalid_pattern (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_year_view_make_object_list (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_year_view_paginated (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_year_view_two_custom_sort_orders (generic_views.test_dates.YearArchiveViewTests) ... ok
+test_context_object_name (generic_views.test_detail.DetailViewTest) ... ok
+test_custom_detail (generic_views.test_detail.DetailViewTest) ... ok
+test_deferred_queryset_context_object_name (generic_views.test_detail.DetailViewTest) ... ok
+test_deferred_queryset_template_name (generic_views.test_detail.DetailViewTest) ... ok
+test_detail_by_custom_pk (generic_views.test_detail.DetailViewTest) ... ok
+test_detail_by_custom_slug (generic_views.test_detail.DetailViewTest) ... ok
+test_detail_by_pk (generic_views.test_detail.DetailViewTest) ... ok
+test_detail_by_pk_and_slug (generic_views.test_detail.DetailViewTest) ... ok
+test_detail_by_pk_and_slug_mismatch_404 (generic_views.test_detail.DetailViewTest) ... ok
+test_detail_by_pk_ignore_slug (generic_views.test_detail.DetailViewTest) ... ok
+test_detail_by_pk_ignore_slug_mismatch (generic_views.test_detail.DetailViewTest) ... ok
+test_detail_by_slug (generic_views.test_detail.DetailViewTest) ... ok
+test_detail_missing_object (generic_views.test_detail.DetailViewTest) ... ok
+test_detail_object_does_not_exist (generic_views.test_detail.DetailViewTest) ... ok
+test_duplicated_context_object_name (generic_views.test_detail.DetailViewTest) ... ok
+test_invalid_queryset (generic_views.test_detail.DetailViewTest) ... ok
+test_invalid_url (generic_views.test_detail.DetailViewTest) ... ok
+test_non_model_object_with_meta (generic_views.test_detail.DetailViewTest) ... ok
+test_simple_object (generic_views.test_detail.DetailViewTest) ... ok
+test_template_name (generic_views.test_detail.DetailViewTest) ... ok
+test_template_name_field (generic_views.test_detail.DetailViewTest) ... ok
+test_template_name_suffix (generic_views.test_detail.DetailViewTest) ... ok
+test_verbose_name (generic_views.test_detail.DetailViewTest) ... ok
+test_late_form_validation (generic_views.test_edit.BasicFormTests) ... ok
+test_post_data (generic_views.test_edit.BasicFormTests) ... ok
+test_create (generic_views.test_edit.CreateViewTests) ... ok
+test_create_invalid (generic_views.test_edit.CreateViewTests) ... ok
+test_create_restricted (generic_views.test_edit.CreateViewTests) ... ok
+test_create_view_all_fields (generic_views.test_edit.CreateViewTests) ... ok
+test_create_view_with_restricted_fields (generic_views.test_edit.CreateViewTests) ... ok
+test_create_view_without_explicit_fields (generic_views.test_edit.CreateViewTests) ... ok
+test_create_with_interpolated_redirect (generic_views.test_edit.CreateViewTests) ... ok
+test_create_with_object_url (generic_views.test_edit.CreateViewTests) ... ok
+test_create_with_redirect (generic_views.test_edit.CreateViewTests) ... ok
+test_create_with_special_properties (generic_views.test_edit.CreateViewTests) ... ok
+test_create_without_redirect (generic_views.test_edit.CreateViewTests) ... ok
+test_define_both_fields_and_form_class (generic_views.test_edit.CreateViewTests) ... ok
+test_delete_by_delete (generic_views.test_edit.DeleteViewTests) ... ok
+test_delete_by_post (generic_views.test_edit.DeleteViewTests) ... ok
+test_delete_with_interpolated_redirect (generic_views.test_edit.DeleteViewTests) ... ok
+test_delete_with_redirect (generic_views.test_edit.DeleteViewTests) ... ok
+test_delete_with_special_properties (generic_views.test_edit.DeleteViewTests) ... ok
+test_delete_without_redirect (generic_views.test_edit.DeleteViewTests) ... ok
+test_update_get_object (generic_views.test_edit.UpdateViewTests) ... ok
+test_update_invalid (generic_views.test_edit.UpdateViewTests) ... ok
+test_update_post (generic_views.test_edit.UpdateViewTests) ... ok
+test_update_with_interpolated_redirect (generic_views.test_edit.UpdateViewTests) ... ok
+test_update_with_object_url (generic_views.test_edit.UpdateViewTests) ... ok
+test_update_with_redirect (generic_views.test_edit.UpdateViewTests) ... ok
+test_update_with_special_properties (generic_views.test_edit.UpdateViewTests) ... ok
+test_update_without_redirect (generic_views.test_edit.UpdateViewTests) ... ok
+test_allow_empty_false (generic_views.test_list.ListViewTests) ... ok
+test_context_object_name (generic_views.test_list.ListViewTests) ... ok
+test_duplicate_context_object_name (generic_views.test_list.ListViewTests) ... ok
+test_explicitly_ordered_list_view (generic_views.test_list.ListViewTests) ... ok
+test_invalid_get_queryset (generic_views.test_list.ListViewTests) ... ok
+test_items (generic_views.test_list.ListViewTests) ... ok
+test_missing_items (generic_views.test_list.ListViewTests) ... ok
+test_paginated_custom_page_kwarg (generic_views.test_list.ListViewTests) ... ok
+test_paginated_custom_paginator_class (generic_views.test_list.ListViewTests) ... ok
+test_paginated_custom_paginator_constructor (generic_views.test_list.ListViewTests) ... ok
+test_paginated_get_last_page_by_query_string (generic_views.test_list.ListViewTests) ... ok
+test_paginated_get_page_by_query_string (generic_views.test_list.ListViewTests) ... ok
+test_paginated_get_page_by_urlvar (generic_views.test_list.ListViewTests) ... ok
+test_paginated_invalid_page (generic_views.test_list.ListViewTests) ... ok
+test_paginated_list_view_does_not_load_entire_table (generic_views.test_list.ListViewTests) ... ok
+test_paginated_list_view_returns_useful_message_on_invalid_page (generic_views.test_list.ListViewTests) ... ok
+test_paginated_non_queryset (generic_views.test_list.ListViewTests) ... ok
+test_paginated_orphaned_queryset (generic_views.test_list.ListViewTests) ... ok
+test_paginated_page_out_of_range (generic_views.test_list.ListViewTests) ... ok
+test_paginated_queryset (generic_views.test_list.ListViewTests) ... ok
+test_paginated_queryset_shortdata (generic_views.test_list.ListViewTests) ... ok
+test_queryset (generic_views.test_list.ListViewTests) ... ok
+test_template_name (generic_views.test_list.ListViewTests) ... ok
+test_template_name_suffix (generic_views.test_list.ListViewTests) ... ok
+test_verbose_name (generic_views.test_list.ListViewTests) ... ok
+test_get_context_data_super (generic_views.test_base.GetContextDataTest) ... ok
+test_object_at_custom_name_in_context_data (generic_views.test_base.GetContextDataTest) ... ok
+test_object_in_get_context_data (generic_views.test_base.GetContextDataTest) ... ok
+test_default_redirect (generic_views.test_base.RedirectViewTest)
+Default is a temporary redirect ... ok
+test_direct_instantiation (generic_views.test_base.RedirectViewTest) ... ok
+test_include_args (generic_views.test_base.RedirectViewTest)
+GET arguments can be included in the redirected URL ... ok
+test_include_urlencoded_args (generic_views.test_base.RedirectViewTest)
+GET arguments can be URL-encoded when included in the redirected URL ... ok
+test_named_url_pattern (generic_views.test_base.RedirectViewTest)
+Named pattern parameter should reverse to the matching pattern ... ok
+test_named_url_pattern_using_args (generic_views.test_base.RedirectViewTest) ... ok
+test_no_url (generic_views.test_base.RedirectViewTest)
+Without any configuration, returns HTTP 410 GONE ... ok
+test_parameter_substitution (generic_views.test_base.RedirectViewTest)
+Redirection URLs can be parameterized ... ok
+test_permanent_redirect (generic_views.test_base.RedirectViewTest)
+Permanent redirects are an option ... ok
+test_redirect_DELETE (generic_views.test_base.RedirectViewTest)
+Default is a temporary redirect ... ok
+test_redirect_HEAD (generic_views.test_base.RedirectViewTest)
+Default is a temporary redirect ... ok
+test_redirect_OPTIONS (generic_views.test_base.RedirectViewTest)
+Default is a temporary redirect ... ok
+test_redirect_PATCH (generic_views.test_base.RedirectViewTest)
+Default is a temporary redirect ... ok
+test_redirect_POST (generic_views.test_base.RedirectViewTest)
+Default is a temporary redirect ... ok
+test_redirect_PUT (generic_views.test_base.RedirectViewTest)
+Default is a temporary redirect ... ok
+test_redirect_when_meta_contains_no_query_string (generic_views.test_base.RedirectViewTest)
+regression for #16705 ... ok
+test_temporary_redirect (generic_views.test_base.RedirectViewTest)
+Temporary redirects are an option ... ok
+test_template_mixin_without_template (generic_views.test_base.SingleObjectTemplateResponseMixinTest) ... ok
+test_cached_views (generic_views.test_base.TemplateViewTest) ... ok
+test_content_type (generic_views.test_base.TemplateViewTest) ... ok
+test_extra_context (generic_views.test_base.TemplateViewTest) ... ok
+test_extra_template_params (generic_views.test_base.TemplateViewTest) ... ok
+test_get (generic_views.test_base.TemplateViewTest) ... ok
+test_get_generic_template (generic_views.test_base.TemplateViewTest) ... ok
+test_get_template_attribute (generic_views.test_base.TemplateViewTest) ... ok
+test_head (generic_views.test_base.TemplateViewTest) ... ok
+test_resolve_login_required_view (generic_views.test_base.TemplateViewTest) ... ok
+test_resolve_view (generic_views.test_base.TemplateViewTest) ... ok
+test_template_engine (generic_views.test_base.TemplateViewTest) ... ok
+test_template_name_required (generic_views.test_base.TemplateViewTest) ... ok
+test_template_params (generic_views.test_base.TemplateViewTest) ... ok
+test_overwrite_queryset (generic_views.test_base.UseMultipleObjectMixinTest) ... ok
+test_use_queryset_from_view (generic_views.test_base.UseMultipleObjectMixinTest) ... ok
+test_args_kwargs_request_on_self (generic_views.test_base.ViewTest) ... ok
+test_calling_more_than_once (generic_views.test_base.ViewTest) ... ok
+test_class_attributes (generic_views.test_base.ViewTest) ... ok
+test_direct_instantiation (generic_views.test_base.ViewTest) ... ok
+test_dispatch_decoration (generic_views.test_base.ViewTest) ... ok
+test_get_and_head (generic_views.test_base.ViewTest) ... ok
+test_get_and_post (generic_views.test_base.ViewTest) ... ok
+test_get_only (generic_views.test_base.ViewTest) ... ok
+test_head_no_get (generic_views.test_base.ViewTest) ... ok
+test_invalid_keyword_argument (generic_views.test_base.ViewTest) ... ok
+test_no_init_args (generic_views.test_base.ViewTest) ... ok
+test_no_init_kwargs (generic_views.test_base.ViewTest) ... ok
+test_not_calling_parent_setup_error (generic_views.test_base.ViewTest) ... ok
+test_options (generic_views.test_base.ViewTest) ... ok
+test_options_for_get_and_post_view (generic_views.test_base.ViewTest) ... ok
+test_options_for_get_view (generic_views.test_base.ViewTest) ... ok
+test_options_for_post_view (generic_views.test_base.ViewTest) ... ok
+test_overridden_setup (generic_views.test_base.ViewTest) ... ok
+test_pathological_http_method (generic_views.test_base.ViewTest) ... ok
+test_get_context_data (generic_views.test_edit.FormMixinTests) ... ok
+test_get_form (generic_views.test_edit.FormMixinTests) ... ok
+test_get_prefix (generic_views.test_edit.FormMixinTests)
+Test prefix can be set (see #18872) ... ok
+test_initial_data (generic_views.test_edit.FormMixinTests)
+Test instance independence of initial data dict (see #16138) ... ok
+test_get_form (generic_views.test_edit.ModelFormMixinTests) ... ok
+test_get_form_checks_for_object (generic_views.test_edit.ModelFormMixinTests) ... ok
+
+----------------------------------------------------------------------
+Ran 209 tests in 4.774s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application generic_views
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, generic_views, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table generic_views_artist
+    Creating table generic_views_author
+    Creating table generic_views_book
+    Creating table generic_views_page
+    Creating table generic_views_booksigning
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-23T07:17:29Z
+
+===== 2026-12-23T07:17:30Z  container=qwen-253  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 admin_changelist
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_bounded_params (admin_changelist.test_date_hierarchy.DateHierarchyTests) ... ok
+test_bounded_params_with_time_zone (admin_changelist.test_date_hierarchy.DateHierarchyTests) ... ok
+test_invalid_params (admin_changelist.test_date_hierarchy.DateHierarchyTests) ... ok
+test_builtin_lookup_in_search_fields (admin_changelist.tests.ChangeListTests) ... ok
+test_changelist_search_form_validation (admin_changelist.tests.ChangeListTests) ... ok
+test_changelist_view_list_editable_changed_objects_uses_filter (admin_changelist.tests.ChangeListTests)
+list_editable edits use a filtered queryset to limit memory usage. ... ok
+test_computed_list_display_localization (admin_changelist.tests.ChangeListTests) ... ok
+test_custom_lookup_in_search_fields (admin_changelist.tests.ChangeListTests) ... ok
+test_custom_lookup_with_pk_shortcut (admin_changelist.tests.ChangeListTests) ... ok
+test_custom_paginator (admin_changelist.tests.ChangeListTests) ... ok
+test_deterministic_order_for_model_ordered_by_its_manager (admin_changelist.tests.ChangeListTests) ... ok
+test_deterministic_order_for_unordered_model (admin_changelist.tests.ChangeListTests) ... ok
+test_distinct_for_inherited_m2m_in_list_filter (admin_changelist.tests.ChangeListTests) ... ok
+test_distinct_for_m2m_in_list_filter (admin_changelist.tests.ChangeListTests) ... ok
+test_distinct_for_m2m_to_inherited_in_list_filter (admin_changelist.tests.ChangeListTests) ... ok
+test_distinct_for_many_to_many_at_second_level_in_search_fields (admin_changelist.tests.ChangeListTests) ... ok
+test_distinct_for_non_unique_related_object_in_list_filter (admin_changelist.tests.ChangeListTests) ... ok
+test_distinct_for_non_unique_related_object_in_search_fields (admin_changelist.tests.ChangeListTests) ... ok
+test_distinct_for_through_m2m_at_second_level_in_list_filter (admin_changelist.tests.ChangeListTests) ... ok
+test_distinct_for_through_m2m_in_list_filter (admin_changelist.tests.ChangeListTests) ... ok
+test_dynamic_list_display (admin_changelist.tests.ChangeListTests) ... ok
+test_dynamic_list_display_links (admin_changelist.tests.ChangeListTests) ... ok
+test_dynamic_list_filter (admin_changelist.tests.ChangeListTests) ... ok
+test_dynamic_search_fields (admin_changelist.tests.ChangeListTests) ... ok
+test_get_edited_object_ids (admin_changelist.tests.ChangeListTests) ... ok
+test_get_list_editable_queryset (admin_changelist.tests.ChangeListTests) ... ok
+test_get_select_related_custom_method (admin_changelist.tests.ChangeListTests) ... ok
+test_multiuser_edit (admin_changelist.tests.ChangeListTests) ... ok
+test_no_distinct_for_m2m_in_list_filter_without_params (admin_changelist.tests.ChangeListTests) ... ok
+test_no_list_display_links (admin_changelist.tests.ChangeListTests)
+#15185 -- Allow no links from the 'change list' view grid. ... ok
+test_object_tools_displayed_no_add_permission (admin_changelist.tests.ChangeListTests) ... ok
+test_pagination (admin_changelist.tests.ChangeListTests) ... ok
+test_pagination_page_range (admin_changelist.tests.ChangeListTests) ... ok
+test_pk_in_search_fields (admin_changelist.tests.ChangeListTests) ... ok
+test_result_list_editable (admin_changelist.tests.ChangeListTests) ... ok
+test_result_list_editable_html (admin_changelist.tests.ChangeListTests) ... ok
+test_result_list_empty_changelist_value (admin_changelist.tests.ChangeListTests) ... ok
+test_result_list_html (admin_changelist.tests.ChangeListTests) ... ok
+test_result_list_set_empty_value_display_in_model_admin (admin_changelist.tests.ChangeListTests) ... ok
+test_result_list_set_empty_value_display_on_admin_site (admin_changelist.tests.ChangeListTests) ... ok
+test_select_related_as_empty_tuple (admin_changelist.tests.ChangeListTests) ... ok
+test_select_related_as_tuple (admin_changelist.tests.ChangeListTests) ... ok
+test_select_related_preserved (admin_changelist.tests.ChangeListTests) ... ok
+test_show_all (admin_changelist.tests.ChangeListTests) ... ok
+test_spanning_relations_with_custom_lookup_in_search_fields (admin_changelist.tests.ChangeListTests) ... ok
+test_specified_ordering_by_f_expression (admin_changelist.tests.ChangeListTests) ... ok
+test_specified_ordering_by_f_expression_without_asc_desc (admin_changelist.tests.ChangeListTests) ... ok
+test_total_ordering_optimization (admin_changelist.tests.ChangeListTests) ... ok
+test_tuple_list_display (admin_changelist.tests.ChangeListTests) ... ok
+test_custom_user_pk_not_named_id (admin_changelist.tests.GetAdminLogTests) ... ok
+test_missing_args (admin_changelist.tests.GetAdminLogTests) ... ok
+test_no_user (admin_changelist.tests.GetAdminLogTests)
+{% get_admin_log %} works without specifying a user. ... ok
+test_non_integer_limit (admin_changelist.tests.GetAdminLogTests) ... ok
+test_without_as (admin_changelist.tests.GetAdminLogTests) ... ok
+test_without_for_user (admin_changelist.tests.GetAdminLogTests) ... ok
+test_add_row_selection (admin_changelist.tests.SeleniumTests) ... skipped 'No browsers specified.'
+
+----------------------------------------------------------------------
+Ran 56 tests in 1.175s
+
+OK (skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application admin_changelist
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: admin_changelist, auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table admin_changelist_event
+    Creating table admin_changelist_parent
+    Creating table admin_changelist_child
+    Creating table admin_changelist_genre
+    Creating table admin_changelist_band
+    Creating table admin_changelist_musician
+    Creating table admin_changelist_group
+    Creating table admin_changelist_concert
+    Creating table admin_changelist_membership
+    Creating table admin_changelist_quartet
+    Creating table admin_changelist_chordsmusician
+    Creating table admin_changelist_chordsband
+    Creating table admin_changelist_invitation
+    Creating table admin_changelist_swallow
+    Creating table admin_changelist_swallowonetoone
+    Creating table admin_changelist_unorderedobject
+    Creating table admin_changelist_orderedobject
+    Creating table admin_changelist_customiduser
+    Creating table admin_changelist_charpk
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+
+===== exit code 0 at 2026-12-23T07:17:32Z
+
+===== 2026-12-23T07:18:23Z  container=qwen-253  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 pagination.tests
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_first_page (pagination.tests.ModelPaginationTests) ... ok
+test_last_page (pagination.tests.ModelPaginationTests) ... ok
+test_page_getitem (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_empty_queryset_does_not_warn (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_unordered_object_list_raises_warning (pagination.tests.ModelPaginationTests) ... ok
+test_paginating_unordered_queryset_raises_warning (pagination.tests.ModelPaginationTests) ... ok
+test_count_does_not_silence_attribute_error (pagination.tests.PaginationTests) ... ok
+test_count_does_not_silence_type_error (pagination.tests.PaginationTests) ... ok
+test_float_integer_page (pagination.tests.PaginationTests) ... ok
+test_get_page (pagination.tests.PaginationTests) ... ok
+test_get_page_empty_object_list (pagination.tests.PaginationTests)
+Paginator.get_page() with an empty object_list. ... ok
+test_get_page_empty_object_list_and_allow_empty_first_page_false (pagination.tests.PaginationTests) ... ok
+test_get_page_hook (pagination.tests.PaginationTests) ... ok
+test_invalid_page_number (pagination.tests.PaginationTests) ... ok
+test_no_content_allow_empty_first_page (pagination.tests.PaginationTests) ... ok
+test_page_indexes (pagination.tests.PaginationTests) ... ok
+test_page_range_iterator (pagination.tests.PaginationTests) ... ok
+test_page_sequence (pagination.tests.PaginationTests) ... ok
+test_paginate_misc_classes (pagination.tests.PaginationTests) ... ok
+test_paginator (pagination.tests.PaginationTests) ... ok
+test_paginator_is_iterable (pagination.tests.PaginationTests) ... Testing against Django installed in '/testbed/django'
+Importing application pagination
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, pagination, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table pagination_article
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.023s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T07:18:25Z

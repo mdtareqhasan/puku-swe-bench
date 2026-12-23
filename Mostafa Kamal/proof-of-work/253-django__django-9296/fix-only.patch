@@ -1,0 +1,49 @@
+diff --git a/django/core/paginator.py b/django/core/paginator.py
+index 1f92da5..af62391 100644
+--- a/django/core/paginator.py
++++ b/django/core/paginator.py
+@@ -106,6 +106,11 @@ class Paginator:
+         """
+         return range(1, self.num_pages + 1)
+ 
++    def __iter__(self):
++        """Yield Page objects, one for each page."""
++        for number in self.page_range:
++            yield self.page(number)
++
+     def _check_object_list_is_ordered(self):
+         """
+         Warn if self.object_list is unordered (typically a QuerySet).
+diff --git a/docs/ref/paginator.txt b/docs/ref/paginator.txt
+index 9ee6f01..22f1d4b 100644
+--- a/docs/ref/paginator.txt
++++ b/docs/ref/paginator.txt
+@@ -95,6 +95,13 @@ Attributes
+ 
+     A 1-based range iterator of page numbers, e.g. yielding ``[1, 2, 3, 4]``.
+ 
++.. method:: Paginator.__iter__()
++
++    Iterating over a ``Paginator`` returns an iterator of all :class:`Page`
++    objects it contains, e.g. ``for page in paginator: ...``. This is
++    equivalent to ``for number in paginator.page_range: yield
++    paginator.page(number)``.
++
+ ``Page`` class
+ ==============
+ 
+diff --git a/docs/releases/1.9.txt b/docs/releases/1.9.txt
+index 2fdf361..53c6a12 100644
+--- a/docs/releases/1.9.txt
++++ b/docs/releases/1.9.txt
+@@ -1099,6 +1099,10 @@ Miscellaneous
+   ``ResolverMatch.namespace``, the empty value is now an empty string instead
+   of ``None``.
+ 
++* :class:`Paginator <django.core.paginator.Paginator>` objects are now
++  iterable, yielding a :class:`Page <django.core.paginator.Page>` object for
++  each page, e.g. ``for page in paginator: ...``.
++
+ * For security hardening, session keys must be at least 8 characters.
+ 
+ * Private function ``django.utils.functional.total_ordering()`` has been
