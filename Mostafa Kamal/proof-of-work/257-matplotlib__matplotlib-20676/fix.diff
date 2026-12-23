@@ -1,0 +1,62 @@
+diff --git a/lib/matplotlib/tests/test_widgets.py b/lib/matplotlib/tests/test_widgets.py
+index 71ebd17..8a112c9 100644
+--- a/lib/matplotlib/tests/test_widgets.py
++++ b/lib/matplotlib/tests/test_widgets.py
+@@ -259,6 +259,28 @@ def test_span_selector_drag(drag_from_anywhere):
+     assert tool.extents == (175, 185)
+ 
+ 
++@pytest.mark.parametrize('direction', ['horizontal', 'vertical'])
++def test_span_selector_does_not_change_axes_limits(direction):
++    # Creating the selector must not force the axes limits to include the
++    # position of its (initially invisible) edge handles.
++    ax = get_ax()
++    ax.set_xlim(10, 20)
++    ax.set_ylim(10, 20)
++
++    def onselect(epress, erelease):
++        pass
++
++    tool = widgets.SpanSelector(ax, onselect, direction, interactive=True)
++    assert ax.get_xlim() == (10, 20)
++    assert ax.get_ylim() == (10, 20)
++
++    # Drawing the figure must not change them either.
++    ax.figure.canvas.draw()
++    assert ax.get_xlim() == (10, 20)
++    assert ax.get_ylim() == (10, 20)
++    assert tool.extents == (0, 0)
++
++
+ def test_span_selector_direction():
+     ax = get_ax()
+ 
+diff --git a/lib/matplotlib/widgets.py b/lib/matplotlib/widgets.py
+index a199e45..75813e1 100644
+--- a/lib/matplotlib/widgets.py
++++ b/lib/matplotlib/widgets.py
+@@ -2156,10 +2156,20 @@ class SpanSelector(_SelectorWidget):
+             self.artists.append(self._rect)
+ 
+     def _setup_edge_handle(self, props):
+-        self._edge_handles = ToolLineHandles(self.ax, self.extents,
+-                                             direction=self.direction,
+-                                             line_props=props,
+-                                             useblit=self.useblit)
++        # The edge handles are created before any span is drawn, so they sit at
++        # a dummy position.  Creating them (which adds Line2D instances to the
++        # Axes and thus updates its data limits) must not change the axes
++        # limits, otherwise merely instantiating an interactive SpanSelector
++        # would expand the view to include that dummy position.
++        original_xlim = self.ax.get_xlim()
++        original_ylim = self.ax.get_ylim()
++        try:
++            self._edge_handles = ToolLineHandles(
++                self.ax, self.extents, direction=self.direction,
++                line_props=props, useblit=self.useblit)
++        finally:
++            self.ax.set_xlim(original_xlim)
++            self.ax.set_ylim(original_ylim)
+         self.artists.extend([line for line in self._edge_handles.artists])
+ 
+     def _press(self, event):

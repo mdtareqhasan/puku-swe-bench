@@ -1,0 +1,990 @@
+
+===== 2026-12-23T08:48:43Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py -k 'span'
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 34 items / 30 deselected / 4 selected
+
+lib/matplotlib/tests/test_widgets.py ....                                [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction
+======================= 4 passed, 30 deselected in 5.88s =======================
+
+===== exit code 0 at 2026-12-23T08:48:50Z
+
+===== 2026-12-23T08:48:57Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 34 items
+
+lib/matplotlib/tests/test_widgets.py F...........................s.....  [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_rectangle_selector ____________________________
+
+    def test_rectangle_selector():
+        check_rectangle()
+    
+        with pytest.warns(
+            MatplotlibDeprecationWarning,
+                match="Support for drawtype='line' is deprecated"):
+>           check_rectangle(drawtype='line', useblit=False)
+E           matplotlib._api.deprecation.MatplotlibDeprecationWarning: 
+E           The 'drawtype' parameter of __init__() was deprecated in Matplotlib 3.5 and will be removed two minor releases later. If any parameter follows 'drawtype', they should be passed as keyword, not positionally.
+
+lib/matplotlib/tests/test_widgets.py:45: MatplotlibDeprecationWarning
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_drag[True-new_center0]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_drag[False-new_center1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_ellipse
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_handles
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction
+PASSED lib/matplotlib/tests/test_widgets.py::test_tool_line_handle
+PASSED lib/matplotlib/tests/test_widgets.py::test_lasso_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_CheckButtons
+PASSED lib/matplotlib/tests/test_widgets.py::test_TextBox
+PASSED lib/matplotlib/tests/test_widgets.py::test_check_radio_buttons_image[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_check_bunch_of_radio_buttons[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_slidermin_slidermax_invalid
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_slidermin_slidermax
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_valmin_valmax
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_valstep_snapping
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_horizontal_vertical
+PASSED lib/matplotlib/tests/test_widgets.py::test_range_slider[horizontal]
+PASSED lib/matplotlib/tests/test_widgets.py::test_range_slider[vertical]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[True-True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[True-False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[False-True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rect_visibility[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rect_visibility[pdf]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[2]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[3]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove_first_point
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_redraw
+SKIPPED [1] lib/matplotlib/testing/compare.py:274: Don't know how to convert .svg files to png
+FAILED lib/matplotlib/tests/test_widgets.py::test_rectangle_selector - matplo...
+=================== 1 failed, 32 passed, 1 skipped in 9.08s ====================
+
+===== exit code 1 at 2026-12-23T08:49:07Z
+
+===== 2026-12-23T08:49:41Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py -k 'span or selector'
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 35 items / 22 deselected / 13 selected
+
+lib/matplotlib/tests/test_widgets.py F.FFFF.......                       [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_rectangle_selector ____________________________
+
+    def test_rectangle_selector():
+        check_rectangle()
+    
+        with pytest.warns(
+            MatplotlibDeprecationWarning,
+                match="Support for drawtype='line' is deprecated"):
+>           check_rectangle(drawtype='line', useblit=False)
+E           matplotlib._api.deprecation.MatplotlibDeprecationWarning: 
+E           The 'drawtype' parameter of __init__() was deprecated in Matplotlib 3.5 and will be removed two minor releases later. If any parameter follows 'drawtype', they should be passed as keyword, not positionally.
+
+lib/matplotlib/tests/test_widgets.py:45: MatplotlibDeprecationWarning
+________________________ test_span_selector_drag[True] _________________________
+
+drag_from_anywhere = True
+
+    @pytest.mark.parametrize('drag_from_anywhere', [True, False])
+    def test_span_selector_drag(drag_from_anywhere):
+        ax = get_ax()
+    
+        def onselect(epress, erelease):
+            pass
+    
+        # Create span
+>       tool = widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True,
+                                    drag_from_anywhere=drag_from_anywhere)
+
+lib/matplotlib/tests/test_widgets.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2110: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7fb4b5c27d30>
+props = {'animated': False, 'color': 'red', 'visible': False}
+
+    def _setup_edge_handle(self, props):
+        # The edge handle artists are initially placed at their dummy extents,
+        # which may lie far outside the actual selection.  Creating them must
+        # not change the axes limits, so any limits they add to the Axes while
+        # being registered are discarded afterwards.
+        old_data_lim = self.ax.dataLim.frozen()
+        old_xaxis_visible = self.ax.xaxis.get_visible()
+        old_yaxis_visible = self.ax.yaxis.get_visible()
+        try:
+            self._edge_handles = ToolLineHandles(self.ax, self.extents,
+                                                 direction=self.direction,
+                                                 line_props=props,
+                                                 useblit=self.useblit)
+        finally:
+>           self.ax.set_dataLim(old_data_lim)
+E           AttributeError: 'AxesSubplot' object has no attribute 'set_dataLim'
+
+lib/matplotlib/widgets.py:2172: AttributeError
+________________________ test_span_selector_drag[False] ________________________
+
+drag_from_anywhere = False
+
+    @pytest.mark.parametrize('drag_from_anywhere', [True, False])
+    def test_span_selector_drag(drag_from_anywhere):
+        ax = get_ax()
+    
+        def onselect(epress, erelease):
+            pass
+    
+        # Create span
+>       tool = widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True,
+                                    drag_from_anywhere=drag_from_anywhere)
+
+lib/matplotlib/tests/test_widgets.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2110: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7fb4b5b494f0>
+props = {'animated': False, 'color': 'red', 'visible': False}
+
+    def _setup_edge_handle(self, props):
+        # The edge handle artists are initially placed at their dummy extents,
+        # which may lie far outside the actual selection.  Creating them must
+        # not change the axes limits, so any limits they add to the Axes while
+        # being registered are discarded afterwards.
+        old_data_lim = self.ax.dataLim.frozen()
+        old_xaxis_visible = self.ax.xaxis.get_visible()
+        old_yaxis_visible = self.ax.yaxis.get_visible()
+        try:
+            self._edge_handles = ToolLineHandles(self.ax, self.extents,
+                                                 direction=self.direction,
+                                                 line_props=props,
+                                                 useblit=self.useblit)
+        finally:
+>           self.ax.set_dataLim(old_data_lim)
+E           AttributeError: 'AxesSubplot' object has no attribute 'set_dataLim'
+
+lib/matplotlib/widgets.py:2172: AttributeError
+______________________ test_span_selector_autoscale_view _______________________
+
+    def test_span_selector_autoscale_view():
+        # Creating the selector must not change the axes limits.
+        ax = get_ax()
+        ax.set_xlim(10, 20)
+        ax.set_ylim(10, 20)
+    
+        def onselect(vmin, vmax):
+            pass
+    
+>       widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True)
+
+lib/matplotlib/tests/test_widgets.py:271: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2110: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7fb4b5b159d0>
+props = {'animated': False, 'color': 'red', 'visible': False}
+
+    def _setup_edge_handle(self, props):
+        # The edge handle artists are initially placed at their dummy extents,
+        # which may lie far outside the actual selection.  Creating them must
+        # not change the axes limits, so any limits they add to the Axes while
+        # being registered are discarded afterwards.
+        old_data_lim = self.ax.dataLim.frozen()
+        old_xaxis_visible = self.ax.xaxis.get_visible()
+        old_yaxis_visible = self.ax.yaxis.get_visible()
+        try:
+            self._edge_handles = ToolLineHandles(self.ax, self.extents,
+                                                 direction=self.direction,
+                                                 line_props=props,
+                                                 useblit=self.useblit)
+        finally:
+>           self.ax.set_dataLim(old_data_lim)
+E           AttributeError: 'AxesSubplot' object has no attribute 'set_dataLim'
+
+lib/matplotlib/widgets.py:2172: AttributeError
+_________________________ test_span_selector_direction _________________________
+
+    def test_span_selector_direction():
+        ax = get_ax()
+    
+        def onselect(epress, erelease):
+            pass
+    
+>       tool = widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True)
+
+lib/matplotlib/tests/test_widgets.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2110: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7fb4bd670820>
+props = {'animated': False, 'color': 'red', 'visible': False}
+
+    def _setup_edge_handle(self, props):
+        # The edge handle artists are initially placed at their dummy extents,
+        # which may lie far outside the actual selection.  Creating them must
+        # not change the axes limits, so any limits they add to the Axes while
+        # being registered are discarded afterwards.
+        old_data_lim = self.ax.dataLim.frozen()
+        old_xaxis_visible = self.ax.xaxis.get_visible()
+        old_yaxis_visible = self.ax.yaxis.get_visible()
+        try:
+            self._edge_handles = ToolLineHandles(self.ax, self.extents,
+                                                 direction=self.direction,
+                                                 line_props=props,
+                                                 useblit=self.useblit)
+        finally:
+>           self.ax.set_dataLim(old_data_lim)
+E           AttributeError: 'AxesSubplot' object has no attribute 'set_dataLim'
+
+lib/matplotlib/widgets.py:2172: AttributeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_lasso_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[2]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[3]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove_first_point
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_redraw
+FAILED lib/matplotlib/tests/test_widgets.py::test_rectangle_selector - matplo...
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[True] - ...
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[False]
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_autoscale_view
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction - A...
+================== 5 failed, 8 passed, 22 deselected in 4.46s ==================
+
+===== exit code 1 at 2026-12-23T08:49:46Z
+
+===== 2026-12-23T08:50:05Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 35 items
+
+lib/matplotlib/tests/test_widgets.py F.....FFFF...................s..... [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_rectangle_selector ____________________________
+
+    def test_rectangle_selector():
+        check_rectangle()
+    
+        with pytest.warns(
+            MatplotlibDeprecationWarning,
+                match="Support for drawtype='line' is deprecated"):
+>           check_rectangle(drawtype='line', useblit=False)
+E           matplotlib._api.deprecation.MatplotlibDeprecationWarning: 
+E           The 'drawtype' parameter of __init__() was deprecated in Matplotlib 3.5 and will be removed two minor releases later. If any parameter follows 'drawtype', they should be passed as keyword, not positionally.
+
+lib/matplotlib/tests/test_widgets.py:45: MatplotlibDeprecationWarning
+________________________ test_span_selector_drag[True] _________________________
+
+drag_from_anywhere = True
+
+    @pytest.mark.parametrize('drag_from_anywhere', [True, False])
+    def test_span_selector_drag(drag_from_anywhere):
+        ax = get_ax()
+    
+        def onselect(epress, erelease):
+            pass
+    
+        # Create span
+>       tool = widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True,
+                                    drag_from_anywhere=drag_from_anywhere)
+
+lib/matplotlib/tests/test_widgets.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2110: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7f3d1801a7f0>
+props = {'color': 'red'}
+
+    def _setup_edge_handle(self, props):
+        # The edge handles are created at a dummy position and must not force
+        # the axes limits to include it.
+>       original_data_lim = Bbox.union((self.ax.dataLim, self.ax.viewLim))
+E       NameError: name 'Bbox' is not defined
+
+lib/matplotlib/widgets.py:2161: NameError
+________________________ test_span_selector_drag[False] ________________________
+
+drag_from_anywhere = False
+
+    @pytest.mark.parametrize('drag_from_anywhere', [True, False])
+    def test_span_selector_drag(drag_from_anywhere):
+        ax = get_ax()
+    
+        def onselect(epress, erelease):
+            pass
+    
+        # Create span
+>       tool = widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True,
+                                    drag_from_anywhere=drag_from_anywhere)
+
+lib/matplotlib/tests/test_widgets.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2110: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7f3d180b37f0>
+props = {'color': 'red'}
+
+    def _setup_edge_handle(self, props):
+        # The edge handles are created at a dummy position and must not force
+        # the axes limits to include it.
+>       original_data_lim = Bbox.union((self.ax.dataLim, self.ax.viewLim))
+E       NameError: name 'Bbox' is not defined
+
+lib/matplotlib/widgets.py:2161: NameError
+______________________ test_span_selector_autoscale_view _______________________
+
+    def test_span_selector_autoscale_view():
+        # Creating the selector must not change the axes limits.
+        ax = get_ax()
+        ax.set_xlim(10, 20)
+        ax.set_ylim(10, 20)
+    
+        def onselect(vmin, vmax):
+            pass
+    
+>       widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True)
+
+lib/matplotlib/tests/test_widgets.py:271: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2110: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7f3d187a82e0>
+props = {'color': 'red'}
+
+    def _setup_edge_handle(self, props):
+        # The edge handles are created at a dummy position and must not force
+        # the axes limits to include it.
+>       original_data_lim = Bbox.union((self.ax.dataLim, self.ax.viewLim))
+E       NameError: name 'Bbox' is not defined
+
+lib/matplotlib/widgets.py:2161: NameError
+_________________________ test_span_selector_direction _________________________
+
+    def test_span_selector_direction():
+        ax = get_ax()
+    
+        def onselect(epress, erelease):
+            pass
+    
+>       tool = widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True)
+
+lib/matplotlib/tests/test_widgets.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2110: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7f3d180c2580>
+props = {'color': 'red'}
+
+    def _setup_edge_handle(self, props):
+        # The edge handles are created at a dummy position and must not force
+        # the axes limits to include it.
+>       original_data_lim = Bbox.union((self.ax.dataLim, self.ax.viewLim))
+E       NameError: name 'Bbox' is not defined
+
+lib/matplotlib/widgets.py:2161: NameError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_drag[True-new_center0]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_drag[False-new_center1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_ellipse
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_handles
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_tool_line_handle
+PASSED lib/matplotlib/tests/test_widgets.py::test_lasso_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_CheckButtons
+PASSED lib/matplotlib/tests/test_widgets.py::test_TextBox
+PASSED lib/matplotlib/tests/test_widgets.py::test_check_radio_buttons_image[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_check_bunch_of_radio_buttons[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_slidermin_slidermax_invalid
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_slidermin_slidermax
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_valmin_valmax
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_valstep_snapping
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_horizontal_vertical
+PASSED lib/matplotlib/tests/test_widgets.py::test_range_slider[horizontal]
+PASSED lib/matplotlib/tests/test_widgets.py::test_range_slider[vertical]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[True-True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[True-False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[False-True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rect_visibility[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rect_visibility[pdf]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[2]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[3]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove_first_point
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_redraw
+SKIPPED [1] lib/matplotlib/testing/compare.py:274: Don't know how to convert .svg files to png
+FAILED lib/matplotlib/tests/test_widgets.py::test_rectangle_selector - matplo...
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[True] - ...
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[False]
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_autoscale_view
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction - N...
+=================== 5 failed, 29 passed, 1 skipped in 7.84s ====================
+
+===== exit code 1 at 2026-12-23T08:50:15Z
+
+===== 2026-12-23T08:50:17Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py -k 'span_selector_autoscale_view or span_selector_direction'
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 35 items / 33 deselected / 2 selected
+
+lib/matplotlib/tests/test_widgets.py FF                                  [100%]
+
+=================================== FAILURES ===================================
+______________________ test_span_selector_autoscale_view _______________________
+
+    def test_span_selector_autoscale_view():
+        # Creating the selector must not change the axes limits.
+        ax = get_ax()
+        ax.set_xlim(10, 20)
+        ax.set_ylim(10, 20)
+    
+        def onselect(vmin, vmax):
+            pass
+    
+>       widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True)
+
+lib/matplotlib/tests/test_widgets.py:271: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2110: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7fc1df5adb50>
+props = {'color': 'red'}
+
+    def _setup_edge_handle(self, props):
+        # The edge handles are created at a dummy position and must not force
+        # the axes limits to include it.
+>       original_data_lim = Bbox.union((self.ax.dataLim, self.ax.viewLim))
+E       NameError: name 'Bbox' is not defined
+
+lib/matplotlib/widgets.py:2161: NameError
+_________________________ test_span_selector_direction _________________________
+
+    def test_span_selector_direction():
+        ax = get_ax()
+    
+        def onselect(epress, erelease):
+            pass
+    
+>       tool = widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True)
+
+lib/matplotlib/tests/test_widgets.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2110: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7fc1df3600d0>
+props = {'color': 'red'}
+
+    def _setup_edge_handle(self, props):
+        # The edge handles are created at a dummy position and must not force
+        # the axes limits to include it.
+>       original_data_lim = Bbox.union((self.ax.dataLim, self.ax.viewLim))
+E       NameError: name 'Bbox' is not defined
+
+lib/matplotlib/widgets.py:2161: NameError
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_autoscale_view
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction - N...
+======================= 2 failed, 33 deselected in 1.19s =======================
+
+===== exit code 1 at 2026-12-23T08:50:19Z
+
+===== 2026-12-23T08:50:25Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py -k 'span or selector'
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 35 items / 22 deselected / 13 selected
+
+lib/matplotlib/tests/test_widgets.py F.FFFF.......                       [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_rectangle_selector ____________________________
+
+    def test_rectangle_selector():
+        check_rectangle()
+    
+        with pytest.warns(
+            MatplotlibDeprecationWarning,
+                match="Support for drawtype='line' is deprecated"):
+>           check_rectangle(drawtype='line', useblit=False)
+E           matplotlib._api.deprecation.MatplotlibDeprecationWarning: 
+E           The 'drawtype' parameter of __init__() was deprecated in Matplotlib 3.5 and will be removed two minor releases later. If any parameter follows 'drawtype', they should be passed as keyword, not positionally.
+
+lib/matplotlib/tests/test_widgets.py:45: MatplotlibDeprecationWarning
+________________________ test_span_selector_drag[True] _________________________
+
+drag_from_anywhere = True
+
+    @pytest.mark.parametrize('drag_from_anywhere', [True, False])
+    def test_span_selector_drag(drag_from_anywhere):
+        ax = get_ax()
+    
+        def onselect(epress, erelease):
+            pass
+    
+        # Create span
+>       tool = widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True,
+                                    drag_from_anywhere=drag_from_anywhere)
+
+lib/matplotlib/tests/test_widgets.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2111: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7f1254993e80>
+props = {'animated': False, 'color': 'red', 'visible': False}
+
+    def _setup_edge_handle(self, props):
+        # The edge handles are created at a dummy position and must not force
+        # the axes limits to include it.
+        original_data_lim = Bbox.union((self.ax.dataLim, self.ax.viewLim))
+        try:
+            self._edge_handles = ToolLineHandles(self.ax, self.extents,
+                                                 direction=self.direction,
+                                                 line_props=props,
+                                                 useblit=self.useblit)
+        finally:
+>           self.ax.set_xlim(*original_data_lim.extents[0])
+E           TypeError: set_xlim() argument after * must be an iterable, not numpy.float64
+
+lib/matplotlib/widgets.py:2169: TypeError
+________________________ test_span_selector_drag[False] ________________________
+
+drag_from_anywhere = False
+
+    @pytest.mark.parametrize('drag_from_anywhere', [True, False])
+    def test_span_selector_drag(drag_from_anywhere):
+        ax = get_ax()
+    
+        def onselect(epress, erelease):
+            pass
+    
+        # Create span
+>       tool = widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True,
+                                    drag_from_anywhere=drag_from_anywhere)
+
+lib/matplotlib/tests/test_widgets.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2111: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7f12548b6640>
+props = {'animated': False, 'color': 'red', 'visible': False}
+
+    def _setup_edge_handle(self, props):
+        # The edge handles are created at a dummy position and must not force
+        # the axes limits to include it.
+        original_data_lim = Bbox.union((self.ax.dataLim, self.ax.viewLim))
+        try:
+            self._edge_handles = ToolLineHandles(self.ax, self.extents,
+                                                 direction=self.direction,
+                                                 line_props=props,
+                                                 useblit=self.useblit)
+        finally:
+>           self.ax.set_xlim(*original_data_lim.extents[0])
+E           TypeError: set_xlim() argument after * must be an iterable, not numpy.float64
+
+lib/matplotlib/widgets.py:2169: TypeError
+______________________ test_span_selector_autoscale_view _______________________
+
+    def test_span_selector_autoscale_view():
+        # Creating the selector must not change the axes limits.
+        ax = get_ax()
+        ax.set_xlim(10, 20)
+        ax.set_ylim(10, 20)
+    
+        def onselect(vmin, vmax):
+            pass
+    
+>       widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True)
+
+lib/matplotlib/tests/test_widgets.py:271: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2111: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7f12548daac0>
+props = {'animated': False, 'color': 'red', 'visible': False}
+
+    def _setup_edge_handle(self, props):
+        # The edge handles are created at a dummy position and must not force
+        # the axes limits to include it.
+        original_data_lim = Bbox.union((self.ax.dataLim, self.ax.viewLim))
+        try:
+            self._edge_handles = ToolLineHandles(self.ax, self.extents,
+                                                 direction=self.direction,
+                                                 line_props=props,
+                                                 useblit=self.useblit)
+        finally:
+>           self.ax.set_xlim(*original_data_lim.extents[0])
+E           TypeError: set_xlim() argument after * must be an iterable, not numpy.float64
+
+lib/matplotlib/widgets.py:2169: TypeError
+_________________________ test_span_selector_direction _________________________
+
+    def test_span_selector_direction():
+        ax = get_ax()
+    
+        def onselect(epress, erelease):
+            pass
+    
+>       tool = widgets.SpanSelector(ax, onselect, 'horizontal', interactive=True)
+
+lib/matplotlib/tests/test_widgets.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/_api/deprecation.py:339: in wrapper
+    return func(*args, **kwargs)
+lib/matplotlib/widgets.py:2111: in __init__
+    self._setup_edge_handle(props)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.widgets.SpanSelector object at 0x7f1257947670>
+props = {'animated': False, 'color': 'red', 'visible': False}
+
+    def _setup_edge_handle(self, props):
+        # The edge handles are created at a dummy position and must not force
+        # the axes limits to include it.
+        original_data_lim = Bbox.union((self.ax.dataLim, self.ax.viewLim))
+        try:
+            self._edge_handles = ToolLineHandles(self.ax, self.extents,
+                                                 direction=self.direction,
+                                                 line_props=props,
+                                                 useblit=self.useblit)
+        finally:
+>           self.ax.set_xlim(*original_data_lim.extents[0])
+E           TypeError: set_xlim() argument after * must be an iterable, not numpy.float64
+
+lib/matplotlib/widgets.py:2169: TypeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_lasso_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[2]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[3]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove_first_point
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_redraw
+FAILED lib/matplotlib/tests/test_widgets.py::test_rectangle_selector - matplo...
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[True] - ...
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[False]
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_autoscale_view
+FAILED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction - T...
+================== 5 failed, 8 passed, 22 deselected in 4.39s ==================
+
+===== exit code 1 at 2026-12-23T08:50:31Z
+
+===== 2026-12-23T08:50:52Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py -k 'span or selector'
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 35 items / 22 deselected / 13 selected
+
+lib/matplotlib/tests/test_widgets.py F............                       [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_rectangle_selector ____________________________
+
+    def test_rectangle_selector():
+        check_rectangle()
+    
+        with pytest.warns(
+            MatplotlibDeprecationWarning,
+                match="Support for drawtype='line' is deprecated"):
+>           check_rectangle(drawtype='line', useblit=False)
+E           matplotlib._api.deprecation.MatplotlibDeprecationWarning: 
+E           The 'drawtype' parameter of __init__() was deprecated in Matplotlib 3.5 and will be removed two minor releases later. If any parameter follows 'drawtype', they should be passed as keyword, not positionally.
+
+lib/matplotlib/tests/test_widgets.py:45: MatplotlibDeprecationWarning
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_autoscale_view
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction
+PASSED lib/matplotlib/tests/test_widgets.py::test_lasso_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[2]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[3]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove_first_point
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_redraw
+FAILED lib/matplotlib/tests/test_widgets.py::test_rectangle_selector - matplo...
+================= 1 failed, 12 passed, 22 deselected in 4.33s ==================
+
+===== exit code 1 at 2026-12-23T08:50:57Z
+
+===== 2026-12-23T08:51:10Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py -k 'span'
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 36 items / 30 deselected / 6 selected
+
+lib/matplotlib/tests/test_widgets.py ......                              [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_does_not_change_axes_limits[horizontal]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_does_not_change_axes_limits[vertical]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction
+======================= 6 passed, 30 deselected in 2.13s =======================
+
+===== exit code 0 at 2026-12-23T08:51:13Z
+
+===== 2026-12-23T08:51:21Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 36 items
+
+lib/matplotlib/tests/test_widgets.py F.............................s.... [ 97%]
+.                                                                        [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_rectangle_selector ____________________________
+
+    def test_rectangle_selector():
+        check_rectangle()
+    
+        with pytest.warns(
+            MatplotlibDeprecationWarning,
+                match="Support for drawtype='line' is deprecated"):
+>           check_rectangle(drawtype='line', useblit=False)
+E           matplotlib._api.deprecation.MatplotlibDeprecationWarning: 
+E           The 'drawtype' parameter of __init__() was deprecated in Matplotlib 3.5 and will be removed two minor releases later. If any parameter follows 'drawtype', they should be passed as keyword, not positionally.
+
+lib/matplotlib/tests/test_widgets.py:45: MatplotlibDeprecationWarning
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_drag[True-new_center0]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_drag[False-new_center1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_ellipse
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_handles
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_does_not_change_axes_limits[horizontal]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_does_not_change_axes_limits[vertical]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction
+PASSED lib/matplotlib/tests/test_widgets.py::test_tool_line_handle
+PASSED lib/matplotlib/tests/test_widgets.py::test_lasso_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_CheckButtons
+PASSED lib/matplotlib/tests/test_widgets.py::test_TextBox
+PASSED lib/matplotlib/tests/test_widgets.py::test_check_radio_buttons_image[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_check_bunch_of_radio_buttons[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_slidermin_slidermax_invalid
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_slidermin_slidermax
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_valmin_valmax
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_valstep_snapping
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_horizontal_vertical
+PASSED lib/matplotlib/tests/test_widgets.py::test_range_slider[horizontal]
+PASSED lib/matplotlib/tests/test_widgets.py::test_range_slider[vertical]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[True-True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[True-False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[False-True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rect_visibility[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rect_visibility[pdf]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[2]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[3]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove_first_point
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_redraw
+SKIPPED [1] lib/matplotlib/testing/compare.py:274: Don't know how to convert .svg files to png
+FAILED lib/matplotlib/tests/test_widgets.py::test_rectangle_selector - matplo...
+=================== 1 failed, 34 passed, 1 skipped in 8.09s ====================
+
+===== exit code 1 at 2026-12-23T08:51:31Z
+
+===== 2026-12-23T08:51:37Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py -k 'span or MultiCursor'
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 36 items / 27 deselected / 9 selected
+
+lib/matplotlib/tests/test_widgets.py .........                           [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_does_not_change_axes_limits[horizontal]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_does_not_change_axes_limits[vertical]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[True-True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[True-False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[False-True]
+======================= 9 passed, 27 deselected in 2.46s =======================
+
+===== exit code 0 at 2026-12-23T08:51:41Z
+
+===== 2026-12-23T08:51:54Z  container=qwen-257  cmd: pytest -rA lib/matplotlib/tests/test_widgets.py lib/matplotlib/tests/test_axes.py -k 'span or widget or selector'
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 779 items / 736 deselected / 43 selected
+
+lib/matplotlib/tests/test_widgets.py F.............................s.... [ 81%]
+.                                                                        [ 83%]
+lib/matplotlib/tests/test_axes.py ..s..s.                                [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_rectangle_selector ____________________________
+
+    def test_rectangle_selector():
+        check_rectangle()
+    
+        with pytest.warns(
+            MatplotlibDeprecationWarning,
+                match="Support for drawtype='line' is deprecated"):
+>           check_rectangle(drawtype='line', useblit=False)
+E           matplotlib._api.deprecation.MatplotlibDeprecationWarning: 
+E           The 'drawtype' parameter of __init__() was deprecated in Matplotlib 3.5 and will be removed two minor releases later. If any parameter follows 'drawtype', they should be passed as keyword, not positionally.
+
+lib/matplotlib/tests/test_widgets.py:45: MatplotlibDeprecationWarning
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_drag[True-new_center0]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_drag[False-new_center1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_ellipse
+PASSED lib/matplotlib/tests/test_widgets.py::test_rectangle_handles
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_drag[False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_does_not_change_axes_limits[horizontal]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_does_not_change_axes_limits[vertical]
+PASSED lib/matplotlib/tests/test_widgets.py::test_span_selector_direction
+PASSED lib/matplotlib/tests/test_widgets.py::test_tool_line_handle
+PASSED lib/matplotlib/tests/test_widgets.py::test_lasso_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_CheckButtons
+PASSED lib/matplotlib/tests/test_widgets.py::test_TextBox
+PASSED lib/matplotlib/tests/test_widgets.py::test_check_radio_buttons_image[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_check_bunch_of_radio_buttons[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_slidermin_slidermax_invalid
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_slidermin_slidermax
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_valmin_valmax
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_valstep_snapping
+PASSED lib/matplotlib/tests/test_widgets.py::test_slider_horizontal_vertical
+PASSED lib/matplotlib/tests/test_widgets.py::test_range_slider[horizontal]
+PASSED lib/matplotlib/tests/test_widgets.py::test_range_slider[vertical]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[True-True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[True-False]
+PASSED lib/matplotlib/tests/test_widgets.py::test_MultiCursor[False-True]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rect_visibility[png]
+PASSED lib/matplotlib/tests/test_widgets.py::test_rect_visibility[pdf]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[1]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[2]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove[3]
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_remove_first_point
+PASSED lib/matplotlib/tests/test_widgets.py::test_polygon_selector_redraw
+PASSED lib/matplotlib/tests/test_axes.py::test_axvspan_epoch[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_axvspan_epoch[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_axhspan_epoch[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_axhspan_epoch[pdf]
+PASSED lib/matplotlib/tests/test_axes.py::test_axline_minmax[axvspan-axhspan-args1]
+SKIPPED [1] lib/matplotlib/testing/compare.py:274: Don't know how to convert .svg files to png
+SKIPPED [2] ../opt/miniconda3/envs/testbed/lib/python3.8/contextlib.py:75: Cannot compare svg files on this system
+FAILED lib/matplotlib/tests/test_widgets.py::test_rectangle_selector - matplo...
+=========== 1 failed, 39 passed, 3 skipped, 736 deselected in 9.45s ============
+
+===== exit code 1 at 2026-12-23T08:52:05Z
