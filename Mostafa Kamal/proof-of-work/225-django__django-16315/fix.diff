@@ -1,0 +1,135 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index be8580f..cb7029a 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -698,7 +698,7 @@ class QuerySet(AltersData):
+                 raise NotSupportedError(
+                     "This database backend does not support ignoring conflicts."
+                 )
+-            return OnConflict.IGNORE
++            return OnConflict.IGNORE, update_fields, unique_fields
+         elif update_conflicts:
+             if not db_features.supports_update_conflicts:
+                 raise NotSupportedError(
+@@ -719,7 +719,7 @@ class QuerySet(AltersData):
+                 raise ValueError(
+                     "Unique fields that can trigger the upsert must be provided."
+                 )
+-            # Updating primary keys and non-concrete fields is forbidden.
++            # Convert field names to model fields for later use.
+             update_fields = [self.model._meta.get_field(name) for name in update_fields]
+             if any(not f.concrete or f.many_to_many for f in update_fields):
+                 raise ValueError(
+@@ -740,8 +740,8 @@ class QuerySet(AltersData):
+                         "bulk_create() can only be used with concrete fields "
+                         "in unique_fields."
+                     )
+-            return OnConflict.UPDATE
+-        return None
++            return OnConflict.UPDATE, update_fields, unique_fields
++        return None, update_fields, unique_fields
+ 
+     def bulk_create(
+         self,
+@@ -788,7 +788,7 @@ class QuerySet(AltersData):
+             unique_fields = [
+                 opts.pk.name if name == "pk" else name for name in unique_fields
+             ]
+-        on_conflict = self._check_bulk_create_options(
++        on_conflict, update_fields, unique_fields = self._check_bulk_create_options(
+             ignore_conflicts,
+             update_conflicts,
+             update_fields,
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index 0562a71..cf5b712 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -1725,8 +1725,8 @@ class SQLInsertCompiler(SQLCompiler):
+         on_conflict_suffix_sql = self.connection.ops.on_conflict_suffix_sql(
+             fields,
+             self.query.on_conflict,
+-            self.query.update_fields,
+-            self.query.unique_fields,
++            [field.column for field in self.query.update_fields],
++            [field.column for field in self.query.unique_fields],
+         )
+         if (
+             self.returning_fields
+diff --git a/tests/bulk_create/models.py b/tests/bulk_create/models.py
+index 27abc41..b8c8331 100644
+--- a/tests/bulk_create/models.py
++++ b/tests/bulk_create/models.py
+@@ -75,6 +75,20 @@ class UpsertConflict(models.Model):
+     name = models.CharField(max_length=15)
+ 
+ 
++class UpsertUniqueConstraint(models.Model):
++    upsert_unique_constraint_field_1 = models.IntegerField(db_column="UpsertUniqueConstraintField1")
++    upsert_unique_constraint_field_2 = models.IntegerField(db_column="UpsertUniqueConstraintField2")
++    name = models.CharField(db_column="Name", max_length=15)
++
++    class Meta:
++        constraints = [
++            models.UniqueConstraint(
++                fields=("upsert_unique_constraint_field_1", "upsert_unique_constraint_field_2"),
++                name="upsertuniqueconstraint_upsert_unique_constraint_field_1_upsert_unique_constraint_field_2_uniq",
++            ),
++        ]
++
++
+ class NoFields(models.Model):
+     pass
+ 
+diff --git a/tests/bulk_create/tests.py b/tests/bulk_create/tests.py
+index 6c490d1..0eb3206 100644
+--- a/tests/bulk_create/tests.py
++++ b/tests/bulk_create/tests.py
+@@ -34,6 +34,7 @@ from .models import (
+     State,
+     TwoFields,
+     UpsertConflict,
++    UpsertUniqueConstraint,
+ )
+ 
+ 
+@@ -772,3 +773,40 @@ class BulkCreateTests(TestCase):
+     @skipIfDBFeature("supports_update_conflicts_with_target")
+     def test_update_conflicts_no_unique_fields(self):
+         self._test_update_conflicts([])
++
++    @skipUnlessDBFeature(
++        "supports_update_conflicts", "supports_update_conflicts_with_target"
++    )
++    def test_update_conflicts_mixed_case_columns(self):
++        """
++        Fields with db_column set that differs in case must be quoted using
++        their db_column in ON CONFLICT / DO UPDATE clauses (#34980).
++        """
++        UpsertUniqueConstraint.objects.bulk_create(
++            [
++                UpsertUniqueConstraint(
++                    upsert_unique_constraint_field_1=1,
++                    upsert_unique_constraint_field_2=2,
++                    name="John",
++                ),
++            ]
++        )
++        conflicting_objects = [
++            UpsertUniqueConstraint(
++                upsert_unique_constraint_field_1=1,
++                upsert_unique_constraint_field_2=2,
++                name="Steve",
++            ),
++        ]
++        UpsertUniqueConstraint.objects.bulk_create(
++            conflicting_objects,
++            update_conflicts=True,
++            update_fields=["name"],
++            unique_fields=[
++                "upsert_unique_constraint_field_1",
++                "upsert_unique_constraint_field_2",
++            ],
++        )
++        self.assertEqual(UpsertUniqueConstraint.objects.count(), 1)
++        obj = UpsertUniqueConstraint.objects.get()
++        self.assertEqual(obj.name, "Steve")
