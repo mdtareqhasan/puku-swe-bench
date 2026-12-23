@@ -1,0 +1,57 @@
+diff --git a/HISTORY.rst b/HISTORY.rst
+index d2bbdd9..14058c0 100644
+--- a/HISTORY.rst
++++ b/HISTORY.rst
+@@ -3,6 +3,16 @@
+ Release History
+ ---------------
+ 
++2.9.1 (2015-12-16)
++++++++++++++++++++
++
++**Bugfixes**
++
++- Fixed a regression where passing binary data (``bytes``) to the ``data``
++  argument raised ``UnicodeDecodeError`` on Python 3 because the payload was
++  coerced with ``to_native_string``. Binary payloads are now passed through
++  unchanged, restoring the 2.8 behaviour. (#2930)
++
+ 2.9.0 (2015-12-15)
+ ++++++++++++++++++
+ 
+diff --git a/requests/models.py b/requests/models.py
+index 9c624d3..f398c27 100644
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -81,6 +81,10 @@ class RequestEncodingMixin(object):
+         """
+ 
+         if isinstance(data, (str, bytes)):
++            # Return binary payload as-is; only text payloads need native-string
++            # coercion. (gh-2930: to_native_string decoded bytes as ASCII.)
++            if isinstance(data, bytes):
++                return data
+             return to_native_string(data)
+         elif hasattr(data, 'read'):
+             return data
+diff --git a/test_requests.py b/test_requests.py
+index 137edc0..dc257eb 100755
+--- a/test_requests.py
++++ b/test_requests.py
+@@ -575,6 +575,16 @@ class TestRequests(object):
+             method=u('POST'), url=httpbin('post'), files=files)
+         assert r.status_code == 200
+ 
++    def test_binary_payload_as_data(self):
++        # Regression for gh-2930: passing a binary payload as data must not be
++        # coerced through to_native_string (ASCII decoding on Python 3).
++        payload = u('\xf6\xf6\xf6').encode('utf-8')
++        prep = requests.Request(method='PUT',
++                                url='http://httpbin.org/put',
++                                data=payload).prepare()
++        assert prep.body == payload
++        assert prep.headers['Content-Length'] == str(len(payload))
++
+     def test_unicode_method_name_with_request_object(self, httpbin):
+         files = {'file': open('test_requests.py', 'rb')}
+         s = requests.Session()
