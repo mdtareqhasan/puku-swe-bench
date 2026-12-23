@@ -14,7 +14,7 @@ independent, evidence-preserving workflow.
   against the parquet row order, 500 unique IDs).
 - Allocation under test: positions **401–500** (1-based): positions 401–425
   belong to `sphinx-doc/sphinx`, positions 426–500 to `sympy/sympy`. Positions
-  401–438 have been executed and published; 439–500 are metadata-only.
+  401–439 have been executed and published; 440–500 are metadata-only.
 
 ## Integrity rules
 

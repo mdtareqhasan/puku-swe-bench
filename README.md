@@ -10,10 +10,10 @@ execution evidence, generate a professional PDF report, and publish that report
 to this repository.
 
 This repository contains the running results of the allocation covering dataset
-positions **401–438** of the official 500-task SWE-bench Verified dataset: the
+positions **401–439** of the official 500-task SWE-bench Verified dataset: the
 first 25 tasks were executed against the
 [`sphinx-doc/sphinx`](https://github.com/sphinx-doc/sphinx) repository and the
-next 13 against [`sympy/sympy`](https://github.com/sympy/sympy), each at its
+next 14 against [`sympy/sympy`](https://github.com/sympy/sympy), each at its
 official base commit, with one per-task PDF report published here.
 
 ---
@@ -65,9 +65,9 @@ The evaluation exercises:
 - File used: `data/test-00000-of-00001.parquet` (split `test`, 500 rows)
 - Allocation: positions **401–500** (1-based) of the dataset's `instance_id`
   sorted order — the final 100 tasks:
-  - **Positions 401–438 — executed and published** (38 tasks: 25 ×
-    `sphinx-doc/sphinx`, 13 × `sympy/sympy`; results below).
-  - **Positions 439–500 — newly allocated, NOT started** (62 tasks: 62 ×
+  - **Positions 401–439 — executed and published** (39 tasks: 25 ×
+    `sphinx-doc/sphinx`, 14 × `sympy/sympy`; results below).
+  - **Positions 440–500 — newly allocated, NOT started** (61 tasks: 61 ×
     `sympy/sympy`). Metadata only — collected,
     verified against the official dataset, and documented; no task in this
     block has been executed or solved. See
@@ -150,12 +150,12 @@ Two different things are recorded per task; they must not be conflated.
 official Docker evaluation harness (apply model patch + test patch, run the
 FAIL_TO_PASS/PASS_TO_PASS evaluation script). That harness was **not available**
 in this benchmarking environment, so the official `resolved` value is **N/A for
-all 38 tasks**. Local pytest evidence (F2P green with fix, red at base; P2P and
+all 39 tasks**. Local pytest evidence (F2P green with fix, red at base; P2P and
 regression suites unchanged) is reported per task instead — it is *supporting
 evidence*, not the official verdict. No task is represented as an official
 "resolved" success.
 
-All 38 executed tasks (positions 401–438) finished; none errored, timed out, or
+All 39 executed tasks (positions 401–439) finished; none errored, timed out, or
 was blocked in the final recorded runs.
 
 ## G. Repository Structure
@@ -238,26 +238,27 @@ executed.
 | 436 | sympy__sympy-13615 | `50d8a102f073` | Finished | N/A | [task-436-Report.pdf](task-436-Report.pdf) |
 | 437 | sympy__sympy-13647 | `67e3c956083d` | Finished | N/A | [task-437-Report.pdf](task-437-Report.pdf) |
 | 438 | sympy__sympy-13757 | `a5e6a101869e` | Finished | N/A | [task-438-Report.pdf](task-438-Report.pdf) |
+| 439 | sympy__sympy-13798 | `7121bdf1facd` | Finished | N/A | [task-439-Report.pdf](task-439-Report.pdf) |
 
 Execution times range from 0m16s (task-434) to 31m24s (task-419) excluding task-424
 (8h03m17s total, dominated by a host-reboot interruption ~04:13–11:13 UTC that wiped /tmp;
-active solve and verification before and after the reboot); tasks 434–438 record
+active solve and verification before and after the reboot); tasks 434–439 record
 solve+verify spans only. Full
 start/end timestamps per task are in [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
 and [`workspaces-tanim/`](workspaces-tanim/).
 
-### Allocated but not started (positions 439–500)
+### Allocated but not started (positions 440–500)
 
-62 additional tasks have been allocated and their metadata collected and
+61 additional tasks have been allocated and their metadata collected and
 verified against the official dataset, but **none has been executed**. They
-are documented as an allocation block — 62 × `sympy/sympy`
-(positions 439–500) — in
+are documented as an allocation block — 61 × `sympy/sympy`
+(positions 440–500) — in
 [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), with verbatim problem statements
 in [`dataset-tanim/PROBLEM_STATEMENTS_421_500.md`](dataset-tanim/PROBLEM_STATEMENTS_421_500.md)
 and machine-readable metadata in
 [`dataset-tanim/TASK_METADATA_421_500.json`](dataset-tanim/TASK_METADATA_421_500.json).
 All remaining entries carry execution status **Not Started**, verifier result **N/A**,
-report filename **Pending**, publication status **Not Started** (positions 421–438 are
+report filename **Pending**, publication status **Not Started** (positions 421–439 are
 excepted — executed and published above).
 
 ## I. Reproduction Guide
