@@ -2,9 +2,9 @@
 <p align="center"><b>Mostafa Kamal</b> · tasks 201–300</p>
 
 <p align="center">
-  <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-65%25-orange?style=for-the-badge">
-  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-36%20of%2055-success?style=for-the-badge">
-  <img alt="Tested" src="https://img.shields.io/badge/Tested-55%20of%20100-blue?style=for-the-badge">
+  <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-64%25-orange?style=for-the-badge">
+  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-36%20of%2056-success?style=for-the-badge">
+  <img alt="Tested" src="https://img.shields.io/badge/Tested-56%20of%20100-blue?style=for-the-badge">
   <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-informational?style=for-the-badge">
   <img alt="Model" src="https://img.shields.io/badge/Model-Puku--ai%202.8%20Auto%20+%20Qwen%204%20+%20puku--ai--2.8%20(chat%20log)%20--%20NOT%20Qwen%204-purple?style=for-the-badge">
 </p>
@@ -14,9 +14,9 @@
 
 ## Progress
 
-`▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱▱▱▱▱▱` **55 / 100** tested
+`▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱▱▱▱▱▱` **56 / 100** tested
 
-🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟥🟥🟥🟩🟥🟩🟥🟥🟩🟩🟩🟥🟩🟩🟩🟩🟩🟩🟩🟩🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟥🟥🟥🟩🟥🟩🟥🟥🟩🟩🟩🟥🟩🟩🟩🟩🟩🟩🟩🟩🟥🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 
 🟩 resolved · 🟥 unresolved · 🟧 error / timed out / blocked · ⬜ not run yet (first 30 shown)
 
@@ -25,11 +25,11 @@
 | | Count |
 |---|---:|
 | ✅ Resolved | **36** |
-| ❌ Unresolved | **19** |
+| ❌ Unresolved | **20** |
 | ⚠️ Error / Timed out / Blocked | **0** |
 | 🚫 Invalid attempts (setup mistakes, not counted) | **1** |
-| 🧭 Unaided runs (no upstream-fix lookup) | **44** of 55 |
-| ⏱️ Average time per task | **9m 18s** |
+| 🧭 Unaided runs (no upstream-fix lookup) | **45** of 56 |
+| ⏱️ Average time per task | **9m 19s** |
 | ⚡ Fastest / slowest | 1m 16s / 30m 16s |
 
 ## Task board
@@ -91,13 +91,14 @@
 | 255 | `matplotlib__matplotlib-14623` | ✅ Resolved | 1/1 | 400/400 | 30m 10s | no | [open](proof-of-work/255-matplotlib__matplotlib-14623/report.md) |
 | 256 | `matplotlib__matplotlib-20488` | ✅ Resolved | 1/1 | 111/111 | 12m 18s | yes | [open](proof-of-work/256-matplotlib__matplotlib-20488/report.md) |
 | 257 | `matplotlib__matplotlib-20676` | ❌ Unresolved | 0/2 | 32/32 | 4m 6s | yes | [open](proof-of-work/257-matplotlib__matplotlib-20676/report.md) |
+| 258 | `matplotlib__matplotlib-20826` | ❌ Unresolved | 0/1 | 673/673 | 10m 47s | yes | [open](proof-of-work/258-matplotlib__matplotlib-20826/report.md) |
 
 ## By project
 
 | Project | Tested | Resolved |
 |---|---:|---:|
 | `django/django` | 51 | 33 |
-| `matplotlib/matplotlib` | 4 | 3 |
+| `matplotlib/matplotlib` | 5 | 3 |
 
 ## Incidents (kept for transparency)
 

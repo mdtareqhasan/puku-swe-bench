@@ -1,0 +1,42 @@
+diff --git a/lib/matplotlib/axes/_base.py b/lib/matplotlib/axes/_base.py
+index 802fd3c..c424b74 100644
+--- a/lib/matplotlib/axes/_base.py
++++ b/lib/matplotlib/axes/_base.py
+@@ -1191,6 +1191,17 @@ class _AxesBase(martist.Artist):
+ 
+         xaxis_visible = self.xaxis.get_visible()
+         yaxis_visible = self.yaxis.get_visible()
++        # Remember whether this axes was part of a shared group so that
++        # cla()/clear() can keep the group's major/minor tick Tickers intact;
++        # Axis.clear() would otherwise reset them to independent scale
++        # defaults, producing extra ticks or re-shown tick labels on hidden
++        # follower axes (GH issue #20826).
++        prev_major = {name: getattr(self, f'{name}axis').major
++                      for name in ('x', 'y')
++                      if self in self._shared_axes[name]}
++        prev_minor = {name: getattr(self, f'{name}axis').minor
++                      for name in ('x', 'y')
++                      if self in self._shared_axes[name]}
+ 
+         self.xaxis.clear()
+         self.yaxis.clear()
+@@ -1203,6 +1214,9 @@ class _AxesBase(martist.Artist):
+ 
+         if self._sharex is not None:
+             self.sharex(self._sharex)
++            if "x" in prev_major:
++                self.xaxis.major, self.xaxis.minor = prev_major['x'], \
++                    prev_minor['x']
+         else:
+             self.xaxis._set_scale('linear')
+             try:
+@@ -1211,6 +1225,9 @@ class _AxesBase(martist.Artist):
+                 pass
+         if self._sharey is not None:
+             self.sharey(self._sharey)
++            if "y" in prev_major:
++                self.yaxis.major, self.yaxis.minor = prev_major['y'], \
++                    prev_minor['y']
+         else:
+             self.yaxis._set_scale('linear')
+             try:
