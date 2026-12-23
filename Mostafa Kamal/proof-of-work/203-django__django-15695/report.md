@@ -3,7 +3,7 @@
 <p align="center">
   <img alt="Result" src="https://img.shields.io/badge/Result-Unresolved-red?style=for-the-badge">
   <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-blue?style=for-the-badge">
-  <img alt="Model" src="https://img.shields.io/badge/Model-Qwen%204-purple?style=for-the-badge">
+  <img alt="Model" src="https://img.shields.io/badge/Model-puku--ai--2.8%20(chat%20log)%20--%20NOT%20Qwen%204-purple?style=for-the-badge">
   <img alt="Run" src="https://img.shields.io/badge/Run-Unaided-success?style=for-the-badge">
 </p>
 
@@ -20,7 +20,7 @@
 | **Tester** | Mostafa Kamal |
 | **Date** | 2026-12-22 |
 | **Effort shown** | High |
-| **Notes** | Qwen workflow (Puku Editor, containerised tests). Agent self-reported status: Finished. |
+| **Notes** | Qwen workflow (Puku Editor, containerised tests). Agent self-reported status: Finished. | WRONG MODEL per chat log |
 
 ## Timeline (UTC)
 
@@ -326,6 +326,12 @@ django.db.utils.ProgrammingError: relation "new_pony_test_idx" already exists
 ```
 
 </details>
+
+## Machine-recorded proof (from the editor's chat log)
+
+- **Model that actually answered:** `puku-ai-2.8`
+- **Upstream-lookup indicators found:** 0
+- Full tool/command list: [agent-trace.md](agent-trace.md)
 
 ## Run integrity
 

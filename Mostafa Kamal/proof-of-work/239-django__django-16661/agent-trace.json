@@ -1,0 +1,22 @@
+{
+ "task": 239,
+ "models": {
+  "or-qwen4-35b-a3b": 931
+ },
+ "tools": {
+  "(shell command)": 76,
+  "grep_search": 53,
+  "read_file": 168,
+  "replace_string_in_file": 39,
+  "web_search": 1,
+  "reflect": 1
+ },
+ "flags": [
+  [
+   "network-style tool `web_search`",
+   "{\"query\": \"django contrib/admin/options.py lookup_allowed \\\"prev_field\\\" \\\"path_infos[-1].target_fields\\\" source code\"}"
+  ]
+ ],
+ "start": 1797996268.945,
+ "end": 1797998250.662
+}

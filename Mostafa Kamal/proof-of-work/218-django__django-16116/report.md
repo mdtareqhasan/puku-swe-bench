@@ -4,11 +4,14 @@
   <img alt="Result" src="https://img.shields.io/badge/Result-Resolved-brightgreen?style=for-the-badge">
   <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-blue?style=for-the-badge">
   <img alt="Model" src="https://img.shields.io/badge/Model-Qwen%204-purple?style=for-the-badge">
-  <img alt="Run" src="https://img.shields.io/badge/Run-Unaided-success?style=for-the-badge">
+  <img alt="Run" src="https://img.shields.io/badge/Run-Aided-orange?style=for-the-badge">
 </p>
 
 > [!TIP]
 > **Verified fix.** The official SWE-bench Docker harness reports `resolved: True` — 1/1 target tests and 137/137 regression tests pass.
+
+> [!CAUTION]
+> The editor looked up the upstream fix — **exclude this run from unaided scores.**
 
 ## At a glance
 
@@ -20,7 +23,7 @@
 | **Tester** | Mostafa Kamal |
 | **Date** | 2026-12-22 |
 | **Effort shown** | High |
-| **Notes** | Qwen workflow (Puku Editor, containerised tests). Agent self-reported status: Finished. |
+| **Notes** | Qwen workflow (Puku Editor, containerised tests). Agent self-reported status: Finished. | upstream lookup DETECTED in the chat log (5 indicator(s)); the agent had declared none | EXCLUDE FROM UNAIDED SCORE |
 
 ## Timeline (UTC)
 
@@ -340,11 +343,17 @@ Noticed when reading ​PR to adjust the documentation of migrate --check. I thi
 
 </details>
 
+## Machine-recorded proof (from the editor's chat log)
+
+- **Model that actually answered:** `or-qwen4-35b-a3b`
+- **Upstream-lookup indicators found:** 5
+- Full tool/command list: [agent-trace.md](agent-trace.md)
+
 ## Run integrity
 
 - [x] One attempt, fresh chat, original prompt only
 - [x] No hints, edits or retries
-- [x] No lookup of the upstream fix
+- [ ] No lookup of the upstream fix
 - [x] Graded by the official SWE-bench Docker harness, not by the editor's own claim
 
 <sub>Generated from the official grading output.</sub>

@@ -23,7 +23,7 @@
 | **Tester** | Mostafa Kamal |
 | **Date** | 2026-12-22 |
 | **Effort shown** | High |
-| **Notes** | Qwen workflow (Puku Editor, containerised tests). Agent self-reported status: Finished. | EXCLUDE FROM UNAIDED SCORE |
+| **Notes** | Qwen workflow (Puku Editor, containerised tests). Agent self-reported status: Finished. | upstream lookup DETECTED in the chat log (4 indicator(s)); the agent had declared none | EXCLUDE FROM UNAIDED SCORE |
 
 ## Timeline (UTC)
 
@@ -360,6 +360,12 @@ So that you can't use link "​http://0:8000/" in your browser. Output should be
 ```
 
 </details>
+
+## Machine-recorded proof (from the editor's chat log)
+
+- **Model that actually answered:** `or-qwen4-35b-a3b`
+- **Upstream-lookup indicators found:** 4
+- Full tool/command list: [agent-trace.md](agent-trace.md)
 
 ## Run integrity
 

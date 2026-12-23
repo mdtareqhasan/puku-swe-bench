@@ -6,7 +6,7 @@
   <img alt="Resolved" src="https://img.shields.io/badge/Resolved-27%20of%2044-success?style=for-the-badge">
   <img alt="Tested" src="https://img.shields.io/badge/Tested-44%20of%20100-blue?style=for-the-badge">
   <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-informational?style=for-the-badge">
-  <img alt="Model" src="https://img.shields.io/badge/Model-Puku--ai%202.8%20Auto%20+%20Qwen%204-purple?style=for-the-badge">
+  <img alt="Model" src="https://img.shields.io/badge/Model-Puku--ai%202.8%20Auto%20+%20Qwen%204%20+%20puku--ai--2.8%20(chat%20log)%20--%20NOT%20Qwen%204-purple?style=for-the-badge">
 </p>
 
 > [!NOTE]
@@ -28,7 +28,7 @@
 | ❌ Unresolved | **17** |
 | ⚠️ Error / Timed out / Blocked | **0** |
 | 🚫 Invalid attempts (setup mistakes, not counted) | **1** |
-| 🧭 Unaided runs (no upstream-fix lookup) | **38** of 44 |
+| 🧭 Unaided runs (no upstream-fix lookup) | **35** of 44 |
 | ⏱️ Average time per task | **8m 35s** |
 | ⚡ Fastest / slowest | 1m 16s / 30m 16s |
 
@@ -53,12 +53,12 @@
 | 215 | `django__django-16032` | ✅ Resolved | 2/2 | 77/77 | 9m 46s | yes | [open](proof-of-work/215-django__django-16032/report.md) |
 | 216 | `django__django-16082` | ✅ Resolved | 2/2 | 170/170 | 3m 6s | yes | [open](proof-of-work/216-django__django-16082/report.md) |
 | 217 | `django__django-16100` | ❌ Unresolved | 1/1 | 58/59 | 30m 16s | no | [open](proof-of-work/217-django__django-16100/report.md) |
-| 218 | `django__django-16116` | ✅ Resolved | 1/1 | 137/137 | 2m 16s | yes | [open](proof-of-work/218-django__django-16116/report.md) |
+| 218 | `django__django-16116` | ✅ Resolved | 1/1 | 137/137 | 2m 16s | no | [open](proof-of-work/218-django__django-16116/report.md) |
 | 219 | `django__django-16136` | ✅ Resolved | 2/2 | 7/7 | 1m 46s | yes | [open](proof-of-work/219-django__django-16136/report.md) |
-| 220 | `django__django-16139` | ✅ Resolved | 1/1 | 86/86 | 6m 6s | yes | [open](proof-of-work/220-django__django-16139/report.md) |
+| 220 | `django__django-16139` | ✅ Resolved | 1/1 | 86/86 | 6m 6s | no | [open](proof-of-work/220-django__django-16139/report.md) |
 | 221 | `django__django-16145` | ✅ Resolved | 1/1 | 174/174 | 9m 46s | no | [open](proof-of-work/221-django__django-16145/report.md) |
 | 222 | `django__django-16255` | ✅ Resolved | 1/1 | 36/36 | 1m 46s | yes | [open](proof-of-work/222-django__django-16255/report.md) |
-| 223 | `django__django-16256` | ❌ Unresolved | 0/9 | 53/53 | 2m 16s | yes | [open](proof-of-work/223-django__django-16256/report.md) |
+| 223 | `django__django-16256` | ❌ Unresolved | 0/9 | 53/53 | 2m 16s | no | [open](proof-of-work/223-django__django-16256/report.md) |
 | 224 | `django__django-16263` | ❌ Unresolved | 0/3 | 100/100 | 30m 16s | no | [open](proof-of-work/224-django__django-16263/report.md) |
 | 225 | `django__django-16315` | ✅ Resolved | 1/1 | 42/42 | 2m 46s | yes | [open](proof-of-work/225-django__django-16315/report.md) |
 | 226 | `django__django-16333` | ✅ Resolved | 1/1 | 87/87 | 6m 26s | yes | [open](proof-of-work/226-django__django-16333/report.md) |

@@ -23,7 +23,7 @@
 | **Tester** | Mostafa Kamal |
 | **Date** | 2026-12-23 |
 | **Effort shown** | High |
-| **Notes** | Qwen workflow (Puku Editor, containerised tests). Agent self-reported status: Timed out. | EXCLUDE FROM UNAIDED SCORE |
+| **Notes** | Qwen workflow (Puku Editor, containerised tests). Agent self-reported status: Timed out. | upstream lookup DETECTED in the chat log (1 indicator(s)); the agent had declared none | EXCLUDE FROM UNAIDED SCORE |
 
 ## Timeline (UTC)
 
@@ -207,6 +207,12 @@ I think this is caused by the admin thinking that having a foreign key field as 
 ```
 
 </details>
+
+## Machine-recorded proof (from the editor's chat log)
+
+- **Model that actually answered:** `or-qwen4-35b-a3b`
+- **Upstream-lookup indicators found:** 1
+- Full tool/command list: [agent-trace.md](agent-trace.md)
 
 ## Run integrity
 

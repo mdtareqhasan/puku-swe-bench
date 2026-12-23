@@ -320,6 +320,12 @@ When looking at the Django source code, I see that the ​salted_hmac function u
 
 </details>
 
+## Machine-recorded proof (from the editor's chat log)
+
+- **Model that actually answered:** `or-qwen4-35b-a3b`
+- **Upstream-lookup indicators found:** 0
+- Full tool/command list: [agent-trace.md](agent-trace.md)
+
 ## Run integrity
 
 - [x] One attempt, fresh chat, original prompt only
