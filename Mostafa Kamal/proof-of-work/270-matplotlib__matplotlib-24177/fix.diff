@@ -1,0 +1,50 @@
+diff --git a/lib/matplotlib/path.py b/lib/matplotlib/path.py
+index 75566cd..14f9708 100644
+--- a/lib/matplotlib/path.py
++++ b/lib/matplotlib/path.py
+@@ -395,6 +395,16 @@ class Path:
+         if not len(self):
+             return
+ 
++        if simplify is None and self._codes is None:
++            # Paths created from vertices alone (without codes) cannot be
++            # simplified: Agg's line simplification merges nearly-colinear
++            # vertices, which for a dense sequence of short segments could
++            # remove arbitrarily long stretches of the outline.  Corners that
++            # carry extrema (e.g. the tallest bin of a hist(..., 'step')
++            # polygon, cf. issue #24177) would then be dropped from the axes
++            # data limits and break autoscaling, so keep every vertex here.
++            simplify = False
++
+         cleaned = self.cleaned(transform=transform,
+                                remove_nans=remove_nans, clip=clip,
+                                snap=snap, stroke_width=stroke_width,
+diff --git a/lib/matplotlib/tests/test_axes.py b/lib/matplotlib/tests/test_axes.py
+index bd7940a..aa69b80 100644
+--- a/lib/matplotlib/tests/test_axes.py
++++ b/lib/matplotlib/tests/test_axes.py
+@@ -2075,6 +2075,24 @@ def test_hist_density():
+     ax.hist(data, density=True)
+ 
+ 
++@pytest.mark.parametrize('histtype', ['step', 'stepfilled'])
++def test_hist_density_step_autoscale(histtype):
++    # Autoscaling must account for the full height of the step histogram
++    # polygon, including its single tallest bin corner; simplifying the
++    # code-less polygon used for histtype='step' could drop that corner from
++    # the data limits and cut the histogram off (issue #24177).
++    rng = np.random.RandomState(19680801)
++    data = rng.randn(10000) * 1.2
++    fig, ax = plt.subplots()
++    tops, bins, patches = ax.hist(data, bins=50, density=True,
++                                  histtype=histtype)
++    assert_allclose(tops.max(), patches[0].get_path().vertices[:, 1].max())
++    fig.canvas.draw()
++    ymin, ymax = ax.get_ylim()
++    assert ymin <= tops.min()
++    assert ymax >= tops.max()
++
++
+ def test_hist_unequal_bins_density():
+     # Test correct behavior of normalized histogram with unequal bins
+     # https://github.com/matplotlib/matplotlib/issues/9557

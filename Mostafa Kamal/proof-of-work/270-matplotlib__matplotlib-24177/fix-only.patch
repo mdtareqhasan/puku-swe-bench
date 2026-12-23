@@ -1,0 +1,21 @@
+diff --git a/lib/matplotlib/path.py b/lib/matplotlib/path.py
+index 75566cd..14f9708 100644
+--- a/lib/matplotlib/path.py
++++ b/lib/matplotlib/path.py
+@@ -395,6 +395,16 @@ class Path:
+         if not len(self):
+             return
+ 
++        if simplify is None and self._codes is None:
++            # Paths created from vertices alone (without codes) cannot be
++            # simplified: Agg's line simplification merges nearly-colinear
++            # vertices, which for a dense sequence of short segments could
++            # remove arbitrarily long stretches of the outline.  Corners that
++            # carry extrema (e.g. the tallest bin of a hist(..., 'step')
++            # polygon, cf. issue #24177) would then be dropped from the axes
++            # data limits and break autoscaling, so keep every vertex here.
++            simplify = False
++
+         cleaned = self.cleaned(transform=transform,
+                                remove_nans=remove_nans, clip=clip,
+                                snap=snap, stroke_width=stroke_width,
