@@ -1,0 +1,2290 @@
+
+===== 2026-12-23T07:39:58Z  container=qwen-255  cmd: pytest -rA lib/matplotlib/tests/test_scale.py -k log
+Matplotlib is not built with the correct FreeType version to run tests.  Set local_freetype=True in setup.cfg and rebuild. Expect many image comparison failures below. Expected freetype version 2.6.1. Found freetype version 2.11.1. Freetype build type is not local
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 14 items / 2 deselected / 12 selected
+
+lib/matplotlib/tests/test_scale.py .Fs.........                          [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_log_scales[pdf] _____________________________
+
+ext = 'pdf'
+
+    @pytest.mark.parametrize("ext", extensions)
+    def wrapper(ext):
+        fig_test = plt.figure("test")
+        fig_ref = plt.figure("reference")
+        func(fig_test, fig_ref)
+        test_image_path = str(
+            result_dir / (func.__name__ + "." + ext))
+        ref_image_path = str(
+            result_dir / (func.__name__ + "-expected." + ext))
+        fig_test.savefig(test_image_path)
+        fig_ref.savefig(ref_image_path)
+>       _raise_on_image_difference(
+            ref_image_path, test_image_path, tol=tol)
+
+lib/matplotlib/testing/decorators.py:468: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:435: in compare_images
+    actual = convert(actual, False)
+lib/matplotlib/testing/compare.py:342: in convert
+    converter[extension](filename, newname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.testing.compare._GSConverter object at 0x7f18f0b2ceb0>
+orig = '/testbed/result_images/test_scale/test_log_scales.pdf'
+dest = '/testbed/result_images/test_scale/test_log_scales_pdf.png'
+
+    def __call__(self, orig, dest):
+        if not self._proc:
+            self._proc = subprocess.Popen(
+                [mpl._get_executable_info("gs").executable,
+                 "-dNOPAUSE", "-sDEVICE=png16m"],
+                # As far as I can see, ghostscript never outputs to stderr.
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                self._read_until(b"\nGS")
+            except _ConverterError:
+                raise OSError("Failed to start Ghostscript")
+    
+        def encode_and_escape(name):
+            return (os.fsencode(name)
+                    .replace(b"\\", b"\\\\")
+                    .replace(b"(", br"\(")
+                    .replace(b")", br"\)"))
+    
+        self._proc.stdin.write(
+            b"<< /OutputFile ("
+            + encode_and_escape(dest)
+            + b") >> setpagedevice ("
+            + encode_and_escape(orig)
+            + b") run flush\n")
+        self._proc.stdin.flush()
+        # GS> if nothing left on the stack; GS<n> if n items left on the stack.
+        err = self._read_until(b"GS")
+        stack = self._read_until(b">")
+        if stack or not os.path.exists(dest):
+            stack_size = int(stack[1:]) if stack else 0
+            self._proc.stdin.write(b"pop\n" * stack_size)
+            # Using the systemencoding should at least get the filenames right.
+>           raise ImageComparisonFailure(
+                (err + b"GS" + stack + b">")
+                .decode(sys.getfilesystemencoding(), "replace"))
+E           matplotlib.testing.exceptions.ImageComparisonFailure: >Error: /invalidfileaccess in --run--
+E           Operand stack:
+E              (/testbed/result_images/test_scale/test_log_scales.pdf)   (r)
+E           Execution stack:
+E              %interp_exit   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   run   %loop_continue   run   run   false   1   %stopped_push   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   1990   1   3   %oparray_pop   run
+E           Dictionary stack:
+E              --dict:762/1123(ro)(G)--   --dict:0/20(G)--   --dict:75/200(L)--
+E           Current allocation mode is local
+E           Last OS error: Permission denied
+E           Current file position is 152
+E           GS<1>
+
+lib/matplotlib/testing/compare.py:206: ImageComparisonFailure
+=============================== warnings summary ===============================
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+  /testbed/lib/matplotlib/__init__.py:200: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(module.__version__) < minver:
+
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+lib/matplotlib/__init__.py:332
+  /testbed/lib/matplotlib/__init__.py:332: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    version = LooseVersion(match.group(1))
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+lib/matplotlib/tests/test_scale.py::test_logscale_transform_repr
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The Log10Transform class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use LogTransform instead.
+    result = testfunction(**testargs)
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+lib/matplotlib/tests/test_scale.py::test_logscale_transform_repr
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The LogTransformBase class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use LogTransform instead.
+    result = testfunction(**testargs)
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The InvertedLog10Transform class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use InvertedLogTransform instead.
+    result = testfunction(**testargs)
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The InvertedLogTransformBase class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use InvertedLogTransform instead.
+    result = testfunction(**testargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_scale.py::test_log_scales[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_symlog_mask_nan
+PASSED lib/matplotlib/tests/test_scale.py::test_logit_scales[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_log_scatter
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_subs
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_mask[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_transform_repr
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_nonpos_values[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_invalid_log_lims
+SKIPPED [1] lib/matplotlib/testing/compare.py:317: Don't know how to convert svg files to png
+FAILED lib/matplotlib/tests/test_scale.py::test_log_scales[pdf] - matplotlib....
+====== 1 failed, 10 passed, 1 skipped, 2 deselected, 18 warnings in 6.92s ======
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/testbed/lib/matplotlib/testing/compare.py", line 158, in __del__
+    stream.close()
+BrokenPipeError: [Errno 32] Broken pipe
+
+===== exit code 1 at 2026-12-23T07:40:08Z
+
+===== 2026-12-23T07:40:13Z  container=qwen-255  cmd: pytest -rA lib/matplotlib/tests/test_scale.py::test_log_scales[pdf]
+Matplotlib is not built with the correct FreeType version to run tests.  Set local_freetype=True in setup.cfg and rebuild. Expect many image comparison failures below. Expected freetype version 2.6.1. Found freetype version 2.11.1. Freetype build type is not local
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 1 item
+
+lib/matplotlib/tests/test_scale.py F                                     [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_log_scales[pdf] _____________________________
+
+ext = 'pdf'
+
+    @pytest.mark.parametrize("ext", extensions)
+    def wrapper(ext):
+        fig_test = plt.figure("test")
+        fig_ref = plt.figure("reference")
+        func(fig_test, fig_ref)
+        test_image_path = str(
+            result_dir / (func.__name__ + "." + ext))
+        ref_image_path = str(
+            result_dir / (func.__name__ + "-expected." + ext))
+        fig_test.savefig(test_image_path)
+        fig_ref.savefig(ref_image_path)
+>       _raise_on_image_difference(
+            ref_image_path, test_image_path, tol=tol)
+
+lib/matplotlib/testing/decorators.py:468: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:435: in compare_images
+    actual = convert(actual, False)
+lib/matplotlib/testing/compare.py:342: in convert
+    converter[extension](filename, newname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.testing.compare._GSConverter object at 0x7fc81a4b1520>
+orig = '/testbed/result_images/test_scale/test_log_scales.pdf'
+dest = '/testbed/result_images/test_scale/test_log_scales_pdf.png'
+
+    def __call__(self, orig, dest):
+        if not self._proc:
+            self._proc = subprocess.Popen(
+                [mpl._get_executable_info("gs").executable,
+                 "-dNOPAUSE", "-sDEVICE=png16m"],
+                # As far as I can see, ghostscript never outputs to stderr.
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                self._read_until(b"\nGS")
+            except _ConverterError:
+                raise OSError("Failed to start Ghostscript")
+    
+        def encode_and_escape(name):
+            return (os.fsencode(name)
+                    .replace(b"\\", b"\\\\")
+                    .replace(b"(", br"\(")
+                    .replace(b")", br"\)"))
+    
+        self._proc.stdin.write(
+            b"<< /OutputFile ("
+            + encode_and_escape(dest)
+            + b") >> setpagedevice ("
+            + encode_and_escape(orig)
+            + b") run flush\n")
+        self._proc.stdin.flush()
+        # GS> if nothing left on the stack; GS<n> if n items left on the stack.
+        err = self._read_until(b"GS")
+        stack = self._read_until(b">")
+        if stack or not os.path.exists(dest):
+            stack_size = int(stack[1:]) if stack else 0
+            self._proc.stdin.write(b"pop\n" * stack_size)
+            # Using the systemencoding should at least get the filenames right.
+>           raise ImageComparisonFailure(
+                (err + b"GS" + stack + b">")
+                .decode(sys.getfilesystemencoding(), "replace"))
+E           matplotlib.testing.exceptions.ImageComparisonFailure: >Error: /invalidfileaccess in --run--
+E           Operand stack:
+E              (/testbed/result_images/test_scale/test_log_scales.pdf)   (r)
+E           Execution stack:
+E              %interp_exit   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   run   %loop_continue   run   run   false   1   %stopped_push   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   1990   1   3   %oparray_pop   run
+E           Dictionary stack:
+E              --dict:762/1123(ro)(G)--   --dict:0/20(G)--   --dict:75/200(L)--
+E           Current allocation mode is local
+E           Last OS error: Permission denied
+E           Current file position is 152
+E           GS<1>
+
+lib/matplotlib/testing/compare.py:206: ImageComparisonFailure
+=============================== warnings summary ===============================
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+  /testbed/lib/matplotlib/__init__.py:200: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(module.__version__) < minver:
+
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+lib/matplotlib/__init__.py:332
+  /testbed/lib/matplotlib/__init__.py:332: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    version = LooseVersion(match.group(1))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_scale.py::test_log_scales[pdf] - matplotlib....
+======================== 1 failed, 12 warnings in 0.83s ========================
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/testbed/lib/matplotlib/testing/compare.py", line 158, in __del__
+    stream.close()
+BrokenPipeError: [Errno 32] Broken pipe
+
+===== exit code 1 at 2026-12-23T07:40:15Z
+
+===== 2026-12-23T08:07:21Z  container=qwen-255  cmd: pytest -rA lib/matplotlib/tests/test_scale.py lib/matplotlib/tests/test_ticker.py
+Matplotlib is not built with the correct FreeType version to run tests.  Set local_freetype=True in setup.cfg and rebuild. Expect many image comparison failures below. Expected freetype version 2.6.1. Found freetype version 2.11.1. Freetype build type is not local
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 327 items
+
+lib/matplotlib/tests/test_scale.py .Fs...........                        [  4%]
+lib/matplotlib/tests/test_ticker.py .................................... [ 15%]
+........................................................................ [ 37%]
+........................................................................ [ 59%]
+........................................................................ [ 81%]
+.............................................................            [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_log_scales[pdf] _____________________________
+
+ext = 'pdf'
+
+    @pytest.mark.parametrize("ext", extensions)
+    def wrapper(ext):
+        fig_test = plt.figure("test")
+        fig_ref = plt.figure("reference")
+        func(fig_test, fig_ref)
+        test_image_path = str(
+            result_dir / (func.__name__ + "." + ext))
+        ref_image_path = str(
+            result_dir / (func.__name__ + "-expected." + ext))
+        fig_test.savefig(test_image_path)
+        fig_ref.savefig(ref_image_path)
+>       _raise_on_image_difference(
+            ref_image_path, test_image_path, tol=tol)
+
+lib/matplotlib/testing/decorators.py:468: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:435: in compare_images
+    actual = convert(actual, False)
+lib/matplotlib/testing/compare.py:342: in convert
+    converter[extension](filename, newname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.testing.compare._GSConverter object at 0x7f266e180430>
+orig = '/testbed/result_images/test_scale/test_log_scales.pdf'
+dest = '/testbed/result_images/test_scale/test_log_scales_pdf.png'
+
+    def __call__(self, orig, dest):
+        if not self._proc:
+            self._proc = subprocess.Popen(
+                [mpl._get_executable_info("gs").executable,
+                 "-dNOPAUSE", "-sDEVICE=png16m"],
+                # As far as I can see, ghostscript never outputs to stderr.
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                self._read_until(b"\nGS")
+            except _ConverterError:
+                raise OSError("Failed to start Ghostscript")
+    
+        def encode_and_escape(name):
+            return (os.fsencode(name)
+                    .replace(b"\\", b"\\\\")
+                    .replace(b"(", br"\(")
+                    .replace(b")", br"\)"))
+    
+        self._proc.stdin.write(
+            b"<< /OutputFile ("
+            + encode_and_escape(dest)
+            + b") >> setpagedevice ("
+            + encode_and_escape(orig)
+            + b") run flush\n")
+        self._proc.stdin.flush()
+        # GS> if nothing left on the stack; GS<n> if n items left on the stack.
+        err = self._read_until(b"GS")
+        stack = self._read_until(b">")
+        if stack or not os.path.exists(dest):
+            stack_size = int(stack[1:]) if stack else 0
+            self._proc.stdin.write(b"pop\n" * stack_size)
+            # Using the systemencoding should at least get the filenames right.
+>           raise ImageComparisonFailure(
+                (err + b"GS" + stack + b">")
+                .decode(sys.getfilesystemencoding(), "replace"))
+E           matplotlib.testing.exceptions.ImageComparisonFailure: >Error: /invalidfileaccess in --run--
+E           Operand stack:
+E              (/testbed/result_images/test_scale/test_log_scales.pdf)   (r)
+E           Execution stack:
+E              %interp_exit   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   run   %loop_continue   run   run   false   1   %stopped_push   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   1990   1   3   %oparray_pop   run
+E           Dictionary stack:
+E              --dict:762/1123(ro)(G)--   --dict:0/20(G)--   --dict:75/200(L)--
+E           Current allocation mode is local
+E           Last OS error: Permission denied
+E           Current file position is 152
+E           GS<1>
+
+lib/matplotlib/testing/compare.py:206: ImageComparisonFailure
+=============================== warnings summary ===============================
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+  /testbed/lib/matplotlib/__init__.py:200: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(module.__version__) < minver:
+
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+lib/matplotlib/__init__.py:332
+  /testbed/lib/matplotlib/__init__.py:332: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    version = LooseVersion(match.group(1))
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+lib/matplotlib/tests/test_scale.py::test_logscale_transform_repr
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The Log10Transform class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use LogTransform instead.
+    result = testfunction(**testargs)
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+lib/matplotlib/tests/test_scale.py::test_logscale_transform_repr
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The LogTransformBase class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use LogTransform instead.
+    result = testfunction(**testargs)
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The InvertedLog10Transform class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use InvertedLogTransform instead.
+    result = testfunction(**testargs)
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The InvertedLogTransformBase class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use InvertedLogTransform instead.
+    result = testfunction(**testargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_scale.py::test_log_scales[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_symlog_mask_nan
+PASSED lib/matplotlib/tests/test_scale.py::test_logit_scales[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_log_scatter
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_subs
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_mask[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_extra_kwargs_raise
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_transform_repr
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_nonpos_values[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_invalid_log_lims
+PASSED lib/matplotlib/tests/test_scale.py::test_function_scale[png]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_basic[20-100-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_basic[0.001-0.0001-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_basic[-1000000000000000.0-1000000000000000.0-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_basic[0-8.5e-51-expected3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_basic[-8.5e-51-0-expected4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_integer[-0.1-1.1-None-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_integer[-0.1-0.95-None-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_integer[1-55-steps2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLinearLocator::test_basic
+PASSED lib/matplotlib/tests/test_ticker.py::TestLinearLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestMultipleLocator::test_basic
+PASSED lib/matplotlib/tests/test_ticker.py::TestMultipleLocator::test_view_limits
+PASSED lib/matplotlib/tests/test_ticker.py::TestMultipleLocator::test_view_limits_round_numbers
+PASSED lib/matplotlib/tests/test_ticker.py::TestMultipleLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_basic
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_low_number_of_majorticks[0-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_low_number_of_majorticks[1-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_using_all_default_major_steps
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_number_of_minor_ticks[1-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_number_of_minor_ticks[2-4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_number_of_minor_ticks[2.5-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_number_of_minor_ticks[5-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_number_of_minor_ticks[10-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim0-ref0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim1-ref1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim2-ref2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim3-ref3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim4-ref4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim5-ref5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim6-ref6]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim7-ref7]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogLocator::test_basic
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogLocator::test_switch_to_autolocator
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestNullLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogitLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestFixedLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestIndexLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestSymmetricalLogLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[123-189-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-189--123-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[12341-12349-12340]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-12349--12341--12340]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[99999.5-100010.5-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-100010.5--99999.5--100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[99990.5-100000.5-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-100000.5--99990.5--100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[1233999-1234001-1234000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-1234001--1233999--1234000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[1-1-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[123-123-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[0.4538-0.4578-0.45]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[3789.12-3783.1-3780]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[45124.3-45831.75-45000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[0.000721-0.0007243-0.00072]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[12592.82-12591.43-12590]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[9.0-12.0-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[900.0-1200.0-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[1900.0-1200.0-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[0.99-1.01-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[9.99-10.01-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[99.99-100.01-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[5.99-6.01-6]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[15.99-16.01-16]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-0.452-0.492-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-0.492-0.492-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[12331.4-12350.5-12300]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-12335.3-12335.3-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_use_offset[True]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_use_offset[False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[False-scilimits0-lim0-0-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits1-lim1-0-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits2-lim2-0-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits3-lim3-2-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits4-lim4-2-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits5-lim5--3-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits6-lim6-9-True]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits7-lim7-5-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits8-lim8-6-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.0-True-4-locs0-positions0-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.0-False-10-locs1-positions1-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.0-False-50-locs2-positions2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[5.0-True-4-locs0-positions0-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[5.0-False-10-locs1-positions1-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[5.0-False-50-locs2-positions2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[10.0-True-4-locs0-positions0-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[10.0-False-10-locs1-positions1-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[10.0-False-50-locs2-positions2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[3.141592653589793-True-4-locs0-positions0-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[3.141592653589793-False-10-locs1-positions1-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[3.141592653589793-False-50-locs2-positions2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.718281828459045-True-4-locs0-positions0-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.718281828459045-False-10-locs1-positions1-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.718281828459045-False-50-locs2-positions2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_blank
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[0-1-$\\mathdefault{10^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[0-0.01-$\\mathdefault{10^{-2}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[0-100.0-$\\mathdefault{10^{2}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[3-1-$\\mathdefault{1}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[3-0.01-$\\mathdefault{0.01}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[3-100.0-$\\mathdefault{100}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[3-0.001-$\\mathdefault{10^{-3}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[3-1000.0-$\\mathdefault{10^{3}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-0.03125-$\\mathdefault{2^{-5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-1-$\\mathdefault{2^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-32-$\\mathdefault{2^{5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-0.0375-$\\mathdefault{1.2\\times2^{-5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-1.2-$\\mathdefault{1.2\\times2^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-38.4-$\\mathdefault{1.2\\times2^{5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10--1-$\\mathdefault{-10^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-1e-05-$\\mathdefault{10^{-5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-1-$\\mathdefault{10^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-100000-$\\mathdefault{10^{5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-2e-05-$\\mathdefault{2\\times10^{-5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-2-$\\mathdefault{2\\times10^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-200000-$\\mathdefault{2\\times10^{5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-5e-05-$\\mathdefault{5\\times10^{-5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-5-$\\mathdefault{5\\times10^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-500000-$\\mathdefault{5\\times10^{5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-0.001-3.142e-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-0.001-3.142e-4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-0.001-3.142e-3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-0.001-3.142e-2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-0.001-3.142e-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-0.001-3.142]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-0.001-3.142e1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-0.001-3.142e2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-0.001-3.142e3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-0.001-3.142e4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-0.001-3.142e5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-0.001-1e-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-0.001-1e-4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-0.001-1e-3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-0.001-1e-2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-0.001-1e-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-0.001-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-0.001-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-0.001-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-0.001-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-0.001-1e4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-0.001-1e5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-0.015-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-0.015-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-0.015-0.003]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-0.015-0.031]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-0.015-0.314]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-0.015-3.142]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-0.015-31.416]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-0.015-314.159]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-0.015-3141.593]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-0.015-31415.927]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-0.015-314159.265]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-0.015-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-0.015-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-0.015-0.001]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-0.015-0.01]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-0.015-0.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-0.015-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-0.015-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-0.015-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-0.015-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-0.015-10000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-0.015-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-0.5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-0.5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-0.5-0.003]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-0.5-0.031]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-0.5-0.314]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-0.5-3.142]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-0.5-31.416]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-0.5-314.159]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-0.5-3141.593]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-0.5-31415.927]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-0.5-314159.265]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-0.5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-0.5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-0.5-0.001]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-0.5-0.01]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-0.5-0.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-0.5-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-0.5-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-0.5-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-0.5-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-0.5-10000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-0.5-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-5-0.03]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-5-0.31]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-5-3.14]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-5-31.42]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-5-314.16]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-5-3141.59]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-5-31415.93]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-5-314159.27]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-5-0.01]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-5-0.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-5-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-5-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-5-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-5-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-5-10000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-5-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-100-0.3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-100-3.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-100-31.4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-100-314.2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-100-3141.6]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-100-31415.9]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-100-314159.3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-100-0.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-100-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-100-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-100-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-100-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-100-10000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-100-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-1000000.0-3.1e-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-1000000.0-3.1e-4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-1000000.0-3.1e-3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-1000000.0-3.1e-2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-1000000.0-3.1e-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-1000000.0-3.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-1000000.0-3.1e1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-1000000.0-3.1e2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-1000000.0-3.1e3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-1000000.0-3.1e4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-1000000.0-3.1e5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-1000000.0-1e-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-1000000.0-1e-4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-1000000.0-1e-3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-1000000.0-1e-2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-1000000.0-1e-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-1000000.0-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-1000000.0-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-1000000.0-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-1000000.0-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-1000000.0-1e4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-1000000.0-1e5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_sublabel
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_LogFormatter_call[1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_LogFormatter_call[10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_LogFormatter_call[100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_LogFormatter_call[1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestFormatStrFormatter::test_basic
+PASSED lib/matplotlib/tests/test_ticker.py::TestStrMethodFormatter::test_basic[{x:05d}-input0-00002]
+PASSED lib/matplotlib/tests/test_ticker.py::TestStrMethodFormatter::test_basic[{x:03d}-{pos:02d}-input1-002-01]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[False--1234.56789-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--1234.56789-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[False--1.23456789-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--1.23456789-expected3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[False--0.123456789-expected4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--0.123456789-expected5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[False--0.00123456789-expected6]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--0.00123456789-expected7]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--0.0-expected8]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-0-expected9]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-0-expected10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1.23456789e-06-expected11]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-0.123456789-expected12]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-0.1-expected13]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1-expected14]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1.23456789-expected15]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-999.9-expected16]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-999.9999-expected17]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[False--999.9999-expected18]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--999.9999-expected19]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1000-expected20]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1001-expected21]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-100001-expected22]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-987654.321-expected23]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1.23e+27-expected24]
+PASSED lib/matplotlib/tests/test_ticker.py::test_engformatter_usetex_useMathText
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=0, x>100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=0, x=100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=0, x<100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=0, x<0%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=1, x>100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=1, x=100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=1, x<100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=1, x<0%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[autodecimal, x<100%, display_range=1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[autodecimal, x>100%, display_range=6 (custom xmax test)]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[autodecimal, x<100%, display_range=8.5 (autodecimal test 1)]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[autodecimal, x<100%, display_range=8.4 (autodecimal test 2)]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[autodecimal, x<-100%, display_range=1e-6 (tiny display range)]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[None as percent symbol]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[Empty percent symbol]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[Custom percent symbol]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_latex[False-False-50\\{t}%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_latex[False-True-50\\\\\\{t\\}\\%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_latex[True-False-50\\{t}%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_latex[True-True-50\\{t}%]
+PASSED lib/matplotlib/tests/test_ticker.py::test_majformatter_type
+PASSED lib/matplotlib/tests/test_ticker.py::test_minformatter_type
+PASSED lib/matplotlib/tests/test_ticker.py::test_majlocator_type
+PASSED lib/matplotlib/tests/test_ticker.py::test_minlocator_type
+PASSED lib/matplotlib/tests/test_ticker.py::test_minorticks_rc
+PASSED lib/matplotlib/tests/test_ticker.py::test_remove_overlap[True-6]
+PASSED lib/matplotlib/tests/test_ticker.py::test_remove_overlap[None-6]
+PASSED lib/matplotlib/tests/test_ticker.py::test_remove_overlap[False-9]
+SKIPPED [1] lib/matplotlib/testing/compare.py:317: Don't know how to convert svg files to png
+FAILED lib/matplotlib/tests/test_scale.py::test_log_scales[pdf] - matplotlib....
+============ 1 failed, 325 passed, 1 skipped, 18 warnings in 5.79s =============
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/testbed/lib/matplotlib/testing/compare.py", line 158, in __del__
+    stream.close()
+BrokenPipeError: [Errno 32] Broken pipe
+
+===== exit code 1 at 2026-12-23T08:07:28Z
+
+===== 2026-12-23T08:08:23Z  container=qwen-255  cmd: pytest -rA lib/matplotlib/tests/test_scale.py lib/matplotlib/tests/test_ticker.py lib/matplotlib/tests/test_axis.py
+Matplotlib is not built with the correct FreeType version to run tests.  Set local_freetype=True in setup.cfg and rebuild. Expect many image comparison failures below. Expected freetype version 2.6.1. Found freetype version 2.11.1. Freetype build type is not local
+ERROR: file or directory not found: lib/matplotlib/tests/test_axis.py
+
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 0 items
+
+=============================== warnings summary ===============================
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+  /testbed/lib/matplotlib/__init__.py:200: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(module.__version__) < minver:
+
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= 10 warnings in 0.01s =============================
+
+===== exit code 4 at 2026-12-23T08:08:24Z
+
+===== 2026-12-23T08:08:34Z  container=qwen-255  cmd: pytest -rA lib/matplotlib/tests/test_scale.py lib/matplotlib/tests/test_ticker.py
+Matplotlib is not built with the correct FreeType version to run tests.  Set local_freetype=True in setup.cfg and rebuild. Expect many image comparison failures below. Expected freetype version 2.6.1. Found freetype version 2.11.1. Freetype build type is not local
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 327 items
+
+lib/matplotlib/tests/test_scale.py .Fs...........                        [  4%]
+lib/matplotlib/tests/test_ticker.py .................................... [ 15%]
+........................................................................ [ 37%]
+........................................................................ [ 59%]
+........................................................................ [ 81%]
+.............................................................            [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_log_scales[pdf] _____________________________
+
+ext = 'pdf'
+
+    @pytest.mark.parametrize("ext", extensions)
+    def wrapper(ext):
+        fig_test = plt.figure("test")
+        fig_ref = plt.figure("reference")
+        func(fig_test, fig_ref)
+        test_image_path = str(
+            result_dir / (func.__name__ + "." + ext))
+        ref_image_path = str(
+            result_dir / (func.__name__ + "-expected." + ext))
+        fig_test.savefig(test_image_path)
+        fig_ref.savefig(ref_image_path)
+>       _raise_on_image_difference(
+            ref_image_path, test_image_path, tol=tol)
+
+lib/matplotlib/testing/decorators.py:468: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:435: in compare_images
+    actual = convert(actual, False)
+lib/matplotlib/testing/compare.py:342: in convert
+    converter[extension](filename, newname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.testing.compare._GSConverter object at 0x7f0ecac76e50>
+orig = '/testbed/result_images/test_scale/test_log_scales.pdf'
+dest = '/testbed/result_images/test_scale/test_log_scales_pdf.png'
+
+    def __call__(self, orig, dest):
+        if not self._proc:
+            self._proc = subprocess.Popen(
+                [mpl._get_executable_info("gs").executable,
+                 "-dNOPAUSE", "-sDEVICE=png16m"],
+                # As far as I can see, ghostscript never outputs to stderr.
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                self._read_until(b"\nGS")
+            except _ConverterError:
+                raise OSError("Failed to start Ghostscript")
+    
+        def encode_and_escape(name):
+            return (os.fsencode(name)
+                    .replace(b"\\", b"\\\\")
+                    .replace(b"(", br"\(")
+                    .replace(b")", br"\)"))
+    
+        self._proc.stdin.write(
+            b"<< /OutputFile ("
+            + encode_and_escape(dest)
+            + b") >> setpagedevice ("
+            + encode_and_escape(orig)
+            + b") run flush\n")
+        self._proc.stdin.flush()
+        # GS> if nothing left on the stack; GS<n> if n items left on the stack.
+        err = self._read_until(b"GS")
+        stack = self._read_until(b">")
+        if stack or not os.path.exists(dest):
+            stack_size = int(stack[1:]) if stack else 0
+            self._proc.stdin.write(b"pop\n" * stack_size)
+            # Using the systemencoding should at least get the filenames right.
+>           raise ImageComparisonFailure(
+                (err + b"GS" + stack + b">")
+                .decode(sys.getfilesystemencoding(), "replace"))
+E           matplotlib.testing.exceptions.ImageComparisonFailure: >Error: /invalidfileaccess in --run--
+E           Operand stack:
+E              (/testbed/result_images/test_scale/test_log_scales.pdf)   (r)
+E           Execution stack:
+E              %interp_exit   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   run   %loop_continue   run   run   false   1   %stopped_push   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   1990   1   3   %oparray_pop   run
+E           Dictionary stack:
+E              --dict:762/1123(ro)(G)--   --dict:0/20(G)--   --dict:75/200(L)--
+E           Current allocation mode is local
+E           Last OS error: Permission denied
+E           Current file position is 152
+E           GS<1>
+
+lib/matplotlib/testing/compare.py:206: ImageComparisonFailure
+=============================== warnings summary ===============================
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+  /testbed/lib/matplotlib/__init__.py:200: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(module.__version__) < minver:
+
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+lib/matplotlib/__init__.py:332
+  /testbed/lib/matplotlib/__init__.py:332: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    version = LooseVersion(match.group(1))
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+lib/matplotlib/tests/test_scale.py::test_logscale_transform_repr
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The Log10Transform class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use LogTransform instead.
+    result = testfunction(**testargs)
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+lib/matplotlib/tests/test_scale.py::test_logscale_transform_repr
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The LogTransformBase class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use LogTransform instead.
+    result = testfunction(**testargs)
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The InvertedLog10Transform class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use InvertedLogTransform instead.
+    result = testfunction(**testargs)
+
+lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/_pytest/python.py:159: MatplotlibDeprecationWarning: 
+  The InvertedLogTransformBase class was deprecated in Matplotlib 3.1 and will be removed in 3.3. Use InvertedLogTransform instead.
+    result = testfunction(**testargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_scale.py::test_log_scales[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_symlog_mask_nan
+PASSED lib/matplotlib/tests/test_scale.py::test_logit_scales[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_log_scatter
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_subs
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_mask[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_extra_kwargs_raise
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_invert_transform
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_transform_repr
+PASSED lib/matplotlib/tests/test_scale.py::test_logscale_nonpos_values[png]
+PASSED lib/matplotlib/tests/test_scale.py::test_invalid_log_lims
+PASSED lib/matplotlib/tests/test_scale.py::test_function_scale[png]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_basic[20-100-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_basic[0.001-0.0001-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_basic[-1000000000000000.0-1000000000000000.0-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_basic[0-8.5e-51-expected3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_basic[-8.5e-51-0-expected4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_integer[-0.1-1.1-None-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_integer[-0.1-0.95-None-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestMaxNLocator::test_integer[1-55-steps2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLinearLocator::test_basic
+PASSED lib/matplotlib/tests/test_ticker.py::TestLinearLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestMultipleLocator::test_basic
+PASSED lib/matplotlib/tests/test_ticker.py::TestMultipleLocator::test_view_limits
+PASSED lib/matplotlib/tests/test_ticker.py::TestMultipleLocator::test_view_limits_round_numbers
+PASSED lib/matplotlib/tests/test_ticker.py::TestMultipleLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_basic
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_low_number_of_majorticks[0-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_low_number_of_majorticks[1-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_using_all_default_major_steps
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_number_of_minor_ticks[1-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_number_of_minor_ticks[2-4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_number_of_minor_ticks[2.5-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_number_of_minor_ticks[5-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_number_of_minor_ticks[10-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim0-ref0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim1-ref1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim2-ref2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim3-ref3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim4-ref4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim5-ref5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim6-ref6]
+PASSED lib/matplotlib/tests/test_ticker.py::TestAutoMinorLocator::test_additional[lim7-ref7]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogLocator::test_basic
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogLocator::test_switch_to_autolocator
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestNullLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogitLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestFixedLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestIndexLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestSymmetricalLogLocator::test_set_params
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[123-189-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-189--123-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[12341-12349-12340]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-12349--12341--12340]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[99999.5-100010.5-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-100010.5--99999.5--100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[99990.5-100000.5-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-100000.5--99990.5--100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[1233999-1234001-1234000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-1234001--1233999--1234000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[1-1-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[123-123-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[0.4538-0.4578-0.45]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[3789.12-3783.1-3780]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[45124.3-45831.75-45000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[0.000721-0.0007243-0.00072]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[12592.82-12591.43-12590]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[9.0-12.0-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[900.0-1200.0-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[1900.0-1200.0-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[0.99-1.01-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[9.99-10.01-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[99.99-100.01-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[5.99-6.01-6]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[15.99-16.01-16]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-0.452-0.492-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-0.492-0.492-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[12331.4-12350.5-12300]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_offset_value[-12335.3-12335.3-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_use_offset[True]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_use_offset[False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[False-scilimits0-lim0-0-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits1-lim1-0-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits2-lim2-0-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits3-lim3-2-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits4-lim4-2-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits5-lim5--3-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits6-lim6-9-True]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits7-lim7-5-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestScalarFormatter::test_scilimits[True-scilimits8-lim8-6-False]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.0-True-4-locs0-positions0-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.0-False-10-locs1-positions1-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.0-False-50-locs2-positions2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[5.0-True-4-locs0-positions0-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[5.0-False-10-locs1-positions1-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[5.0-False-50-locs2-positions2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[10.0-True-4-locs0-positions0-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[10.0-False-10-locs1-positions1-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[10.0-False-50-locs2-positions2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[3.141592653589793-True-4-locs0-positions0-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[3.141592653589793-False-10-locs1-positions1-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[3.141592653589793-False-50-locs2-positions2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.718281828459045-True-4-locs0-positions0-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.718281828459045-False-10-locs1-positions1-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_basic[2.718281828459045-False-50-locs2-positions2-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterExponent::test_blank
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[0-1-$\\mathdefault{10^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[0-0.01-$\\mathdefault{10^{-2}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[0-100.0-$\\mathdefault{10^{2}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[3-1-$\\mathdefault{1}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[3-0.01-$\\mathdefault{0.01}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[3-100.0-$\\mathdefault{100}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[3-0.001-$\\mathdefault{10^{-3}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterMathtext::test_min_exponent[3-1000.0-$\\mathdefault{10^{3}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-0.03125-$\\mathdefault{2^{-5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-1-$\\mathdefault{2^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-32-$\\mathdefault{2^{5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-0.0375-$\\mathdefault{1.2\\times2^{-5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-1.2-$\\mathdefault{1.2\\times2^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[2-38.4-$\\mathdefault{1.2\\times2^{5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10--1-$\\mathdefault{-10^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-1e-05-$\\mathdefault{10^{-5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-1-$\\mathdefault{10^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-100000-$\\mathdefault{10^{5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-2e-05-$\\mathdefault{2\\times10^{-5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-2-$\\mathdefault{2\\times10^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-200000-$\\mathdefault{2\\times10^{5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-5e-05-$\\mathdefault{5\\times10^{-5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-5-$\\mathdefault{5\\times10^{0}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatterSciNotation::test_basic[10-500000-$\\mathdefault{5\\times10^{5}}$]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-0.001-3.142e-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-0.001-3.142e-4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-0.001-3.142e-3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-0.001-3.142e-2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-0.001-3.142e-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-0.001-3.142]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-0.001-3.142e1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-0.001-3.142e2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-0.001-3.142e3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-0.001-3.142e4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-0.001-3.142e5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-0.001-1e-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-0.001-1e-4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-0.001-1e-3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-0.001-1e-2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-0.001-1e-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-0.001-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-0.001-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-0.001-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-0.001-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-0.001-1e4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-0.001-1e5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-0.015-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-0.015-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-0.015-0.003]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-0.015-0.031]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-0.015-0.314]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-0.015-3.142]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-0.015-31.416]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-0.015-314.159]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-0.015-3141.593]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-0.015-31415.927]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-0.015-314159.265]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-0.015-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-0.015-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-0.015-0.001]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-0.015-0.01]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-0.015-0.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-0.015-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-0.015-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-0.015-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-0.015-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-0.015-10000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-0.015-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-0.5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-0.5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-0.5-0.003]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-0.5-0.031]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-0.5-0.314]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-0.5-3.142]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-0.5-31.416]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-0.5-314.159]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-0.5-3141.593]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-0.5-31415.927]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-0.5-314159.265]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-0.5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-0.5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-0.5-0.001]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-0.5-0.01]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-0.5-0.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-0.5-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-0.5-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-0.5-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-0.5-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-0.5-10000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-0.5-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-5-0.03]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-5-0.31]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-5-3.14]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-5-31.42]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-5-314.16]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-5-3141.59]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-5-31415.93]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-5-314159.27]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-5-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-5-0.01]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-5-0.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-5-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-5-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-5-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-5-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-5-10000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-5-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-100-0.3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-100-3.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-100-31.4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-100-314.2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-100-3141.6]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-100-31415.9]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-100-314159.3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-100-0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-100-0.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-100-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-100-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-100-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-100-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-100-10000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-100-100000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654e-05-1000000.0-3.1e-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0003141592654-1000000.0-3.1e-4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.003141592654-1000000.0-3.1e-3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.03141592654-1000000.0-3.1e-2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.3141592654-1000000.0-3.1e-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3.141592654-1000000.0-3.1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31.41592654-1000000.0-3.1e1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314.1592654-1000000.0-3.1e2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[3141.592654-1000000.0-3.1e3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[31415.92654-1000000.0-3.1e4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[314159.2654-1000000.0-3.1e5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1e-05-1000000.0-1e-5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.0001-1000000.0-1e-4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.001-1000000.0-1e-3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.01-1000000.0-1e-2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[0.1-1000000.0-1e-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1-1000000.0-1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10-1000000.0-10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100-1000000.0-100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[1000-1000000.0-1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[10000-1000000.0-1e4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_pprint[100000-1000000.0-1e5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_sublabel
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_LogFormatter_call[1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_LogFormatter_call[10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_LogFormatter_call[100]
+PASSED lib/matplotlib/tests/test_ticker.py::TestLogFormatter::test_LogFormatter_call[1000]
+PASSED lib/matplotlib/tests/test_ticker.py::TestFormatStrFormatter::test_basic
+PASSED lib/matplotlib/tests/test_ticker.py::TestStrMethodFormatter::test_basic[{x:05d}-input0-00002]
+PASSED lib/matplotlib/tests/test_ticker.py::TestStrMethodFormatter::test_basic[{x:03d}-{pos:02d}-input1-002-01]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[False--1234.56789-expected0]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--1234.56789-expected1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[False--1.23456789-expected2]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--1.23456789-expected3]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[False--0.123456789-expected4]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--0.123456789-expected5]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[False--0.00123456789-expected6]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--0.00123456789-expected7]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--0.0-expected8]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-0-expected9]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-0-expected10]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1.23456789e-06-expected11]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-0.123456789-expected12]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-0.1-expected13]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1-expected14]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1.23456789-expected15]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-999.9-expected16]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-999.9999-expected17]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[False--999.9999-expected18]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True--999.9999-expected19]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1000-expected20]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1001-expected21]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-100001-expected22]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-987654.321-expected23]
+PASSED lib/matplotlib/tests/test_ticker.py::TestEngFormatter::test_params[True-1.23e+27-expected24]
+PASSED lib/matplotlib/tests/test_ticker.py::test_engformatter_usetex_useMathText
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=0, x>100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=0, x=100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=0, x<100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=0, x<0%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=1, x>100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=1, x=100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=1, x<100%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[decimals=1, x<0%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[autodecimal, x<100%, display_range=1]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[autodecimal, x>100%, display_range=6 (custom xmax test)]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[autodecimal, x<100%, display_range=8.5 (autodecimal test 1)]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[autodecimal, x<100%, display_range=8.4 (autodecimal test 2)]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[autodecimal, x<-100%, display_range=1e-6 (tiny display range)]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[None as percent symbol]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[Empty percent symbol]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_basic[Custom percent symbol]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_latex[False-False-50\\{t}%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_latex[False-True-50\\\\\\{t\\}\\%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_latex[True-False-50\\{t}%]
+PASSED lib/matplotlib/tests/test_ticker.py::TestPercentFormatter::test_latex[True-True-50\\{t}%]
+PASSED lib/matplotlib/tests/test_ticker.py::test_majformatter_type
+PASSED lib/matplotlib/tests/test_ticker.py::test_minformatter_type
+PASSED lib/matplotlib/tests/test_ticker.py::test_majlocator_type
+PASSED lib/matplotlib/tests/test_ticker.py::test_minlocator_type
+PASSED lib/matplotlib/tests/test_ticker.py::test_minorticks_rc
+PASSED lib/matplotlib/tests/test_ticker.py::test_remove_overlap[True-6]
+PASSED lib/matplotlib/tests/test_ticker.py::test_remove_overlap[None-6]
+PASSED lib/matplotlib/tests/test_ticker.py::test_remove_overlap[False-9]
+SKIPPED [1] lib/matplotlib/testing/compare.py:317: Don't know how to convert svg files to png
+FAILED lib/matplotlib/tests/test_scale.py::test_log_scales[pdf] - matplotlib....
+============ 1 failed, 325 passed, 1 skipped, 18 warnings in 5.65s =============
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/testbed/lib/matplotlib/testing/compare.py", line 158, in __del__
+    stream.close()
+BrokenPipeError: [Errno 32] Broken pipe
+
+===== exit code 1 at 2026-12-23T08:08:41Z
+
+===== 2026-12-23T08:08:45Z  container=qwen-255  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k log or invert or symlog or logit
+Matplotlib is not built with the correct FreeType version to run tests.  Set local_freetype=True in setup.cfg and rebuild. Expect many image comparison failures below. Expected freetype version 2.6.1. Found freetype version 2.11.1. Freetype build type is not local
+ERROR: file or directory not found: or
+
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 0 items
+
+=============================== warnings summary ===============================
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+  /testbed/lib/matplotlib/__init__.py:200: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(module.__version__) < minver:
+
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= 10 warnings in 0.01s =============================
+
+===== exit code 4 at 2026-12-23T08:08:46Z
+
+===== 2026-12-23T08:08:51Z  container=qwen-255  cmd: pytest -rA lib/matplotlib/tests/test_axes.py -k 'log or invert or symlog'
+Matplotlib is not built with the correct FreeType version to run tests.  Set local_freetype=True in setup.cfg and rebuild. Expect many image comparison failures below. Expected freetype version 2.6.1. Found freetype version 2.11.1. Freetype build type is not local
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 654 items / 624 deselected / 30 selected
+
+lib/matplotlib/tests/test_axes.py ..FFF.FF.Fs.Fs.Fs.FFs...F.....         [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_polar_invertedylim[png] _________________________
+
+    @image_comparison(baseline_images=['polar_invertedylim'], style='default',
+                       extensions=['png'])
+    def test_polar_invertedylim():
+        fig = plt.figure()
+>       ax = fig.add_axes([0.1, 0.1, 0.8, 0.8], polar=True)
+
+lib/matplotlib/tests/test_axes.py:741: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/figure.py:1257: in add_axes
+    a = projection_class(self, rect, **kwargs)
+lib/matplotlib/projections/polar.py:789: in __init__
+    super().__init__(*args, **kwargs)
+lib/matplotlib/axes/_base.py:479: in __init__
+    self.set_figure(fig)
+lib/matplotlib/axes/_base.py:622: in set_figure
+    self._set_lim_and_transforms()
+lib/matplotlib/projections/polar.py:852: in _set_lim_and_transforms
+    self.axesLim = _WedgeBbox((0.5, 0.5),
+lib/matplotlib/projections/polar.py:723: in __init__
+    np.array([[0.0, 0.0], [1.0, 1.0]], np.float),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+attr = 'float'
+
+    def __getattr__(attr):
+        # Warn for expired attributes, and return a dummy function
+        # that always raises an exception.
+        import warnings
+        try:
+            msg = __expired_functions__[attr]
+        except KeyError:
+            pass
+        else:
+            warnings.warn(msg, DeprecationWarning, stacklevel=2)
+    
+            def _expired(*args, **kwds):
+                raise RuntimeError(msg)
+    
+            return _expired
+    
+        # Emit warnings for deprecated attributes
+        try:
+            val, msg = __deprecated_attrs__[attr]
+        except KeyError:
+            pass
+        else:
+            warnings.warn(msg, DeprecationWarning, stacklevel=2)
+            return val
+    
+        if attr in __future_scalars__:
+            # And future warnings for those that will change, but also give
+            # the AttributeError
+            warnings.warn(
+                f"In the future `np.{attr}` will be defined as the "
+                "corresponding NumPy scalar.", FutureWarning, stacklevel=2)
+    
+        if attr in __former_attrs__:
+>           raise AttributeError(__former_attrs__[attr])
+E           AttributeError: module 'numpy' has no attribute 'float'.
+E           `np.float` was a deprecated alias for the builtin `float`. To avoid this error in existing code, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+E           The aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:
+E               https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+
+/opt/miniconda3/envs/testbed/lib/python3.8/site-packages/numpy/__init__.py:305: AttributeError
+_____________________ test_polar_invertedylim_rorigin[png] _____________________
+
+    @image_comparison(baseline_images=['polar_invertedylim_rorigin'],
+                      style='default', extensions=['png'])
+    def test_polar_invertedylim_rorigin():
+        fig = plt.figure()
+>       ax = fig.add_axes([0.1, 0.1, 0.8, 0.8], polar=True)
+
+lib/matplotlib/tests/test_axes.py:749: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/figure.py:1257: in add_axes
+    a = projection_class(self, rect, **kwargs)
+lib/matplotlib/projections/polar.py:789: in __init__
+    super().__init__(*args, **kwargs)
+lib/matplotlib/axes/_base.py:479: in __init__
+    self.set_figure(fig)
+lib/matplotlib/axes/_base.py:622: in set_figure
+    self._set_lim_and_transforms()
+lib/matplotlib/projections/polar.py:852: in _set_lim_and_transforms
+    self.axesLim = _WedgeBbox((0.5, 0.5),
+lib/matplotlib/projections/polar.py:723: in __init__
+    np.array([[0.0, 0.0], [1.0, 1.0]], np.float),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+attr = 'float'
+
+    def __getattr__(attr):
+        # Warn for expired attributes, and return a dummy function
+        # that always raises an exception.
+        import warnings
+        try:
+            msg = __expired_functions__[attr]
+        except KeyError:
+            pass
+        else:
+            warnings.warn(msg, DeprecationWarning, stacklevel=2)
+    
+            def _expired(*args, **kwds):
+                raise RuntimeError(msg)
+    
+            return _expired
+    
+        # Emit warnings for deprecated attributes
+        try:
+            val, msg = __deprecated_attrs__[attr]
+        except KeyError:
+            pass
+        else:
+            warnings.warn(msg, DeprecationWarning, stacklevel=2)
+            return val
+    
+        if attr in __future_scalars__:
+            # And future warnings for those that will change, but also give
+            # the AttributeError
+            warnings.warn(
+                f"In the future `np.{attr}` will be defined as the "
+                "corresponding NumPy scalar.", FutureWarning, stacklevel=2)
+    
+        if attr in __former_attrs__:
+>           raise AttributeError(__former_attrs__[attr])
+E           AttributeError: module 'numpy' has no attribute 'float'.
+E           `np.float` was a deprecated alias for the builtin `float`. To avoid this error in existing code, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+E           The aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:
+E               https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+
+/opt/miniconda3/envs/testbed/lib/python3.8/site-packages/numpy/__init__.py:305: AttributeError
+_____________________________ test_hexbin_log[png] _____________________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 9.334):
+    	result_images/test_axes/hexbin_log.png
+    	result_images/test_axes/hexbin_log-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+_______________________________ test_symlog[pdf] _______________________________
+
+expected = '/testbed/result_images/test_axes/symlog-expected.pdf'
+actual = '/testbed/result_images/test_axes/symlog.pdf', tol = 0
+in_decorator = True
+
+    def compare_images(expected, actual, tol, in_decorator=False):
+        """
+        Compare two "image" files checking differences within a tolerance.
+    
+        The two given filenames may point to files which are convertible to
+        PNG via the `.converter` dictionary. The underlying RMS is calculated
+        with the `.calculate_rms` function.
+    
+        Parameters
+        ----------
+        expected : str
+            The filename of the expected image.
+        actual : str
+            The filename of the actual image.
+        tol : float
+            The tolerance (a color value difference, where 255 is the
+            maximal difference).  The test fails if the average pixel
+            difference is greater than this value.
+        in_decorator : bool
+            Determines the output format. If called from image_comparison
+            decorator, this should be True. (default=False)
+    
+        Returns
+        -------
+        comparison_result : None or dict or str
+            Return *None* if the images are equal within the given tolerance.
+    
+            If the images differ, the return value depends on  *in_decorator*.
+            If *in_decorator* is true, a dict with the following entries is
+            returned:
+    
+            - *rms*: The RMS of the image difference.
+            - *expected*: The filename of the expected image.
+            - *actual*: The filename of the actual image.
+            - *diff_image*: The filename of the difference image.
+            - *tol*: The comparison tolerance.
+    
+            Otherwise, a human-readable multi-line string representation of this
+            information is returned.
+    
+        Examples
+        --------
+        ::
+    
+            img1 = "./baseline/plot.png"
+            img2 = "./output/plot.png"
+            compare_images(img1, img2, 0.001)
+    
+        """
+        from matplotlib import _png
+    
+        if not os.path.exists(actual):
+            raise Exception("Output image %s does not exist." % actual)
+    
+        if os.stat(actual).st_size == 0:
+            raise Exception("Output image file %s is empty." % actual)
+    
+        # Convert the image to png
+        extension = expected.split('.')[-1]
+    
+        if not os.path.exists(expected):
+            raise IOError('Baseline image %r does not exist.' % expected)
+    
+        if extension != 'png':
+>           actual = convert(actual, False)
+
+lib/matplotlib/testing/compare.py:435: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:342: in convert
+    converter[extension](filename, newname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.testing.compare._GSConverter object at 0x7f34ebd63940>
+orig = '/testbed/result_images/test_axes/symlog.pdf'
+dest = '/testbed/result_images/test_axes/symlog_pdf.png'
+
+    def __call__(self, orig, dest):
+        if not self._proc:
+            self._proc = subprocess.Popen(
+                [mpl._get_executable_info("gs").executable,
+                 "-dNOPAUSE", "-sDEVICE=png16m"],
+                # As far as I can see, ghostscript never outputs to stderr.
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                self._read_until(b"\nGS")
+            except _ConverterError:
+                raise OSError("Failed to start Ghostscript")
+    
+        def encode_and_escape(name):
+            return (os.fsencode(name)
+                    .replace(b"\\", b"\\\\")
+                    .replace(b"(", br"\(")
+                    .replace(b")", br"\)"))
+    
+        self._proc.stdin.write(
+            b"<< /OutputFile ("
+            + encode_and_escape(dest)
+            + b") >> setpagedevice ("
+            + encode_and_escape(orig)
+            + b") run flush\n")
+        self._proc.stdin.flush()
+        # GS> if nothing left on the stack; GS<n> if n items left on the stack.
+        err = self._read_until(b"GS")
+        stack = self._read_until(b">")
+        if stack or not os.path.exists(dest):
+            stack_size = int(stack[1:]) if stack else 0
+            self._proc.stdin.write(b"pop\n" * stack_size)
+            # Using the systemencoding should at least get the filenames right.
+>           raise ImageComparisonFailure(
+                (err + b"GS" + stack + b">")
+                .decode(sys.getfilesystemencoding(), "replace"))
+E           matplotlib.testing.exceptions.ImageComparisonFailure: >Error: /invalidfileaccess in --run--
+E           Operand stack:
+E              (/testbed/result_images/test_axes/symlog.pdf)   (r)
+E           Execution stack:
+E              %interp_exit   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   run   %loop_continue   run   run   false   1   %stopped_push   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   1990   1   3   %oparray_pop   run
+E           Dictionary stack:
+E              --dict:762/1123(ro)(G)--   --dict:0/20(G)--   --dict:75/200(L)--
+E           Current allocation mode is local
+E           Last OS error: Permission denied
+E           Current file position is 132
+E           GS<1>
+
+lib/matplotlib/testing/compare.py:206: ImageComparisonFailure
+______________________________ test_symlog2[pdf] _______________________________
+
+expected = '/testbed/result_images/test_axes/symlog2-expected.pdf'
+actual = '/testbed/result_images/test_axes/symlog2.pdf', tol = 0
+in_decorator = True
+
+    def compare_images(expected, actual, tol, in_decorator=False):
+        """
+        Compare two "image" files checking differences within a tolerance.
+    
+        The two given filenames may point to files which are convertible to
+        PNG via the `.converter` dictionary. The underlying RMS is calculated
+        with the `.calculate_rms` function.
+    
+        Parameters
+        ----------
+        expected : str
+            The filename of the expected image.
+        actual : str
+            The filename of the actual image.
+        tol : float
+            The tolerance (a color value difference, where 255 is the
+            maximal difference).  The test fails if the average pixel
+            difference is greater than this value.
+        in_decorator : bool
+            Determines the output format. If called from image_comparison
+            decorator, this should be True. (default=False)
+    
+        Returns
+        -------
+        comparison_result : None or dict or str
+            Return *None* if the images are equal within the given tolerance.
+    
+            If the images differ, the return value depends on  *in_decorator*.
+            If *in_decorator* is true, a dict with the following entries is
+            returned:
+    
+            - *rms*: The RMS of the image difference.
+            - *expected*: The filename of the expected image.
+            - *actual*: The filename of the actual image.
+            - *diff_image*: The filename of the difference image.
+            - *tol*: The comparison tolerance.
+    
+            Otherwise, a human-readable multi-line string representation of this
+            information is returned.
+    
+        Examples
+        --------
+        ::
+    
+            img1 = "./baseline/plot.png"
+            img2 = "./output/plot.png"
+            compare_images(img1, img2, 0.001)
+    
+        """
+        from matplotlib import _png
+    
+        if not os.path.exists(actual):
+            raise Exception("Output image %s does not exist." % actual)
+    
+        if os.stat(actual).st_size == 0:
+            raise Exception("Output image file %s is empty." % actual)
+    
+        # Convert the image to png
+        extension = expected.split('.')[-1]
+    
+        if not os.path.exists(expected):
+            raise IOError('Baseline image %r does not exist.' % expected)
+    
+        if extension != 'png':
+>           actual = convert(actual, False)
+
+lib/matplotlib/testing/compare.py:435: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:342: in convert
+    converter[extension](filename, newname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.testing.compare._GSConverter object at 0x7f34ebd63940>
+orig = '/testbed/result_images/test_axes/symlog2.pdf'
+dest = '/testbed/result_images/test_axes/symlog2_pdf.png'
+
+    def __call__(self, orig, dest):
+        if not self._proc:
+            self._proc = subprocess.Popen(
+                [mpl._get_executable_info("gs").executable,
+                 "-dNOPAUSE", "-sDEVICE=png16m"],
+                # As far as I can see, ghostscript never outputs to stderr.
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                self._read_until(b"\nGS")
+            except _ConverterError:
+                raise OSError("Failed to start Ghostscript")
+    
+        def encode_and_escape(name):
+            return (os.fsencode(name)
+                    .replace(b"\\", b"\\\\")
+                    .replace(b"(", br"\(")
+                    .replace(b")", br"\)"))
+    
+        self._proc.stdin.write(
+            b"<< /OutputFile ("
+            + encode_and_escape(dest)
+            + b") >> setpagedevice ("
+            + encode_and_escape(orig)
+            + b") run flush\n")
+        self._proc.stdin.flush()
+        # GS> if nothing left on the stack; GS<n> if n items left on the stack.
+        err = self._read_until(b"GS")
+        stack = self._read_until(b">")
+        if stack or not os.path.exists(dest):
+            stack_size = int(stack[1:]) if stack else 0
+            self._proc.stdin.write(b"pop\n" * stack_size)
+            # Using the systemencoding should at least get the filenames right.
+>           raise ImageComparisonFailure(
+                (err + b"GS" + stack + b">")
+                .decode(sys.getfilesystemencoding(), "replace"))
+E           matplotlib.testing.exceptions.ImageComparisonFailure: GS>
+
+lib/matplotlib/testing/compare.py:206: ImageComparisonFailure
+________________________ test_markevery_log_scales[pdf] ________________________
+
+expected = '/testbed/result_images/test_axes/markevery_log_scales-expected.pdf'
+actual = '/testbed/result_images/test_axes/markevery_log_scales.pdf', tol = 0
+in_decorator = True
+
+    def compare_images(expected, actual, tol, in_decorator=False):
+        """
+        Compare two "image" files checking differences within a tolerance.
+    
+        The two given filenames may point to files which are convertible to
+        PNG via the `.converter` dictionary. The underlying RMS is calculated
+        with the `.calculate_rms` function.
+    
+        Parameters
+        ----------
+        expected : str
+            The filename of the expected image.
+        actual : str
+            The filename of the actual image.
+        tol : float
+            The tolerance (a color value difference, where 255 is the
+            maximal difference).  The test fails if the average pixel
+            difference is greater than this value.
+        in_decorator : bool
+            Determines the output format. If called from image_comparison
+            decorator, this should be True. (default=False)
+    
+        Returns
+        -------
+        comparison_result : None or dict or str
+            Return *None* if the images are equal within the given tolerance.
+    
+            If the images differ, the return value depends on  *in_decorator*.
+            If *in_decorator* is true, a dict with the following entries is
+            returned:
+    
+            - *rms*: The RMS of the image difference.
+            - *expected*: The filename of the expected image.
+            - *actual*: The filename of the actual image.
+            - *diff_image*: The filename of the difference image.
+            - *tol*: The comparison tolerance.
+    
+            Otherwise, a human-readable multi-line string representation of this
+            information is returned.
+    
+        Examples
+        --------
+        ::
+    
+            img1 = "./baseline/plot.png"
+            img2 = "./output/plot.png"
+            compare_images(img1, img2, 0.001)
+    
+        """
+        from matplotlib import _png
+    
+        if not os.path.exists(actual):
+            raise Exception("Output image %s does not exist." % actual)
+    
+        if os.stat(actual).st_size == 0:
+            raise Exception("Output image file %s is empty." % actual)
+    
+        # Convert the image to png
+        extension = expected.split('.')[-1]
+    
+        if not os.path.exists(expected):
+            raise IOError('Baseline image %r does not exist.' % expected)
+    
+        if extension != 'png':
+>           actual = convert(actual, False)
+
+lib/matplotlib/testing/compare.py:435: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:342: in convert
+    converter[extension](filename, newname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.testing.compare._GSConverter object at 0x7f34ebd63940>
+orig = '/testbed/result_images/test_axes/markevery_log_scales.pdf'
+dest = '/testbed/result_images/test_axes/markevery_log_scales_pdf.png'
+
+    def __call__(self, orig, dest):
+        if not self._proc:
+            self._proc = subprocess.Popen(
+                [mpl._get_executable_info("gs").executable,
+                 "-dNOPAUSE", "-sDEVICE=png16m"],
+                # As far as I can see, ghostscript never outputs to stderr.
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                self._read_until(b"\nGS")
+            except _ConverterError:
+                raise OSError("Failed to start Ghostscript")
+    
+        def encode_and_escape(name):
+            return (os.fsencode(name)
+                    .replace(b"\\", b"\\\\")
+                    .replace(b"(", br"\(")
+                    .replace(b")", br"\)"))
+    
+        self._proc.stdin.write(
+            b"<< /OutputFile ("
+            + encode_and_escape(dest)
+            + b") >> setpagedevice ("
+            + encode_and_escape(orig)
+            + b") run flush\n")
+        self._proc.stdin.flush()
+        # GS> if nothing left on the stack; GS<n> if n items left on the stack.
+        err = self._read_until(b"GS")
+        stack = self._read_until(b">")
+        if stack or not os.path.exists(dest):
+            stack_size = int(stack[1:]) if stack else 0
+            self._proc.stdin.write(b"pop\n" * stack_size)
+            # Using the systemencoding should at least get the filenames right.
+>           raise ImageComparisonFailure(
+                (err + b"GS" + stack + b">")
+                .decode(sys.getfilesystemencoding(), "replace"))
+E           matplotlib.testing.exceptions.ImageComparisonFailure: Error: /invalidfileaccess in --run--
+E           Operand stack:
+E              (/testbed/result_images/test_axes/symlog2.pdf)   (r)
+E           Execution stack:
+E              %interp_exit   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   run   %loop_continue   run   run   false   1   %stopped_push   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   1990   1   3   %oparray_pop   run
+E           Dictionary stack:
+E              --dict:762/1123(ro)(G)--   --dict:0/20(G)--   --dict:75/200(L)--
+E           Current allocation mode is local
+E           Last OS error: Permission denied
+E           Current file position is 134
+E           GS<1>
+
+lib/matplotlib/testing/compare.py:206: ImageComparisonFailure
+______________________________ test_hist_log[pdf] ______________________________
+
+expected = '/testbed/result_images/test_axes/hist_log-expected.pdf'
+actual = '/testbed/result_images/test_axes/hist_log.pdf', tol = 0
+in_decorator = True
+
+    def compare_images(expected, actual, tol, in_decorator=False):
+        """
+        Compare two "image" files checking differences within a tolerance.
+    
+        The two given filenames may point to files which are convertible to
+        PNG via the `.converter` dictionary. The underlying RMS is calculated
+        with the `.calculate_rms` function.
+    
+        Parameters
+        ----------
+        expected : str
+            The filename of the expected image.
+        actual : str
+            The filename of the actual image.
+        tol : float
+            The tolerance (a color value difference, where 255 is the
+            maximal difference).  The test fails if the average pixel
+            difference is greater than this value.
+        in_decorator : bool
+            Determines the output format. If called from image_comparison
+            decorator, this should be True. (default=False)
+    
+        Returns
+        -------
+        comparison_result : None or dict or str
+            Return *None* if the images are equal within the given tolerance.
+    
+            If the images differ, the return value depends on  *in_decorator*.
+            If *in_decorator* is true, a dict with the following entries is
+            returned:
+    
+            - *rms*: The RMS of the image difference.
+            - *expected*: The filename of the expected image.
+            - *actual*: The filename of the actual image.
+            - *diff_image*: The filename of the difference image.
+            - *tol*: The comparison tolerance.
+    
+            Otherwise, a human-readable multi-line string representation of this
+            information is returned.
+    
+        Examples
+        --------
+        ::
+    
+            img1 = "./baseline/plot.png"
+            img2 = "./output/plot.png"
+            compare_images(img1, img2, 0.001)
+    
+        """
+        from matplotlib import _png
+    
+        if not os.path.exists(actual):
+            raise Exception("Output image %s does not exist." % actual)
+    
+        if os.stat(actual).st_size == 0:
+            raise Exception("Output image file %s is empty." % actual)
+    
+        # Convert the image to png
+        extension = expected.split('.')[-1]
+    
+        if not os.path.exists(expected):
+            raise IOError('Baseline image %r does not exist.' % expected)
+    
+        if extension != 'png':
+>           actual = convert(actual, False)
+
+lib/matplotlib/testing/compare.py:435: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:342: in convert
+    converter[extension](filename, newname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.testing.compare._GSConverter object at 0x7f34ebd63940>
+orig = '/testbed/result_images/test_axes/hist_log.pdf'
+dest = '/testbed/result_images/test_axes/hist_log_pdf.png'
+
+    def __call__(self, orig, dest):
+        if not self._proc:
+            self._proc = subprocess.Popen(
+                [mpl._get_executable_info("gs").executable,
+                 "-dNOPAUSE", "-sDEVICE=png16m"],
+                # As far as I can see, ghostscript never outputs to stderr.
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                self._read_until(b"\nGS")
+            except _ConverterError:
+                raise OSError("Failed to start Ghostscript")
+    
+        def encode_and_escape(name):
+            return (os.fsencode(name)
+                    .replace(b"\\", b"\\\\")
+                    .replace(b"(", br"\(")
+                    .replace(b")", br"\)"))
+    
+        self._proc.stdin.write(
+            b"<< /OutputFile ("
+            + encode_and_escape(dest)
+            + b") >> setpagedevice ("
+            + encode_and_escape(orig)
+            + b") run flush\n")
+        self._proc.stdin.flush()
+        # GS> if nothing left on the stack; GS<n> if n items left on the stack.
+        err = self._read_until(b"GS")
+        stack = self._read_until(b">")
+        if stack or not os.path.exists(dest):
+            stack_size = int(stack[1:]) if stack else 0
+            self._proc.stdin.write(b"pop\n" * stack_size)
+            # Using the systemencoding should at least get the filenames right.
+>           raise ImageComparisonFailure(
+                (err + b"GS" + stack + b">")
+                .decode(sys.getfilesystemencoding(), "replace"))
+E           matplotlib.testing.exceptions.ImageComparisonFailure: Error: /invalidfileaccess in --run--
+E           Operand stack:
+E              (/testbed/result_images/test_axes/symlog2.pdf)   (/testbed/result_images/test_axes/markevery_log_scales.pdf)   (r)
+E           Execution stack:
+E              %interp_exit   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   run   %loop_continue   run   run   false   1   %stopped_push   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   1990   2   3   %oparray_pop   run
+E           Dictionary stack:
+E              --dict:762/1123(ro)(G)--   --dict:0/20(G)--   --dict:75/200(L)--
+E           Current allocation mode is local
+E           Last OS error: Permission denied
+E           Current file position is 160
+E           GS<2>
+
+lib/matplotlib/testing/compare.py:206: ImageComparisonFailure
+____________________________ test_hist_steplog[pdf] ____________________________
+
+expected = '/testbed/result_images/test_axes/hist_steplog-expected.pdf'
+actual = '/testbed/result_images/test_axes/hist_steplog.pdf', tol = 0.1
+in_decorator = True
+
+    def compare_images(expected, actual, tol, in_decorator=False):
+        """
+        Compare two "image" files checking differences within a tolerance.
+    
+        The two given filenames may point to files which are convertible to
+        PNG via the `.converter` dictionary. The underlying RMS is calculated
+        with the `.calculate_rms` function.
+    
+        Parameters
+        ----------
+        expected : str
+            The filename of the expected image.
+        actual : str
+            The filename of the actual image.
+        tol : float
+            The tolerance (a color value difference, where 255 is the
+            maximal difference).  The test fails if the average pixel
+            difference is greater than this value.
+        in_decorator : bool
+            Determines the output format. If called from image_comparison
+            decorator, this should be True. (default=False)
+    
+        Returns
+        -------
+        comparison_result : None or dict or str
+            Return *None* if the images are equal within the given tolerance.
+    
+            If the images differ, the return value depends on  *in_decorator*.
+            If *in_decorator* is true, a dict with the following entries is
+            returned:
+    
+            - *rms*: The RMS of the image difference.
+            - *expected*: The filename of the expected image.
+            - *actual*: The filename of the actual image.
+            - *diff_image*: The filename of the difference image.
+            - *tol*: The comparison tolerance.
+    
+            Otherwise, a human-readable multi-line string representation of this
+            information is returned.
+    
+        Examples
+        --------
+        ::
+    
+            img1 = "./baseline/plot.png"
+            img2 = "./output/plot.png"
+            compare_images(img1, img2, 0.001)
+    
+        """
+        from matplotlib import _png
+    
+        if not os.path.exists(actual):
+            raise Exception("Output image %s does not exist." % actual)
+    
+        if os.stat(actual).st_size == 0:
+            raise Exception("Output image file %s is empty." % actual)
+    
+        # Convert the image to png
+        extension = expected.split('.')[-1]
+    
+        if not os.path.exists(expected):
+            raise IOError('Baseline image %r does not exist.' % expected)
+    
+        if extension != 'png':
+>           actual = convert(actual, False)
+
+lib/matplotlib/testing/compare.py:435: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:342: in convert
+    converter[extension](filename, newname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.testing.compare._GSConverter object at 0x7f34ebd63940>
+orig = '/testbed/result_images/test_axes/hist_steplog.pdf'
+dest = '/testbed/result_images/test_axes/hist_steplog_pdf.png'
+
+    def __call__(self, orig, dest):
+        if not self._proc:
+            self._proc = subprocess.Popen(
+                [mpl._get_executable_info("gs").executable,
+                 "-dNOPAUSE", "-sDEVICE=png16m"],
+                # As far as I can see, ghostscript never outputs to stderr.
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                self._read_until(b"\nGS")
+            except _ConverterError:
+                raise OSError("Failed to start Ghostscript")
+    
+        def encode_and_escape(name):
+            return (os.fsencode(name)
+                    .replace(b"\\", b"\\\\")
+                    .replace(b"(", br"\(")
+                    .replace(b")", br"\)"))
+    
+        self._proc.stdin.write(
+            b"<< /OutputFile ("
+            + encode_and_escape(dest)
+            + b") >> setpagedevice ("
+            + encode_and_escape(orig)
+            + b") run flush\n")
+        self._proc.stdin.flush()
+        # GS> if nothing left on the stack; GS<n> if n items left on the stack.
+        err = self._read_until(b"GS")
+        stack = self._read_until(b">")
+        if stack or not os.path.exists(dest):
+            stack_size = int(stack[1:]) if stack else 0
+            self._proc.stdin.write(b"pop\n" * stack_size)
+            # Using the systemencoding should at least get the filenames right.
+>           raise ImageComparisonFailure(
+                (err + b"GS" + stack + b">")
+                .decode(sys.getfilesystemencoding(), "replace"))
+E           matplotlib.testing.exceptions.ImageComparisonFailure: GS<1>
+
+lib/matplotlib/testing/compare.py:206: ImageComparisonFailure
+_____________________________ test_log_scales[png] _____________________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 4.401):
+    	result_images/test_axes/log_scales.png
+    	result_images/test_axes/log_scales-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+_____________________________ test_log_scales[pdf] _____________________________
+
+expected = '/testbed/result_images/test_axes/log_scales-expected.pdf'
+actual = '/testbed/result_images/test_axes/log_scales.pdf', tol = 0
+in_decorator = True
+
+    def compare_images(expected, actual, tol, in_decorator=False):
+        """
+        Compare two "image" files checking differences within a tolerance.
+    
+        The two given filenames may point to files which are convertible to
+        PNG via the `.converter` dictionary. The underlying RMS is calculated
+        with the `.calculate_rms` function.
+    
+        Parameters
+        ----------
+        expected : str
+            The filename of the expected image.
+        actual : str
+            The filename of the actual image.
+        tol : float
+            The tolerance (a color value difference, where 255 is the
+            maximal difference).  The test fails if the average pixel
+            difference is greater than this value.
+        in_decorator : bool
+            Determines the output format. If called from image_comparison
+            decorator, this should be True. (default=False)
+    
+        Returns
+        -------
+        comparison_result : None or dict or str
+            Return *None* if the images are equal within the given tolerance.
+    
+            If the images differ, the return value depends on  *in_decorator*.
+            If *in_decorator* is true, a dict with the following entries is
+            returned:
+    
+            - *rms*: The RMS of the image difference.
+            - *expected*: The filename of the expected image.
+            - *actual*: The filename of the actual image.
+            - *diff_image*: The filename of the difference image.
+            - *tol*: The comparison tolerance.
+    
+            Otherwise, a human-readable multi-line string representation of this
+            information is returned.
+    
+        Examples
+        --------
+        ::
+    
+            img1 = "./baseline/plot.png"
+            img2 = "./output/plot.png"
+            compare_images(img1, img2, 0.001)
+    
+        """
+        from matplotlib import _png
+    
+        if not os.path.exists(actual):
+            raise Exception("Output image %s does not exist." % actual)
+    
+        if os.stat(actual).st_size == 0:
+            raise Exception("Output image file %s is empty." % actual)
+    
+        # Convert the image to png
+        extension = expected.split('.')[-1]
+    
+        if not os.path.exists(expected):
+            raise IOError('Baseline image %r does not exist.' % expected)
+    
+        if extension != 'png':
+>           actual = convert(actual, False)
+
+lib/matplotlib/testing/compare.py:435: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:342: in convert
+    converter[extension](filename, newname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <matplotlib.testing.compare._GSConverter object at 0x7f34ebd63940>
+orig = '/testbed/result_images/test_axes/log_scales.pdf'
+dest = '/testbed/result_images/test_axes/log_scales_pdf.png'
+
+    def __call__(self, orig, dest):
+        if not self._proc:
+            self._proc = subprocess.Popen(
+                [mpl._get_executable_info("gs").executable,
+                 "-dNOPAUSE", "-sDEVICE=png16m"],
+                # As far as I can see, ghostscript never outputs to stderr.
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                self._read_until(b"\nGS")
+            except _ConverterError:
+                raise OSError("Failed to start Ghostscript")
+    
+        def encode_and_escape(name):
+            return (os.fsencode(name)
+                    .replace(b"\\", b"\\\\")
+                    .replace(b"(", br"\(")
+                    .replace(b")", br"\)"))
+    
+        self._proc.stdin.write(
+            b"<< /OutputFile ("
+            + encode_and_escape(dest)
+            + b") >> setpagedevice ("
+            + encode_and_escape(orig)
+            + b") run flush\n")
+        self._proc.stdin.flush()
+        # GS> if nothing left on the stack; GS<n> if n items left on the stack.
+        err = self._read_until(b"GS")
+        stack = self._read_until(b">")
+        if stack or not os.path.exists(dest):
+            stack_size = int(stack[1:]) if stack else 0
+            self._proc.stdin.write(b"pop\n" * stack_size)
+            # Using the systemencoding should at least get the filenames right.
+>           raise ImageComparisonFailure(
+                (err + b"GS" + stack + b">")
+                .decode(sys.getfilesystemencoding(), "replace"))
+E           matplotlib.testing.exceptions.ImageComparisonFailure: Error: /invalidfileaccess in --run--
+E           Operand stack:
+E              (/testbed/result_images/test_axes/symlog2.pdf)   (/testbed/result_images/test_axes/hist_log.pdf)   (r)
+E           Execution stack:
+E              %interp_exit   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   run   %loop_continue   run   run   false   1   %stopped_push   .runexec2   --nostringval--   run   --nostringval--   2   %stopped_push   --nostringval--   1990   2   3   %oparray_pop   run
+E           Dictionary stack:
+E              --dict:762/1123(ro)(G)--   --dict:0/20(G)--   --dict:75/200(L)--
+E           Current allocation mode is local
+E           Last OS error: Permission denied
+E           Current file position is 136
+E           GS<2>
+
+lib/matplotlib/testing/compare.py:206: ImageComparisonFailure
+_________________________ test_auto_numticks_log[png] __________________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 7.453):
+    	result_images/test_axes/auto_numticks_log.png
+    	result_images/test_axes/auto_numticks_log-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+=============================== warnings summary ===============================
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+lib/matplotlib/__init__.py:200
+  /testbed/lib/matplotlib/__init__.py:200: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(module.__version__) < minver:
+
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+../opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337
+  /opt/miniconda3/envs/testbed/lib/python3.8/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+lib/matplotlib/__init__.py:332
+  /testbed/lib/matplotlib/__init__.py:332: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    version = LooseVersion(match.group(1))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_inverted_cla
+PASSED lib/matplotlib/tests/test_axes.py::test_autoscale_log_shared
+PASSED lib/matplotlib/tests/test_axes.py::test_inverted_limits
+PASSED lib/matplotlib/tests/test_axes.py::test_markevery_log_scales[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hist_log[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hist_steplog[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hist_step_log_bottom[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_pathological_hexbin
+PASSED lib/matplotlib/tests/test_axes.py::test_loglog[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_loglog_nonpos[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_log_margins
+PASSED lib/matplotlib/tests/test_axes.py::test_minorticks_on[symlog-symlog]
+PASSED lib/matplotlib/tests/test_axes.py::test_minorticks_on[symlog-log]
+PASSED lib/matplotlib/tests/test_axes.py::test_minorticks_on[log-symlog]
+PASSED lib/matplotlib/tests/test_axes.py::test_minorticks_on[log-log]
+SKIPPED [1] lib/matplotlib/tests/test_axes.py:1403: Cannot compare svg files on this system
+SKIPPED [1] lib/matplotlib/tests/test_axes.py:1588: Cannot compare svg files on this system
+SKIPPED [1] lib/matplotlib/tests/test_axes.py:1614: Cannot compare svg files on this system
+SKIPPED [1] lib/matplotlib/tests/test_axes.py:2093: Cannot compare svg files on this system
+FAILED lib/matplotlib/tests/test_axes.py::test_polar_invertedylim[png] - Attr...
+FAILED lib/matplotlib/tests/test_axes.py::test_polar_invertedylim_rorigin[png]
+FAILED lib/matplotlib/tests/test_axes.py::test_hexbin_log[png] - matplotlib.t...
+FAILED lib/matplotlib/tests/test_axes.py::test_symlog[pdf] - matplotlib.testi...
+FAILED lib/matplotlib/tests/test_axes.py::test_symlog2[pdf] - matplotlib.test...
+FAILED lib/matplotlib/tests/test_axes.py::test_markevery_log_scales[pdf] - ma...
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_log[pdf] - matplotlib.tes...
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_steplog[pdf] - matplotlib...
+FAILED lib/matplotlib/tests/test_axes.py::test_log_scales[png] - matplotlib.t...
+FAILED lib/matplotlib/tests/test_axes.py::test_log_scales[pdf] - matplotlib.t...
+FAILED lib/matplotlib/tests/test_axes.py::test_auto_numticks_log[png] - matpl...
+==== 11 failed, 15 passed, 4 skipped, 624 deselected, 12 warnings in 10.70s ====
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/testbed/lib/matplotlib/testing/compare.py", line 158, in __del__
+    stream.close()
+BrokenPipeError: [Errno 32] Broken pipe
+
+===== exit code 1 at 2026-12-23T08:09:03Z
