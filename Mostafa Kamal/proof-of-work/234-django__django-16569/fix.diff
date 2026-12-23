@@ -1,0 +1,40 @@
+diff --git a/django/forms/formsets.py b/django/forms/formsets.py
+index 235aaf8..fd4d53a 100644
+--- a/django/forms/formsets.py
++++ b/django/forms/formsets.py
+@@ -490,7 +490,9 @@ class BaseFormSet(RenderableFormMixin):
+                     required=False,
+                     widget=self.get_ordering_widget(),
+                 )
+-        if self.can_delete and (self.can_delete_extra or index < initial_form_count):
++        if self.can_delete and (
++            self.can_delete_extra or (index is not None and index < initial_form_count)
++        ):
+             form.fields[DELETION_FIELD_NAME] = BooleanField(
+                 label=_("Delete"),
+                 required=False,
+diff --git a/tests/forms_tests/tests/test_formsets.py b/tests/forms_tests/tests/test_formsets.py
+index e2c695f..2f01efb 100644
+--- a/tests/forms_tests/tests/test_formsets.py
++++ b/tests/forms_tests/tests/test_formsets.py
+@@ -1507,6 +1507,20 @@ class FormsFormsetTestCase(SimpleTestCase):
+         self.assertIs(formset._should_delete_form(formset.forms[1]), False)
+         self.assertIs(formset._should_delete_form(formset.forms[2]), False)
+ 
++    def test_add_fields_with_index_none_and_can_delete_extra_false(self):
++        # add_fields() must not raise TypeError when index is None (e.g. via
++        # empty_form()) and can_delete_extra is False.
++        ChoiceFormFormset = formset_factory(
++            form=Choice,
++            can_delete=True,
++            can_delete_extra=False,
++            extra=2,
++        )
++        formset = ChoiceFormFormset(initial=None)
++        empty_form = formset.empty_form
++        self.assertNotIn("DELETE", empty_form.fields)
++        self.assertIn("choice", empty_form.fields)
++
+     def test_template_name_uses_renderer_value(self):
+         class CustomRenderer(TemplatesSetting):
+             formset_template_name = "a/custom/formset/template.html"

@@ -1,0 +1,763 @@
+
+===== 2026-12-23T02:08:55Z  container=qwen-234  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 forms_tests.test_formsets
+Testing against Django installed in '/testbed/django'
+Importing application forms_tests
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_formsets (unittest.loader._FailedTest.test_formsets) ... ERROR
+
+======================================================================
+ERROR: test_formsets (unittest.loader._FailedTest.test_formsets)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_formsets
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'forms_tests.test_formsets'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+===== exit code 1 at 2026-12-23T02:08:58Z
+
+===== 2026-12-23T02:09:16Z  container=qwen-234  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 forms_tests.tests.test_formsets forms_tests.tests/test_formsets.py
+Traceback (most recent call last):
+  File "/testbed/./tests/runtests.py", line 770, in <module>
+    failures = django_tests(
+               ^^^^^^^^^^^^^
+  File "/testbed/./tests/runtests.py", line 398, in django_tests
+    test_labels, state = setup_run_tests(*process_setup_args)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/./tests/runtests.py", line 300, in setup_run_tests
+    test_modules, state = setup_collect_tests(
+                          ^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/./tests/runtests.py", line 264, in setup_collect_tests
+    test_modules = list(
+                   ^^^^^
+  File "/testbed/./tests/runtests.py", line 167, in get_filtered_test_modules
+    test_module = get_label_module(label)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/./tests/runtests.py", line 155, in get_label_module
+    raise RuntimeError(f"Test label path {label} does not exist")
+RuntimeError: Test label path forms_tests.tests/test_formsets.py does not exist
+Testing against Django installed in '/testbed/django'
+
+===== exit code 1 at 2026-12-23T02:09:17Z
+
+===== 2026-12-23T02:09:20Z  container=qwen-234  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 forms_tests.tests.test_formsets
+Testing against Django installed in '/testbed/django'
+Importing application forms_tests
+Found 157 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_invalid (forms_tests.tests.test_formsets.AllValidTests.test_invalid)
+all_valid() validates all forms, even when some are invalid. ... ok
+test_valid (forms_tests.tests.test_formsets.AllValidTests.test_valid) ... ok
+test_absolute_max (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max) ... ok
+test_absolute_max_invalid (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max_invalid) ... ok
+test_absolute_max_with_max_num (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max_with_max_num) ... ok
+test_basic_formset (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_basic_formset)
+A FormSet constructor takes the same arguments as Form. Create a ... ok
+test_blank_form_unfilled (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_blank_form_unfilled)
+A form that's displayed as blank may be submitted as blank. ... ok
+test_can_delete_extra_formset_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_can_delete_extra_formset_forms) ... ok
+test_clean_hook (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_clean_hook)
+FormSets have a clean() hook for doing extra validation that isn't tied ... ok
+test_custom_renderer (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_custom_renderer)
+A custom renderer passed to a formset_factory() is passed to all forms ... ok
+test_default_absolute_max (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_default_absolute_max) ... ok
+test_delete_prefilled_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_delete_prefilled_data)
+Deleting prefilled data is an error. Removing data from form fields ... ok
+test_disable_delete_extra_formset_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_disable_delete_extra_formset_forms) ... ok
+test_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_displaying_more_than_one_blank_form)
+More than 1 empty form can be displayed using formset_factory's ... ok
+test_empty_ordered_fields (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_empty_ordered_fields)
+Ordering fields are allowed to be left blank. If they are left blank, ... ok
+test_empty_permitted_ignored_empty_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_empty_permitted_ignored_empty_form) ... ok
+test_form_kwargs_empty_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_empty_form) ... ok
+test_form_kwargs_formset (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_formset)
+Custom kwargs set on the formset instance are passed to the ... ok
+test_form_kwargs_formset_dynamic (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_formset_dynamic)
+Form kwargs can be passed dynamically in a formset. ... ok
+test_formset_calls_forms_is_valid (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_calls_forms_is_valid)
+Formsets call is_valid() on each form. ... ok
+test_formset_error_class (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_error_class)
+Formset's forms use the formset's error_class. ... ok
+test_formset_has_changed (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_has_changed)
+FormSet.has_changed() is True if any data is passed to its forms, even ... ok
+test_formset_initial_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_initial_data)
+A FormSet can be prefilled with existing data by providing a list of ... ok
+test_formset_iteration (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_iteration)
+Formset instances are iterable. ... ok
+test_formset_nonzero (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_nonzero)
+A formsets without any forms evaluates as True. ... ok
+test_formset_splitdatetimefield (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_splitdatetimefield)
+Formset works with SplitDateTimeField(initial=datetime.datetime.now). ... ok
+test_formset_total_error_count (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_total_error_count)
+A valid formset should have 0 total errors. ... ok
+test_formset_total_error_count_with_non_form_errors (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_total_error_count_with_non_form_errors) ... ok
+test_formset_validate_max_flag (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_max_flag)
+If validate_max is set and max_num is less than TOTAL_FORMS in the ... ok
+test_formset_validate_max_flag_custom_error (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_max_flag_custom_error) ... ok
+test_formset_validate_min_excludes_empty_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_excludes_empty_forms) ... ok
+test_formset_validate_min_flag (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_flag)
+If validate_min is set and min_num is more than TOTAL_FORMS in the ... ok
+test_formset_validate_min_flag_custom_formatted_error (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_flag_custom_formatted_error) ... ok
+test_formset_validate_min_unchanged_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_unchanged_forms)
+min_num validation doesn't consider unchanged forms with initial data ... ok
+test_formset_validation (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validation) ... ok
+test_formset_validation_count (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validation_count)
+A formset's ManagementForm is validated once per FormSet.is_valid() ... ok
+test_formset_with_deletion (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion)
+formset_factory's can_delete argument adds a boolean "delete" field to ... ok
+test_formset_with_deletion_custom_widget (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_custom_widget) ... ok
+test_formset_with_deletion_invalid_deleted_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_invalid_deleted_form)
+deleted_forms works on a valid formset even if a deleted form would ... ok
+test_formset_with_deletion_remove_deletion_flag (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_remove_deletion_flag)
+If a form is filled with something and can_delete is also checked, that ... ok
+test_formset_with_ordering_and_deletion (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_ordering_and_deletion)
+FormSets with ordering + deletion. ... ok
+test_formsets_with_ordering (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formsets_with_ordering)
+formset_factory's can_order argument adds an integer field to each ... ok
+test_formsets_with_ordering_custom_widget (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formsets_with_ordering_custom_widget) ... ok
+test_hard_limit_on_instantiated_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_hard_limit_on_instantiated_forms)
+A formset has a hard limit on the number of forms instantiated. ... ok
+test_html_safe (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_html_safe) ... ok
+test_increase_hard_limit (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_increase_hard_limit)
+Can increase the built-in forms limit via a higher max_num. ... ok
+test_invalid_deleted_form_with_ordering (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_invalid_deleted_form_with_ordering)
+Can get ordered_forms from a valid formset even if a deleted form ... ok
+test_limited_max_forms_two (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limited_max_forms_two) ... ok
+test_limiting_extra_lest_than_max_num (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limiting_extra_lest_than_max_num)
+max_num has no effect when extra is less than max_num. ... ok
+test_limiting_max_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limiting_max_forms)
+Limiting the maximum number of forms with max_num. ... ok
+test_management_form_field_names (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_management_form_field_names)
+The management form class has field names matching the constants. ... ok
+test_management_form_prefix (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_management_form_prefix)
+The management form has the correct prefix. ... ok
+test_max_num_with_initial_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_with_initial_data) ... ok
+test_max_num_zero (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_zero)
+If max_num is 0 then no form is rendered at all, regardless of extra, ... ok
+test_max_num_zero_with_initial (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_zero_with_initial) ... ok
+test_min_num_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form)
+More than 1 empty form can also be displayed using formset_factory's ... ok
+test_min_num_displaying_more_than_one_blank_form_with_zero_extra (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form_with_zero_extra)
+More than 1 empty form can be displayed using min_num. ... ok
+test_more_initial_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_data)
+The extra argument works when the formset is pre-filled with initial ... ok
+test_more_initial_form_result_in_one (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_form_result_in_one)
+One form from initial and extra=3 with max_num=2 results in the one ... ok
+test_more_initial_than_max_num (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_than_max_num)
+More initial forms than max_num results in all initial forms being ... ok
+test_non_form_errors (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_non_form_errors) ... ok
+test_non_form_errors_run_full_clean (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_non_form_errors_run_full_clean)
+If non_form_errors() is called without calling is_valid() first, ... ok
+test_ordering_blank_fieldsets (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_ordering_blank_fieldsets)
+Ordering works with blank fieldsets. ... ok
+test_repr (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_repr) ... ok
+test_repr_do_not_trigger_validation (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_repr_do_not_trigger_validation) ... ok
+test_second_form_partially_filled (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_second_form_partially_filled)
+If at least one field is filled out on a blank form, it will be ... ok
+test_second_form_partially_filled_2 (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_second_form_partially_filled_2)
+A partially completed form is invalid. ... ok
+test_single_form_completed (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_single_form_completed)
+Just one form may be completed. ... ok
+test_template_name_can_be_overridden (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_template_name_can_be_overridden) ... ok
+test_template_name_uses_renderer_value (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_template_name_uses_renderer_value) ... ok
+test_validate_max_ignores_forms_marked_for_deletion (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_validate_max_ignores_forms_marked_for_deletion) ... ok
+test_as_div (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_div) ... ok
+test_as_p (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_p) ... ok
+test_as_table (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_table) ... ok
+test_as_ul (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_ul) ... ok
+test_absolute_max (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max) ... ok
+test_absolute_max_invalid (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max_invalid) ... ok
+test_absolute_max_with_max_num (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max_with_max_num) ... ok
+test_basic_formset (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_basic_formset)
+A FormSet constructor takes the same arguments as Form. Create a ... ok
+test_blank_form_unfilled (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_blank_form_unfilled)
+A form that's displayed as blank may be submitted as blank. ... ok
+test_can_delete_extra_formset_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_can_delete_extra_formset_forms) ... ok
+test_clean_hook (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_clean_hook)
+FormSets have a clean() hook for doing extra validation that isn't tied ... ok
+test_custom_renderer (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_custom_renderer)
+A custom renderer passed to a formset_factory() is passed to all forms ... ok
+test_default_absolute_max (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_default_absolute_max) ... ok
+test_delete_prefilled_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_delete_prefilled_data)
+Deleting prefilled data is an error. Removing data from form fields ... ok
+test_disable_delete_extra_formset_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_disable_delete_extra_formset_forms) ... ok
+test_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_displaying_more_than_one_blank_form)
+More than 1 empty form can be displayed using formset_factory's ... ok
+test_empty_ordered_fields (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_empty_ordered_fields)
+Ordering fields are allowed to be left blank. If they are left blank, ... ok
+test_empty_permitted_ignored_empty_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_empty_permitted_ignored_empty_form) ... ok
+test_form_kwargs_empty_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_empty_form) ... ok
+test_form_kwargs_formset (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_formset)
+Custom kwargs set on the formset instance are passed to the ... ok
+test_form_kwargs_formset_dynamic (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_formset_dynamic)
+Form kwargs can be passed dynamically in a formset. ... ok
+test_formset_calls_forms_is_valid (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_calls_forms_is_valid)
+Formsets call is_valid() on each form. ... ok
+test_formset_error_class (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_error_class)
+Formset's forms use the formset's error_class. ... ok
+test_formset_has_changed (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_has_changed)
+FormSet.has_changed() is True if any data is passed to its forms, even ... ok
+test_formset_initial_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_initial_data)
+A FormSet can be prefilled with existing data by providing a list of ... ok
+test_formset_iteration (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_iteration)
+Formset instances are iterable. ... ok
+test_formset_nonzero (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_nonzero)
+A formsets without any forms evaluates as True. ... ok
+test_formset_splitdatetimefield (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_splitdatetimefield)
+Formset works with SplitDateTimeField(initial=datetime.datetime.now). ... ok
+test_formset_total_error_count (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_total_error_count)
+A valid formset should have 0 total errors. ... ok
+test_formset_total_error_count_with_non_form_errors (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_total_error_count_with_non_form_errors) ... ok
+test_formset_validate_max_flag (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_max_flag)
+If validate_max is set and max_num is less than TOTAL_FORMS in the ... ok
+test_formset_validate_max_flag_custom_error (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_max_flag_custom_error) ... ok
+test_formset_validate_min_excludes_empty_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_excludes_empty_forms) ... ok
+test_formset_validate_min_flag (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_flag)
+If validate_min is set and min_num is more than TOTAL_FORMS in the ... ok
+test_formset_validate_min_flag_custom_formatted_error (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_flag_custom_formatted_error) ... ok
+test_formset_validate_min_unchanged_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_unchanged_forms)
+min_num validation doesn't consider unchanged forms with initial data ... ok
+test_formset_validation (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validation) ... ok
+test_formset_validation_count (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validation_count)
+A formset's ManagementForm is validated once per FormSet.is_valid() ... ok
+test_formset_with_deletion (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion)
+formset_factory's can_delete argument adds a boolean "delete" field to ... ok
+test_formset_with_deletion_custom_widget (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_custom_widget) ... ok
+test_formset_with_deletion_invalid_deleted_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_invalid_deleted_form)
+deleted_forms works on a valid formset even if a deleted form would ... ok
+test_formset_with_deletion_remove_deletion_flag (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_remove_deletion_flag)
+If a form is filled with something and can_delete is also checked, that ... ok
+test_formset_with_ordering_and_deletion (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_ordering_and_deletion)
+FormSets with ordering + deletion. ... ok
+test_formsets_with_ordering (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formsets_with_ordering)
+formset_factory's can_order argument adds an integer field to each ... ok
+test_formsets_with_ordering_custom_widget (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formsets_with_ordering_custom_widget) ... ok
+test_hard_limit_on_instantiated_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_hard_limit_on_instantiated_forms)
+A formset has a hard limit on the number of forms instantiated. ... ok
+test_html_safe (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_html_safe) ... ok
+test_increase_hard_limit (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_increase_hard_limit)
+Can increase the built-in forms limit via a higher max_num. ... ok
+test_invalid_deleted_form_with_ordering (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_invalid_deleted_form_with_ordering)
+Can get ordered_forms from a valid formset even if a deleted form ... ok
+test_limited_max_forms_two (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limited_max_forms_two) ... ok
+test_limiting_extra_lest_than_max_num (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limiting_extra_lest_than_max_num)
+max_num has no effect when extra is less than max_num. ... ok
+test_limiting_max_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limiting_max_forms)
+Limiting the maximum number of forms with max_num. ... ok
+test_management_form_field_names (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_management_form_field_names)
+The management form class has field names matching the constants. ... ok
+test_management_form_prefix (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_management_form_prefix)
+The management form has the correct prefix. ... ok
+test_max_num_with_initial_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_with_initial_data) ... ok
+test_max_num_zero (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_zero)
+If max_num is 0 then no form is rendered at all, regardless of extra, ... ok
+test_max_num_zero_with_initial (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_zero_with_initial) ... ok
+test_min_num_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form)
+More than 1 empty form can also be displayed using formset_factory's ... ok
+test_min_num_displaying_more_than_one_blank_form_with_zero_extra (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form_with_zero_extra)
+More than 1 empty form can be displayed using min_num. ... ok
+test_more_initial_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_data)
+The extra argument works when the formset is pre-filled with initial ... ok
+test_more_initial_form_result_in_one (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_form_result_in_one)
+One form from initial and extra=3 with max_num=2 results in the one ... ok
+test_more_initial_than_max_num (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_than_max_num)
+More initial forms than max_num results in all initial forms being ... ok
+test_non_form_errors (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_non_form_errors) ... ok
+test_non_form_errors_run_full_clean (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_non_form_errors_run_full_clean)
+If non_form_errors() is called without calling is_valid() first, ... ok
+test_ordering_blank_fieldsets (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_ordering_blank_fieldsets)
+Ordering works with blank fieldsets. ... ok
+test_repr (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_repr) ... ok
+test_repr_do_not_trigger_validation (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_repr_do_not_trigger_validation) ... ok
+test_second_form_partially_filled (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_second_form_partially_filled)
+If at least one field is filled out on a blank form, it will be ... ok
+test_second_form_partially_filled_2 (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_second_form_partially_filled_2)
+A partially completed form is invalid. ... ok
+test_single_form_completed (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_single_form_completed)
+Just one form may be completed. ... ok
+test_template_name_can_be_overridden (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_template_name_can_be_overridden) ... ok
+test_template_name_uses_renderer_value (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_template_name_uses_renderer_value) ... ok
+test_validate_max_ignores_forms_marked_for_deletion (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_validate_max_ignores_forms_marked_for_deletion) ... ok
+test_as_div (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_div) ... ok
+test_as_p (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_p) ... ok
+test_as_table (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_table) ... ok
+test_as_ul (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_ul) ... ok
+test_empty_formset_is_multipart (forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_is_multipart)
+is_multipart() works with an empty formset. ... ok
+test_empty_formset_is_valid (forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_is_valid)
+An empty formset still calls clean() ... ok
+test_empty_formset_media (forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_media)
+Media is available on empty formset. ... ok
+test_customize_management_form_error (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_customize_management_form_error) ... ok
+test_empty_forms_are_unbound (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_empty_forms_are_unbound) ... ok
+test_form_errors_are_caught_by_formset (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_form_errors_are_caught_by_formset) ... ok
+test_management_form_invalid_data (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_management_form_invalid_data) ... ok
+test_no_data_error (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_no_data_error) ... ok
+test_with_management_data_attrs_work_fine (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_with_management_data_attrs_work_fine) ... ok
+
+----------------------------------------------------------------------
+Ran 157 tests in 1.548s
+
+OK
+
+===== exit code 0 at 2026-12-23T02:09:23Z
+
+===== 2026-12-23T02:09:39Z  container=qwen-234  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 forms_tests.tests.test_formsets model_formsets generic_relations.test_forms
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application model_formsets
+Importing application generic_relations
+Importing application forms_tests
+Found 248 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, forms_tests, generic_relations, messages, model_formsets, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table model_formsets_author
+    Creating table model_formsets_betterauthor
+    Creating table model_formsets_book
+    Creating table model_formsets_bookwithcustompk
+    Creating table model_formsets_editor
+    Creating table model_formsets_bookwithoptionalalteditor
+    Creating table model_formsets_alternatebook
+    Creating table model_formsets_authormeeting
+    Creating table model_formsets_customprimarykey
+    Creating table model_formsets_place
+    Creating table model_formsets_owner
+    Creating table model_formsets_location
+    Creating table model_formsets_ownerprofile
+    Creating table model_formsets_restaurant
+    Creating table model_formsets_product
+    Creating table model_formsets_price
+    Creating table model_formsets_mexicanrestaurant
+    Creating table model_formsets_classymexicanrestaurant
+    Creating table model_formsets_repository
+    Creating table model_formsets_revision
+    Creating table model_formsets_person
+    Creating table model_formsets_membership
+    Creating table model_formsets_team
+    Creating table model_formsets_player
+    Creating table model_formsets_poet
+    Creating table model_formsets_poem
+    Creating table model_formsets_post
+    Creating table model_formsets_uuidpkparent
+    Creating table model_formsets_uuidpkchild
+    Creating table model_formsets_childwitheditablepk
+    Creating table model_formsets_autopkchildofuuidpkparent
+    Creating table model_formsets_autopkparent
+    Creating table model_formsets_uuidpkchildofautopkparent
+    Creating table model_formsets_parentwithuuidalternatekey
+    Creating table model_formsets_childrelatedviaak
+    Creating table generic_relations_taggeditem
+    Creating table generic_relations_valuabletaggeditem
+    Creating table generic_relations_abstractcomparison
+    Creating table generic_relations_comparison
+    Creating table generic_relations_animal
+    Creating table generic_relations_vegetable
+    Creating table generic_relations_carrot
+    Creating table generic_relations_mineral
+    Creating table generic_relations_gecko
+    Creating table generic_relations_rock
+    Creating table generic_relations_valuablerock
+    Creating table generic_relations_manualpk
+    Creating table generic_relations_forproxymodelmodel
+    Creating table generic_relations_forconcretemodelmodel
+    Creating table generic_relations_concreterelatedmodel
+    Creating table generic_relations_allowsnullgfk
+    Creating table forms_tests_boundarymodel
+    Creating table forms_tests_defaults
+    Creating table forms_tests_choicemodel
+    Creating table forms_tests_choiceoptionmodel
+    Creating table forms_tests_choicefieldmodel
+    Creating table forms_tests_optionalmultichoicemodel
+    Creating table forms_tests_filemodel
+    Creating table forms_tests_article
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (1 silenced).
+test_inlineformset_factory_ignores_default_pks_on_submit (model_formsets.test_uuid.InlineFormsetTests.test_inlineformset_factory_ignores_default_pks_on_submit)
+#24377 - Inlines with a model field default should ignore that default ... ok
+test_inlineformset_factory_nulls_default_pks (model_formsets.test_uuid.InlineFormsetTests.test_inlineformset_factory_nulls_default_pks)
+#24377 - If we're adding a new object, a parent's auto-generated pk ... ok
+test_inlineformset_factory_nulls_default_pks_alternate_key_relation (model_formsets.test_uuid.InlineFormsetTests.test_inlineformset_factory_nulls_default_pks_alternate_key_relation)
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+test_inlineformset_factory_nulls_default_pks_auto_parent_uuid_child (model_formsets.test_uuid.InlineFormsetTests.test_inlineformset_factory_nulls_default_pks_auto_parent_uuid_child)
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+test_inlineformset_factory_nulls_default_pks_child_editable_pk (model_formsets.test_uuid.InlineFormsetTests.test_inlineformset_factory_nulls_default_pks_child_editable_pk)
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+test_inlineformset_factory_nulls_default_pks_uuid_parent_auto_child (model_formsets.test_uuid.InlineFormsetTests.test_inlineformset_factory_nulls_default_pks_uuid_parent_auto_child)
+#24958 - Variant of test_inlineformset_factory_nulls_default_pks for ... ok
+test_add_form_deletion_when_invalid (model_formsets.tests.DeletionTests.test_add_form_deletion_when_invalid)
+Make sure that an add form that is filled out, but marked for deletion ... ok
+test_change_form_deletion_when_invalid (model_formsets.tests.DeletionTests.test_change_form_deletion_when_invalid)
+Make sure that a change form that is filled out, but marked for deletion ... ok
+test_deletion (model_formsets.tests.DeletionTests.test_deletion) ... ok
+test_outdated_deletion (model_formsets.tests.DeletionTests.test_outdated_deletion) ... ok
+test_callable_defaults (model_formsets.tests.ModelFormsetTest.test_callable_defaults) ... ok
+test_commit_false (model_formsets.tests.ModelFormsetTest.test_commit_false) ... ok
+test_custom_form (model_formsets.tests.ModelFormsetTest.test_custom_form)
+model_formset_factory() respects fields and exclude parameters of a ... ok
+test_custom_pk (model_formsets.tests.ModelFormsetTest.test_custom_pk) ... ok
+test_custom_queryset_init (model_formsets.tests.ModelFormsetTest.test_custom_queryset_init)
+A queryset can be overridden in the formset's __init__() method. ... ok
+test_custom_save_method (model_formsets.tests.ModelFormsetTest.test_custom_save_method) ... ok
+test_edit_only (model_formsets.tests.ModelFormsetTest.test_edit_only) ... ok
+test_edit_only_formset_factory_with_basemodelformset (model_formsets.tests.ModelFormsetTest.test_edit_only_formset_factory_with_basemodelformset) ... ok
+test_edit_only_inlineformset_factory (model_formsets.tests.ModelFormsetTest.test_edit_only_inlineformset_factory) ... ok
+test_edit_only_object_outside_of_queryset (model_formsets.tests.ModelFormsetTest.test_edit_only_object_outside_of_queryset) ... ok
+test_foreign_keys_in_parents (model_formsets.tests.ModelFormsetTest.test_foreign_keys_in_parents) ... ok
+test_initial_form_count_empty_data (model_formsets.tests.ModelFormsetTest.test_initial_form_count_empty_data) ... ok
+test_inline_formsets (model_formsets.tests.ModelFormsetTest.test_inline_formsets) ... ok
+test_inline_formsets_save_as_new (model_formsets.tests.ModelFormsetTest.test_inline_formsets_save_as_new) ... ok
+test_inline_formsets_with_custom_pk (model_formsets.tests.ModelFormsetTest.test_inline_formsets_with_custom_pk) ... ok
+test_inline_formsets_with_custom_save_method (model_formsets.tests.ModelFormsetTest.test_inline_formsets_with_custom_save_method) ... ok
+test_inline_formsets_with_custom_save_method_related_instance (model_formsets.tests.ModelFormsetTest.test_inline_formsets_with_custom_save_method_related_instance)
+The ModelForm.save() method should be able to access the related object ... ok
+test_inline_formsets_with_multi_table_inheritance (model_formsets.tests.ModelFormsetTest.test_inline_formsets_with_multi_table_inheritance) ... ok
+test_inline_formsets_with_nullable_unique_together (model_formsets.tests.ModelFormsetTest.test_inline_formsets_with_nullable_unique_together) ... ok
+test_inline_formsets_with_wrong_fk_name (model_formsets.tests.ModelFormsetTest.test_inline_formsets_with_wrong_fk_name)
+Regression for #23451 ... ok
+test_inlineformset_factory_with_null_fk (model_formsets.tests.ModelFormsetTest.test_inlineformset_factory_with_null_fk) ... ok
+test_inlineformset_with_arrayfield (model_formsets.tests.ModelFormsetTest.test_inlineformset_with_arrayfield) ... ok
+test_max_num (model_formsets.tests.ModelFormsetTest.test_max_num) ... ok
+test_min_num (model_formsets.tests.ModelFormsetTest.test_min_num) ... ok
+test_min_num_with_existing (model_formsets.tests.ModelFormsetTest.test_min_num_with_existing) ... ok
+test_model_formset_with_custom_pk (model_formsets.tests.ModelFormsetTest.test_model_formset_with_custom_pk) ... ok
+test_model_formset_with_initial_model_instance (model_formsets.tests.ModelFormsetTest.test_model_formset_with_initial_model_instance) ... ok
+test_model_formset_with_initial_queryset (model_formsets.tests.ModelFormsetTest.test_model_formset_with_initial_queryset) ... ok
+test_model_inheritance (model_formsets.tests.ModelFormsetTest.test_model_inheritance) ... ok
+test_modelformset_factory_without_fields (model_formsets.tests.ModelFormsetTest.test_modelformset_factory_without_fields)
+Regression for #19733 ... ok
+test_modelformset_min_num_equals_max_num_less_than (model_formsets.tests.ModelFormsetTest.test_modelformset_min_num_equals_max_num_less_than) ... ok
+test_modelformset_min_num_equals_max_num_more_than (model_formsets.tests.ModelFormsetTest.test_modelformset_min_num_equals_max_num_more_than) ... ok
+test_modelformset_validate_max_flag (model_formsets.tests.ModelFormsetTest.test_modelformset_validate_max_flag) ... ok
+test_prevent_change_outer_model_and_create_invalid_data (model_formsets.tests.ModelFormsetTest.test_prevent_change_outer_model_and_create_invalid_data) ... ok
+test_prevent_duplicates_from_with_the_same_formset (model_formsets.tests.ModelFormsetTest.test_prevent_duplicates_from_with_the_same_formset) ... ok
+test_simple_save (model_formsets.tests.ModelFormsetTest.test_simple_save) ... ok
+test_unique_together_validation (model_formsets.tests.ModelFormsetTest.test_unique_together_validation) ... ok
+test_unique_together_with_inlineformset_factory (model_formsets.tests.ModelFormsetTest.test_unique_together_with_inlineformset_factory) ... ok
+test_unique_true_enforces_max_num_one (model_formsets.tests.ModelFormsetTest.test_unique_true_enforces_max_num_one) ... ok
+test_unique_validation (model_formsets.tests.ModelFormsetTest.test_unique_validation) ... ok
+test_validation_with_child_model_without_id (model_formsets.tests.ModelFormsetTest.test_validation_with_child_model_without_id) ... ok
+test_validation_with_invalid_id (model_formsets.tests.ModelFormsetTest.test_validation_with_invalid_id) ... ok
+test_validation_with_nonexistent_id (model_formsets.tests.ModelFormsetTest.test_validation_with_nonexistent_id) ... ok
+test_validation_without_id (model_formsets.tests.ModelFormsetTest.test_validation_without_id) ... ok
+test_inlineformset_factory_absolute_max (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_inlineformset_factory_absolute_max) ... ok
+test_inlineformset_factory_absolute_max_with_max_num (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_inlineformset_factory_absolute_max_with_max_num) ... ok
+test_inlineformset_factory_can_delete_extra (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_inlineformset_factory_can_delete_extra) ... ok
+test_inlineformset_factory_can_not_delete_extra (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_inlineformset_factory_can_not_delete_extra) ... ok
+test_inlineformset_factory_error_messages_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_inlineformset_factory_error_messages_overrides) ... ok
+test_inlineformset_factory_field_class_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_inlineformset_factory_field_class_overrides) ... ok
+test_inlineformset_factory_help_text_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_inlineformset_factory_help_text_overrides) ... ok
+test_inlineformset_factory_labels_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_inlineformset_factory_labels_overrides) ... ok
+test_inlineformset_factory_passes_renderer (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_inlineformset_factory_passes_renderer) ... ok
+test_inlineformset_factory_widgets (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_inlineformset_factory_widgets) ... ok
+test_modelformset_factory_absolute_max (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_modelformset_factory_absolute_max) ... ok
+test_modelformset_factory_absolute_max_with_max_num (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_modelformset_factory_absolute_max_with_max_num) ... ok
+test_modelformset_factory_can_delete_extra (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_modelformset_factory_can_delete_extra) ... ok
+test_modelformset_factory_disable_delete_extra (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_modelformset_factory_disable_delete_extra) ... ok
+test_modelformset_factory_error_messages_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_modelformset_factory_error_messages_overrides) ... ok
+test_modelformset_factory_field_class_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_modelformset_factory_field_class_overrides) ... ok
+test_modelformset_factory_help_text_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_modelformset_factory_help_text_overrides) ... ok
+test_modelformset_factory_labels_overrides (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_modelformset_factory_labels_overrides) ... ok
+test_modelformset_factory_passes_renderer (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_modelformset_factory_passes_renderer) ... ok
+test_modelformset_factory_widgets (model_formsets.tests.TestModelFormsetOverridesTroughFormMeta.test_modelformset_factory_widgets) ... ok
+test_absolute_max (generic_relations.test_forms.GenericInlineFormsetTests.test_absolute_max) ... ok
+test_absolute_max_with_max_num (generic_relations.test_forms.GenericInlineFormsetTests.test_absolute_max_with_max_num) ... ok
+test_can_delete_extra (generic_relations.test_forms.GenericInlineFormsetTests.test_can_delete_extra) ... ok
+test_disable_delete_extra (generic_relations.test_forms.GenericInlineFormsetTests.test_disable_delete_extra) ... ok
+test_get_queryset_ordering (generic_relations.test_forms.GenericInlineFormsetTests.test_get_queryset_ordering)
+BaseGenericInlineFormSet.get_queryset() adds default ordering, if ... ok
+test_incorrect_content_type (generic_relations.test_forms.GenericInlineFormsetTests.test_incorrect_content_type) ... ok
+test_initial (generic_relations.test_forms.GenericInlineFormsetTests.test_initial) ... ok
+test_initial_count (generic_relations.test_forms.GenericInlineFormsetTests.test_initial_count) ... ok
+test_meta_widgets (generic_relations.test_forms.GenericInlineFormsetTests.test_meta_widgets)
+TaggedItemForm has a widget defined in Meta. ... ok
+test_options (generic_relations.test_forms.GenericInlineFormsetTests.test_options) ... ok
+test_output (generic_relations.test_forms.GenericInlineFormsetTests.test_output) ... ok
+test_save_as_new (generic_relations.test_forms.GenericInlineFormsetTests.test_save_as_new)
+The save_as_new parameter creates new items that are associated with ... ok
+test_save_new_for_concrete (generic_relations.test_forms.GenericInlineFormsetTests.test_save_new_for_concrete) ... ok
+test_save_new_for_proxy (generic_relations.test_forms.GenericInlineFormsetTests.test_save_new_for_proxy) ... ok
+test_save_new_uses_form_save (generic_relations.test_forms.GenericInlineFormsetTests.test_save_new_uses_form_save) ... ok
+test_invalid (forms_tests.tests.test_formsets.AllValidTests.test_invalid)
+all_valid() validates all forms, even when some are invalid. ... ok
+test_valid (forms_tests.tests.test_formsets.AllValidTests.test_valid) ... ok
+test_absolute_max (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max) ... ok
+test_absolute_max_invalid (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max_invalid) ... ok
+test_absolute_max_with_max_num (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_absolute_max_with_max_num) ... ok
+test_add_fields_with_index_none_and_can_delete_extra_false (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_add_fields_with_index_none_and_can_delete_extra_false) ... ok
+test_basic_formset (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_basic_formset)
+A FormSet constructor takes the same arguments as Form. Create a ... ok
+test_blank_form_unfilled (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_blank_form_unfilled)
+A form that's displayed as blank may be submitted as blank. ... ok
+test_can_delete_extra_formset_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_can_delete_extra_formset_forms) ... ok
+test_clean_hook (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_clean_hook)
+FormSets have a clean() hook for doing extra validation that isn't tied ... ok
+test_custom_renderer (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_custom_renderer)
+A custom renderer passed to a formset_factory() is passed to all forms ... ok
+test_default_absolute_max (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_default_absolute_max) ... ok
+test_delete_prefilled_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_delete_prefilled_data)
+Deleting prefilled data is an error. Removing data from form fields ... ok
+test_disable_delete_extra_formset_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_disable_delete_extra_formset_forms) ... ok
+test_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_displaying_more_than_one_blank_form)
+More than 1 empty form can be displayed using formset_factory's ... ok
+test_empty_ordered_fields (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_empty_ordered_fields)
+Ordering fields are allowed to be left blank. If they are left blank, ... ok
+test_empty_permitted_ignored_empty_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_empty_permitted_ignored_empty_form) ... ok
+test_form_kwargs_empty_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_empty_form) ... ok
+test_form_kwargs_formset (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_formset)
+Custom kwargs set on the formset instance are passed to the ... ok
+test_form_kwargs_formset_dynamic (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_form_kwargs_formset_dynamic)
+Form kwargs can be passed dynamically in a formset. ... ok
+test_formset_calls_forms_is_valid (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_calls_forms_is_valid)
+Formsets call is_valid() on each form. ... ok
+test_formset_error_class (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_error_class)
+Formset's forms use the formset's error_class. ... ok
+test_formset_has_changed (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_has_changed)
+FormSet.has_changed() is True if any data is passed to its forms, even ... ok
+test_formset_initial_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_initial_data)
+A FormSet can be prefilled with existing data by providing a list of ... ok
+test_formset_iteration (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_iteration)
+Formset instances are iterable. ... ok
+test_formset_nonzero (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_nonzero)
+A formsets without any forms evaluates as True. ... ok
+test_formset_splitdatetimefield (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_splitdatetimefield)
+Formset works with SplitDateTimeField(initial=datetime.datetime.now). ... ok
+test_formset_total_error_count (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_total_error_count)
+A valid formset should have 0 total errors. ... ok
+test_formset_total_error_count_with_non_form_errors (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_total_error_count_with_non_form_errors) ... ok
+test_formset_validate_max_flag (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_max_flag)
+If validate_max is set and max_num is less than TOTAL_FORMS in the ... ok
+test_formset_validate_max_flag_custom_error (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_max_flag_custom_error) ... ok
+test_formset_validate_min_excludes_empty_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_excludes_empty_forms) ... ok
+test_formset_validate_min_flag (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_flag)
+If validate_min is set and min_num is more than TOTAL_FORMS in the ... ok
+test_formset_validate_min_flag_custom_formatted_error (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_flag_custom_formatted_error) ... ok
+test_formset_validate_min_unchanged_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validate_min_unchanged_forms)
+min_num validation doesn't consider unchanged forms with initial data ... ok
+test_formset_validation (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validation) ... ok
+test_formset_validation_count (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_validation_count)
+A formset's ManagementForm is validated once per FormSet.is_valid() ... ok
+test_formset_with_deletion (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion)
+formset_factory's can_delete argument adds a boolean "delete" field to ... ok
+test_formset_with_deletion_custom_widget (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_custom_widget) ... ok
+test_formset_with_deletion_invalid_deleted_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_invalid_deleted_form)
+deleted_forms works on a valid formset even if a deleted form would ... ok
+test_formset_with_deletion_remove_deletion_flag (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_deletion_remove_deletion_flag)
+If a form is filled with something and can_delete is also checked, that ... ok
+test_formset_with_ordering_and_deletion (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formset_with_ordering_and_deletion)
+FormSets with ordering + deletion. ... ok
+test_formsets_with_ordering (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formsets_with_ordering)
+formset_factory's can_order argument adds an integer field to each ... ok
+test_formsets_with_ordering_custom_widget (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_formsets_with_ordering_custom_widget) ... ok
+test_hard_limit_on_instantiated_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_hard_limit_on_instantiated_forms)
+A formset has a hard limit on the number of forms instantiated. ... ok
+test_html_safe (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_html_safe) ... ok
+test_increase_hard_limit (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_increase_hard_limit)
+Can increase the built-in forms limit via a higher max_num. ... ok
+test_invalid_deleted_form_with_ordering (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_invalid_deleted_form_with_ordering)
+Can get ordered_forms from a valid formset even if a deleted form ... ok
+test_limited_max_forms_two (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limited_max_forms_two) ... ok
+test_limiting_extra_lest_than_max_num (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limiting_extra_lest_than_max_num)
+max_num has no effect when extra is less than max_num. ... ok
+test_limiting_max_forms (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_limiting_max_forms)
+Limiting the maximum number of forms with max_num. ... ok
+test_management_form_field_names (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_management_form_field_names)
+The management form class has field names matching the constants. ... ok
+test_management_form_prefix (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_management_form_prefix)
+The management form has the correct prefix. ... ok
+test_max_num_with_initial_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_with_initial_data) ... ok
+test_max_num_zero (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_zero)
+If max_num is 0 then no form is rendered at all, regardless of extra, ... ok
+test_max_num_zero_with_initial (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_max_num_zero_with_initial) ... ok
+test_min_num_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form)
+More than 1 empty form can also be displayed using formset_factory's ... ok
+test_min_num_displaying_more_than_one_blank_form_with_zero_extra (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form_with_zero_extra)
+More than 1 empty form can be displayed using min_num. ... ok
+test_more_initial_data (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_data)
+The extra argument works when the formset is pre-filled with initial ... ok
+test_more_initial_form_result_in_one (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_form_result_in_one)
+One form from initial and extra=3 with max_num=2 results in the one ... ok
+test_more_initial_than_max_num (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_more_initial_than_max_num)
+More initial forms than max_num results in all initial forms being ... ok
+test_non_form_errors (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_non_form_errors) ... ok
+test_non_form_errors_run_full_clean (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_non_form_errors_run_full_clean)
+If non_form_errors() is called without calling is_valid() first, ... ok
+test_ordering_blank_fieldsets (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_ordering_blank_fieldsets)
+Ordering works with blank fieldsets. ... ok
+test_repr (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_repr) ... ok
+test_repr_do_not_trigger_validation (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_repr_do_not_trigger_validation) ... ok
+test_second_form_partially_filled (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_second_form_partially_filled)
+If at least one field is filled out on a blank form, it will be ... ok
+test_second_form_partially_filled_2 (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_second_form_partially_filled_2)
+A partially completed form is invalid. ... ok
+test_single_form_completed (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_single_form_completed)
+Just one form may be completed. ... ok
+test_template_name_can_be_overridden (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_template_name_can_be_overridden) ... ok
+test_template_name_uses_renderer_value (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_template_name_uses_renderer_value) ... ok
+test_validate_max_ignores_forms_marked_for_deletion (forms_tests.tests.test_formsets.FormsFormsetTestCase.test_validate_max_ignores_forms_marked_for_deletion) ... ok
+test_as_div (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_div) ... ok
+test_as_p (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_p) ... ok
+test_as_table (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_table) ... ok
+test_as_ul (forms_tests.tests.test_formsets.FormsetAsTagTests.test_as_ul) ... ok
+test_absolute_max (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max) ... ok
+test_absolute_max_invalid (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max_invalid) ... ok
+test_absolute_max_with_max_num (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_absolute_max_with_max_num) ... ok
+test_add_fields_with_index_none_and_can_delete_extra_false (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_add_fields_with_index_none_and_can_delete_extra_false) ... ok
+test_basic_formset (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_basic_formset)
+A FormSet constructor takes the same arguments as Form. Create a ... ok
+test_blank_form_unfilled (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_blank_form_unfilled)
+A form that's displayed as blank may be submitted as blank. ... ok
+test_can_delete_extra_formset_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_can_delete_extra_formset_forms) ... ok
+test_clean_hook (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_clean_hook)
+FormSets have a clean() hook for doing extra validation that isn't tied ... ok
+test_custom_renderer (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_custom_renderer)
+A custom renderer passed to a formset_factory() is passed to all forms ... ok
+test_default_absolute_max (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_default_absolute_max) ... ok
+test_delete_prefilled_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_delete_prefilled_data)
+Deleting prefilled data is an error. Removing data from form fields ... ok
+test_disable_delete_extra_formset_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_disable_delete_extra_formset_forms) ... ok
+test_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_displaying_more_than_one_blank_form)
+More than 1 empty form can be displayed using formset_factory's ... ok
+test_empty_ordered_fields (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_empty_ordered_fields)
+Ordering fields are allowed to be left blank. If they are left blank, ... ok
+test_empty_permitted_ignored_empty_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_empty_permitted_ignored_empty_form) ... ok
+test_form_kwargs_empty_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_empty_form) ... ok
+test_form_kwargs_formset (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_formset)
+Custom kwargs set on the formset instance are passed to the ... ok
+test_form_kwargs_formset_dynamic (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_form_kwargs_formset_dynamic)
+Form kwargs can be passed dynamically in a formset. ... ok
+test_formset_calls_forms_is_valid (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_calls_forms_is_valid)
+Formsets call is_valid() on each form. ... ok
+test_formset_error_class (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_error_class)
+Formset's forms use the formset's error_class. ... ok
+test_formset_has_changed (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_has_changed)
+FormSet.has_changed() is True if any data is passed to its forms, even ... ok
+test_formset_initial_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_initial_data)
+A FormSet can be prefilled with existing data by providing a list of ... ok
+test_formset_iteration (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_iteration)
+Formset instances are iterable. ... ok
+test_formset_nonzero (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_nonzero)
+A formsets without any forms evaluates as True. ... ok
+test_formset_splitdatetimefield (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_splitdatetimefield)
+Formset works with SplitDateTimeField(initial=datetime.datetime.now). ... ok
+test_formset_total_error_count (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_total_error_count)
+A valid formset should have 0 total errors. ... ok
+test_formset_total_error_count_with_non_form_errors (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_total_error_count_with_non_form_errors) ... ok
+test_formset_validate_max_flag (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_max_flag)
+If validate_max is set and max_num is less than TOTAL_FORMS in the ... ok
+test_formset_validate_max_flag_custom_error (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_max_flag_custom_error) ... ok
+test_formset_validate_min_excludes_empty_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_excludes_empty_forms) ... ok
+test_formset_validate_min_flag (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_flag)
+If validate_min is set and min_num is more than TOTAL_FORMS in the ... ok
+test_formset_validate_min_flag_custom_formatted_error (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_flag_custom_formatted_error) ... ok
+test_formset_validate_min_unchanged_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validate_min_unchanged_forms)
+min_num validation doesn't consider unchanged forms with initial data ... ok
+test_formset_validation (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validation) ... ok
+test_formset_validation_count (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_validation_count)
+A formset's ManagementForm is validated once per FormSet.is_valid() ... ok
+test_formset_with_deletion (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion)
+formset_factory's can_delete argument adds a boolean "delete" field to ... ok
+test_formset_with_deletion_custom_widget (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_custom_widget) ... ok
+test_formset_with_deletion_invalid_deleted_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_invalid_deleted_form)
+deleted_forms works on a valid formset even if a deleted form would ... ok
+test_formset_with_deletion_remove_deletion_flag (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_deletion_remove_deletion_flag)
+If a form is filled with something and can_delete is also checked, that ... ok
+test_formset_with_ordering_and_deletion (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formset_with_ordering_and_deletion)
+FormSets with ordering + deletion. ... ok
+test_formsets_with_ordering (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formsets_with_ordering)
+formset_factory's can_order argument adds an integer field to each ... ok
+test_formsets_with_ordering_custom_widget (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_formsets_with_ordering_custom_widget) ... ok
+test_hard_limit_on_instantiated_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_hard_limit_on_instantiated_forms)
+A formset has a hard limit on the number of forms instantiated. ... ok
+test_html_safe (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_html_safe) ... ok
+test_increase_hard_limit (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_increase_hard_limit)
+Can increase the built-in forms limit via a higher max_num. ... ok
+test_invalid_deleted_form_with_ordering (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_invalid_deleted_form_with_ordering)
+Can get ordered_forms from a valid formset even if a deleted form ... ok
+test_limited_max_forms_two (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limited_max_forms_two) ... ok
+test_limiting_extra_lest_than_max_num (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limiting_extra_lest_than_max_num)
+max_num has no effect when extra is less than max_num. ... ok
+test_limiting_max_forms (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_limiting_max_forms)
+Limiting the maximum number of forms with max_num. ... ok
+test_management_form_field_names (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_management_form_field_names)
+The management form class has field names matching the constants. ... ok
+test_management_form_prefix (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_management_form_prefix)
+The management form has the correct prefix. ... ok
+test_max_num_with_initial_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_with_initial_data) ... ok
+test_max_num_zero (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_zero)
+If max_num is 0 then no form is rendered at all, regardless of extra, ... ok
+test_max_num_zero_with_initial (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_max_num_zero_with_initial) ... ok
+test_min_num_displaying_more_than_one_blank_form (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form)
+More than 1 empty form can also be displayed using formset_factory's ... ok
+test_min_num_displaying_more_than_one_blank_form_with_zero_extra (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_min_num_displaying_more_than_one_blank_form_with_zero_extra)
+More than 1 empty form can be displayed using min_num. ... ok
+test_more_initial_data (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_data)
+The extra argument works when the formset is pre-filled with initial ... ok
+test_more_initial_form_result_in_one (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_form_result_in_one)
+One form from initial and extra=3 with max_num=2 results in the one ... ok
+test_more_initial_than_max_num (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_more_initial_than_max_num)
+More initial forms than max_num results in all initial forms being ... ok
+test_non_form_errors (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_non_form_errors) ... ok
+test_non_form_errors_run_full_clean (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_non_form_errors_run_full_clean)
+If non_form_errors() is called without calling is_valid() first, ... ok
+test_ordering_blank_fieldsets (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_ordering_blank_fieldsets)
+Ordering works with blank fieldsets. ... ok
+test_repr (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_repr) ... ok
+test_repr_do_not_trigger_validation (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_repr_do_not_trigger_validation) ... ok
+test_second_form_partially_filled (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_second_form_partially_filled)
+If at least one field is filled out on a blank form, it will be ... ok
+test_second_form_partially_filled_2 (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_second_form_partially_filled_2)
+A partially completed form is invalid. ... ok
+test_single_form_completed (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_single_form_completed)
+Just one form may be completed. ... ok
+test_template_name_can_be_overridden (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_template_name_can_be_overridden) ... ok
+test_template_name_uses_renderer_value (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_template_name_uses_renderer_value) ... ok
+test_validate_max_ignores_forms_marked_for_deletion (forms_tests.tests.test_formsets.Jinja2FormsFormsetTestCase.test_validate_max_ignores_forms_marked_for_deletion) ... ok
+test_as_div (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_div) ... ok
+test_as_p (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_p) ... ok
+test_as_table (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_table) ... ok
+test_as_ul (forms_tests.tests.test_formsets.Jinja2FormsetAsTagTests.test_as_ul) ... ok
+test_empty_formset_is_multipart (forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_is_multipart)
+is_multipart() works with an empty formset. ... ok
+test_empty_formset_is_valid (forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_is_valid)
+An empty formset still calls clean() ... ok
+test_empty_formset_media (forms_tests.tests.test_formsets.TestEmptyFormSet.test_empty_formset_media)
+Media is available on empty formset. ... ok
+test_customize_management_form_error (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_customize_management_form_error) ... ok
+test_empty_forms_are_unbound (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_empty_forms_are_unbound) ... ok
+test_form_errors_are_caught_by_formset (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_form_errors_are_caught_by_formset) ... ok
+test_management_form_invalid_data (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_management_form_invalid_data) ... ok
+test_no_data_error (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_no_data_error) ... ok
+test_with_management_data_attrs_work_fine (forms_tests.tests.test_formsets.TestIsBoundBehavior.test_with_management_data_attrs_work_fine) ... ok
+
+----------------------------------------------------------------------
+Ran 248 tests in 2.278s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T02:09:43Z
