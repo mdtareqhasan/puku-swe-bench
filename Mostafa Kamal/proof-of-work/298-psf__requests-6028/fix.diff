@@ -1,0 +1,39 @@
+diff --git a/requests/utils.py b/requests/utils.py
+index 1c2ae4e..4a1b309 100644
+--- a/requests/utils.py
++++ b/requests/utils.py
+@@ -974,6 +974,10 @@ def prepend_scheme_if_needed(url, new_scheme):
+     if not netloc:
+         netloc, path = path, netloc
+ 
++    if auth:
++        # parse_url doesn't provide the netloc with auth
++        # so we'll add it ourselves.
++        netloc = "@".join([auth, netloc])
+     if scheme is None:
+         scheme = new_scheme
+     if path is None:
+diff --git a/tests/test_utils.py b/tests/test_utils.py
+index c2186b8..c35e5e2 100644
+--- a/tests/test_utils.py
++++ b/tests/test_utils.py
+@@ -607,6 +607,19 @@ def test_prepend_scheme_if_needed(value, expected):
+     assert prepend_scheme_if_needed(value, 'http') == expected
+ 
+ 
++@pytest.mark.parametrize(
++    'value, expected', (
++        # Regression tests for psf/requests#6028: the auth component of a
++        # proxy URL must survive scheme prepending.
++        ('http://user:pass@example.com/path?query',
++         'http://user:pass@example.com/path?query'),
++        ('http://user@example.com/path?query',
++         'http://user@example.com/path?query'),
++    ))
++def test_prepend_scheme_if_needed_keeps_auth(value, expected):
++    assert prepend_scheme_if_needed(value, 'http') == expected
++
++
+ @pytest.mark.parametrize(
+     'value, expected', (
+         ('T', 'T'),
