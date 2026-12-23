@@ -1,0 +1,16 @@
+diff --git a/django/core/handlers/wsgi.py b/django/core/handlers/wsgi.py
+index c2b7cc2..700bc96 100644
+--- a/django/core/handlers/wsgi.py
++++ b/django/core/handlers/wsgi.py
+@@ -141,6 +141,11 @@ class WSGIHandler(base.BaseHandler):
+             *(("Set-Cookie", c.output(header="")) for c in response.cookies.values()),
+         ]
+         start_response(status, response_headers)
++        # The server isn't always able to drop the response body for HEAD
++        # requests (e.g. runserver's), so omit it here per RFC 9110, section
++        # 9.3.2.
++        if environ["REQUEST_METHOD"] == "HEAD":
++            return []
+         if getattr(response, "file_to_stream", None) is not None and environ.get(
+             "wsgi.file_wrapper"
+         ):

@@ -1,0 +1,74 @@
+diff --git a/django/core/handlers/wsgi.py b/django/core/handlers/wsgi.py
+index c2b7cc2..700bc96 100644
+--- a/django/core/handlers/wsgi.py
++++ b/django/core/handlers/wsgi.py
+@@ -141,6 +141,11 @@ class WSGIHandler(base.BaseHandler):
+             *(("Set-Cookie", c.output(header="")) for c in response.cookies.values()),
+         ]
+         start_response(status, response_headers)
++        # The server isn't always able to drop the response body for HEAD
++        # requests (e.g. runserver's), so omit it here per RFC 9110, section
++        # 9.3.2.
++        if environ["REQUEST_METHOD"] == "HEAD":
++            return []
+         if getattr(response, "file_to_stream", None) is not None and environ.get(
+             "wsgi.file_wrapper"
+         ):
+diff --git a/tests/servers/test_basehttp.py b/tests/servers/test_basehttp.py
+index a837505..df55fb9 100644
+--- a/tests/servers/test_basehttp.py
++++ b/tests/servers/test_basehttp.py
+@@ -106,6 +106,53 @@ class WSGIRequestHandlerTestCase(SimpleTestCase):
+ 
+         self.assertEqual(body, b"HTTP_SOME_HEADER:good")
+ 
++    def test_head_requests_have_no_body(self):
++        """HEAD responses must not contain a body (RFC 9110, section 9.3.2)."""
++        request_body = b"hello world"
++
++        def test_app(environ, start_response):
++            # Emulates Django's WSGIHandler omitting the body for HEAD.
++            if environ["REQUEST_METHOD"] == "HEAD":
++                start_response("200 OK", [("Content-Type", "text/plain")])
++                return []
++            start_response("200 OK", [("Content-Type", "text/plain")])
++            yield request_body
++
++        def serve(request_line):
++            rfile = BytesIO()
++            rfile.write(request_line.encode())
++            rfile.write(b"\r\n")
++            rfile.write(b"Host: testserver\r\n")
++            rfile.write(b"\r\n")
++            rfile.seek(0)
++
++            class UnclosableBytesIO(BytesIO):
++                def close(self):
++                    pass
++
++            wfile = UnclosableBytesIO()
++
++            def makefile(mode, *a, **kw):
++                if mode == "rb":
++                    return rfile
++                elif mode == "wb":
++                    return wfile
++
++            request = Stub(makefile=makefile)
++            server = Stub(base_environ={}, get_app=lambda: test_app)
++
++            with self.assertLogs("django.server", "INFO"):
++                # instantiating a handler runs the request as a side effect
++                WSGIRequestHandler(request, "192.168.0.2", server)
++            return wfile.getvalue()
++
++        head_output = serve("HEAD / HTTP/1.1")
++        self.assertIn(b"HTTP/1.1 200 OK", head_output)
++        self.assertEqual(head_output.split(b"\r\n\r\n", 1)[-1], b"")
++
++        get_output = serve("GET / HTTP/1.1")
++        self.assertEqual(get_output.split(b"\r\n\r\n", 1)[-1], request_body)
++
+ 
+ class WSGIServerTestCase(SimpleTestCase):
+     request_factory = RequestFactory()
