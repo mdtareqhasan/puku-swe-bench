@@ -1,0 +1,105 @@
+diff --git a/django/core/serializers/python.py b/django/core/serializers/python.py
+index 3604860..1c8ab68 100644
+--- a/django/core/serializers/python.py
++++ b/django/core/serializers/python.py
+@@ -79,7 +79,15 @@ class Serializer(base.Serializer):
+                     return self._value_from_field(value, value._meta.pk)
+ 
+                 def queryset_iterator(obj, field):
+-                    return getattr(obj, field.name).only("pk").iterator()
++                    # Only primary keys are needed here, so restrict the
++                    # queryset to them. The related model may use a custom
++                    # manager whose default queryset applies
++                    # select_related(); that is incompatible with only(), so
++                    # drop it before restricting the fields (see #16938).
++                    base_qs = getattr(obj, field.name).get_queryset()
++                    if base_qs.query.select_related:
++                        base_qs = base_qs.select_related(None)
++                    return base_qs.only("pk").iterator()
+ 
+             m2m_iter = getattr(obj, "_prefetched_objects_cache", {}).get(
+                 field.name,
+diff --git a/django/core/serializers/xml_serializer.py b/django/core/serializers/xml_serializer.py
+index 1d3269c..ebc5b1b 100644
+--- a/django/core/serializers/xml_serializer.py
++++ b/django/core/serializers/xml_serializer.py
+@@ -155,7 +155,15 @@ class Serializer(base.Serializer):
+                     self.xml.addQuickElement("object", attrs={"pk": str(value.pk)})
+ 
+                 def queryset_iterator(obj, field):
+-                    return getattr(obj, field.name).only("pk").iterator()
++                    # Only primary keys are needed here, so restrict the
++                    # queryset to them. The related model may use a custom
++                    # manager whose default queryset applies
++                    # select_related(); that is incompatible with only(), so
++                    # drop it before restricting the fields (see #16938).
++                    base_qs = getattr(obj, field.name).get_queryset()
++                    if base_qs.query.select_related:
++                        base_qs = base_qs.select_related(None)
++                    return base_qs.only("pk").iterator()
+ 
+             m2m_iter = getattr(obj, "_prefetched_objects_cache", {}).get(
+                 field.name,
+diff --git a/tests/serializers/test_regression_16938.py b/tests/serializers/test_regression_16938.py
+new file mode 100644
+index 0000000..71a948c
+--- /dev/null
++++ b/tests/serializers/test_regression_16938.py
+@@ -0,0 +1,57 @@
++from datetime import datetime
++
++from django.core import serializers
++from django.db import models
++from django.test import TestCase
++
++from .models import Article, Author
++
++
++class M2MSerializedModel(models.Model):
++    """Target of the m2m relation; its default manager applies
++    select_related(), as reported in #16938."""
++
++    class Manager(models.Manager):
++        def get_queryset(self):
++            return super().get_queryset().select_related("author")
++
++    objects = Manager()
++    article_ref = models.ForeignKey(Article, models.CASCADE, null=True)
++
++
++class ThingSerializedM2MModel(models.Model):
++    tags = models.ManyToManyField(M2MSerializedModel, blank=True)
++
++
++class SerializeM2MWithSelectRelatedManagerTests(TestCase):
++    """
++    Serializing a m2m relation whose target model uses a custom manager
++    applying select_related() in get_queryset() must not raise FieldError:
++    the serializer restricts the m2m queryset with only("pk"), which is
++    incompatible with traversing relations via select_related().
++    Regression test for #16938.
++    """
++
++    def _serialize(self, serializer_format):
++        author = Author.objects.create(name="Jane")
++        article = Article.objects.create(
++            author=author,
++            headline="Test",
++            pub_date=datetime(2006, 6, 16, 11, 0),
++        )
++        tag = M2MSerializedModel.objects.create(article_ref=article)
++        thing = ThingSerializedM2MModel.objects.create()
++        thing.tags.add(tag)
++        data = serializers.serialize(serializer_format, [thing])
++        self.assertIn(str(thing.pk), data)
++        if serializer_format == "json":
++            self.assertIn('"tags": [%d]' % tag.pk, data)
++        else:
++            self.assertIn('name="tags" rel="ManyToManyRel"', data)
++            self.assertIn(str(tag.pk), data)
++
++    def test_json_serialize_m2m_with_custom_manager_select_related(self):
++        self._serialize("json")
++
++    def test_xml_serialize_m2m_with_custom_manager_select_related(self):
++        self._serialize("xml")
