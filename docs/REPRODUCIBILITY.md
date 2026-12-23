@@ -25,7 +25,7 @@ path = hf_hub_download(
 ```
 
 Rows are in lexicographic `instance_id` order; positions 401–500 (1-based)
-are this benchmark's allocation (positions 401–440 executed and published so far).
+are this benchmark's allocation (positions 401–441 executed and published so far).
 
 ## 3. Prepare a fresh task workspace
 
