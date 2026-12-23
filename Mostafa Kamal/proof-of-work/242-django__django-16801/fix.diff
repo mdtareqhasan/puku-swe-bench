@@ -1,0 +1,105 @@
+diff --git a/django/db/models/fields/files.py b/django/db/models/fields/files.py
+index 7f8eb12..7c0e83b 100644
+--- a/django/db/models/fields/files.py
++++ b/django/db/models/fields/files.py
+@@ -437,12 +437,19 @@ class ImageField(FileField):
+ 
+     def contribute_to_class(self, cls, name, **kwargs):
+         super().contribute_to_class(cls, name, **kwargs)
+-        # Attach update_dimension_fields so that dimension fields declared
+-        # after their corresponding image field don't stay cleared by
+-        # Model.__init__, see bug #11196.
+-        # Only run post-initialization dimension update on non-abstract models
+-        if not cls._meta.abstract:
+-            signals.post_init.connect(self.update_dimension_fields, sender=cls)
++        # Add a post-init signal handler only when the field actually has
++        # width_field or height_field to keep updated. Without them, the
++        # handler is a noop that slows down every model instantiation.
++        if self.width_field or self.height_field:
++            # Attach update_dimension_fields so that dimension fields declared
++            # after their corresponding image field don't stay cleared by
++            # Model.__init__, see bug #11196.
++            # Only run post-initialization dimension update on non-abstract
++            # models.
++            if not cls._meta.abstract:
++                signals.post_init.connect(
++                    self.update_dimension_fields, sender=cls
++                )
+ 
+     def update_dimension_fields(self, instance, force=False, *args, **kwargs):
+         """
+diff --git a/docs/releases/5.0.txt b/docs/releases/5.0.txt
+index dafdc10..dd57efb 100644
+--- a/docs/releases/5.0.txt
++++ b/docs/releases/5.0.txt
+@@ -291,6 +291,11 @@ Models
+   :ref:`Choices classes <field-choices-enum-types>` directly instead of
+   requiring expansion with the ``choices`` attribute.
+ 
++* An :class:`~django.db.models.ImageField` without ``width_field`` or
++  ``height_field`` no longer connects a ``post_init`` signal handler to the
++  model, since that handler was a noop which slowed down the initialization
++  of every model instance.
++
+ Pagination
+ ~~~~~~~~~~
+ 
+diff --git a/tests/model_fields/test_imagefield.py b/tests/model_fields/test_imagefield.py
+index 6ef46ef..6416921 100644
+--- a/tests/model_fields/test_imagefield.py
++++ b/tests/model_fields/test_imagefield.py
+@@ -5,8 +5,12 @@ from unittest import skipIf
+ from django.core.exceptions import ImproperlyConfigured
+ from django.core.files import File
+ from django.core.files.images import ImageFile
+-from django.test import TestCase
++from django.db import models
++from django.db.models import signals
++from django.dispatch.dispatcher import _make_id
++from django.test import SimpleTestCase, TestCase
+ from django.test.testcases import SerializeMixin
++from django.test.utils import isolate_apps
+ 
+ try:
+     from .models import Image
+@@ -103,6 +107,40 @@ class ImageFieldTestMixin(SerializeMixin):
+             self.assertEqual(getattr(instance, height_field_name), height)
+ 
+ 
++@skipIf(Image is None, "Pillow is required to test ImageField")
++class ImageFieldSignalTests(SimpleTestCase):
++    def test_post_init_signal_not_connected_without_dimension_fields(self):
++        # An ImageField without width_field/height_field must not connect a
++        # post_init handler, as it would be a noop on every model init.
++        with isolate_apps("model_fields"):
++            class ImageFieldNoDimensions(models.Model):
++                img = models.ImageField(upload_to="images")
++
++            self.assertFalse(
++                any(
++                    _make_id(sender) == _make_id(ImageFieldNoDimensions)
++                    for (_, sender), _, _ in signals.post_init.receivers
++                )
++            )
++
++    def test_post_init_signal_connected_with_dimension_fields(self):
++        with isolate_apps("model_fields"):
++            class ImageFieldWithDimensions(models.Model):
++                img = models.ImageField(
++                    upload_to="images", width_field="width", height_field="height"
++                )
++                width = models.PositiveIntegerField()
++                height = models.PositiveIntegerField()
++
++            self.assertTrue(
++                any(
++                    sender_key == _make_id(ImageFieldWithDimensions)
++                    for (receiver_key, sender_key), _, _
++                    in signals.post_init.receivers
++                )
++            )
++
++
+ @skipIf(Image is None, "Pillow is required to test ImageField")
+ class ImageFieldTests(ImageFieldTestMixin, TestCase):
+     """

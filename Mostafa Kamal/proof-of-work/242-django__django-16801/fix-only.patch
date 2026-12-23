@@ -1,0 +1,46 @@
+diff --git a/django/db/models/fields/files.py b/django/db/models/fields/files.py
+index 7f8eb12..7c0e83b 100644
+--- a/django/db/models/fields/files.py
++++ b/django/db/models/fields/files.py
+@@ -437,12 +437,19 @@ class ImageField(FileField):
+ 
+     def contribute_to_class(self, cls, name, **kwargs):
+         super().contribute_to_class(cls, name, **kwargs)
+-        # Attach update_dimension_fields so that dimension fields declared
+-        # after their corresponding image field don't stay cleared by
+-        # Model.__init__, see bug #11196.
+-        # Only run post-initialization dimension update on non-abstract models
+-        if not cls._meta.abstract:
+-            signals.post_init.connect(self.update_dimension_fields, sender=cls)
++        # Add a post-init signal handler only when the field actually has
++        # width_field or height_field to keep updated. Without them, the
++        # handler is a noop that slows down every model instantiation.
++        if self.width_field or self.height_field:
++            # Attach update_dimension_fields so that dimension fields declared
++            # after their corresponding image field don't stay cleared by
++            # Model.__init__, see bug #11196.
++            # Only run post-initialization dimension update on non-abstract
++            # models.
++            if not cls._meta.abstract:
++                signals.post_init.connect(
++                    self.update_dimension_fields, sender=cls
++                )
+ 
+     def update_dimension_fields(self, instance, force=False, *args, **kwargs):
+         """
+diff --git a/docs/releases/5.0.txt b/docs/releases/5.0.txt
+index dafdc10..dd57efb 100644
+--- a/docs/releases/5.0.txt
++++ b/docs/releases/5.0.txt
+@@ -291,6 +291,11 @@ Models
+   :ref:`Choices classes <field-choices-enum-types>` directly instead of
+   requiring expansion with the ``choices`` attribute.
+ 
++* An :class:`~django.db.models.ImageField` without ``width_field`` or
++  ``height_field`` no longer connects a ``post_init`` signal handler to the
++  model, since that handler was a noop which slowed down the initialization
++  of every model instance.
++
+ Pagination
+ ~~~~~~~~~~
+ 
