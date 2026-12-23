@@ -1,0 +1,20 @@
+diff --git a/lib/matplotlib/image.py b/lib/matplotlib/image.py
+index 95bb42d..f2dd905 100644
+--- a/lib/matplotlib/image.py
++++ b/lib/matplotlib/image.py
+@@ -533,8 +533,13 @@ class _ImageBase(martist.Artist, cm.ScalarMappable):
+                 # that may have moved input values in/out of range
+                 s_vmin, s_vmax = vrange
+                 if isinstance(self.norm, mcolors.LogNorm):
+-                    if s_vmin < 0:
+-                        s_vmin = max(s_vmin, np.finfo(scaled_dtype).eps)
++                    # The log transform cannot work with a non-positive lower
++                    # limit; such a value can reach s_vmin via negative input
++                    # data passing through the rescaling above.  Replace it
++                    # with the smallest positive value the scaled dtype can
++                    # represent so the norm does not fail with an obscure
++                    # "Invalid vmin or vmax" error at draw time.
++                    s_vmin = max(s_vmin, np.finfo(scaled_dtype).eps)
+                 with cbook._setattr_cm(self.norm,
+                                        vmin=s_vmin,
+                                        vmax=s_vmax,
