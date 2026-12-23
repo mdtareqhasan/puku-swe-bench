@@ -1,0 +1,42 @@
+diff --git a/lib/matplotlib/backend_bases.py b/lib/matplotlib/backend_bases.py
+index 9ae2982..ff368d6 100644
+--- a/lib/matplotlib/backend_bases.py
++++ b/lib/matplotlib/backend_bases.py
+@@ -1652,8 +1652,11 @@ class FigureCanvasBase:
+         self.mouse_grabber = None  # the Axes currently grabbing mouse
+         self.toolbar = None  # NavigationToolbar2 will set me
+         self._is_idle_drawing = False
+-        # We don't want to scale up the figure DPI more than once.
+-        figure._original_dpi = figure.dpi
++        # We don't want to scale up the figure DPI more than once, so store
++        # the current dpi as the original one only if it has not been stored
++        # before (e.g. when re-attaching a figure that was unpickled).
++        if not hasattr(figure, "_original_dpi"):
++            figure._original_dpi = figure.dpi
+         self._device_pixel_ratio = 1
+         super().__init__()  # Typically the GUI widget init (if any).
+ 
+diff --git a/lib/matplotlib/tests/test_pickle.py b/lib/matplotlib/tests/test_pickle.py
+index 0d0a5e5..cd54b87 100644
+--- a/lib/matplotlib/tests/test_pickle.py
++++ b/lib/matplotlib/tests/test_pickle.py
+@@ -217,6 +217,19 @@ def test_unpickle_canvas():
+     assert fig2.canvas is not None
+ 
+ 
++def test_unpickle_figure_dpi_does_not_accumulate():
++    # Repeated pickling/unpickling must not change the figure dpi (a new
++    # canvas attaching to an already-detached figure must not scale its dpi
++    # again), see gh-23476.
++    fig, ax = plt.subplots(figsize=(4, 3), dpi=120)
++    expected_dpi = fig.dpi
++    for _ in range(4):
++        fig = pickle.loads(pickle.dumps(fig))
++        assert fig.dpi == expected_dpi
++        assert np.all(fig.get_size_inches() == [4, 3])
++    plt.close("all")
++
++
+ def test_mpl_toolkits():
+     ax = parasite_axes.host_axes([0, 0, 1, 1])
+     assert type(pickle.loads(pickle.dumps(ax))) == parasite_axes.HostAxes
