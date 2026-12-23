@@ -26,7 +26,7 @@ position,instance_id,report_file,start_utc,end_utc,elapsed,outcome,verifier_reso
 424,sphinx-doc__sphinx-9698,task-424-Report.pdf,2026-12-23T03:41:54Z,2026-12-23T11:45:11Z,8h03m17s,Finished,N/A
 425,sphinx-doc__sphinx-9711,task-425-Report.pdf,2026-12-23T11:47:23Z,2026-12-23T11:54:51Z,7m28s,Finished,N/A
 426,sympy__sympy-11618,SWE-bench-Verified_sympy__sympy-11618_Puku-Editor-Report.pdf,2026-12-23T11:57:12Z,2026-12-23T12:06:06Z,8m54s,Finished,N/A
-427,sympy__sympy-12096,Pending,,,,Not Started,N/A
+427,sympy__sympy-12096,SWE-bench-Verified_sympy__sympy-12096_Puku-Editor-Report.pdf,2026-12-23T12:08:07Z,2026-12-23T12:28:21Z,20m14s,Finished,N/A
 428,sympy__sympy-12419,Pending,,,,Not Started,N/A
 429,sympy__sympy-12481,Pending,,,,Not Started,N/A
 430,sympy__sympy-12489,Pending,,,,Not Started,N/A
