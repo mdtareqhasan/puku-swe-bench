@@ -1,0 +1,257 @@
+
+===== 2026-12-23T00:03:45Z  container=qwen-223  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 async.test_async_model_methods async.test_async_queryset async.test_async_queries
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application async
+Found 32 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: async, auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table async_relatedmodel
+    Creating table async_simplemodel
+    Creating table async_taggeditem
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_async_queries (unittest.loader._FailedTest) ... ERROR
+test_acreate_related_object_from_manager (async.test_async_model_methods.AsyncModelOperationTest) ... ERROR
+test_acreate_related_object_to_parent (async.test_async_model_methods.AsyncModelOperationTest) ... ERROR
+test_adelete (async.test_async_model_methods.AsyncModelOperationTest) ... ok
+test_aget_or_create_related_object_from_related_manager (async.test_async_model_methods.AsyncModelOperationTest) ... ERROR
+test_arefresh_from_db (async.test_async_model_methods.AsyncModelOperationTest) ... ok
+test_asave (async.test_async_model_methods.AsyncModelOperationTest) ... ok
+test_aaggregate (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_abulk_create (async.test_async_queryset.AsyncQuerySetTest)
+Utility class which turns an awaitable that only works on the thread with ... ok
+test_abulk_update (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_acontains (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_acount (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_acount_cached_result (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_acreate (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_adelete (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aearliest (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aexists (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aexplain (async.test_async_queryset.AsyncQuerySetTest)
+Utility class which turns an awaitable that only works on the thread with ... ok
+test_afirst (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aget (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aget_or_create (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_ain_bulk (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aiterator (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aiterator_invalid_chunk_size (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aiterator_prefetch_related (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_alast (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_alatest (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_async_iteration (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aupdate (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aupdate_or_create (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_raw (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_update_conflicts_unique_field_unsupported (async.test_async_queryset.AsyncQuerySetTest)
+Utility class which turns an awaitable that only works on the thread with ... skipped 'Database has feature(s) supports_update_conflicts_with_target'
+
+======================================================================
+ERROR: test_async_queries (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_async_queries
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'async.test_async_queries'
+
+
+======================================================================
+ERROR: test_acreate_related_object_from_manager (async.test_async_model_methods.AsyncModelOperationTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/asgiref/sync.py", line 254, in __call__
+    return call_result.result()
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/concurrent/futures/_base.py", line 439, in result
+    return self.__get_result()
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/concurrent/futures/_base.py", line 391, in __get_result
+    raise self._exception
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/asgiref/sync.py", line 331, in main_wrap
+    result = await self.awaitable(*args, **kwargs)
+  File "/testbed/tests/async/test_async_model_methods.py", line 27, in test_acreate_related_object_from_manager
+    self.assertEqual(TaggedItem.objects.count(), 1)
+  File "/testbed/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/testbed/django/db/models/query.py", line 625, in count
+    return self.query.get_count(using=self.db)
+  File "/testbed/django/db/models/sql/query.py", line 554, in get_count
+    return obj.get_aggregation(using, ["__count"])["__count"]
+  File "/testbed/django/db/models/sql/query.py", line 539, in get_aggregation
+    result = compiler.execute_sql(SINGLE)
+  File "/testbed/django/db/models/sql/compiler.py", line 1504, in execute_sql
+    cursor = self.connection.cursor()
+  File "/testbed/django/utils/asyncio.py", line 24, in inner
+    raise SynchronousOnlyOperation(message)
+django.core.exceptions.SynchronousOnlyOperation: You cannot call this from an async context - use a thread or sync_to_async.
+
+======================================================================
+ERROR: test_acreate_related_object_to_parent (async.test_async_model_methods.AsyncModelOperationTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/asgiref/sync.py", line 254, in __call__
+    return call_result.result()
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/concurrent/futures/_base.py", line 439, in result
+    return self.__get_result()
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/concurrent/futures/_base.py", line 391, in __get_result
+    raise self._exception
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/asgiref/sync.py", line 331, in main_wrap
+    result = await self.awaitable(*args, **kwargs)
+  File "/testbed/tests/async/test_async_model_methods.py", line 22, in test_acreate_related_object_to_parent
+    self.assertEqual(TaggedItem.objects.count(), 1)
+  File "/testbed/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/testbed/django/db/models/query.py", line 625, in count
+    return self.query.get_count(using=self.db)
+  File "/testbed/django/db/models/sql/query.py", line 554, in get_count
+    return obj.get_aggregation(using, ["__count"])["__count"]
+  File "/testbed/django/db/models/sql/query.py", line 539, in get_aggregation
+    result = compiler.execute_sql(SINGLE)
+  File "/testbed/django/db/models/sql/compiler.py", line 1504, in execute_sql
+    cursor = self.connection.cursor()
+  File "/testbed/django/utils/asyncio.py", line 24, in inner
+    raise SynchronousOnlyOperation(message)
+django.core.exceptions.SynchronousOnlyOperation: You cannot call this from an async context - use a thread or sync_to_async.
+
+======================================================================
+ERROR: test_aget_or_create_related_object_from_related_manager (async.test_async_model_methods.AsyncModelOperationTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/asgiref/sync.py", line 254, in __call__
+    return call_result.result()
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/concurrent/futures/_base.py", line 439, in result
+    return self.__get_result()
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/concurrent/futures/_base.py", line 391, in __get_result
+    raise self._exception
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/asgiref/sync.py", line 331, in main_wrap
+    result = await self.awaitable(*args, **kwargs)
+  File "/testbed/tests/async/test_async_model_methods.py", line 17, in test_aget_or_create_related_object_from_related_manager
+    self.assertEqual(simple_model.taggeditem_set.count(), 1)
+  File "/testbed/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/testbed/django/db/models/query.py", line 625, in count
+    return self.query.get_count(using=self.db)
+  File "/testbed/django/db/models/sql/query.py", line 554, in get_count
+    return obj.get_aggregation(using, ["__count"])["__count"]
+  File "/testbed/django/db/models/sql/query.py", line 539, in get_aggregation
+    result = compiler.execute_sql(SINGLE)
+  File "/testbed/django/db/models/sql/compiler.py", line 1504, in execute_sql
+    cursor = self.connection.cursor()
+  File "/testbed/django/utils/asyncio.py", line 24, in inner
+    raise SynchronousOnlyOperation(message)
+django.core.exceptions.SynchronousOnlyOperation: You cannot call this from an async context - use a thread or sync_to_async.
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.132s
+
+FAILED (errors=4, skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:03:48Z
+
+===== 2026-12-23T00:03:53Z  container=qwen-223  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 async.test_async_model_methods async.test_async_queryset relations.test_declarations backrefs.related_from_name
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application async
+Found 33 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: async, auth, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table async_relatedmodel
+    Creating table async_simplemodel
+    Creating table async_taggeditem
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+relations (unittest.loader._FailedTest) ... ERROR
+backrefs (unittest.loader._FailedTest) ... ERROR
+test_acreate_related_object_from_manager (async.test_async_model_methods.AsyncModelOperationTest) ... ok
+test_acreate_related_object_to_parent (async.test_async_model_methods.AsyncModelOperationTest) ... ok
+test_adelete (async.test_async_model_methods.AsyncModelOperationTest) ... ok
+test_aget_or_create_related_object_from_related_manager (async.test_async_model_methods.AsyncModelOperationTest) ... ok
+test_arefresh_from_db (async.test_async_model_methods.AsyncModelOperationTest) ... ok
+test_asave (async.test_async_model_methods.AsyncModelOperationTest) ... ok
+test_aaggregate (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_abulk_create (async.test_async_queryset.AsyncQuerySetTest)
+Utility class which turns an awaitable that only works on the thread with ... ok
+test_abulk_update (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_acontains (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_acount (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_acount_cached_result (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_acreate (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_adelete (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aearliest (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aexists (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aexplain (async.test_async_queryset.AsyncQuerySetTest)
+Utility class which turns an awaitable that only works on the thread with ... ok
+test_afirst (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aget (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aget_or_create (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_ain_bulk (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aiterator (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aiterator_invalid_chunk_size (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aiterator_prefetch_related (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_alast (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_alatest (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_async_iteration (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aupdate (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_aupdate_or_create (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_raw (async.test_async_queryset.AsyncQuerySetTest) ... ok
+test_update_conflicts_unique_field_unsupported (async.test_async_queryset.AsyncQuerySetTest)
+Utility class which turns an awaitable that only works on the thread with ... skipped 'Database has feature(s) supports_update_conflicts_with_target'
+
+======================================================================
+ERROR: relations (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: relations
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'relations'
+
+
+======================================================================
+ERROR: backrefs (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: backrefs
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'backrefs'
+
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.127s
+
+FAILED (errors=2, skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 1 at 2026-12-23T00:03:54Z
