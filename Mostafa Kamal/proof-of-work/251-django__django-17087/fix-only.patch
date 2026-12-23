@@ -1,0 +1,15 @@
+diff --git a/django/db/migrations/serializer.py b/django/db/migrations/serializer.py
+index d88cda6..4ad87b9 100644
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -168,7 +168,9 @@ class FunctionTypeSerializer(BaseSerializer):
+         ):
+             klass = self.value.__self__
+             module = klass.__module__
+-            return "%s.%s.%s" % (module, klass.__name__, self.value.__name__), {
++            # Use the bound method's __qualname__ so that methods of classes
++            # nested inside other classes are serialized with their full path.
++            return "%s.%s" % (module, self.value.__qualname__), {
+                 "import %s" % module
+             }
+         # Further error checking

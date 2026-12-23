@@ -1,0 +1,51 @@
+diff --git a/django/db/migrations/serializer.py b/django/db/migrations/serializer.py
+index d88cda6..4ad87b9 100644
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -168,7 +168,9 @@ class FunctionTypeSerializer(BaseSerializer):
+         ):
+             klass = self.value.__self__
+             module = klass.__module__
+-            return "%s.%s.%s" % (module, klass.__name__, self.value.__name__), {
++            # Use the bound method's __qualname__ so that methods of classes
++            # nested inside other classes are serialized with their full path.
++            return "%s.%s" % (module, self.value.__qualname__), {
+                 "import %s" % module
+             }
+         # Further error checking
+diff --git a/tests/migrations/test_writer.py b/tests/migrations/test_writer.py
+index bef8f64..d7ebdb7 100644
+--- a/tests/migrations/test_writer.py
++++ b/tests/migrations/test_writer.py
+@@ -52,6 +52,13 @@ class TestModel1:
+     thing = models.FileField(upload_to=upload_to)
+ 
+ 
++class OuterHolder:
++    class Inner:
++        @classmethod
++        def default(cls):
++            return "value"
++
++
+ class TextEnum(enum.Enum):
+     A = "a-value"
+     B = "value-b"
+@@ -739,6 +746,17 @@ class WriterTests(SimpleTestCase):
+         """An unbound method used within a class body can be serialized."""
+         self.serialize_round_trip(TestModel1.thing)
+ 
++    def test_serialize_nested_class_method_reference(self):
++        """A classmethod from a nested class is serialized with its full path."""
++        self.assertSerializedResultEqual(
++            OuterHolder.Inner.default,
++            (
++                "migrations.test_writer.OuterHolder.Inner.default",
++                {"import migrations.test_writer"},
++            ),
++        )
++        self.serialize_round_trip(OuterHolder.Inner.default)
++
+     def test_serialize_local_function_reference(self):
+         """A reference in a local scope can't be serialized."""
+ 
