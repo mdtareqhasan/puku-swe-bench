@@ -1,0 +1,83 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 9735ce1..17740d3 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -550,6 +550,43 @@ class Query(BaseExpression):
+         Perform a COUNT() query using the current filter constraints.
+         """
+         obj = self.clone()
++        # Strip unused annotations from the count query. An annotation is
++        # kept when it is referenced by a filter, an ordering, another kept
++        # annotation, or when removing it would change which rows are
++        # counted (GROUP BY, values(), sliced or distinct queries),
++        # avoiding the cost of computing aggregates that don't affect the
++        # count result.
++        if (
++            self.annotations
++            and obj.group_by is None
++            and not obj.values_select
++            and not obj.is_sliced
++            and not obj.distinct
++            and not self.has_select_fields
++        ):
++            annotations_filter = {
++                col.alias for col in self._gen_cols(obj.where.children)
++            }
++            annotations_ordering = {
++                col.alias
++                for col in self._gen_cols(obj.order_by + obj.extra_order_by)
++            }
++            kept_annotations = annotations_filter | annotations_ordering
++            changed = True
++            while changed:
++                changed = False
++                for alias in set(obj.annotations) - kept_annotations:
++                    refs = {
++                        source.refs
++                        for source in obj.annotations[alias].get_source_expressions()
++                        if isinstance(source, Ref)
++                    }
++                    if refs & kept_annotations:
++                        kept_annotations.add(alias)
++                        changed = True
++            obj.set_annotation_mask(
++                (kept_annotations | {"__count"}) & set(obj.annotations)
++            )
+         obj.add_annotation(Count("*"), alias="__count", is_summary=True)
+         return obj.get_aggregation(using, ["__count"])["__count"]
+ 
+diff --git a/tests/aggregation/tests.py b/tests/aggregation/tests.py
+index 39c8a45..7da7450 100644
+--- a/tests/aggregation/tests.py
++++ b/tests/aggregation/tests.py
+@@ -541,6 +541,30 @@ class AggregateTestCase(TestCase):
+         sql = ctx.captured_queries[0]["sql"]
+         self.assertIn("SELECT COUNT(*) ", sql)
+ 
++    def test_count_unused_annotation_stripped(self):
++        # Unused annotations are stripped from count() queries, so that
++        # they don't force expensive GROUP BY queries.
++        with self.assertNumQueries(1) as ctx:
++            count = Book.objects.annotate(
++                num_authors=Count("authors"),
++            ).count()
++        self.assertEqual(count, 6)
++        sql = ctx.captured_queries[0]["sql"]
++        self.assertNotIn("num_authors", sql)
++        self.assertNotIn("GROUP BY", sql)
++        # Annotations referenced by filters are kept.
++        with self.assertNumQueries(1) as ctx:
++            count = (
++                Book.objects.annotate(
++                    num_authors=Count("authors"),
++                )
++                .filter(num_authors__gt=1)
++                .count()
++            )
++        self.assertEqual(count, 4)
++        sql = ctx.captured_queries[0]["sql"]
++        self.assertIn("num_authors", sql)
++
+     def test_count_distinct_expression(self):
+         aggs = Book.objects.aggregate(
+             distinct_ratings=Count(
