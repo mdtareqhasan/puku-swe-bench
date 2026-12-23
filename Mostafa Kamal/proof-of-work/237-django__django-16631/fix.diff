@@ -1,0 +1,185 @@
+diff --git a/django/contrib/auth/__init__.py b/django/contrib/auth/__init__.py
+index 155330c..b0ca491 100644
+--- a/django/contrib/auth/__init__.py
++++ b/django/contrib/auth/__init__.py
+@@ -197,10 +197,9 @@ def get_user(request):
+             backend = load_backend(backend_path)
+             user = backend.get_user(user_id)
+             # Verify the session
+-            if hasattr(user, "get_session_auth_hash"):
+-                session_hash = request.session.get(HASH_SESSION_KEY)
+-                session_hash_verified = session_hash and constant_time_compare(
+-                    session_hash, user.get_session_auth_hash()
++            if hasattr(user, "verify_session_auth_hash"):
++                session_hash_verified = user.verify_session_auth_hash(
++                    request.session.get(HASH_SESSION_KEY)
+                 )
+                 if not session_hash_verified:
+                     request.session.flush()
+diff --git a/django/contrib/auth/base_user.py b/django/contrib/auth/base_user.py
+index 5ee30bf..188188f 100644
+--- a/django/contrib/auth/base_user.py
++++ b/django/contrib/auth/base_user.py
+@@ -5,6 +5,7 @@ not in INSTALLED_APPS.
+ import unicodedata
+ import warnings
+ 
++from django.conf import settings
+ from django.contrib.auth import password_validation
+ from django.contrib.auth.hashers import (
+     check_password,
+@@ -12,10 +13,14 @@ from django.contrib.auth.hashers import (
+     make_password,
+ )
+ from django.db import models
+-from django.utils.crypto import get_random_string, salted_hmac
++from django.utils.crypto import constant_time_compare, get_random_string, salted_hmac
+ from django.utils.deprecation import RemovedInDjango51Warning
+ from django.utils.translation import gettext_lazy as _
+ 
++SESSION_AUTH_HASH_SALT = (
++    "django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash"
++)
++
+ 
+ class BaseUserManager(models.Manager):
+     @classmethod
+@@ -135,13 +140,32 @@ class AbstractBaseUser(models.Model):
+         """
+         Return an HMAC of the password field.
+         """
+-        key_salt = "django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash"
+         return salted_hmac(
+-            key_salt,
++            SESSION_AUTH_HASH_SALT,
+             self.password,
+             algorithm="sha256",
+         ).hexdigest()
+ 
++    def verify_session_auth_hash(self, session_hash):
++        """
++        Return whether ``session_hash`` is a valid session auth hash for this
++        user. A hash created before a secret key rotation must keep working
++        while the previous key is listed in SECRET_KEY_FALLBACKS, so the
++        comparison covers every configured key and not just SECRET_KEY.
++        """
++        if not session_hash:
++            return False
++        keys = (settings.SECRET_KEY, *settings.SECRET_KEY_FALLBACKS)
++        return any(
++            constant_time_compare(
++                session_hash,
++                salted_hmac(
++                    SESSION_AUTH_HASH_SALT, self.password, key, algorithm="sha256"
++                ).hexdigest(),
++            )
++            for key in keys
++        )
++
+     @classmethod
+     def get_email_field_name(cls):
+         try:
+diff --git a/tests/auth_tests/test_auth_backends.py b/tests/auth_tests/test_auth_backends.py
+index a535f32..f1e214b 100644
+--- a/tests/auth_tests/test_auth_backends.py
++++ b/tests/auth_tests/test_auth_backends.py
+@@ -1,19 +1,23 @@
+ import sys
+ from datetime import date
++from importlib import import_module
+ from unittest import mock
+ 
++from django.conf import settings
+ from django.contrib.auth import (
+     BACKEND_SESSION_KEY,
++    HASH_SESSION_KEY,
+     SESSION_KEY,
+     _clean_credentials,
+     authenticate,
+     get_user,
+     signals,
+ )
++from django.contrib.auth.base_user import SESSION_AUTH_HASH_SALT
+ from django.contrib.auth.backends import BaseBackend, ModelBackend
++from django.contrib.contenttypes.models import ContentType
+ from django.contrib.auth.hashers import MD5PasswordHasher
+ from django.contrib.auth.models import AnonymousUser, Group, Permission, User
+-from django.contrib.contenttypes.models import ContentType
+ from django.core.exceptions import ImproperlyConfigured, PermissionDenied
+ from django.http import HttpRequest
+ from django.test import (
+@@ -23,6 +27,7 @@ from django.test import (
+     modify_settings,
+     override_settings,
+ )
++from django.utils.crypto import salted_hmac
+ from django.views.debug import technical_500_response
+ from django.views.decorators.debug import sensitive_variables
+ 
+@@ -914,7 +919,7 @@ class AllowAllUsersModelBackendTest(TestCase):
+     Inactive users may authenticate with the AllowAllUsersModelBackend.
+     """
+ 
+-    user_credentials = {"username": "test", "password": "test"}
++    user_credentials = {"username": "test", "password": "[REDACTED]"}
+ 
+     @classmethod
+     def setUpTestData(cls):
+@@ -932,3 +937,57 @@ class AllowAllUsersModelBackendTest(TestCase):
+         request.session = self.client.session
+         user = get_user(request)
+         self.assertEqual(user, self.user)
++
++    @override_settings(
++        SECRET_KEY="newsecretkey",
++        SECRET_KEY_FALLBACKS=["oldsecretkey"],
++    )
++    def test_get_user_with_secret_key_fallbacks(self):
++        """
++        A session hash created while an older key was SECRET_KEY stays valid
++        after that key moves to SECRET_KEY_FALLBACKS.
++        """
++        # The hash stored at login while the previous key was SECRET_KEY.
++        old_hash = salted_hmac(
++            SESSION_AUTH_HASH_SALT,
++            self.user.password,
++            "oldsecretkey",
++            algorithm="sha256",
++        ).hexdigest()
++        engine = import_module(settings.SESSION_ENGINE)
++        session = engine.SessionStore()
++        session[SESSION_KEY] = self.user.id
++        session[BACKEND_SESSION_KEY] = (
++            "django.contrib.auth.backends.AllowAllUsersModelBackend"
++        )
++        session[HASH_SESSION_KEY] = old_hash
++        session.save()
++
++        request = HttpRequest()
++        request.session = session
++        self.assertEqual(get_user(request), self.user)
++
++    @override_settings(SECRET_KEY="newsecretkey", SECRET_KEY_FALLBACKS=[])
++    def test_get_user_without_valid_secret_key_fallback(self):
++        """
++        Once the old key is removed from SECRET_KEY_FALLBACKS, its session
++        hash no longer validates.
++        """
++        old_hash = salted_hmac(
++            SESSION_AUTH_HASH_SALT,
++            self.user.password,
++            "oldsecretkey",
++            algorithm="sha256",
++        ).hexdigest()
++        engine = import_module(settings.SESSION_ENGINE)
++        session = engine.SessionStore()
++        session[SESSION_KEY] = self.user.id
++        session[BACKEND_SESSION_KEY] = (
++            "django.contrib.auth.backends.AllowAllUsersModelBackend"
++        )
++        session[HASH_SESSION_KEY] = old_hash
++        session.save()
++
++        request = HttpRequest()
++        request.session = session
++        self.assertTrue(get_user(request).is_anonymous)
