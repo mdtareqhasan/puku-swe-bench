@@ -29,8 +29,8 @@ position,instance_id,report_file,start_utc,end_utc,elapsed,outcome,verifier_reso
 427,sympy__sympy-12096,SWE-bench-Verified_sympy__sympy-12096_Puku-Editor-Report.pdf,2026-12-23T12:08:07Z,2026-12-23T12:28:21Z,20m14s,Finished,N/A
 428,sympy__sympy-12419,task-428-Report.pdf,2026-12-23T12:43:52Z,2026-12-23T13:03:35Z,19m43s,Finished,N/A
 429,sympy__sympy-12481,task-429-Report.pdf,2026-12-23T13:05:45Z,2026-12-23T13:29:04Z,23m19s,Finished,N/A
-430,sympy__sympy-12489,SWE-bench-Verified_sympy__sympy-12489_Puku-Editor-Report.pdf,2026-12-23T13:33:38Z,2026-12-23T13:50:51Z,17m13s,Finished,N/A
-431,sympy__sympy-13031,Pending,,,,Not Started,N/A
+430,sympy__sympy-12489,task-430-Report.pdf,2026-12-23T13:33:38Z,2026-12-23T13:50:51Z,17m13s,Finished,N/A
+431,sympy__sympy-13031,SWE-bench-Verified_sympy__sympy-13031_Puku-Editor-Report.pdf,2026-12-23T13:56:27Z,2026-12-23T14:15:55Z,19m28s,Finished,N/A
 432,sympy__sympy-13091,Pending,,,,Not Started,N/A
 433,sympy__sympy-13372,Pending,,,,Not Started,N/A
 434,sympy__sympy-13480,Pending,,,,Not Started,N/A

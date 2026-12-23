@@ -1,0 +1,43 @@
+diff --git a/sympy/matrices/sparse.py b/sympy/matrices/sparse.py
+index e6f36cdf35..d66d554b0d 100644
+--- a/sympy/matrices/sparse.py
++++ b/sympy/matrices/sparse.py
+@@ -985,9 +985,17 @@ def col_join(self, other):
+         >>> C == A.row_insert(A.rows, Matrix(B))
+         True
+         """
+-        if not self:
+-            return type(self)(other)
+         A, B = self, other
++        # An all-zero self keeps its shape when the join axis is already
++        # compatible; otherwise it yields simply `other` (legacy behavior
++        # for mismatched extents, see the empty-matrix assertions in
++        # test_sparse_matrix). Stacking must no longer silently discard
++        # self's columns/rows when shapes DO match (#13030).
++        if not A._smat:
++            if A.cols == B.cols:
++                pass  # fall through to the normal copy path below
++            else:
++                return type(self)(B)
+         if not A.cols == B.cols:
+             raise ShapeError()
+         A = A.copy()
+@@ -1191,9 +1199,16 @@ def row_join(self, other):
+         >>> C == A.col_insert(A.cols, B)
+         True
+         """
+-        if not self:
+-            return type(self)(other)
+         A, B = self, other
++        # Symmetric to col_join: an all-zero self keeps its shape when the
++        # join axis is already compatible; otherwise it yields simply
++        # `other` (legacy behavior). Stacking must no longer silently
++        # discard self's columns/rows when shapes DO match (#13030).
++        if not A._smat:
++            if A.rows == B.rows:
++                pass  # fall through to the normal copy path below
++            else:
++                return type(self)(B)
+         if not A.rows == B.rows:
+             raise ShapeError()
+         A = A.copy()
