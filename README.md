@@ -64,9 +64,9 @@ The evaluation exercises:
 - File used: `data/test-00000-of-00001.parquet` (split `test`, 500 rows)
 - Allocation: positions **401–500** (1-based) of the dataset's `instance_id`
   sorted order — the final 100 tasks:
-  - **Positions 401–423 — executed and published** (23 tasks, all
+  - **Positions 401–424 — executed and published** (24 tasks, all
     `sphinx-doc/sphinx`; results below).
-  - **Positions 421–500 — newly allocated, NOT started** (80 tasks: 5 ×
+  - **Positions 425–500 — newly allocated, NOT started** (76 tasks: 1 ×
     `sphinx-doc/sphinx`, 75 × `sympy/sympy`). Metadata only — collected,
     verified against the official dataset, and documented; no task in this
     block has been executed or solved. See
@@ -191,7 +191,7 @@ The task report PDFs live at the repository root with consistent names
 ## H. Completed Benchmark Reports
 
 All data below is taken verbatim from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
-and the published reports. All 23 executed tasks: repositories
+and the published reports. All 24 executed tasks: repositories
 `sphinx-doc/sphinx`, execution outcome **Finished**, official verifier result
 **N/A** (harness unavailable). These are the only benchmark *results* in this
 repository — positions 421–500 are allocated but not started and are listed
@@ -220,25 +220,28 @@ only as metadata.
 | 419 | sphinx-doc__sphinx-9461 | `939c7bb7ff7c` | Finished | N/A | [task-419-Report.pdf](task-419-Report.pdf) |
 | 420 | sphinx-doc__sphinx-9591 | `9ed054279aef` | Finished | N/A | [task-420-Report.pdf](task-420-Report.pdf) |
 | 421 | sphinx-doc__sphinx-9602 | `6c38f68dae22` | Finished | N/A | [task-421-Report.pdf](task-421-Report.pdf) |
-| 422 | sphinx-doc__sphinx-9658 | `232dbe41c525` | Finished | N/A | [SWE-bench-Verified_sphinx-doc__sphinx-9658_Puku-Editor-Report.pdf](SWE-bench-Verified_sphinx-doc__sphinx-9658_Puku-Editor-Report.pdf) |
-| 423 | sphinx-doc__sphinx-9673 | `5fb51fb1467d` | Finished | N/A | [SWE-bench-Verified_sphinx-doc__sphinx-9673_Puku-Editor-Report.pdf](SWE-bench-Verified_sphinx-doc__sphinx-9673_Puku-Editor-Report.pdf) |
+| 422 | sphinx-doc__sphinx-9658 | `232dbe41c525` | Finished | N/A | [task-422-Report.pdf](task-422-Report.pdf) |
+| 423 | sphinx-doc__sphinx-9673 | `5fb51fb1467d` | Finished | N/A | [task-423-Report.pdf](task-423-Report.pdf) |
+| 424 | sphinx-doc__sphinx-9698 | `f050a7775dfc` | Finished | N/A | [SWE-bench-Verified_sphinx-doc__sphinx-9698_Puku-Editor-Report.pdf](SWE-bench-Verified_sphinx-doc__sphinx-9698_Puku-Editor-Report.pdf) |
 
-Execution times range from 2m27s (task-403) to 31m24s (task-419); full
+Execution times range from 2m27s (task-403) to 31m24s (task-419) excluding task-424
+(8h03m17s total, dominated by a host-reboot interruption ~04:13–11:13 UTC that wiped /tmp;
+active solve and verification before and after the reboot); full
 start/end timestamps per task are in [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
 and [`workspaces-tanim/`](workspaces-tanim/).
 
-### Allocated but not started (positions 424–500)
+### Allocated but not started (positions 425–500)
 
-77 additional tasks have been allocated and their metadata collected and
+76 additional tasks have been allocated and their metadata collected and
 verified against the official dataset, but **none has been executed**. They
-are documented as an allocation block — 2 × `sphinx-doc/sphinx`
-(positions 424–425) and 75 × `sympy/sympy` (positions 426–500) — in
+are documented as an allocation block — 1 × `sphinx-doc/sphinx`
+(position 425) and 75 × `sympy/sympy` (positions 426–500) — in
 [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), with verbatim problem statements
 in [`dataset-tanim/PROBLEM_STATEMENTS_421_500.md`](dataset-tanim/PROBLEM_STATEMENTS_421_500.md)
 and machine-readable metadata in
 [`dataset-tanim/TASK_METADATA_421_500.json`](dataset-tanim/TASK_METADATA_421_500.json).
 All remaining entries carry execution status **Not Started**, verifier result **N/A**,
-report filename **Pending**, publication status **Not Started** (positions 421–423 are
+report filename **Pending**, publication status **Not Started** (positions 421–424 are
 excepted — executed and published above).
 
 ## I. Reproduction Guide
