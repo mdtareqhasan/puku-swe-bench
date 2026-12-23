@@ -1,0 +1,40 @@
+diff --git a/lib/matplotlib/legend.py b/lib/matplotlib/legend.py
+index 44ab024..1b8cee8 100644
+--- a/lib/matplotlib/legend.py
++++ b/lib/matplotlib/legend.py
+@@ -360,7 +360,7 @@ class Legend(Artist):
+         """
+         # local import only to avoid circularity
+         from matplotlib.axes import Axes
+-        from matplotlib.figure import Figure
++        from matplotlib.figure import FigureBase
+ 
+         super().__init__()
+ 
+@@ -434,7 +434,7 @@ class Legend(Artist):
+             self.isaxes = True
+             self.axes = parent
+             self.set_figure(parent.figure)
+-        elif isinstance(parent, Figure):
++        elif isinstance(parent, FigureBase):
+             self.isaxes = False
+             self.set_figure(parent)
+         else:
+diff --git a/lib/matplotlib/tests/test_figure.py b/lib/matplotlib/tests/test_figure.py
+index ad2fdf7..fc082c2 100644
+--- a/lib/matplotlib/tests/test_figure.py
++++ b/lib/matplotlib/tests/test_figure.py
+@@ -1163,3 +1163,13 @@ def test_kwargs_pass():
+ 
+     assert fig.get_label() == 'whole Figure'
+     assert sub_fig.get_label() == 'sub figure'
++
++
++def test_subfigure_legend():
++    fig = plt.figure()
++    sfig = fig.subfigures(1, 1)
++    ax = sfig.subplots()
++    ax.plot([0, 1, 2], [0, 1, 2], label="test")
++    legend = sfig.legend()
++    assert legend is not None
++    fig.canvas.draw()

@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "Calling SubFigure.legend() raised 'TypeError: Legend needs either Axes or Figure as parent' because Legend.__init__ only accepted parents that were instances of Axes or the concrete Figure class, while SubFigure is a sibling subclass of FigureBase, not a Figure. FigureBase.legend passes the SubFigure itself as the Legend parent (with bbox_transform defaulting to its transSubfigure), so any SubFigure-based legend failed at construction time.",
+  "solution_summary": "lib/matplotlib/legend.py: in Legend.__init__, changed the local import from 'from matplotlib.figure import Figure' to 'from matplotlib.figure import FigureBase' and changed the isinstance check from isinstance(parent, Figure) to isinstance(parent, FigureBase), so SubFigure instances are accepted as figure-like legend parents. lib/matplotlib/tests/test_figure.py: added one regression test test_subfigure_legend that builds a subfigure, plots a labeled line in an axes inside it, calls sfig.legend() and draws the canvas.",
+  "tests_summary": "Baseline before edit: workflow test run for lib/matplotlib/tests/test_legend.py -> 88 passed, 10 skipped; test_figure.py -k subfig -> 7 passed. After the fix: test_figure.py -k subfigure + test_legend.py -> 8 passed including new test_subfigure_legend; full test_figure.py + test_legend.py -> 183 passed, 17 skipped, exit 0. An earlier iteration of the new test used fig.subfigures(1,1)[0] which fails because subfigures returns a bare SubFigure for 1x1; fixed to use the returned SubFigure directly.",
+  "error_message": "N/A",
+  "notes": "The workflow script prints a harmless leading 'error: unrecognized input' line but runs pytest normally. Skips are environment-related (svg comparison unavailable, TeX missing) and pre-existing."
+}

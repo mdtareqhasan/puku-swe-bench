@@ -1,0 +1,470 @@
+
+===== 2026-12-23T09:28:44Z  container=qwen-259  cmd: pytest -rA lib/matplotlib/tests/test_subfigures.py lib/matplotlib/tests/test_legend.py
+ERROR: file or directory not found: lib/matplotlib/tests/test_subfigures.py
+
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 0 items
+
+============================ no tests ran in 0.02s =============================
+
+===== exit code 4 at 2026-12-23T09:28:46Z
+
+===== 2026-12-23T09:29:00Z  container=qwen-259  cmd: pytest -rA lib/matplotlib/tests/test_legend.py lib/matplotlib/tests/test_figure.py::test_subplotspec_grid_kwargs lib/matplotlib/tests/test_figure.py::test_subfigures_basic
+ERROR: not found: /testbed/lib/matplotlib/tests/test_figure.py::test_subplotspec_grid_kwargs
+(no match in any of [<Module test_figure.py>])
+
+ERROR: not found: /testbed/lib/matplotlib/tests/test_figure.py::test_subfigures_basic
+(no match in any of [<Module test_figure.py>])
+
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 0 items
+
+============================ no tests ran in 4.70s =============================
+
+===== exit code 4 at 2026-12-23T09:29:06Z
+
+===== 2026-12-23T09:29:08Z  container=qwen-259  cmd: pytest -rA lib/matplotlib/tests/test_legend.py lib/matplotlib/tests/test_figure.py -k subfig
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 199 items / 192 deselected / 7 selected
+
+lib/matplotlib/tests/test_figure.py .......                              [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ss[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_double[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_spanning
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ticks
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_scatter_size[png]
+====================== 7 passed, 192 deselected in 5.67s =======================
+
+===== exit code 0 at 2026-12-23T09:29:15Z
+
+===== 2026-12-23T09:29:18Z  container=qwen-259  cmd: pytest -rA lib/matplotlib/tests/test_legend.py
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 98 items
+
+lib/matplotlib/tests/test_legend.py ...s..s..s..s......s..s..s..s..s.... [ 36%]
+..............................................s...............           [100%]
+
+==================================== PASSES ====================================
+___________________________ test_legend_title_empty ____________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+_____________________ test_legend_title_fontprop_fontsize ______________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+____________________________ test_get_set_draggable ____________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_ordereddict
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto1[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto1[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto2[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto2[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto3[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto3[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_various_labels[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_various_labels[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_labels_first[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_multiple_keys[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_alpha_rgba[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_alpha_rcparam[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_fancy[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_fancy[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_framealpha[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_framealpha[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_rc[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_rc[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_expand[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_expand[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_hatching[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_hatching[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_remove
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_no_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_positional_handles_labels
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_positional_handles_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_positional_labels_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_three_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_handler_map
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_kwargs_handles_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_kwargs_labels_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_kwargs_handles_labels
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_warn_mixed_args_and_kwargs
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_parasite
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_handle_label
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_no_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_label_arg
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_label_three_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_label_three_args_pluskw
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_kw_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_warn_args_kwargs
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_cross_figure_patch_legend
+PASSED lib/matplotlib/tests/test_legend.py::test_nanscatter
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_repeatcheckok
+PASSED lib/matplotlib/tests/test_legend.py::test_not_covering_scatter[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_not_covering_scatter_transform[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_linecollection_scaled_dashes
+PASSED lib/matplotlib/tests/test_legend.py::test_handler_numpoints
+PASSED lib/matplotlib/tests/test_legend.py::test_empty_bar_chart_with_legend
+PASSED lib/matplotlib/tests/test_legend.py::test_shadow_framealpha
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_title_empty
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_proper_window_extent
+PASSED lib/matplotlib/tests/test_legend.py::test_window_extent_cached_renderer
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_title_fontprop_fontsize
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_single[red]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_single[none]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_single[color2]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_list
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_linecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_markeredgecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_markerfacecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_single[red]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_single[none]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_single[color2]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_linecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markeredgecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markeredgecolor_short
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markerfacecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markerfacecolor_short
+PASSED lib/matplotlib/tests/test_legend.py::test_get_set_draggable
+PASSED lib/matplotlib/tests/test_legend.py::test_alpha_handles
+PASSED lib/matplotlib/tests/test_legend.py::test_warn_big_data_best_loc
+PASSED lib/matplotlib/tests/test_legend.py::test_no_warn_big_data_when_loc_specified
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_multiple_label[label_array0]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_multiple_label[label_array1]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_multiple_label[label_array2]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_single_label[one]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_single_label[1]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_single_label[int]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_single_input_multiple_label[label_array0]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_single_input_multiple_label[label_array1]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_single_input_multiple_label[label_array2]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_label_incorrect_length_exception
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_face_edgecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_text_axes
+PASSED lib/matplotlib/tests/test_legend.py::test_handlerline2d
+SKIPPED [9] ../opt/miniconda3/envs/testbed/lib/python3.8/contextlib.py:75: Cannot compare svg files on this system
+SKIPPED [1] lib/matplotlib/tests/test_legend.py:745: This test needs a TeX installation
+======================= 88 passed, 10 skipped in 18.77s ========================
+
+===== exit code 0 at 2026-12-23T09:29:38Z
+
+===== 2026-12-23T09:30:48Z  container=qwen-259  cmd: pytest -rA lib/matplotlib/tests/test_figure.py -k subfigure lib/matplotlib/tests/test_legend.py
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 200 items / 192 deselected / 8 selected
+
+lib/matplotlib/tests/test_figure.py .......F                             [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_subfigure_legend _____________________________
+
+    def test_subfigure_legend():
+        fig = plt.figure()
+>       sfig = fig.subfigures(1, 1)[0]
+E       TypeError: 'SubFigure' object is not subscriptable
+
+lib/matplotlib/tests/test_figure.py:1170: TypeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ss[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_double[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_spanning
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ticks
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_scatter_size[png]
+FAILED lib/matplotlib/tests/test_figure.py::test_subfigure_legend - TypeError...
+================= 1 failed, 7 passed, 192 deselected in 4.67s ==================
+
+===== exit code 1 at 2026-12-23T09:30:54Z
+
+===== 2026-12-23T09:30:59Z  container=qwen-259  cmd: pytest -rA lib/matplotlib/tests/test_figure.py -k subfigure lib/matplotlib/tests/test_legend.py
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 200 items / 192 deselected / 8 selected
+
+lib/matplotlib/tests/test_figure.py ........                             [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ss[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_double[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_spanning
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ticks
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_scatter_size[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_legend
+====================== 8 passed, 192 deselected in 4.84s =======================
+
+===== exit code 0 at 2026-12-23T09:31:05Z
+
+===== 2026-12-23T09:31:07Z  container=qwen-259  cmd: pytest -rA lib/matplotlib/tests/test_figure.py lib/matplotlib/tests/test_legend.py lib/matplotlib/tests/test_subplot_helper.py
+ERROR: file or directory not found: lib/matplotlib/tests/test_subplot_helper.py
+
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 0 items
+
+============================ no tests ran in 0.02s =============================
+
+===== exit code 4 at 2026-12-23T09:31:09Z
+
+===== 2026-12-23T09:31:11Z  container=qwen-259  cmd: pytest -rA lib/matplotlib/tests/test_figure.py lib/matplotlib/tests/test_legend.py
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 200 items
+
+lib/matplotlib/tests/test_figure.py .s.....s..s.....s..s................ [ 18%]
+...............ss.................................................       [ 51%]
+lib/matplotlib/tests/test_legend.py ...s..s..s..s......s..s..s..s..s.... [ 69%]
+..............................................s...............           [100%]
+
+==================================== PASSES ====================================
+___________________________ test_legend_title_empty ____________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+_____________________ test_legend_title_fontprop_fontsize ______________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+____________________________ test_get_set_draggable ____________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.legend:legend.py:1225 No handles with labels found to put in legend.
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_figure.py::test_align_labels[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_label
+PASSED lib/matplotlib/tests/test_figure.py::test_fignum_exists
+PASSED lib/matplotlib/tests/test_figure.py::test_clf_keyword
+PASSED lib/matplotlib/tests/test_figure.py::test_figure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_legend[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_legend[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_gca
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_subclass
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_invalid
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle_fontproperties
+PASSED lib/matplotlib/tests/test_figure.py::test_alpha[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_too_many_figures
+PASSED lib/matplotlib/tests/test_figure.py::test_iterability_axes_argument
+PASSED lib/matplotlib/tests/test_figure.py::test_set_fig_size
+PASSED lib/matplotlib/tests/test_figure.py::test_axes_remove
+PASSED lib/matplotlib/tests/test_figure.py::test_figaspect
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[both]
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[major]
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[minor]
+PASSED lib/matplotlib/tests/test_figure.py::test_change_dpi
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[1-nan]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[-1-1]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[inf-1]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_add_axes
+PASSED lib/matplotlib/tests/test_figure.py::test_subplots_shareax_loglabels
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_warns
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_backend
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_repr
+PASSED lib/matplotlib/tests/test_figure.py::test_warn_cl_plus_tl
+PASSED lib/matplotlib/tests/test_figure.py::test_add_artist[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_add_artist[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[ps]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[eps]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[svg]
+PASSED lib/matplotlib/tests/test_figure.py::test_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_axes_removal
+PASSED lib/matplotlib/tests/test_figure.py::test_removed_axis
+PASSED lib/matplotlib/tests/test_figure.py::test_picking_does_not_stale
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_twotuple
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[eps]
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_all_nested[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_tuple[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x0-None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x1-SKIP-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x2-0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x3-None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x4-SKIP-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x5-0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail_list_of_str
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[subplot_kw0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[subplot_kw1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_string_parser
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[AAA\nBBB-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[\nAAA\nBBB\n-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[ABC\nDEF-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x0-(?m)we found that the label .A. specifies a non-rectangular or non-contiguous area.]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x1-There are duplicate keys .* between the outer layout]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[AAA\nc\nBBB-All of the rows must be the same length]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x3-All of the rows must be the same length]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_hashable_keys[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[abc]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[cab]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[bca]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[cba]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[acb]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[bac]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_user_order
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_share_all
+PASSED lib/matplotlib/tests/test_figure.py::test_reused_gridspec
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ss[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_double[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_spanning
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ticks
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_scatter_size[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_kwargs
+PASSED lib/matplotlib/tests/test_figure.py::test_add_axes_kwargs
+PASSED lib/matplotlib/tests/test_figure.py::test_ginput
+PASSED lib/matplotlib/tests/test_figure.py::test_waitforbuttonpress
+PASSED lib/matplotlib/tests/test_figure.py::test_kwargs_pass
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_legend
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_ordereddict
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto1[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto1[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto2[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto2[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto3[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto3[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_various_labels[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_various_labels[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_labels_first[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_multiple_keys[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_alpha_rgba[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_alpha_rcparam[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_fancy[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_fancy[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_framealpha[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_framealpha[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_rc[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_rc[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_expand[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_expand[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_hatching[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_hatching[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_remove
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_no_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_positional_handles_labels
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_positional_handles_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_positional_labels_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_three_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_handler_map
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_kwargs_handles_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_kwargs_labels_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_kwargs_handles_labels
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_warn_mixed_args_and_kwargs
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_parasite
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_handle_label
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_no_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_label_arg
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_label_three_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_label_three_args_pluskw
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_kw_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_warn_args_kwargs
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_cross_figure_patch_legend
+PASSED lib/matplotlib/tests/test_legend.py::test_nanscatter
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_repeatcheckok
+PASSED lib/matplotlib/tests/test_legend.py::test_not_covering_scatter[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_not_covering_scatter_transform[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_linecollection_scaled_dashes
+PASSED lib/matplotlib/tests/test_legend.py::test_handler_numpoints
+PASSED lib/matplotlib/tests/test_legend.py::test_empty_bar_chart_with_legend
+PASSED lib/matplotlib/tests/test_legend.py::test_shadow_framealpha
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_title_empty
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_proper_window_extent
+PASSED lib/matplotlib/tests/test_legend.py::test_window_extent_cached_renderer
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_title_fontprop_fontsize
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_single[red]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_single[none]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_single[color2]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_list
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_linecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_markeredgecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_markerfacecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_single[red]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_single[none]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_single[color2]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_linecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markeredgecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markeredgecolor_short
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markerfacecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markerfacecolor_short
+PASSED lib/matplotlib/tests/test_legend.py::test_get_set_draggable
+PASSED lib/matplotlib/tests/test_legend.py::test_alpha_handles
+PASSED lib/matplotlib/tests/test_legend.py::test_warn_big_data_best_loc
+PASSED lib/matplotlib/tests/test_legend.py::test_no_warn_big_data_when_loc_specified
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_multiple_label[label_array0]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_multiple_label[label_array1]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_multiple_label[label_array2]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_single_label[one]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_single_label[1]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_single_label[int]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_single_input_multiple_label[label_array0]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_single_input_multiple_label[label_array1]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_single_input_multiple_label[label_array2]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_label_incorrect_length_exception
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_face_edgecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_text_axes
+PASSED lib/matplotlib/tests/test_legend.py::test_handlerline2d
+SKIPPED [15] ../opt/miniconda3/envs/testbed/lib/python3.8/contextlib.py:75: Cannot compare svg files on this system
+SKIPPED [1] lib/matplotlib/testing/compare.py:274: Don't know how to convert .svg files to png
+SKIPPED [1] lib/matplotlib/tests/test_legend.py:745: This test needs a TeX installation
+======================= 183 passed, 17 skipped in 36.19s =======================
+
+===== exit code 0 at 2026-12-23T09:31:49Z
