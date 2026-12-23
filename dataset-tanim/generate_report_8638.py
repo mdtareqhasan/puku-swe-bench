@@ -7,7 +7,7 @@ from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 )
 
-OUT = "/home/tanim-mahmud/Desktop/poridhi/Puku Editor Benchmarking/reports/SWE-bench-Verified_sphinx-doc__sphinx-8638_Puku-Editor-Report.pdf"
+OUT = "/home/tanim-mahmud/Desktop/poridhi/Puku Editor Benchmarking/submission-repo-tanim/task-411-Report.pdf"
 
 styles = getSampleStyleSheet()
 H1 = ParagraphStyle("H1x", parent=styles["Heading1"], fontSize=16, spaceAfter=4)
@@ -73,7 +73,7 @@ story.append(Paragraph(
 
 story.append(Paragraph("C. Environment Information", H2))
 story.append(kv_table([
-    ["Puku Editor version", "1.110.28 (installed product metadata /opt/puku-editor/resources/app/product.json)"],
+    ["Puku Editor version", "1.110.33 (installed pukuVersion field of /opt/puku-editor/resources/app/product.json)"],
     ["Assigned model", "Puku Editor agent session (this benchmark cycle)"],
     ["Actual displayed effort", "N/A — not programmatically observable from the session"],
     ["Operating environment", "Ubuntu 24.04.5 LTS (Linux x64), Python 3.12.3; local venv workspaces/task-411/.venv-test with compatibility pins for this 2021-era Sphinx base (Jinja2&lt;3.1, docutils 0.16, setuptools 68, pinned sphinxcontrib-*, html5lib)"],
