@@ -1,0 +1,50 @@
+diff --git a/lib/mpl_toolkits/mplot3d/axes3d.py b/lib/mpl_toolkits/mplot3d/axes3d.py
+index 9db44b7..dadf160 100644
+--- a/lib/mpl_toolkits/mplot3d/axes3d.py
++++ b/lib/mpl_toolkits/mplot3d/axes3d.py
+@@ -387,6 +387,11 @@ class Axes3D(Axes):
+ 
+     @martist.allow_rasterization
+     def draw(self, renderer):
++        # Unlike ``_AxesBase.draw``, this override draws everything itself, so
++        # it has to check visibility on its own to honour set_visible(False).
++        if not self.get_visible():
++            return
++
+         self._unstale_viewLim()
+ 
+         # draw the background patch
+diff --git a/lib/mpl_toolkits/tests/test_mplot3d.py b/lib/mpl_toolkits/tests/test_mplot3d.py
+index 966eb50..9235bbf 100644
+--- a/lib/mpl_toolkits/tests/test_mplot3d.py
++++ b/lib/mpl_toolkits/tests/test_mplot3d.py
+@@ -1736,3 +1736,29 @@ def test_view_init_vertical_axis(
+         tickdir_expected = tickdirs_expected[i]
+         tickdir_actual = axis._get_tickdir()
+         np.testing.assert_array_equal(tickdir_expected, tickdir_actual)
++
++
++def test_3d_ax_visibility():
++    """set_visible(False) makes the 3D Axes contribute nothing when drawn."""
++    kwargs = dict(figsize=(2, 2))
++
++    blank_fig = plt.figure(**kwargs)
++
++    hidden_fig = plt.figure(**kwargs)
++    ax = hidden_fig.add_subplot(111, projection='3d')
++    ax.scatter([0, 1], [0, 1], [0, 1])
++    ax.set_visible(False)
++    hidden_fig.canvas.draw()
++
++    blank_fig.canvas.draw()
++    # Nothing of the hidden 3D Axes may end up on the canvas.
++    np.testing.assert_array_equal(
++        hidden_fig.canvas.buffer_rgba(), blank_fig.canvas.buffer_rgba())
++
++    # A visible 3D Axes still renders normally.
++    shown_fig = plt.figure(**kwargs)
++    ax = shown_fig.add_subplot(111, projection='3d')
++    ax.scatter([0, 1], [0, 1], [0, 1])
++    shown_fig.canvas.draw()
++    assert not np.array_equal(
++        shown_fig.canvas.buffer_rgba(), blank_fig.canvas.buffer_rgba())

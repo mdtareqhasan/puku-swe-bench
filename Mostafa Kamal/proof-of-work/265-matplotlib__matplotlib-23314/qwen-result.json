@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "For axes with projection='3d', calling set_visible(False) had no effect at draw time: the subplot stayed visible in the rendered figure. Axes3D.draw overrides _AxesBase.draw entirely and never checked self.get_visible(), so an invisible 3D Axes was still drawn (panes, ticks, collections) just like a visible one.",
+  "solution_summary": "lib/mpl_toolkits/mplot3d/axes3d.py: added an early `if not self.get_visible(): return` guard at the top of Axes3D.draw, mirroring the visibility check in matplotlib.axes._base._AxesBase.draw; without it the fully overridden 3D draw ignored the artist's visibility flag. lib/mpl_toolkits/tests/test_mplot3d.py: added one regression test test_3d_ax_visibility which builds a blank figure and a figure whose only 3D Axes is set invisible, draws both and asserts their RGBA buffers are identical, then asserts a visible 3D Axes does render (buffers differ).",
+  "tests_summary": "Baseline: pytest lib/mpl_toolkits/tests/test_mplot3d.py -> 116 passed (no visibility test existed). After fix: pytest lib/mpl_toolkits/tests/test_mplot3d.py -> 117 passed including new test_3d_ax_visibility; pytest lib/matplotlib/tests/test_subplots.py lib/matplotlib/tests/test_axes.py -> 775 passed, 64 skipped (svg-comparison skips); pytest lib/matplotlib/tests/test_subplots.py lib/mpl_toolkits/tests/test_axes_grid1.py -> 60 passed, 1 skipped. Verified fail-before/pass-after by temporarily removing the guard (test failed), then re-adding it (test passed).",
+  "error_message": "N/A",
+  "notes": "No pre-existing failures encountered in the suites run. Only the official container runner script was used for tests. Changes limited to source plus one new test appended to the existing mplot3d test module; no existing tests were modified."
+}
