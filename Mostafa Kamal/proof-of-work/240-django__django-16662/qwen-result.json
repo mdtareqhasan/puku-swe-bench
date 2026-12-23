@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "MigrationWriter.as_string() sorted generated migration imports purely by module name, so a plain 'import time' line could land after a 'from django.db import migrations, models' line. The Django coding style (and isort defaults) require all 'import module' statements to come before 'from module import objects', so newly generated migrations could fail isort checks.",
+  "solution_summary": "django/db/migrations/writer.py: changed the sort key in MigrationWriter.as_string() from lambda i: i.split()[1] to lambda i: (i.startswith('from'), i.split()[1]), which groups plain 'import ...' statements before 'from ... import ...' statements, each group still sorted by module path. tests/migrations/test_writer.py: extended test_sorted_imports with an extra RunPython(math.floor) operation so two stdlib modules ('datetime', 'math') plus the django 'from' import appear, and asserted the output contains 'import datetime\\nimport math\\nfrom django.db import migrations, models\\n' proving plain imports precede the from-import.",
+  "tests_summary": "Baseline: python3 /home/punisher/swe/pb/qwen_workflow.py test 240 'migrations.test_writer migrations.test_autodetector' -> Ran 224 tests, OK. After fix: same command -> Ran 224 tests, OK (exit 0). Some extra labels tried mid-run (migrations.test_migration, tests.maker, migrations.test_commands.make_migrations) did not resolve as modules; no real tests failed other than my own regression test while iterating on it.",
+  "error_message": "N/A",
+  "notes": "No pre-existing failures observed; baseline was green. git status --porcelain was empty before starting. While extending the regression test: functools.reduce serializes to the C-backed '_functools' module and functools.cmp_to_key(...) returns an unserializable KeyWrapper, so math.floor was used instead."
+}
