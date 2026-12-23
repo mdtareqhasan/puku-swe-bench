@@ -1,0 +1,56 @@
+diff --git a/doc/api/pyplot_summary.rst b/doc/api/pyplot_summary.rst
+index a3472f1..6aa5915 100644
+--- a/doc/api/pyplot_summary.rst
++++ b/doc/api/pyplot_summary.rst
+@@ -66,6 +66,7 @@ Plotting commands
+    get
+    get_figlabels
+    get_fignums
++   get_backend
+    getp
+    grid
+    hexbin
+diff --git a/lib/matplotlib/__init__.py b/lib/matplotlib/__init__.py
+index c268a56..fbf6dbb 100644
+--- a/lib/matplotlib/__init__.py
++++ b/lib/matplotlib/__init__.py
+@@ -643,7 +643,7 @@ class RcParams(MutableMapping, dict):
+                 return
+             elif key == 'backend':
+                 if val is rcsetup._auto_backend_sentinel:
+-                    if 'backend' in self:
++                    if dict.__contains__(self, 'backend'):
+                         return
+             try:
+                 cval = self.validate[key](val)
+@@ -1175,7 +1175,13 @@ def get_backend():
+     --------
+     matplotlib.use
+     """
+-    return rcParams['backend']
++    from matplotlib import pyplot as plt
++    # Reading "rcParams['backend']" here could trigger a backend fallback
++    # (which calls switch_backend and thus closes all open figures) when the
++    # value is still the auto-backend sentinel, e.g. after creating the first
++    # figure inside an rc_context.  pyplot's accessor resolves the sentinel
++    # without any side effect.
++    return plt.get_backend()
+ 
+ 
+ def interactive(b):
+diff --git a/lib/matplotlib/pyplot.py b/lib/matplotlib/pyplot.py
+index e3c66ea..3e7ea11 100644
+--- a/lib/matplotlib/pyplot.py
++++ b/lib/matplotlib/pyplot.py
+@@ -192,6 +192,11 @@ def _get_required_interactive_framework(backend_mod):
+ _backend_mod = None
+ 
+ 
++def get_backend():
++    """Return the name of the current backend."""
++    return dict.__getitem__(rcParams, "backend")
++
++
+ def _get_backend_mod():
+     """
+     Ensure that a backend is selected and return it.

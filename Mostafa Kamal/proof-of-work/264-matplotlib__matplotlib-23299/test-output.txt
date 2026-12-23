@@ -1,0 +1,1932 @@
+
+===== 2026-12-23T11:04:14Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headful lib/matplotlib/tests/test_pyplot.py -k "backend or switch or figure"
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 24 items / 21 deselected / 3 selected
+
+lib/matplotlib/tests/test_rcparams.py s                                  [ 33%]
+lib/matplotlib/tests/test_pyplot.py ..                                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_pyplot.py::test_set_current_figure_via_subfigure
+PASSED lib/matplotlib/tests/test_pyplot.py::test_set_current_axes_on_subfigure
+SKIPPED [1] lib/matplotlib/tests/test_rcparams.py:527: headless
+================= 2 passed, 1 skipped, 21 deselected in 4.70s ==================
+
+===== exit code 0 at 2026-12-23T11:04:20Z
+
+===== 2026-12-23T11:06:06Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_pyplot.py lib/matplotlib/tests/test_rcparams.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 230 items
+
+lib/matplotlib/tests/test_pyplot.py .....................FF              [ 10%]
+lib/matplotlib/tests/test_rcparams.py ..FF.............................. [ 24%]
+........................................................................ [ 56%]
+........................................................................ [ 87%]
+...........................s.                                            [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_pylab_integration ____________________________
+
+    def test_pylab_integration():
+        IPython = pytest.importorskip("IPython")
+>       mpl.testing.subprocess_run_helper(
+            IPython.start_ipython,
+            "--pylab",
+            "-c",
+            ";".join((
+                "import matplotlib.pyplot as plt",
+                "assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON",
+            )),
+            timeout=60,
+        )
+
+lib/matplotlib/tests/test_pyplot.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/__init__.py:69: in subprocess_run_helper
+    proc = subprocess.run(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 60, check = True
+popenargs = (['/opt/miniconda3/envs/testbed/bin/python3.11', '-c', 'from IPython import start_ipython; start_ipython()', '--pylab', '-c', 'import matplotlib.pyplot as plt;assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON'],)
+kwargs = {'env': {'CONDA_DEFAULT_ENV': 'testbed', 'CONDA_EXE': '/opt/miniconda3/bin/conda', 'CONDA_PREFIX': '/opt/miniconda3/en...stbed', 'CONDA_PREFIX_1': '/opt/miniconda3/envs/testbed', ...}, 'stderr': -1, 'stdout': -1, 'universal_newlines': True}
+process = <Popen: returncode: 1 args: ['/opt/miniconda3/envs/testbed/bin/python3.11', ...>
+stdout = '\x1b[0;31m---------------------------------------------------------------------------\x1b[0m\n\x1b[0;31mAttributeErro...1b[39m plt\x1b[38;5;241m.\x1b[39m_ReplDisplayHook\x1b[38;5;241m.\x1b[39mIPYTHON\n\n\x1b[0;31mAssertionError\x1b[0m: \n'
+stderr = '[TerminalIPythonApp] WARNING | GUI event loop or pylab initialization failed\n'
+retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/opt/miniconda3/envs/testbed/bin/python3.11', '-c', 'from IPython import start_ipython; start_ipython()', '--pylab', '-c', 'import matplotlib.pyplot as plt;assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON']' returned non-zero exit status 1.
+
+/opt/miniconda3/envs/testbed/lib/python3.11/subprocess.py:571: CalledProcessError
+___________________________ test_doc_pyplot_summary ____________________________
+
+    def test_doc_pyplot_summary():
+        """Test that pyplot_summary lists all the plot functions."""
+        pyplot_docs = Path(__file__).parent / '../../../doc/api/pyplot_summary.rst'
+        if not pyplot_docs.exists():
+            pytest.skip("Documentation sources not available")
+    
+        lines = pyplot_docs.read_text()
+        m = re.search(r':nosignatures:\n\n(.*?)\n\n', lines, re.DOTALL)
+        doc_functions = set(line.strip() for line in m.group(1).split('\n'))
+        plot_commands = set(plt.get_plot_commands())
+        missing = plot_commands.difference(doc_functions)
+        if missing:
+>           raise AssertionError(
+                f"The following pyplot functions are not listed in the "
+                f"documentation. Please add them to doc/api/pyplot_summary.rst: "
+                f"{missing!r}")
+E           AssertionError: The following pyplot functions are not listed in the documentation. Please add them to doc/api/pyplot_summary.rst: {'get_backend'}
+
+lib/matplotlib/tests/test_pyplot.py:376: AssertionError
+_____________________________ test_rcparams_update _____________________________
+
+    def test_rcparams_update():
+        rc = mpl.RcParams({'figure.figsize': (3.5, 42)})
+        bad_dict = {'figure.figsize': (3.5, 42, 1)}
+        # make sure validation happens on input
+        with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+>           rc.update(bad_dict)
+
+lib/matplotlib/tests/test_rcparams.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen _collections_abc>:949: in update
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RcParams({'figure.figsize': [3.5, 42.0]}), key = 'figure.figsize'
+val = (3.5, 42, 1)
+
+    def __setitem__(self, key, val):
+        try:
+            if key in _deprecated_map:
+                version, alt_key, alt_val, inverse_alt = _deprecated_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                key = alt_key
+                val = alt_val(val)
+            elif key in _deprecated_remain_as_none and val is not None:
+                version, = _deprecated_remain_as_none[key]
+                _api.warn_deprecated(version, name=key, obj_type="rcparam")
+            elif key in _deprecated_ignore_map:
+                version, alt_key = _deprecated_ignore_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                return
+            elif key == 'backend':
+                if val is rcsetup._auto_backend_sentinel:
+                    if dict.__contains__(self, 'backend'):
+                        return
+                # The backend sentinel must never be stored via the validated
+                # path (validate_backend would reject it), so set it directly.
+                dict.__setitem__(self, 'backend', val)
+                return
+            try:
+                cval = self.validate[key](val)
+            except ValueError as ve:
+>               raise ValueError(f"Key {key}: {ve}") from None
+E               ValueError: Key figure.figsize: Expected 2 values, but there are 3 values in (3.5, 42, 1)
+
+lib/matplotlib/__init__.py:655: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_rcparams_update():
+        rc = mpl.RcParams({'figure.figsize': (3.5, 42)})
+        bad_dict = {'figure.figsize': (3.5, 42, 1)}
+        # make sure validation happens on input
+>       with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+E            Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E             Emitted warnings: [].
+
+lib/matplotlib/tests/test_rcparams.py:109: Failed
+______________________________ test_rcparams_init ______________________________
+
+    def test_rcparams_init():
+        with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+>           mpl.RcParams({'figure.figsize': (3.5, 42, 1)})
+
+lib/matplotlib/tests/test_rcparams.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/__init__.py:626: in __init__
+    self.update(*args, **kwargs)
+<frozen _collections_abc>:949: in update
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RcParams({}), key = 'figure.figsize', val = (3.5, 42, 1)
+
+    def __setitem__(self, key, val):
+        try:
+            if key in _deprecated_map:
+                version, alt_key, alt_val, inverse_alt = _deprecated_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                key = alt_key
+                val = alt_val(val)
+            elif key in _deprecated_remain_as_none and val is not None:
+                version, = _deprecated_remain_as_none[key]
+                _api.warn_deprecated(version, name=key, obj_type="rcparam")
+            elif key in _deprecated_ignore_map:
+                version, alt_key = _deprecated_ignore_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                return
+            elif key == 'backend':
+                if val is rcsetup._auto_backend_sentinel:
+                    if dict.__contains__(self, 'backend'):
+                        return
+                # The backend sentinel must never be stored via the validated
+                # path (validate_backend would reject it), so set it directly.
+                dict.__setitem__(self, 'backend', val)
+                return
+            try:
+                cval = self.validate[key](val)
+            except ValueError as ve:
+>               raise ValueError(f"Key {key}: {ve}") from None
+E               ValueError: Key figure.figsize: Expected 2 values, but there are 3 values in (3.5, 42, 1)
+
+lib/matplotlib/__init__.py:655: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_rcparams_init():
+>       with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+E            Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E             Emitted warnings: [].
+
+lib/matplotlib/tests/test_rcparams.py:115: Failed
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_pyplot.py::test_pyplot_up_to_date
+PASSED lib/matplotlib/tests/test_pyplot.py::test_copy_docstring_and_deprecators
+PASSED lib/matplotlib/tests/test_pyplot.py::test_pyplot_box
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+PASSED lib/matplotlib/tests/test_pyplot.py::test_nrows_error
+PASSED lib/matplotlib/tests/test_pyplot.py::test_ioff
+PASSED lib/matplotlib/tests/test_pyplot.py::test_ion
+PASSED lib/matplotlib/tests/test_pyplot.py::test_nested_ion_ioff
+PASSED lib/matplotlib/tests/test_pyplot.py::test_close
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_reuse
+PASSED lib/matplotlib/tests/test_pyplot.py::test_axes_kwargs
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_replace_projection
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_kwarg_collision
+PASSED lib/matplotlib/tests/test_pyplot.py::test_gca
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_projection_reuse
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_polar_normalization
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_change_projection
+PASSED lib/matplotlib/tests/test_pyplot.py::test_polar_second_call
+PASSED lib/matplotlib/tests/test_pyplot.py::test_fallback_position
+PASSED lib/matplotlib/tests/test_pyplot.py::test_set_current_figure_via_subfigure
+PASSED lib/matplotlib/tests/test_pyplot.py::test_set_current_axes_on_subfigure
+PASSED lib/matplotlib/tests/test_rcparams.py::test_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_RcParams_class
+PASSED lib/matplotlib/tests/test_rcparams.py::test_Bug_2543
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[same facecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[inherited facecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[different facecolor0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[same edgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[inherited edgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[different facecolor1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_mfc_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_mec_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_axes_titlecolor_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_Issue_1713
+PASSED lib/matplotlib/tests/test_rcparams.py::test_animation_frame_formats
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-t-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-y-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-yes-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-on-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-true-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-1-True0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-1-True1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-True-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-f-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-n-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-no-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-off-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-false-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-0-False0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-0-False1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-False-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist--target16]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-a,b-target17]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-aardvark-target18]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-aardvark, -target19]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-aardvark, ,-target20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg21-target21]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg22-target22]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg23-target23]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg24-target24]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-1, 2-target25]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg26-target26]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg27-target27]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg28-target28]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg29-target29]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-1.5, 2.5-target30]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg31-target31]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg32-target32]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg33-target33]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg34-target34]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-cycler("color", "rgb")-target35]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-arg36-target36]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-(cycler("color", ["r", "g", "b"]) +\n                          cycler("mew", [2, 3, 5]))-target37]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-cycler(c='rgb', lw=[1, 2, 3])-target38]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-cycler('c', 'rgb') * cycler('linestyle', ['-', '--'])-target39]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-arg40-target40]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-arg41-target41]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch---|---|]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch-\\oO-\\oO]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch-/+*/.x-/+*/.x]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch--]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-r,g,b-target46]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg47-target47]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-r, ,-target48]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg49-target49]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg50-target50]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg51-target51]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-None-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-none-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-AABBCC-#AABBCC]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-AABBCC00-#AABBCC00]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-tab:blue-tab:blue]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-C12-C12]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-(0, 1, 0)-target58]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-arg59-target59]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-(0, 1, 0, 1)-target60]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-arg61-target61]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-linecolor-linecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-markerfacecolor-markerfacecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-mfc-markerfacecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-markeredgecolor-markeredgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-mec-markeredgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-auto-auto]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-fd-fd]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-10-10]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-1, 2, 3-target70]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-arg71-target71]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-arg72-target72]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-None-None]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-1-1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-0.1-0.1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg76-target76]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg77-target77]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg78-target78]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg79-target79]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg80-target80]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle----]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-solid-solid]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle------]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-dashed-dashed]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle--.--.]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-dashdot-dashdot]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-:-:]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-dotted-dotted]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle--]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle- - ]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-None-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-none-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-DoTtEd-dotted]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-1, 3-target94]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg95-target95]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg96-target96]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg97-target97]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg98-target98]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool-2-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool--1-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool-arg3-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-arg4-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-1-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-arg6-MatplotlibDeprecationWarning]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-arg7-MatplotlibDeprecationWarning]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_intlist-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_intlist-arg9-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_intlist-arg10-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-arg12-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-arg13-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-arg14-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-None-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-4-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler("bleh, [])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-Cycler("linewidth", [1, 2, 3])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.__class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j. __class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.\t__class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.\x0c__class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.__class__(j).lower() for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-1 + 2-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-os.system("echo Gotcha")-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-import os-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-def badjuju(a): return a; badjuju(cycler("color", "rgb"))-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler("waka", [1, 2, 3])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler(c=[1, 2, 3])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler(lw=['a', 'b', 'c'])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-arg31-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-arg32-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hatch---_-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hatch-8-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hatch-X-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_colorlist-fish-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-tab:veryblue-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1)-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1, 0, 1, 0)-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1, none)-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1, "0.5")-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_color_or_linecolor-line-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_color_or_linecolor-marker-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hist_bins-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg45-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg46-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg47-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg48-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg49-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg50-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg51-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg52-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg53-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-abc-TypeError0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg55-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg56-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg57-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg58-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-abc-TypeError1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-a-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg61-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-dotted-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-\xff\xfed\x00o\x00t\x00t\x00e\x00d\x00-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg65-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-1.23-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg67-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg68-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg69-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg70-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[bold-bold]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[BOLD-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[100-100_0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[100-100_1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[weight4-100]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[20.6-20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[20.6-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[weight7-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[expanded-expanded]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[EXPANDED-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[100-100_0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[100-100_1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[stretch4-100]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[20.6-20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[20.6-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[stretch7-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_keymaps
+PASSED lib/matplotlib/tests/test_rcparams.py::test_rcparams_reset_after_fail
+PASSED lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headless
+PASSED lib/matplotlib/tests/test_rcparams.py::test_deprecation
+SKIPPED [1] lib/matplotlib/tests/test_rcparams.py:527: headless
+FAILED lib/matplotlib/tests/test_pyplot.py::test_pylab_integration - subproce...
+FAILED lib/matplotlib/tests/test_pyplot.py::test_doc_pyplot_summary - Asserti...
+FAILED lib/matplotlib/tests/test_rcparams.py::test_rcparams_update - Failed: ...
+FAILED lib/matplotlib/tests/test_rcparams.py::test_rcparams_init - Failed: DI...
+================== 4 failed, 225 passed, 1 skipped in 11.34s ===================
+
+===== exit code 1 at 2026-12-23T11:06:19Z
+
+===== 2026-12-23T11:06:41Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_pyplot.py::test_pylab_integration lib/matplotlib/tests/test_rcparams.py::test_rcparams_update lib/matplotlib/tests/test_rcparams.py::test_rcparams_init
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 3 items
+
+lib/matplotlib/tests/test_pyplot.py F                                    [ 33%]
+lib/matplotlib/tests/test_rcparams.py FF                                 [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_pylab_integration ____________________________
+
+    def test_pylab_integration():
+        IPython = pytest.importorskip("IPython")
+>       mpl.testing.subprocess_run_helper(
+            IPython.start_ipython,
+            "--pylab",
+            "-c",
+            ";".join((
+                "import matplotlib.pyplot as plt",
+                "assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON",
+            )),
+            timeout=60,
+        )
+
+lib/matplotlib/tests/test_pyplot.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/__init__.py:69: in subprocess_run_helper
+    proc = subprocess.run(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 60, check = True
+popenargs = (['/opt/miniconda3/envs/testbed/bin/python3.11', '-c', 'from IPython import start_ipython; start_ipython()', '--pylab', '-c', 'import matplotlib.pyplot as plt;assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON'],)
+kwargs = {'env': {'CONDA_DEFAULT_ENV': 'testbed', 'CONDA_EXE': '/opt/miniconda3/bin/conda', 'CONDA_PREFIX': '/opt/miniconda3/en...stbed', 'CONDA_PREFIX_1': '/opt/miniconda3/envs/testbed', ...}, 'stderr': -1, 'stdout': -1, 'universal_newlines': True}
+process = <Popen: returncode: 1 args: ['/opt/miniconda3/envs/testbed/bin/python3.11', ...>
+stdout = '\x1b[0;31m---------------------------------------------------------------------------\x1b[0m\n\x1b[0;31mAttributeErro...1b[39m plt\x1b[38;5;241m.\x1b[39m_ReplDisplayHook\x1b[38;5;241m.\x1b[39mIPYTHON\n\n\x1b[0;31mAssertionError\x1b[0m: \n'
+stderr = '[TerminalIPythonApp] WARNING | GUI event loop or pylab initialization failed\n'
+retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/opt/miniconda3/envs/testbed/bin/python3.11', '-c', 'from IPython import start_ipython; start_ipython()', '--pylab', '-c', 'import matplotlib.pyplot as plt;assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON']' returned non-zero exit status 1.
+
+/opt/miniconda3/envs/testbed/lib/python3.11/subprocess.py:571: CalledProcessError
+_____________________________ test_rcparams_update _____________________________
+
+    def test_rcparams_update():
+        rc = mpl.RcParams({'figure.figsize': (3.5, 42)})
+        bad_dict = {'figure.figsize': (3.5, 42, 1)}
+        # make sure validation happens on input
+        with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+>           rc.update(bad_dict)
+
+lib/matplotlib/tests/test_rcparams.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen _collections_abc>:949: in update
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RcParams({'figure.figsize': [3.5, 42.0]}), key = 'figure.figsize'
+val = (3.5, 42, 1)
+
+    def __setitem__(self, key, val):
+        try:
+            if key in _deprecated_map:
+                version, alt_key, alt_val, inverse_alt = _deprecated_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                key = alt_key
+                val = alt_val(val)
+            elif key in _deprecated_remain_as_none and val is not None:
+                version, = _deprecated_remain_as_none[key]
+                _api.warn_deprecated(version, name=key, obj_type="rcparam")
+            elif key in _deprecated_ignore_map:
+                version, alt_key = _deprecated_ignore_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                return
+            elif key == 'backend':
+                if val is rcsetup._auto_backend_sentinel:
+                    if dict.__contains__(self, 'backend'):
+                        return
+                # The backend sentinel must never be stored via the validated
+                # path (validate_backend would reject it), so set it directly.
+                dict.__setitem__(self, 'backend', val)
+                return
+            try:
+                cval = self.validate[key](val)
+            except ValueError as ve:
+>               raise ValueError(f"Key {key}: {ve}") from None
+E               ValueError: Key figure.figsize: Expected 2 values, but there are 3 values in (3.5, 42, 1)
+
+lib/matplotlib/__init__.py:655: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_rcparams_update():
+        rc = mpl.RcParams({'figure.figsize': (3.5, 42)})
+        bad_dict = {'figure.figsize': (3.5, 42, 1)}
+        # make sure validation happens on input
+>       with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+E            Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E             Emitted warnings: [].
+
+lib/matplotlib/tests/test_rcparams.py:109: Failed
+______________________________ test_rcparams_init ______________________________
+
+    def test_rcparams_init():
+        with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+>           mpl.RcParams({'figure.figsize': (3.5, 42, 1)})
+
+lib/matplotlib/tests/test_rcparams.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/__init__.py:626: in __init__
+    self.update(*args, **kwargs)
+<frozen _collections_abc>:949: in update
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RcParams({}), key = 'figure.figsize', val = (3.5, 42, 1)
+
+    def __setitem__(self, key, val):
+        try:
+            if key in _deprecated_map:
+                version, alt_key, alt_val, inverse_alt = _deprecated_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                key = alt_key
+                val = alt_val(val)
+            elif key in _deprecated_remain_as_none and val is not None:
+                version, = _deprecated_remain_as_none[key]
+                _api.warn_deprecated(version, name=key, obj_type="rcparam")
+            elif key in _deprecated_ignore_map:
+                version, alt_key = _deprecated_ignore_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                return
+            elif key == 'backend':
+                if val is rcsetup._auto_backend_sentinel:
+                    if dict.__contains__(self, 'backend'):
+                        return
+                # The backend sentinel must never be stored via the validated
+                # path (validate_backend would reject it), so set it directly.
+                dict.__setitem__(self, 'backend', val)
+                return
+            try:
+                cval = self.validate[key](val)
+            except ValueError as ve:
+>               raise ValueError(f"Key {key}: {ve}") from None
+E               ValueError: Key figure.figsize: Expected 2 values, but there are 3 values in (3.5, 42, 1)
+
+lib/matplotlib/__init__.py:655: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_rcparams_init():
+>       with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+E            Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E             Emitted warnings: [].
+
+lib/matplotlib/tests/test_rcparams.py:115: Failed
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_pyplot.py::test_pylab_integration - subproce...
+FAILED lib/matplotlib/tests/test_rcparams.py::test_rcparams_update - Failed: ...
+FAILED lib/matplotlib/tests/test_rcparams.py::test_rcparams_init - Failed: DI...
+============================== 3 failed in 3.45s ===============================
+
+===== exit code 1 at 2026-12-23T11:06:46Z
+
+===== 2026-12-23T11:07:11Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_pyplot.py lib/matplotlib/tests/test_rcparams.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 230 items
+
+lib/matplotlib/tests/test_pyplot.py .....................F.              [ 10%]
+lib/matplotlib/tests/test_rcparams.py ..FF.............................. [ 24%]
+........................................................................ [ 56%]
+........................................................................ [ 87%]
+...........................s.                                            [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_pylab_integration ____________________________
+
+    def test_pylab_integration():
+        IPython = pytest.importorskip("IPython")
+>       mpl.testing.subprocess_run_helper(
+            IPython.start_ipython,
+            "--pylab",
+            "-c",
+            ";".join((
+                "import matplotlib.pyplot as plt",
+                "assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON",
+            )),
+            timeout=60,
+        )
+
+lib/matplotlib/tests/test_pyplot.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/__init__.py:69: in subprocess_run_helper
+    proc = subprocess.run(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 60, check = True
+popenargs = (['/opt/miniconda3/envs/testbed/bin/python3.11', '-c', 'from IPython import start_ipython; start_ipython()', '--pylab', '-c', 'import matplotlib.pyplot as plt;assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON'],)
+kwargs = {'env': {'CONDA_DEFAULT_ENV': 'testbed', 'CONDA_EXE': '/opt/miniconda3/bin/conda', 'CONDA_PREFIX': '/opt/miniconda3/en...stbed', 'CONDA_PREFIX_1': '/opt/miniconda3/envs/testbed', ...}, 'stderr': -1, 'stdout': -1, 'universal_newlines': True}
+process = <Popen: returncode: 1 args: ['/opt/miniconda3/envs/testbed/bin/python3.11', ...>
+stdout = '\x1b[0;31m---------------------------------------------------------------------------\x1b[0m\n\x1b[0;31mAttributeErro...1b[39m plt\x1b[38;5;241m.\x1b[39m_ReplDisplayHook\x1b[38;5;241m.\x1b[39mIPYTHON\n\n\x1b[0;31mAssertionError\x1b[0m: \n'
+stderr = '[TerminalIPythonApp] WARNING | GUI event loop or pylab initialization failed\n'
+retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/opt/miniconda3/envs/testbed/bin/python3.11', '-c', 'from IPython import start_ipython; start_ipython()', '--pylab', '-c', 'import matplotlib.pyplot as plt;assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON']' returned non-zero exit status 1.
+
+/opt/miniconda3/envs/testbed/lib/python3.11/subprocess.py:571: CalledProcessError
+_____________________________ test_rcparams_update _____________________________
+
+    def test_rcparams_update():
+        rc = mpl.RcParams({'figure.figsize': (3.5, 42)})
+        bad_dict = {'figure.figsize': (3.5, 42, 1)}
+        # make sure validation happens on input
+        with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+>           rc.update(bad_dict)
+
+lib/matplotlib/tests/test_rcparams.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen _collections_abc>:949: in update
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RcParams({'figure.figsize': [3.5, 42.0]}), key = 'figure.figsize'
+val = (3.5, 42, 1)
+
+    def __setitem__(self, key, val):
+        try:
+            if key in _deprecated_map:
+                version, alt_key, alt_val, inverse_alt = _deprecated_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                key = alt_key
+                val = alt_val(val)
+            elif key in _deprecated_remain_as_none and val is not None:
+                version, = _deprecated_remain_as_none[key]
+                _api.warn_deprecated(version, name=key, obj_type="rcparam")
+            elif key in _deprecated_ignore_map:
+                version, alt_key = _deprecated_ignore_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                return
+            elif key == 'backend':
+                if val is rcsetup._auto_backend_sentinel:
+                    if dict.__contains__(self, 'backend'):
+                        return
+            try:
+                cval = self.validate[key](val)
+            except ValueError as ve:
+>               raise ValueError(f"Key {key}: {ve}") from None
+E               ValueError: Key figure.figsize: Expected 2 values, but there are 3 values in (3.5, 42, 1)
+
+lib/matplotlib/__init__.py:651: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_rcparams_update():
+        rc = mpl.RcParams({'figure.figsize': (3.5, 42)})
+        bad_dict = {'figure.figsize': (3.5, 42, 1)}
+        # make sure validation happens on input
+>       with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+E            Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E             Emitted warnings: [].
+
+lib/matplotlib/tests/test_rcparams.py:109: Failed
+______________________________ test_rcparams_init ______________________________
+
+    def test_rcparams_init():
+        with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+>           mpl.RcParams({'figure.figsize': (3.5, 42, 1)})
+
+lib/matplotlib/tests/test_rcparams.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/__init__.py:626: in __init__
+    self.update(*args, **kwargs)
+<frozen _collections_abc>:949: in update
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RcParams({}), key = 'figure.figsize', val = (3.5, 42, 1)
+
+    def __setitem__(self, key, val):
+        try:
+            if key in _deprecated_map:
+                version, alt_key, alt_val, inverse_alt = _deprecated_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                key = alt_key
+                val = alt_val(val)
+            elif key in _deprecated_remain_as_none and val is not None:
+                version, = _deprecated_remain_as_none[key]
+                _api.warn_deprecated(version, name=key, obj_type="rcparam")
+            elif key in _deprecated_ignore_map:
+                version, alt_key = _deprecated_ignore_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                return
+            elif key == 'backend':
+                if val is rcsetup._auto_backend_sentinel:
+                    if dict.__contains__(self, 'backend'):
+                        return
+            try:
+                cval = self.validate[key](val)
+            except ValueError as ve:
+>               raise ValueError(f"Key {key}: {ve}") from None
+E               ValueError: Key figure.figsize: Expected 2 values, but there are 3 values in (3.5, 42, 1)
+
+lib/matplotlib/__init__.py:651: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_rcparams_init():
+>       with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+E            Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E             Emitted warnings: [].
+
+lib/matplotlib/tests/test_rcparams.py:115: Failed
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_pyplot.py::test_pyplot_up_to_date
+PASSED lib/matplotlib/tests/test_pyplot.py::test_copy_docstring_and_deprecators
+PASSED lib/matplotlib/tests/test_pyplot.py::test_pyplot_box
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+PASSED lib/matplotlib/tests/test_pyplot.py::test_nrows_error
+PASSED lib/matplotlib/tests/test_pyplot.py::test_ioff
+PASSED lib/matplotlib/tests/test_pyplot.py::test_ion
+PASSED lib/matplotlib/tests/test_pyplot.py::test_nested_ion_ioff
+PASSED lib/matplotlib/tests/test_pyplot.py::test_close
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_reuse
+PASSED lib/matplotlib/tests/test_pyplot.py::test_axes_kwargs
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_replace_projection
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_kwarg_collision
+PASSED lib/matplotlib/tests/test_pyplot.py::test_gca
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_projection_reuse
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_polar_normalization
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_change_projection
+PASSED lib/matplotlib/tests/test_pyplot.py::test_polar_second_call
+PASSED lib/matplotlib/tests/test_pyplot.py::test_fallback_position
+PASSED lib/matplotlib/tests/test_pyplot.py::test_set_current_figure_via_subfigure
+PASSED lib/matplotlib/tests/test_pyplot.py::test_set_current_axes_on_subfigure
+PASSED lib/matplotlib/tests/test_pyplot.py::test_doc_pyplot_summary
+PASSED lib/matplotlib/tests/test_rcparams.py::test_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_RcParams_class
+PASSED lib/matplotlib/tests/test_rcparams.py::test_Bug_2543
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[same facecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[inherited facecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[different facecolor0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[same edgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[inherited edgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[different facecolor1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_mfc_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_mec_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_axes_titlecolor_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_Issue_1713
+PASSED lib/matplotlib/tests/test_rcparams.py::test_animation_frame_formats
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-t-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-y-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-yes-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-on-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-true-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-1-True0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-1-True1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-True-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-f-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-n-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-no-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-off-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-false-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-0-False0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-0-False1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-False-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist--target16]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-a,b-target17]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-aardvark-target18]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-aardvark, -target19]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-aardvark, ,-target20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg21-target21]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg22-target22]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg23-target23]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg24-target24]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-1, 2-target25]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg26-target26]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg27-target27]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg28-target28]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg29-target29]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-1.5, 2.5-target30]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg31-target31]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg32-target32]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg33-target33]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg34-target34]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-cycler("color", "rgb")-target35]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-arg36-target36]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-(cycler("color", ["r", "g", "b"]) +\n                          cycler("mew", [2, 3, 5]))-target37]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-cycler(c='rgb', lw=[1, 2, 3])-target38]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-cycler('c', 'rgb') * cycler('linestyle', ['-', '--'])-target39]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-arg40-target40]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-arg41-target41]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch---|---|]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch-\\oO-\\oO]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch-/+*/.x-/+*/.x]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch--]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-r,g,b-target46]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg47-target47]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-r, ,-target48]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg49-target49]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg50-target50]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg51-target51]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-None-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-none-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-AABBCC-#AABBCC]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-AABBCC00-#AABBCC00]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-tab:blue-tab:blue]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-C12-C12]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-(0, 1, 0)-target58]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-arg59-target59]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-(0, 1, 0, 1)-target60]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-arg61-target61]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-linecolor-linecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-markerfacecolor-markerfacecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-mfc-markerfacecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-markeredgecolor-markeredgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-mec-markeredgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-auto-auto]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-fd-fd]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-10-10]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-1, 2, 3-target70]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-arg71-target71]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-arg72-target72]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-None-None]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-1-1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-0.1-0.1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg76-target76]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg77-target77]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg78-target78]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg79-target79]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg80-target80]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle----]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-solid-solid]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle------]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-dashed-dashed]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle--.--.]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-dashdot-dashdot]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-:-:]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-dotted-dotted]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle--]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle- - ]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-None-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-none-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-DoTtEd-dotted]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-1, 3-target94]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg95-target95]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg96-target96]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg97-target97]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg98-target98]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool-2-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool--1-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool-arg3-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-arg4-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-1-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-arg6-MatplotlibDeprecationWarning]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-arg7-MatplotlibDeprecationWarning]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_intlist-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_intlist-arg9-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_intlist-arg10-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-arg12-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-arg13-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-arg14-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-None-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-4-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler("bleh, [])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-Cycler("linewidth", [1, 2, 3])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.__class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j. __class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.\t__class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.\x0c__class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.__class__(j).lower() for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-1 + 2-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-os.system("echo Gotcha")-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-import os-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-def badjuju(a): return a; badjuju(cycler("color", "rgb"))-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler("waka", [1, 2, 3])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler(c=[1, 2, 3])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler(lw=['a', 'b', 'c'])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-arg31-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-arg32-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hatch---_-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hatch-8-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hatch-X-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_colorlist-fish-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-tab:veryblue-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1)-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1, 0, 1, 0)-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1, none)-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1, "0.5")-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_color_or_linecolor-line-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_color_or_linecolor-marker-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hist_bins-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg45-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg46-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg47-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg48-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg49-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg50-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg51-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg52-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg53-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-abc-TypeError0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg55-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg56-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg57-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg58-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-abc-TypeError1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-a-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg61-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-dotted-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-\xff\xfed\x00o\x00t\x00t\x00e\x00d\x00-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg65-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-1.23-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg67-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg68-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg69-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg70-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[bold-bold]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[BOLD-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[100-100_0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[100-100_1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[weight4-100]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[20.6-20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[20.6-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[weight7-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[expanded-expanded]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[EXPANDED-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[100-100_0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[100-100_1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[stretch4-100]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[20.6-20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[20.6-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[stretch7-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_keymaps
+PASSED lib/matplotlib/tests/test_rcparams.py::test_rcparams_reset_after_fail
+PASSED lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headless
+PASSED lib/matplotlib/tests/test_rcparams.py::test_deprecation
+SKIPPED [1] lib/matplotlib/tests/test_rcparams.py:527: headless
+FAILED lib/matplotlib/tests/test_pyplot.py::test_pylab_integration - subproce...
+FAILED lib/matplotlib/tests/test_rcparams.py::test_rcparams_update - Failed: ...
+FAILED lib/matplotlib/tests/test_rcparams.py::test_rcparams_init - Failed: DI...
+=================== 3 failed, 226 passed, 1 skipped in 9.52s ===================
+
+===== exit code 1 at 2026-12-23T11:07:22Z
+
+===== 2026-12-23T11:08:18Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list lib/matplotlib/tests/test_pyplot.py::test_doc_pyplot_summary lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headless
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 3 items
+
+lib/matplotlib/tests/test_rcparams.py F                                  [ 33%]
+lib/matplotlib/tests/test_pyplot.py .                                    [ 66%]
+lib/matplotlib/tests/test_rcparams.py .                                  [100%]
+
+=================================== FAILURES ===================================
+_________________ test_get_backend_does_not_clear_figure_list __________________
+
+    @pytest.mark.skipif(sys.platform != "linux", reason="Linux only")
+    def test_get_backend_does_not_clear_figure_list():
+        # gh-23287: get_backend() must not resolve the auto backend sentinel, as
+        # that would trigger switch_backend and close all open figures.
+        plt.ioff()
+        with mpl.rc_context(rc={'backend': mpl.rcsetup._auto_backend_sentinel}):
+            fig = plt.figure()
+        before = list(plt._pylab_helpers.Gcf.figs)
+        mpl.get_backend()
+>       assert list(_pylab_helpers.Gcf.figs) == before
+E       NameError: name '_pylab_helpers' is not defined
+
+lib/matplotlib/tests/test_rcparams.py:520: NameError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_pyplot.py::test_doc_pyplot_summary
+PASSED lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headless
+FAILED lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list
+========================= 1 failed, 2 passed in 4.46s ==========================
+
+===== exit code 1 at 2026-12-23T11:08:24Z
+
+===== 2026-12-23T11:08:53Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headless lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headful lib/matplotlib/tests/test_pyplot.py::test_doc_pyplot_summary
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 4 items
+
+lib/matplotlib/tests/test_rcparams.py ..s                                [ 75%]
+lib/matplotlib/tests/test_pyplot.py .                                    [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list
+PASSED lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headless
+PASSED lib/matplotlib/tests/test_pyplot.py::test_doc_pyplot_summary
+SKIPPED [1] lib/matplotlib/tests/test_rcparams.py:539: headless
+========================= 3 passed, 1 skipped in 4.41s =========================
+
+===== exit code 0 at 2026-12-23T11:08:58Z
+
+===== 2026-12-23T11:09:17Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list lib/matplotlib/tests/test_rcparams.py::test_rcparams_reset_after_fail lib/matplotlib/tests/test_rcparams.py::test_rcparams lib/matplotlib/tests/test_rcparams.py::test_RcParams_class
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 4 items
+
+lib/matplotlib/tests/test_rcparams.py ....                               [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list
+PASSED lib/matplotlib/tests/test_rcparams.py::test_rcparams_reset_after_fail
+PASSED lib/matplotlib/tests/test_rcparams.py::test_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_RcParams_class
+============================== 4 passed in 0.92s ===============================
+
+===== exit code 0 at 2026-12-23T11:09:19Z
+
+===== 2026-12-23T11:09:35Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_rcparams.py lib/matplotlib/tests/test_pyplot.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 231 items
+
+lib/matplotlib/tests/test_rcparams.py ..FF.............................. [ 14%]
+........................................................................ [ 45%]
+........................................................................ [ 77%]
+............................s.                                           [ 90%]
+lib/matplotlib/tests/test_pyplot.py .....................F.              [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_rcparams_update _____________________________
+
+    def test_rcparams_update():
+        rc = mpl.RcParams({'figure.figsize': (3.5, 42)})
+        bad_dict = {'figure.figsize': (3.5, 42, 1)}
+        # make sure validation happens on input
+        with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+>           rc.update(bad_dict)
+
+lib/matplotlib/tests/test_rcparams.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen _collections_abc>:949: in update
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RcParams({'figure.figsize': [3.5, 42.0]}), key = 'figure.figsize'
+val = (3.5, 42, 1)
+
+    def __setitem__(self, key, val):
+        try:
+            if key in _deprecated_map:
+                version, alt_key, alt_val, inverse_alt = _deprecated_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                key = alt_key
+                val = alt_val(val)
+            elif key in _deprecated_remain_as_none and val is not None:
+                version, = _deprecated_remain_as_none[key]
+                _api.warn_deprecated(version, name=key, obj_type="rcparam")
+            elif key in _deprecated_ignore_map:
+                version, alt_key = _deprecated_ignore_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                return
+            elif key == 'backend':
+                if val is rcsetup._auto_backend_sentinel:
+                    if dict.__contains__(self, 'backend'):
+                        return
+            try:
+                cval = self.validate[key](val)
+            except ValueError as ve:
+>               raise ValueError(f"Key {key}: {ve}") from None
+E               ValueError: Key figure.figsize: Expected 2 values, but there are 3 values in (3.5, 42, 1)
+
+lib/matplotlib/__init__.py:651: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_rcparams_update():
+        rc = mpl.RcParams({'figure.figsize': (3.5, 42)})
+        bad_dict = {'figure.figsize': (3.5, 42, 1)}
+        # make sure validation happens on input
+>       with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+E            Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E             Emitted warnings: [].
+
+lib/matplotlib/tests/test_rcparams.py:109: Failed
+______________________________ test_rcparams_init ______________________________
+
+    def test_rcparams_init():
+        with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+>           mpl.RcParams({'figure.figsize': (3.5, 42, 1)})
+
+lib/matplotlib/tests/test_rcparams.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/__init__.py:626: in __init__
+    self.update(*args, **kwargs)
+<frozen _collections_abc>:949: in update
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = RcParams({}), key = 'figure.figsize', val = (3.5, 42, 1)
+
+    def __setitem__(self, key, val):
+        try:
+            if key in _deprecated_map:
+                version, alt_key, alt_val, inverse_alt = _deprecated_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                key = alt_key
+                val = alt_val(val)
+            elif key in _deprecated_remain_as_none and val is not None:
+                version, = _deprecated_remain_as_none[key]
+                _api.warn_deprecated(version, name=key, obj_type="rcparam")
+            elif key in _deprecated_ignore_map:
+                version, alt_key = _deprecated_ignore_map[key]
+                _api.warn_deprecated(
+                    version, name=key, obj_type="rcparam", alternative=alt_key)
+                return
+            elif key == 'backend':
+                if val is rcsetup._auto_backend_sentinel:
+                    if dict.__contains__(self, 'backend'):
+                        return
+            try:
+                cval = self.validate[key](val)
+            except ValueError as ve:
+>               raise ValueError(f"Key {key}: {ve}") from None
+E               ValueError: Key figure.figsize: Expected 2 values, but there are 3 values in (3.5, 42, 1)
+
+lib/matplotlib/__init__.py:651: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_rcparams_init():
+>       with pytest.raises(ValueError), \
+             pytest.warns(UserWarning, match="validate"):
+E            Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E             Emitted warnings: [].
+
+lib/matplotlib/tests/test_rcparams.py:115: Failed
+____________________________ test_pylab_integration ____________________________
+
+    def test_pylab_integration():
+        IPython = pytest.importorskip("IPython")
+>       mpl.testing.subprocess_run_helper(
+            IPython.start_ipython,
+            "--pylab",
+            "-c",
+            ";".join((
+                "import matplotlib.pyplot as plt",
+                "assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON",
+            )),
+            timeout=60,
+        )
+
+lib/matplotlib/tests/test_pyplot.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/__init__.py:69: in subprocess_run_helper
+    proc = subprocess.run(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 60, check = True
+popenargs = (['/opt/miniconda3/envs/testbed/bin/python3.11', '-c', 'from IPython import start_ipython; start_ipython()', '--pylab', '-c', 'import matplotlib.pyplot as plt;assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON'],)
+kwargs = {'env': {'CONDA_DEFAULT_ENV': 'testbed', 'CONDA_EXE': '/opt/miniconda3/bin/conda', 'CONDA_PREFIX': '/opt/miniconda3/en...stbed', 'CONDA_PREFIX_1': '/opt/miniconda3/envs/testbed', ...}, 'stderr': -1, 'stdout': -1, 'universal_newlines': True}
+process = <Popen: returncode: 1 args: ['/opt/miniconda3/envs/testbed/bin/python3.11', ...>
+stdout = '\x1b[0;31m---------------------------------------------------------------------------\x1b[0m\n\x1b[0;31mAttributeErro...1b[39m plt\x1b[38;5;241m.\x1b[39m_ReplDisplayHook\x1b[38;5;241m.\x1b[39mIPYTHON\n\n\x1b[0;31mAssertionError\x1b[0m: \n'
+stderr = '[TerminalIPythonApp] WARNING | GUI event loop or pylab initialization failed\n'
+retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/opt/miniconda3/envs/testbed/bin/python3.11', '-c', 'from IPython import start_ipython; start_ipython()', '--pylab', '-c', 'import matplotlib.pyplot as plt;assert plt._REPL_DISPLAYHOOK == plt._ReplDisplayHook.IPYTHON']' returned non-zero exit status 1.
+
+/opt/miniconda3/envs/testbed/lib/python3.11/subprocess.py:571: CalledProcessError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_rcparams.py::test_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_RcParams_class
+PASSED lib/matplotlib/tests/test_rcparams.py::test_Bug_2543
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[same facecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[inherited facecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[different facecolor0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[same edgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[inherited edgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[different facecolor1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_mfc_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_mec_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_axes_titlecolor_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_Issue_1713
+PASSED lib/matplotlib/tests/test_rcparams.py::test_animation_frame_formats
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-t-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-y-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-yes-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-on-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-true-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-1-True0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-1-True1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-True-True]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-f-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-n-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-no-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-off-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-false-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-0-False0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-0-False1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_bool-False-False]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist--target16]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-a,b-target17]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-aardvark-target18]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-aardvark, -target19]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-aardvark, ,-target20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg21-target21]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg22-target22]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg23-target23]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_strlist-arg24-target24]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-1, 2-target25]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg26-target26]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg27-target27]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg28-target28]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_intlist-arg29-target29]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-1.5, 2.5-target30]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg31-target31]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg32-target32]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg33-target33]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_floatlist-arg34-target34]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-cycler("color", "rgb")-target35]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-arg36-target36]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-(cycler("color", ["r", "g", "b"]) +\n                          cycler("mew", [2, 3, 5]))-target37]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-cycler(c='rgb', lw=[1, 2, 3])-target38]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-cycler('c', 'rgb') * cycler('linestyle', ['-', '--'])-target39]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-arg40-target40]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_cycler-arg41-target41]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch---|---|]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch-\\oO-\\oO]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch-/+*/.x-/+*/.x]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hatch--]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-r,g,b-target46]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg47-target47]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-r, ,-target48]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg49-target49]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg50-target50]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_colorlist-arg51-target51]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-None-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-none-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-AABBCC-#AABBCC]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-AABBCC00-#AABBCC00]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-tab:blue-tab:blue]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-C12-C12]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-(0, 1, 0)-target58]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-arg59-target59]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-(0, 1, 0, 1)-target60]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_color-arg61-target61]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-linecolor-linecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-markerfacecolor-markerfacecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-mfc-markerfacecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-markeredgecolor-markeredgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_color_or_linecolor-mec-markeredgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-auto-auto]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-fd-fd]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-10-10]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-1, 2, 3-target70]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-arg71-target71]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_hist_bins-arg72-target72]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-None-None]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-1-1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-0.1-0.1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg76-target76]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg77-target77]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg78-target78]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg79-target79]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[validate_markevery-arg80-target80]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle----]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-solid-solid]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle------]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-dashed-dashed]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle--.--.]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-dashdot-dashdot]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-:-:]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-dotted-dotted]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle--]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle- - ]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-None-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-none-none]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-DoTtEd-dotted]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-1, 3-target94]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg95-target95]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg96-target96]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg97-target97]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_valid[_validate_linestyle-arg98-target98]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool-2-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool--1-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_bool-arg3-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-arg4-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-1-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-arg6-MatplotlibDeprecationWarning]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_strlist-arg7-MatplotlibDeprecationWarning]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_intlist-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_intlist-arg9-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_intlist-arg10-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-arg12-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-arg13-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-arg14-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_floatlist-None-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-4-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler("bleh, [])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-Cycler("linewidth", [1, 2, 3])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.__class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j. __class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.\t__class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.\x0c__class__(j) for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler('c', [j.__class__(j).lower() for j in ['r', 'b']])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-1 + 2-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-os.system("echo Gotcha")-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-import os-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-def badjuju(a): return a; badjuju(cycler("color", "rgb"))-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler("waka", [1, 2, 3])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler(c=[1, 2, 3])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-cycler(lw=['a', 'b', 'c'])-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-arg31-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_cycler-arg32-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hatch---_-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hatch-8-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hatch-X-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_colorlist-fish-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-tab:veryblue-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1)-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1, 0, 1, 0)-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1, none)-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_color-(0, 1, "0.5")-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_color_or_linecolor-line-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_color_or_linecolor-marker-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_hist_bins-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg45-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg46-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg47-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg48-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg49-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg50-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg51-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg52-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg53-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-abc-TypeError0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg55-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg56-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg57-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg58-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-abc-TypeError1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-a-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[validate_markevery-arg61-TypeError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-aardvark-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-dotted-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-\xff\xfed\x00o\x00t\x00t\x00e\x00d\x00-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg65-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-1.23-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg67-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg68-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg69-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validator_invalid[_validate_linestyle-arg70-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[bold-bold]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[BOLD-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[100-100_0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[100-100_1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[weight4-100]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[20.6-20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[20.6-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[weight7-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[expanded-expanded]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[EXPANDED-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[100-100_0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[100-100_1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[stretch4-100]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[20.6-20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[20.6-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[stretch7-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_keymaps
+PASSED lib/matplotlib/tests/test_rcparams.py::test_rcparams_reset_after_fail
+PASSED lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list
+PASSED lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headless
+PASSED lib/matplotlib/tests/test_rcparams.py::test_deprecation
+PASSED lib/matplotlib/tests/test_pyplot.py::test_pyplot_up_to_date
+PASSED lib/matplotlib/tests/test_pyplot.py::test_copy_docstring_and_deprecators
+PASSED lib/matplotlib/tests/test_pyplot.py::test_pyplot_box
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+PASSED lib/matplotlib/tests/test_pyplot.py::test_nrows_error
+PASSED lib/matplotlib/tests/test_pyplot.py::test_ioff
+PASSED lib/matplotlib/tests/test_pyplot.py::test_ion
+PASSED lib/matplotlib/tests/test_pyplot.py::test_nested_ion_ioff
+PASSED lib/matplotlib/tests/test_pyplot.py::test_close
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_reuse
+PASSED lib/matplotlib/tests/test_pyplot.py::test_axes_kwargs
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_replace_projection
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_kwarg_collision
+PASSED lib/matplotlib/tests/test_pyplot.py::test_gca
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_projection_reuse
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_polar_normalization
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_change_projection
+PASSED lib/matplotlib/tests/test_pyplot.py::test_polar_second_call
+PASSED lib/matplotlib/tests/test_pyplot.py::test_fallback_position
+PASSED lib/matplotlib/tests/test_pyplot.py::test_set_current_figure_via_subfigure
+PASSED lib/matplotlib/tests/test_pyplot.py::test_set_current_axes_on_subfigure
+PASSED lib/matplotlib/tests/test_pyplot.py::test_doc_pyplot_summary
+SKIPPED [1] lib/matplotlib/tests/test_rcparams.py:545: headless
+FAILED lib/matplotlib/tests/test_rcparams.py::test_rcparams_update - Failed: ...
+FAILED lib/matplotlib/tests/test_rcparams.py::test_rcparams_init - Failed: DI...
+FAILED lib/matplotlib/tests/test_pyplot.py::test_pylab_integration - subproce...
+=================== 3 failed, 227 passed, 1 skipped in 9.17s ===================
+
+===== exit code 1 at 2026-12-23T11:09:46Z
+
+===== 2026-12-23T11:10:09Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 1 item
+
+lib/matplotlib/tests/test_rcparams.py F                                  [100%]
+
+=================================== FAILURES ===================================
+_________________ test_get_backend_does_not_clear_figure_list __________________
+
+    def test_get_backend_does_not_clear_figure_list():
+        # gh-23287: reading rcParams["backend"] (as get_backend() used to do) must
+        # not resolve the auto backend sentinel here, because resolving it calls
+        # switch_backend, which closes all open figures.  The figure is created
+        # inside rc_context, which is what restores the sentinel afterwards in the
+        # reported scenario.
+        plt.ioff()
+        with mpl.rc_context(rc={'backend': mpl.rcsetup._auto_backend_sentinel}):
+            fig = plt.figure()
+>       assert mpl.rcParams["backend"] is mpl.rcsetup._auto_backend_sentinel
+E       AssertionError: assert 'agg' is <object object at 0x7f989e4c34d0>
+E        +  where <object object at 0x7f989e4c34d0> = <module 'matplotlib.rcsetup' from '/testbed/lib/matplotlib/rcsetup.py'>._auto_backend_sentinel
+E        +    where <module 'matplotlib.rcsetup' from '/testbed/lib/matplotlib/rcsetup.py'> = mpl.rcsetup
+
+lib/matplotlib/tests/test_rcparams.py:520: AssertionError
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list
+============================== 1 failed in 0.85s ===============================
+
+===== exit code 1 at 2026-12-23T11:10:12Z
+
+===== 2026-12-23T11:10:18Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headless lib/matplotlib/tests/test_pyplot.py::test_doc_pyplot_summary lib/matplotlib/tests/test_backend_qt.py -k "not sigint and not other_signal"
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 42 items / 5 deselected / 37 selected
+
+lib/matplotlib/tests/test_rcparams.py F.                                 [  5%]
+lib/matplotlib/tests/test_pyplot.py .                                    [  8%]
+lib/matplotlib/tests/test_backend_qt.py ssssssssssssssssssssssssssssssss [ 94%]
+ss                                                                       [100%]
+
+=================================== FAILURES ===================================
+_________________ test_get_backend_does_not_clear_figure_list __________________
+
+    def test_get_backend_does_not_clear_figure_list():
+        # gh-23287: reading rcParams["backend"] (as get_backend() used to do) must
+        # not resolve the auto backend sentinel here, because resolving it calls
+        # switch_backend, which closes all open figures.  The figure is created
+        # inside rc_context, which is what restores the sentinel afterwards in the
+        # reported scenario.
+        plt.ioff()
+        with mpl.rc_context(rc={'backend': mpl.rcsetup._auto_backend_sentinel}):
+            fig = plt.figure()
+>       assert mpl.rcParams["backend"] is mpl.rcsetup._auto_backend_sentinel
+E       AssertionError: assert 'agg' is <object object at 0x7f5f7f14b4c0>
+E        +  where <object object at 0x7f5f7f14b4c0> = <module 'matplotlib.rcsetup' from '/testbed/lib/matplotlib/rcsetup.py'>._auto_backend_sentinel
+E        +    where <module 'matplotlib.rcsetup' from '/testbed/lib/matplotlib/rcsetup.py'> = mpl.rcsetup
+
+lib/matplotlib/tests/test_rcparams.py:520: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headless
+PASSED lib/matplotlib/tests/test_pyplot.py::test_doc_pyplot_summary
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:39: Failed to switch to backend QtAgg (Cannot load backend 'QtAgg' which requires the 'qt' interactive framework, as 'headless' is currently running).
+SKIPPED [11] lib/matplotlib/tests/test_backend_qt.py:253: Failed to switch to backend Qt5Agg (Cannot load backend 'Qt5Agg' which requires the 'qt' interactive framework, as 'headless' is currently running).
+SKIPPED [11] lib/matplotlib/tests/test_backend_qt.py:253: Failed to switch to backend QtAgg (Cannot load backend 'QtAgg' which requires the 'qt' interactive framework, as 'headless' is currently running).
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:338: Failed to switch to backend QtAgg (Cannot load backend 'QtAgg' which requires the 'qt' interactive framework, as 'headless' is currently running).
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:411: Failed to switch to backend QtAgg (Cannot load backend 'QtAgg' which requires the 'qt' interactive framework, as 'headless' is currently running).
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:418: Failed to switch to backend QtAgg (Cannot load backend 'QtAgg' which requires the 'qt' interactive framework, as 'headless' is currently running).
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:428: Failed to switch to backend QtAgg (Cannot load backend 'QtAgg' which requires the 'qt' interactive framework, as 'headless' is currently running).
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:440: Failed to switch to backend QtAgg (Cannot load backend 'QtAgg' which requires the 'qt' interactive framework, as 'headless' is currently running).
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:460: Failed to switch to backend QtAgg (Cannot load backend 'QtAgg' which requires the 'qt' interactive framework, as 'headless' is currently running).
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:479: Failed to switch to backend Qt5Agg (Cannot load backend 'Qt5Agg' which requires the 'qt' interactive framework, as 'headless' is currently running).
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:637: Skipping {'MPLBACKEND': 'qtagg', 'QT_API': 'PyQt6'} because $DISPLAY and $WAYLAND_DISPLAY are unset
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:637: Skipping {'MPLBACKEND': 'qtagg', 'QT_API': 'PySide6'} because $DISPLAY and $WAYLAND_DISPLAY are unset
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:637: Skipping {'MPLBACKEND': 'qtagg', 'QT_API': 'PyQt5'} because $DISPLAY and $WAYLAND_DISPLAY are unset
+SKIPPED [1] lib/matplotlib/tests/test_backend_qt.py:637: Skipping {'MPLBACKEND': 'qtagg', 'QT_API': 'PySide2'} because $DISPLAY and $WAYLAND_DISPLAY are unset
+FAILED lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list
+============ 1 failed, 2 passed, 34 skipped, 5 deselected in 4.64s =============
+
+===== exit code 1 at 2026-12-23T11:10:25Z
+
+===== 2026-12-23T11:10:35Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_switch_backend
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 2 items
+
+lib/matplotlib/tests/test_rcparams.py ..                                 [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list
+PASSED lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_switch_backend
+============================== 2 passed in 0.80s ===============================
+
+===== exit code 0 at 2026-12-23T11:10:37Z
+
+===== 2026-12-23T11:10:50Z  container=qwen-264  cmd: pytest -rA lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list lib/matplotlib/tests/test_rcparams.py lib/matplotlib/tests/test_pyplot.py -q --deselect lib/matplotlib/tests/test_rcparams.py::test_rcparams_update --deselect lib/matplotlib/tests/test_rcparams.py::test_rcparams_init --deselect lib/matplotlib/tests/test_pyplot.py::test_pylab_integration
+...............ss....................s.......................            [ 98%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list
+PASSED lib/matplotlib/tests/test_rcparams.py::test_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_RcParams_class
+PASSED lib/matplotlib/tests/test_rcparams.py::test_Bug_2543
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[same facecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[inherited facecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[different facecolor0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[same edgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[inherited edgecolor]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_legend_colors[different facecolor1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_mfc_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_mec_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_axes_titlecolor_rcparams
+PASSED lib/matplotlib/tests/test_rcparams.py::test_Issue_1713
+PASSED lib/matplotlib/tests/test_rcparams.py::test_animation_frame_formats
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[bold-bold]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[BOLD-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[100-100_0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[100-100_1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[weight4-100]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[20.6-20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[20.6-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontweight[weight7-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[expanded-expanded]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[EXPANDED-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[100-100_0]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[100-100_1]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[stretch4-100]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[20.6-20]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[20.6-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_validate_fontstretch[stretch7-ValueError]
+PASSED lib/matplotlib/tests/test_rcparams.py::test_keymaps
+PASSED lib/matplotlib/tests/test_rcparams.py::test_rcparams_reset_after_fail
+PASSED lib/matplotlib/tests/test_rcparams.py::test_get_backend_does_not_clear_figure_list
+PASSED lib/matplotlib/tests/test_rcparams.py::test_backend_fallback_headless
+PASSED lib/matplotlib/tests/test_rcparams.py::test_deprecation
+PASSED lib/matplotlib/tests/test_pyplot.py::test_pyplot_up_to_date
+PASSED lib/matplotlib/tests/test_pyplot.py::test_copy_docstring_and_deprecators
+PASSED lib/matplotlib/tests/test_pyplot.py::test_pyplot_box
+PASSED lib/matplotlib/tests/test_pyplot.py::test_stackplot_smoke
+PASSED lib/matplotlib/tests/test_pyplot.py::test_nrows_error
+PASSED lib/matplotlib/tests/test_pyplot.py::test_ioff
+PASSED lib/matplotlib/tests/test_pyplot.py::test_ion
+PASSED lib/matplotlib/tests/test_pyplot.py::test_nested_ion_ioff
+PASSED lib/matplotlib/tests/test_pyplot.py::test_close
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_reuse
+PASSED lib/matplotlib/tests/test_pyplot.py::test_axes_kwargs
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_replace_projection
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_kwarg_collision
+PASSED lib/matplotlib/tests/test_pyplot.py::test_gca
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_projection_reuse
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_polar_normalization
+PASSED lib/matplotlib/tests/test_pyplot.py::test_subplot_change_projection
+PASSED lib/matplotlib/tests/test_pyplot.py::test_polar_second_call
+PASSED lib/matplotlib/tests/test_pyplot.py::test_fallback_position
+PASSED lib/matplotlib/tests/test_pyplot.py::test_set_current_figure_via_subfigure
+PASSED lib/matplotlib/tests/test_pyplot.py::test_set_current_axes_on_subfigure
+PASSED lib/matplotlib/tests/test_pyplot.py::test_doc_pyplot_summary
+SKIPPED [1] lib/matplotlib/tests/test_rcparams.py:433: got empty parameter set ['validator', 'arg', 'target'], function test_validator_valid at /testbed/lib/matplotlib/tests/test_rcparams.py:432
+SKIPPED [1] lib/matplotlib/tests/test_rcparams.py:446: got empty parameter set ['validator', 'arg', 'exception_type'], function test_validator_invalid at /testbed/lib/matplotlib/tests/test_rcparams.py:445
+SKIPPED [1] lib/matplotlib/tests/test_rcparams.py:554: headless
+58 passed, 3 skipped, 3 deselected in 6.43s
+
+===== exit code 0 at 2026-12-23T11:10:57Z

@@ -1,0 +1,94 @@
+diff --git a/doc/api/pyplot_summary.rst b/doc/api/pyplot_summary.rst
+index a3472f1..6aa5915 100644
+--- a/doc/api/pyplot_summary.rst
++++ b/doc/api/pyplot_summary.rst
+@@ -66,6 +66,7 @@ Plotting commands
+    get
+    get_figlabels
+    get_fignums
++   get_backend
+    getp
+    grid
+    hexbin
+diff --git a/lib/matplotlib/__init__.py b/lib/matplotlib/__init__.py
+index c268a56..fbf6dbb 100644
+--- a/lib/matplotlib/__init__.py
++++ b/lib/matplotlib/__init__.py
+@@ -643,7 +643,7 @@ class RcParams(MutableMapping, dict):
+                 return
+             elif key == 'backend':
+                 if val is rcsetup._auto_backend_sentinel:
+-                    if 'backend' in self:
++                    if dict.__contains__(self, 'backend'):
+                         return
+             try:
+                 cval = self.validate[key](val)
+@@ -1175,7 +1175,13 @@ def get_backend():
+     --------
+     matplotlib.use
+     """
+-    return rcParams['backend']
++    from matplotlib import pyplot as plt
++    # Reading "rcParams['backend']" here could trigger a backend fallback
++    # (which calls switch_backend and thus closes all open figures) when the
++    # value is still the auto-backend sentinel, e.g. after creating the first
++    # figure inside an rc_context.  pyplot's accessor resolves the sentinel
++    # without any side effect.
++    return plt.get_backend()
+ 
+ 
+ def interactive(b):
+diff --git a/lib/matplotlib/pyplot.py b/lib/matplotlib/pyplot.py
+index e3c66ea..3e7ea11 100644
+--- a/lib/matplotlib/pyplot.py
++++ b/lib/matplotlib/pyplot.py
+@@ -192,6 +192,11 @@ def _get_required_interactive_framework(backend_mod):
+ _backend_mod = None
+ 
+ 
++def get_backend():
++    """Return the name of the current backend."""
++    return dict.__getitem__(rcParams, "backend")
++
++
+ def _get_backend_mod():
+     """
+     Ensure that a backend is selected and return it.
+diff --git a/lib/matplotlib/tests/test_rcparams.py b/lib/matplotlib/tests/test_rcparams.py
+index 99856b3..0d8b5eb 100644
+--- a/lib/matplotlib/tests/test_rcparams.py
++++ b/lib/matplotlib/tests/test_rcparams.py
+@@ -508,6 +508,33 @@ def test_rcparams_reset_after_fail():
+         assert mpl.rcParams['text.usetex'] is False
+ 
+ 
++def test_get_backend_does_not_clear_figure_list():
++    # gh-23287: get_backend() must not resolve the auto-backend sentinel, as
++    # resolving it calls switch_backend, which closes all open figures.
++    # Reproduce the reported scenario: the first figure is created inside an
++    # rc_context whose teardown leaves rcParams["backend"] at the sentinel.
++    plt.ioff()
++    with mpl.rc_context(rc={'backend': mpl.rcsetup._auto_backend_sentinel}):
++        fig = plt.figure()
++    before = list(plt._pylab_helpers.Gcf.figs)
++    mpl.get_backend()
++    assert list(plt._pylab_helpers.Gcf.figs) == before
++    plt.close(fig)
++
++    # Directly check that reading the sentinel through get_backend() neither
++    # resolves it nor switches the backend.
++    old_backend = mpl.rcParamsOrig["backend"]
++    dict.__setitem__(mpl.rcParams, "backend", mpl.rcsetup._auto_backend_sentinel)
++    try:
++        before = list(plt._pylab_helpers.Gcf.figs.values())
++        mpl.get_backend()
++        assert dict.__getitem__(mpl.rcParams, "backend") \
++            is mpl.rcsetup._auto_backend_sentinel
++        assert list(plt._pylab_helpers.Gcf.figs.values()) == before
++    finally:
++        dict.__setitem__(mpl.rcParams, "backend", old_backend)
++
++
+ @pytest.mark.skipif(sys.platform != "linux", reason="Linux only")
+ def test_backend_fallback_headless(tmpdir):
+     env = {**os.environ,
