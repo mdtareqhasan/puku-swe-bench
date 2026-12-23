@@ -1,0 +1,735 @@
+
+===== 2026-12-23T12:10:42Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_axes.py::test_dash_offset
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 3 items
+
+lib/matplotlib/tests/test_axes.py ..s                                    [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_dash_offset[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_dash_offset[pdf]
+SKIPPED [1] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+========================= 2 passed, 1 skipped in 7.35s =========================
+
+===== exit code 0 at 2026-12-23T12:10:52Z
+
+===== 2026-12-23T12:10:54Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_lines.py -q
+.....s..........s....s...s.......s...s.                                  [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_lines.py::test_segment_hits
+PASSED lib/matplotlib/tests/test_lines.py::test_invisible_Line_rendering
+PASSED lib/matplotlib/tests/test_lines.py::test_set_line_coll_dash
+PASSED lib/matplotlib/tests/test_lines.py::test_line_dashes[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_line_dashes[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_line_colors
+PASSED lib/matplotlib/tests/test_lines.py::test_valid_colors
+PASSED lib/matplotlib/tests/test_lines.py::test_linestyle_variants
+PASSED lib/matplotlib/tests/test_lines.py::test_valid_linestyles
+PASSED lib/matplotlib/tests/test_lines.py::test_drawstyle_variants[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_no_subslice_with_transform[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_valid_drawstyles
+PASSED lib/matplotlib/tests/test_lines.py::test_set_drawstyle
+PASSED lib/matplotlib/tests/test_lines.py::test_set_line_coll_dash_image[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_set_line_coll_dash_image[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_marker_fill_styles[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_markerfacecolor_fillstyle
+PASSED lib/matplotlib/tests/test_lines.py::test_lw_scaling[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_lw_scaling[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_nan_is_sorted
+PASSED lib/matplotlib/tests/test_lines.py::test_step_markers[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_step_markers[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery[png-figure]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery[png-axes]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery_figure_line_unsupported_relsize
+PASSED lib/matplotlib/tests/test_lines.py::test_marker_as_markerstyle
+PASSED lib/matplotlib/tests/test_lines.py::test_striped_lines[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_odd_dashes[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_odd_dashes[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_picking
+PASSED lib/matplotlib/tests/test_lines.py::test_input_copy[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_input_copy[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery_prop_cycle[png]
+SKIPPED [3] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+SKIPPED [3] lib/matplotlib/testing/compare.py:285: Don't know how to convert .svg files to png
+33 passed, 6 skipped in 7.48s
+
+===== exit code 0 at 2026-12-23T12:11:03Z
+
+===== 2026-12-23T12:11:17Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_patch.py -q
+ERROR: file or directory not found: lib/matplotlib/tests/test_patch.py
+
+
+no tests ran in 0.00s
+
+===== exit code 4 at 2026-12-23T12:11:18Z
+
+===== 2026-12-23T12:11:39Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_patches.py -q
+.......s..s..s...s.....s...s..........ss..............                   [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_patches.py::test_Polygon_close
+PASSED lib/matplotlib/tests/test_patches.py::test_corner_center
+PASSED lib/matplotlib/tests/test_patches.py::test_rotate_rect
+PASSED lib/matplotlib/tests/test_patches.py::test_rotate_rect_draw[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_negative_rect
+PASSED lib/matplotlib/tests/test_patches.py::test_clip_to_bbox[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_clip_to_bbox[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_coloring[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_coloring[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_override[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_override[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_color_none
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_custom_linestyle[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_custom_linestyle[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_linestyle_accents
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_linestyle_none[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_wedge_movement
+PASSED lib/matplotlib/tests/test_patches.py::test_wedge_range[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_wedge_range[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_str
+PASSED lib/matplotlib/tests/test_patches.py::test_multi_color_hatch[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_multi_color_hatch[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_units_rectangle[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_connection_patch[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_connection_patch_fig[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_datetime_rectangle
+PASSED lib/matplotlib/tests/test_patches.py::test_datetime_datetime_fails
+PASSED lib/matplotlib/tests/test_patches.py::test_contains_point
+PASSED lib/matplotlib/tests/test_patches.py::test_contains_points
+PASSED lib/matplotlib/tests/test_patches.py::test_shadow[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_fancyarrow_units
+PASSED lib/matplotlib/tests/test_patches.py::test_fancyarrow_setdata
+PASSED lib/matplotlib/tests/test_patches.py::test_fancyarrow_shape_error
+PASSED lib/matplotlib/tests/test_patches.py::test_boxstyle_errors[foo-Unknown style: 'foo']
+PASSED lib/matplotlib/tests/test_patches.py::test_boxstyle_errors[Round,foo-Incorrect style argument: 'Round,foo']
+PASSED lib/matplotlib/tests/test_patches.py::test_annulus[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_annulus_setters[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_annulus_setters2[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_degenerate_polygon
+PASSED lib/matplotlib/tests/test_patches.py::test_color_override_warning[edgecolor]
+PASSED lib/matplotlib/tests/test_patches.py::test_color_override_warning[facecolor]
+PASSED lib/matplotlib/tests/test_patches.py::test_empty_verts
+PASSED lib/matplotlib/tests/test_patches.py::test_default_antialiased
+PASSED lib/matplotlib/tests/test_patches.py::test_default_linestyle
+PASSED lib/matplotlib/tests/test_patches.py::test_default_capstyle
+PASSED lib/matplotlib/tests/test_patches.py::test_default_joinstyle
+SKIPPED [8] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+46 passed, 8 skipped in 4.26s
+
+===== exit code 0 at 2026-12-23T12:11:45Z
+
+===== 2026-12-23T12:11:45Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_axes.py::test_dash_offset
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 3 items
+
+lib/matplotlib/tests/test_axes.py ..s                                    [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_dash_offset[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_dash_offset[pdf]
+SKIPPED [1] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+========================= 2 passed, 1 skipped in 1.40s =========================
+
+===== exit code 0 at 2026-12-23T12:11:48Z
+
+===== 2026-12-23T12:11:48Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_lines.py -q
+.....s..........s....s...s.......s...s.                                  [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_lines.py::test_segment_hits
+PASSED lib/matplotlib/tests/test_lines.py::test_invisible_Line_rendering
+PASSED lib/matplotlib/tests/test_lines.py::test_set_line_coll_dash
+PASSED lib/matplotlib/tests/test_lines.py::test_line_dashes[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_line_dashes[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_line_colors
+PASSED lib/matplotlib/tests/test_lines.py::test_valid_colors
+PASSED lib/matplotlib/tests/test_lines.py::test_linestyle_variants
+PASSED lib/matplotlib/tests/test_lines.py::test_valid_linestyles
+PASSED lib/matplotlib/tests/test_lines.py::test_drawstyle_variants[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_no_subslice_with_transform[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_valid_drawstyles
+PASSED lib/matplotlib/tests/test_lines.py::test_set_drawstyle
+PASSED lib/matplotlib/tests/test_lines.py::test_set_line_coll_dash_image[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_set_line_coll_dash_image[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_marker_fill_styles[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_markerfacecolor_fillstyle
+PASSED lib/matplotlib/tests/test_lines.py::test_lw_scaling[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_lw_scaling[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_nan_is_sorted
+PASSED lib/matplotlib/tests/test_lines.py::test_step_markers[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_step_markers[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery[png-figure]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery[png-axes]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery_figure_line_unsupported_relsize
+PASSED lib/matplotlib/tests/test_lines.py::test_marker_as_markerstyle
+PASSED lib/matplotlib/tests/test_lines.py::test_striped_lines[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_odd_dashes[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_odd_dashes[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_picking
+PASSED lib/matplotlib/tests/test_lines.py::test_input_copy[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_input_copy[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery_prop_cycle[png]
+SKIPPED [3] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+SKIPPED [3] lib/matplotlib/testing/compare.py:285: Don't know how to convert .svg files to png
+33 passed, 6 skipped in 7.40s
+
+===== exit code 0 at 2026-12-23T12:11:57Z
+
+===== 2026-12-23T12:11:58Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_legend.py -q
+...s..s..s..s.......s..s..s..s..s....................................... [ 67%]
+.................................s                                       [100%]
+==================================== PASSES ====================================
+_________________________ test_text_nohandler_warning __________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+___________________________ test_legend_title_empty ____________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+_____________________ test_legend_title_fontprop_fontsize ______________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+____________________________ test_get_set_draggable ____________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.legend:legend.py:1197 No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_ordereddict
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto1[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto1[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto2[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto2[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto3[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_auto3[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_various_labels[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_various_labels[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_label_with_leading_underscore
+PASSED lib/matplotlib/tests/test_legend.py::test_labels_first[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_multiple_keys[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_alpha_rgba[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_alpha_rcparam[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_fancy[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_fancy[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_framealpha[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_framealpha[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_rc[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_rc[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_expand[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_expand[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_hatching[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_hatching[pdf]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_remove
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_no_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_positional_handles_labels
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_positional_handles_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_positional_labels_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_three_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_handler_map
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_kwargs_handles_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_kwargs_labels_only
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_legend_kwargs_handles_labels
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_warn_mixed_args_and_kwargs
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFunction::test_parasite
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_handle_label
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_no_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_label_arg
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_label_three_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_label_three_args_pluskw
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_legend_kw_args
+PASSED lib/matplotlib/tests/test_legend.py::TestLegendFigureFunction::test_warn_args_kwargs
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_stackplot[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_cross_figure_patch_legend
+PASSED lib/matplotlib/tests/test_legend.py::test_nanscatter
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_repeatcheckok
+PASSED lib/matplotlib/tests/test_legend.py::test_not_covering_scatter[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_not_covering_scatter_transform[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_linecollection_scaled_dashes
+PASSED lib/matplotlib/tests/test_legend.py::test_handler_numpoints
+PASSED lib/matplotlib/tests/test_legend.py::test_text_nohandler_warning
+PASSED lib/matplotlib/tests/test_legend.py::test_empty_bar_chart_with_legend
+PASSED lib/matplotlib/tests/test_legend.py::test_shadow_framealpha
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_title_empty
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_proper_window_extent
+PASSED lib/matplotlib/tests/test_legend.py::test_window_extent_cached_renderer
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_title_fontprop_fontsize
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_single[red]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_single[none]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_single[color2]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_list
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_linecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_markeredgecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_markerfacecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_single[red]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_single[none]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_single[color2]
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_linecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markeredgecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markeredgecolor_short
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markerfacecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_labelcolor_rcparam_markerfacecolor_short
+PASSED lib/matplotlib/tests/test_legend.py::test_get_set_draggable
+PASSED lib/matplotlib/tests/test_legend.py::test_alpha_handles
+PASSED lib/matplotlib/tests/test_legend.py::test_usetex_no_warn
+PASSED lib/matplotlib/tests/test_legend.py::test_warn_big_data_best_loc
+PASSED lib/matplotlib/tests/test_legend.py::test_no_warn_big_data_when_loc_specified
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_multiple_label[label_array0]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_multiple_label[label_array1]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_multiple_label[label_array2]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_single_label[one]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_single_label[1]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_input_single_label[int]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_single_input_multiple_label[label_array0]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_single_input_multiple_label[label_array1]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_single_input_multiple_label[label_array2]
+PASSED lib/matplotlib/tests/test_legend.py::test_plot_multiple_label_incorrect_length_exception
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_face_edgecolor
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_text_axes
+PASSED lib/matplotlib/tests/test_legend.py::test_handlerline2d
+PASSED lib/matplotlib/tests/test_legend.py::test_subfigure_legend
+PASSED lib/matplotlib/tests/test_legend.py::test_setting_alpha_keeps_polycollection_color
+PASSED lib/matplotlib/tests/test_legend.py::test_legend_markers_from_line2d
+PASSED lib/matplotlib/tests/test_legend.py::test_ncol_ncols[png]
+PASSED lib/matplotlib/tests/test_legend.py::test_ncol_ncols[pdf]
+SKIPPED [9] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+SKIPPED [1] lib/matplotlib/testing/compare.py:285: Don't know how to convert .svg files to png
+96 passed, 10 skipped in 22.92s
+
+===== exit code 0 at 2026-12-23T12:12:22Z
+
+===== 2026-12-23T12:12:25Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_backend_bases.py -q --no-header -p no:cacheprovider --tb=no
+
+=========================== short test summary info ============================
+ERROR lib/matplotlib/tests/test_backend_bases.py - AttributeError: module 'ma...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.78s
+
+===== exit code 2 at 2026-12-23T12:12:27Z
+
+===== 2026-12-23T12:12:39Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_backend_bases.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+_________ ERROR collecting lib/matplotlib/tests/test_backend_bases.py __________
+lib/matplotlib/tests/test_backend_bases.py:8: in <module>
+    from matplotlib.testing._markers import needs_pgf_xelatex
+lib/matplotlib/testing/_markers.py:35: in <module>
+    "eps" not in matplotlib.testing.compare.converter,
+E   AttributeError: module 'matplotlib.testing' has no attribute 'compare'
+=========================== short test summary info ============================
+ERROR lib/matplotlib/tests/test_backend_bases.py - AttributeError: module 'ma...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.76s ===============================
+
+===== exit code 2 at 2026-12-23T12:12:41Z
+
+===== 2026-12-23T12:12:44Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_collections.py -q --tb=no
+..s..s..s..s..s..s..s..s..s..s..s..s.................................... [ 81%]
+................                                                         [100%]
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__get_props[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__get_props[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_positions[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_positions[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__add_positions[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__add_positions[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__append_positions[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__append_positions[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__extend_positions[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__extend_positions[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__switch_orientation[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__switch_orientation[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__switch_orientation_2x[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__switch_orientation_2x[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_orientation[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_orientation[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_linelength[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_linelength[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_lineoffset[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_lineoffset[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_prop[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_prop[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_color[png]
+PASSED lib/matplotlib/tests/test_collections.py::test__EventCollection__set_color[pdf]
+PASSED lib/matplotlib/tests/test_collections.py::test_null_collection_datalim
+PASSED lib/matplotlib/tests/test_collections.py::test_no_offsets_datalim
+PASSED lib/matplotlib/tests/test_collections.py::test_add_collection
+PASSED lib/matplotlib/tests/test_collections.py::test_collection_log_datalim[png]
+PASSED lib/matplotlib/tests/test_collections.py::test_quiver_limits
+PASSED lib/matplotlib/tests/test_collections.py::test_barb_limits
+PASSED lib/matplotlib/tests/test_collections.py::test_EllipseCollection[png]
+PASSED lib/matplotlib/tests/test_collections.py::test_polycollection_close[png]
+PASSED lib/matplotlib/tests/test_collections.py::test_regularpolycollection_rotate[png]
+PASSED lib/matplotlib/tests/test_collections.py::test_regularpolycollection_scale[png]
+PASSED lib/matplotlib/tests/test_collections.py::test_picking
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_contains
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_contains_concave
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_cursor_data
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_cursor_data_multiple_points
+PASSED lib/matplotlib/tests/test_collections.py::test_linestyle_single_dashes
+PASSED lib/matplotlib/tests/test_collections.py::test_size_in_xy[png]
+PASSED lib/matplotlib/tests/test_collections.py::test_pandas_indexing
+PASSED lib/matplotlib/tests/test_collections.py::test_lslw_bcast
+PASSED lib/matplotlib/tests/test_collections.py::test_capstyle
+PASSED lib/matplotlib/tests/test_collections.py::test_joinstyle
+PASSED lib/matplotlib/tests/test_collections.py::test_cap_and_joinstyle_image[png]
+PASSED lib/matplotlib/tests/test_collections.py::test_scatter_post_alpha[png]
+PASSED lib/matplotlib/tests/test_collections.py::test_scatter_alpha_array
+PASSED lib/matplotlib/tests/test_collections.py::test_pathcollection_legend_elements
+PASSED lib/matplotlib/tests/test_collections.py::test_EventCollection_nosort
+PASSED lib/matplotlib/tests/test_collections.py::test_collection_set_verts_array
+PASSED lib/matplotlib/tests/test_collections.py::test_collection_set_array
+PASSED lib/matplotlib/tests/test_collections.py::test_blended_collection_autolim
+PASSED lib/matplotlib/tests/test_collections.py::test_singleton_autolim
+PASSED lib/matplotlib/tests/test_collections.py::test_autolim_with_zeros[transData-expected0]
+PASSED lib/matplotlib/tests/test_collections.py::test_autolim_with_zeros[transAxes-expected1]
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_deprecated_signature[png-True-kwargs0]
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_deprecated_signature[png-False-kwargs1]
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_deprecated_signature[png-True-kwargs2]
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_deprecated_signature[png-False-kwargs3]
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_deprecated_positional[png]
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_set_array_validation
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_get_coordinates
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_set_array
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_vmin_vmax
+PASSED lib/matplotlib/tests/test_collections.py::test_quadmesh_alpha_array
+PASSED lib/matplotlib/tests/test_collections.py::test_alpha_validation
+PASSED lib/matplotlib/tests/test_collections.py::test_legend_inverse_size_label_relationship
+PASSED lib/matplotlib/tests/test_collections.py::test_color_logic[pcolor]
+PASSED lib/matplotlib/tests/test_collections.py::test_color_logic[pcolormesh]
+PASSED lib/matplotlib/tests/test_collections.py::test_LineCollection_args
+PASSED lib/matplotlib/tests/test_collections.py::test_array_wrong_dimensions
+PASSED lib/matplotlib/tests/test_collections.py::test_get_segments
+PASSED lib/matplotlib/tests/test_collections.py::test_set_offsets_late
+PASSED lib/matplotlib/tests/test_collections.py::test_set_offset_transform
+PASSED lib/matplotlib/tests/test_collections.py::test_set_offset_units
+SKIPPED [12] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+76 passed, 12 skipped in 9.75s
+
+===== exit code 0 at 2026-12-23T12:12:55Z
+
+===== 2026-12-23T12:12:56Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_arrow_patches.py -q --tb=no
+..s.......                                                               [100%]
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_fancyarrow[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_fancyarrow[pdf]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_boxarrow[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_fancyarrow_dpi_cor_100dpi[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_fancyarrow_dpi_cor_200dpi[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_fancyarrow_dash[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_arrow_styles[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_connection_styles[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_invalid_intersection
+SKIPPED [1] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+9 passed, 1 skipped in 3.09s
+
+===== exit code 0 at 2026-12-23T12:13:00Z
+
+===== 2026-12-23T12:13:33Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_patches.py::test_patch_dash_offset_not_reset --tb=short
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 1 item
+
+lib/matplotlib/tests/test_patches.py F                                   [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_patch_dash_offset_not_reset _______________________
+lib/matplotlib/artist.py:42: in draw_wrapper
+    if renderer._raster_depth == 0 and renderer._rasterizing:
+E   AttributeError: 'FakeRenderer' object has no attribute '_raster_depth'
+
+During handling of the above exception, another exception occurred:
+lib/matplotlib/tests/test_patches.py:832: in test_patch_dash_offset_not_reset
+    rect.draw(FakeRenderer())
+lib/matplotlib/artist.py:57: in draw_wrapper
+    if (renderer._rasterizing and artist.figure and
+E   AttributeError: 'FakeRenderer' object has no attribute '_rasterizing'
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_patches.py::test_patch_dash_offset_not_reset
+============================== 1 failed in 0.98s ===============================
+
+===== exit code 1 at 2026-12-23T12:13:35Z
+
+===== 2026-12-23T12:13:42Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_patches.py -q --tb=short
+.......s..s..s...s.....s...s..........ss..............F                  [100%]
+=================================== FAILURES ===================================
+_______________________ test_patch_dash_offset_not_reset _______________________
+lib/matplotlib/tests/test_patches.py:835: in test_patch_dash_offset_not_reset
+    rect.draw(FakeRenderer())
+lib/matplotlib/artist.py:51: in draw_wrapper
+    return draw(artist, renderer)
+lib/matplotlib/patches.py:589: in draw
+    with self._bind_draw_path_function(renderer) as draw_path:
+/opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:137: in __enter__
+    return next(self.gen)
+lib/matplotlib/patches.py:544: in _bind_draw_path_function
+    gc = renderer.new_gc()
+E   AttributeError: 'FakeRenderer' object has no attribute 'new_gc'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_patches.py::test_Polygon_close
+PASSED lib/matplotlib/tests/test_patches.py::test_corner_center
+PASSED lib/matplotlib/tests/test_patches.py::test_rotate_rect
+PASSED lib/matplotlib/tests/test_patches.py::test_rotate_rect_draw[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_negative_rect
+PASSED lib/matplotlib/tests/test_patches.py::test_clip_to_bbox[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_clip_to_bbox[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_coloring[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_coloring[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_override[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_override[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_color_none
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_custom_linestyle[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_custom_linestyle[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_linestyle_accents
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_linestyle_none[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_wedge_movement
+PASSED lib/matplotlib/tests/test_patches.py::test_wedge_range[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_wedge_range[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_str
+PASSED lib/matplotlib/tests/test_patches.py::test_multi_color_hatch[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_multi_color_hatch[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_units_rectangle[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_connection_patch[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_connection_patch_fig[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_datetime_rectangle
+PASSED lib/matplotlib/tests/test_patches.py::test_datetime_datetime_fails
+PASSED lib/matplotlib/tests/test_patches.py::test_contains_point
+PASSED lib/matplotlib/tests/test_patches.py::test_contains_points
+PASSED lib/matplotlib/tests/test_patches.py::test_shadow[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_fancyarrow_units
+PASSED lib/matplotlib/tests/test_patches.py::test_fancyarrow_setdata
+PASSED lib/matplotlib/tests/test_patches.py::test_fancyarrow_shape_error
+PASSED lib/matplotlib/tests/test_patches.py::test_boxstyle_errors[foo-Unknown style: 'foo']
+PASSED lib/matplotlib/tests/test_patches.py::test_boxstyle_errors[Round,foo-Incorrect style argument: 'Round,foo']
+PASSED lib/matplotlib/tests/test_patches.py::test_annulus[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_annulus_setters[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_annulus_setters2[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_degenerate_polygon
+PASSED lib/matplotlib/tests/test_patches.py::test_color_override_warning[edgecolor]
+PASSED lib/matplotlib/tests/test_patches.py::test_color_override_warning[facecolor]
+PASSED lib/matplotlib/tests/test_patches.py::test_empty_verts
+PASSED lib/matplotlib/tests/test_patches.py::test_default_antialiased
+PASSED lib/matplotlib/tests/test_patches.py::test_default_linestyle
+PASSED lib/matplotlib/tests/test_patches.py::test_default_capstyle
+PASSED lib/matplotlib/tests/test_patches.py::test_default_joinstyle
+SKIPPED [8] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+FAILED lib/matplotlib/tests/test_patches.py::test_patch_dash_offset_not_reset
+1 failed, 46 passed, 8 skipped in 4.37s
+
+===== exit code 1 at 2026-12-23T12:13:48Z
+
+===== 2026-12-23T12:13:58Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_patches.py::test_patch_dash_offset_not_reset --tb=short
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 1 item
+
+lib/matplotlib/tests/test_patches.py F                                   [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_patch_dash_offset_not_reset _______________________
+lib/matplotlib/tests/test_patches.py:826: in test_patch_dash_offset_not_reset
+    rect.draw(CaptureRenderer())
+E   TypeError: RendererAgg.__init__() missing 3 required positional arguments: 'width', 'height', and 'dpi'
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_patches.py::test_patch_dash_offset_not_reset
+============================== 1 failed in 0.99s ===============================
+
+===== exit code 1 at 2026-12-23T12:14:01Z
+
+===== 2026-12-23T12:14:14Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_patches.py::test_patch_dash_offset_not_reset --tb=short
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 1 item
+
+lib/matplotlib/tests/test_patches.py F                                   [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_patch_dash_offset_not_reset _______________________
+lib/matplotlib/tests/test_patches.py:836: in test_patch_dash_offset_not_reset
+    rect.draw(CapturingRenderer(renderer))
+E   TypeError: RendererAgg.__init__() missing 2 required positional arguments: 'height' and 'dpi'
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_patches.py::test_patch_dash_offset_not_reset
+============================== 1 failed in 0.95s ===============================
+
+===== exit code 1 at 2026-12-23T12:14:16Z
+
+===== 2026-12-23T12:14:28Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_patches.py::test_patch_dash_offset_not_reset --tb=short
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 1 item
+
+lib/matplotlib/tests/test_patches.py .                                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_dash_offset_not_reset
+============================== 1 passed in 0.91s ===============================
+
+===== exit code 0 at 2026-12-23T12:14:30Z
+
+===== 2026-12-23T12:14:33Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_patches.py -q --tb=no
+.......s..s..s...s.....s...s..........ss...............                  [100%]
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_patches.py::test_Polygon_close
+PASSED lib/matplotlib/tests/test_patches.py::test_corner_center
+PASSED lib/matplotlib/tests/test_patches.py::test_rotate_rect
+PASSED lib/matplotlib/tests/test_patches.py::test_rotate_rect_draw[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_negative_rect
+PASSED lib/matplotlib/tests/test_patches.py::test_clip_to_bbox[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_clip_to_bbox[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_coloring[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_coloring[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_override[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_alpha_override[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_color_none
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_custom_linestyle[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_custom_linestyle[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_linestyle_accents
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_linestyle_none[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_wedge_movement
+PASSED lib/matplotlib/tests/test_patches.py::test_wedge_range[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_wedge_range[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_str
+PASSED lib/matplotlib/tests/test_patches.py::test_multi_color_hatch[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_multi_color_hatch[pdf]
+PASSED lib/matplotlib/tests/test_patches.py::test_units_rectangle[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_connection_patch[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_connection_patch_fig[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_datetime_rectangle
+PASSED lib/matplotlib/tests/test_patches.py::test_datetime_datetime_fails
+PASSED lib/matplotlib/tests/test_patches.py::test_contains_point
+PASSED lib/matplotlib/tests/test_patches.py::test_contains_points
+PASSED lib/matplotlib/tests/test_patches.py::test_shadow[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_fancyarrow_units
+PASSED lib/matplotlib/tests/test_patches.py::test_fancyarrow_setdata
+PASSED lib/matplotlib/tests/test_patches.py::test_fancyarrow_shape_error
+PASSED lib/matplotlib/tests/test_patches.py::test_boxstyle_errors[foo-Unknown style: 'foo']
+PASSED lib/matplotlib/tests/test_patches.py::test_boxstyle_errors[Round,foo-Incorrect style argument: 'Round,foo']
+PASSED lib/matplotlib/tests/test_patches.py::test_annulus[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_annulus_setters[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_annulus_setters2[png]
+PASSED lib/matplotlib/tests/test_patches.py::test_degenerate_polygon
+PASSED lib/matplotlib/tests/test_patches.py::test_color_override_warning[edgecolor]
+PASSED lib/matplotlib/tests/test_patches.py::test_color_override_warning[facecolor]
+PASSED lib/matplotlib/tests/test_patches.py::test_empty_verts
+PASSED lib/matplotlib/tests/test_patches.py::test_default_antialiased
+PASSED lib/matplotlib/tests/test_patches.py::test_default_linestyle
+PASSED lib/matplotlib/tests/test_patches.py::test_default_capstyle
+PASSED lib/matplotlib/tests/test_patches.py::test_default_joinstyle
+PASSED lib/matplotlib/tests/test_patches.py::test_patch_dash_offset_not_reset
+SKIPPED [8] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+47 passed, 8 skipped in 4.28s
+
+===== exit code 0 at 2026-12-23T12:14:39Z
+
+===== 2026-12-23T12:14:40Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_axes.py::test_dash_offset
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 3 items
+
+lib/matplotlib/tests/test_axes.py ..s                                    [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_dash_offset[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_dash_offset[pdf]
+SKIPPED [1] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+========================= 2 passed, 1 skipped in 1.50s =========================
+
+===== exit code 0 at 2026-12-23T12:14:43Z
+
+===== 2026-12-23T12:14:43Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_lines.py -q --tb=no
+.....s..........s....s...s.......s...s.                                  [100%]
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_lines.py::test_segment_hits
+PASSED lib/matplotlib/tests/test_lines.py::test_invisible_Line_rendering
+PASSED lib/matplotlib/tests/test_lines.py::test_set_line_coll_dash
+PASSED lib/matplotlib/tests/test_lines.py::test_line_dashes[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_line_dashes[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_line_colors
+PASSED lib/matplotlib/tests/test_lines.py::test_valid_colors
+PASSED lib/matplotlib/tests/test_lines.py::test_linestyle_variants
+PASSED lib/matplotlib/tests/test_lines.py::test_valid_linestyles
+PASSED lib/matplotlib/tests/test_lines.py::test_drawstyle_variants[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_no_subslice_with_transform[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_valid_drawstyles
+PASSED lib/matplotlib/tests/test_lines.py::test_set_drawstyle
+PASSED lib/matplotlib/tests/test_lines.py::test_set_line_coll_dash_image[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_set_line_coll_dash_image[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_marker_fill_styles[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_markerfacecolor_fillstyle
+PASSED lib/matplotlib/tests/test_lines.py::test_lw_scaling[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_lw_scaling[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_nan_is_sorted
+PASSED lib/matplotlib/tests/test_lines.py::test_step_markers[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_step_markers[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery[png-figure]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery[png-axes]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery_figure_line_unsupported_relsize
+PASSED lib/matplotlib/tests/test_lines.py::test_marker_as_markerstyle
+PASSED lib/matplotlib/tests/test_lines.py::test_striped_lines[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_odd_dashes[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_odd_dashes[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_picking
+PASSED lib/matplotlib/tests/test_lines.py::test_input_copy[png]
+PASSED lib/matplotlib/tests/test_lines.py::test_input_copy[pdf]
+PASSED lib/matplotlib/tests/test_lines.py::test_markevery_prop_cycle[png]
+SKIPPED [3] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+SKIPPED [3] lib/matplotlib/testing/compare.py:285: Don't know how to convert .svg files to png
+33 passed, 6 skipped in 8.33s
+
+===== exit code 0 at 2026-12-23T12:14:53Z
+
+===== 2026-12-23T12:14:53Z  container=qwen-266  cmd: pytest -rA lib/matplotlib/tests/test_arrow_patches.py -q --tb=no
+..s.......                                                               [100%]
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_fancyarrow[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_fancyarrow[pdf]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_boxarrow[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_fancyarrow_dpi_cor_100dpi[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_fancyarrow_dpi_cor_200dpi[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_fancyarrow_dash[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_arrow_styles[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_connection_styles[png]
+PASSED lib/matplotlib/tests/test_arrow_patches.py::test_invalid_intersection
+SKIPPED [1] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files on this system
+9 passed, 1 skipped in 2.91s
+
+===== exit code 0 at 2026-12-23T12:14:58Z
