@@ -3,8 +3,8 @@
 
 <p align="center">
   <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-68%25-orange?style=for-the-badge">
-  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-52%20of%2076-success?style=for-the-badge">
-  <img alt="Tested" src="https://img.shields.io/badge/Tested-76%20of%20100-blue?style=for-the-badge">
+  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-53%20of%2078-success?style=for-the-badge">
+  <img alt="Tested" src="https://img.shields.io/badge/Tested-78%20of%20100-blue?style=for-the-badge">
   <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-informational?style=for-the-badge">
   <img alt="Model" src="https://img.shields.io/badge/Model-Puku--ai%202.8%20Auto%20+%20Qwen%204%20+%20puku--ai--2.8%20(chat%20log)%20--%20NOT%20Qwen%204-purple?style=for-the-badge">
 </p>
@@ -14,9 +14,9 @@
 
 ## Progress
 
-`▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱▱` **76 / 100** tested
+`▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱` **78 / 100** tested
 
-🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟥🟥🟥🟩🟥🟩🟥🟥🟩🟩🟩🟥🟩🟩🟩🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟥🟩🟩🟥🟩🟧🟩🟩🟩🟥🟥🟥🟩🟥🟩🟥🟥🟩🟩🟩🟥🟩🟩🟩🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 
 🟩 resolved · 🟥 unresolved · 🟧 error / timed out / blocked · ⬜ not run yet (first 30 shown)
 
@@ -24,12 +24,12 @@
 
 | | Count |
 |---|---:|
-| ✅ Resolved | **52** |
+| ✅ Resolved | **53** |
 | ❌ Unresolved | **24** |
-| ⚠️ Error / Timed out / Blocked | **0** |
+| ⚠️ Error / Timed out / Blocked | **1** |
 | 🚫 Invalid attempts (setup mistakes, not counted) | **1** |
-| 🧭 Unaided runs (no upstream-fix lookup) | **58** of 76 |
-| ⏱️ Average time per task | **8m 30s** |
+| 🧭 Unaided runs (no upstream-fix lookup) | **60** of 78 |
+| ⏱️ Average time per task | **8m 23s** |
 | ⚡ Fastest / slowest | 1m 16s / 30m 16s |
 
 ## Task board
@@ -68,8 +68,10 @@
 | 230 | `django__django-16493` | ✅ Resolved | 1/1 | 91/91 | 2m 16s | yes | [open](proof-of-work/230-django__django-16493/report.md) |
 | 231 | `django__django-16502` | ❌ Unresolved | 0/1 | 4/4 | 6m 26s | yes | [open](proof-of-work/231-django__django-16502/report.md) |
 | 232 | `django__django-16527` | ✅ Resolved | 1/1 | 6/6 | 7m 6s | yes | [open](proof-of-work/232-django__django-16527/report.md) |
+| 233 | `django__django-16560` | ⚠️ Error | N/A | N/A | 5m 26s | yes | [open](proof-of-work/233-django__django-16560/report.md) |
 | 234 | `django__django-16569` | ✅ Resolved | 2/2 | 111/111 | 1m 36s | yes | [open](proof-of-work/234-django__django-16569/report.md) |
 | 235 | `django__django-16595` | ✅ Resolved | 1/1 | 37/37 | 1m 36s | yes | [open](proof-of-work/235-django__django-16595/report.md) |
+| 236 | `django__django-16612` | ✅ Resolved | 2/2 | 335/335 | 1m 56s | yes | [open](proof-of-work/236-django__django-16612/report.md) |
 | 237 | `django__django-16631` | ❌ Unresolved | 0/1 | 12/12 | 30m 16s | no | [open](proof-of-work/237-django__django-16631/report.md) |
 | 238 | `django__django-16642` | ❌ Unresolved | 0/1 | 21/21 | 9m 26s | yes | [open](proof-of-work/238-django__django-16642/report.md) |
 | 239 | `django__django-16661` | ❌ Unresolved | 0/1 | 36/36 | 30m 16s | no | [open](proof-of-work/239-django__django-16661/report.md) |
@@ -117,7 +119,7 @@
 
 | Project | Tested | Resolved |
 |---|---:|---:|
-| `django/django` | 51 | 33 |
+| `django/django` | 53 | 34 |
 | `matplotlib/matplotlib` | 20 | 16 |
 | `psf/requests` | 3 | 2 |
 | `pydata/xarray` | 2 | 1 |
