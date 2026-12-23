@@ -72,7 +72,7 @@ story.append(Paragraph(
 
 story.append(Paragraph("D. Agent Execution Record", H2))
 story.append(kv_table([
-    ["Puku Editor version", "1.110.28"],
+    ["Puku Editor version", "1.110.33"],
     ["Agent execution", "Solving performed in-session by the benchmarking agent (Puku Agent, this conversation). A separate fresh chat with a model picker cannot be spawned from this automation session — the standing recorded deviation."],
     ["Model / displayed effort", "puku-ai-2.8 (Qwen 4 High selection requested by the workflow; displayed effort not programmatically observable → recorded as N/A)"],
     ["Outcome", "Finished"],
