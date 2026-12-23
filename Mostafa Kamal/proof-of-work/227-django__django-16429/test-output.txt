@@ -1,0 +1,227 @@
+
+===== 2026-12-23T00:55:44Z  container=qwen-227  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 utils_tests.test_timesince template_tests.filter_tests.test_timesince utils_tests.test_timezone
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application utils_tests
+Importing application template_tests
+Found 67 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, sessions, staticfiles, template_tests, utils_tests
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table utils_tests_category
+    Creating table utils_tests_categoryinfo
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_both_date_objects (utils_tests.test_timesince.TimesinceTests)
+Timesince should work with both date objects (#9672) ... ok
+test_date_objects (utils_tests.test_timesince.TimesinceTests)
+Both timesince and timeuntil should work on date objects (#17937). ... ok
+test_depth (utils_tests.test_timesince.TimesinceTests) ... ok
+test_depth_invalid (utils_tests.test_timesince.TimesinceTests) ... ok
+test_different_timezones (utils_tests.test_timesince.TimesinceTests)
+When using two different timezones. ... ok
+test_display_first_unit (utils_tests.test_timesince.TimesinceTests)
+If the two differing units aren't adjacent, only the first unit is ... ok
+test_display_second_before_first (utils_tests.test_timesince.TimesinceTests)
+When the second date occurs before the first, we should always ... ok
+test_equal_datetimes (utils_tests.test_timesince.TimesinceTests)
+equal datetimes. ... ok
+test_ignore_microseconds_and_seconds (utils_tests.test_timesince.TimesinceTests)
+Microseconds and seconds are ignored. ... ok
+test_leap_year (utils_tests.test_timesince.TimesinceTests) ... ok
+test_leap_year_new_years_eve (utils_tests.test_timesince.TimesinceTests) ... ok
+test_months_edge (utils_tests.test_timesince.TimesinceTests) ... ok
+test_multiple_units (utils_tests.test_timesince.TimesinceTests)
+Test multiple units. ... ok
+test_naive_datetime_with_tzinfo_attribute (utils_tests.test_timesince.TimesinceTests) ... ok
+test_other_units (utils_tests.test_timesince.TimesinceTests)
+Test other units. ... ok
+test_second_before_equal_first_humanize_time_strings (utils_tests.test_timesince.TimesinceTests) ... ok
+test_thousand_years_ago (utils_tests.test_timesince.TimesinceTests) ... ok
+test_explicit_date (template_tests.filter_tests.test_timesince.FunctionTests) ... ok
+test_no_args (template_tests.filter_tests.test_timesince.FunctionTests) ... ok
+test_since_now (template_tests.filter_tests.test_timesince.FunctionTests) ... ok
+test_timesince01 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince02 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince03 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince04 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince05 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince06 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince07 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince08 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince09 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince10 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince11 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince12 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince13 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince14 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince15 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince16 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince17 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince18 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince19 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince20 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_activate_invalid_timezone (utils_tests.test_timezone.TimezoneTests) ... ok
+test_default_timezone_is_zoneinfo (utils_tests.test_timezone.TimezoneTests) ... ok
+test_fixedoffset_negative_timedelta (utils_tests.test_timezone.TimezoneTests) ... ok
+test_fixedoffset_timedelta (utils_tests.test_timezone.TimezoneTests) ... ok
+test_get_default_timezone (utils_tests.test_timezone.TimezoneTests) ... ok
+test_get_timezone_name (utils_tests.test_timezone.TimezoneTests)
+The _get_timezone_name() helper must return the offset for fixed offset ... ok
+test_is_aware (utils_tests.test_timezone.TimezoneTests) ... ok
+test_is_naive (utils_tests.test_timezone.TimezoneTests) ... ok
+test_localdate (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware2 (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_is_dst_deprecation_warning (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_no_tz (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_pytz_ambiguous (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_pytz_non_existent (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_zoneinfo_ambiguous (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_zoneinfo_non_existent (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_naive (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_naive_no_tz (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_naive_pytz (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_naive_zoneinfo (utils_tests.test_timezone.TimezoneTests) ... ok
+test_now (utils_tests.test_timezone.TimezoneTests) ... ok
+test_override (utils_tests.test_timezone.TimezoneTests) ... ok
+test_override_decorator (utils_tests.test_timezone.TimezoneTests) ... ok
+test_override_fixed_offset (utils_tests.test_timezone.TimezoneTests) ... ok
+test_override_string_tz (utils_tests.test_timezone.TimezoneTests) ... ok
+test_setting_allows_fallback_to_pytz (utils_tests.test_timezone.TimezoneTests) ... ok
+
+----------------------------------------------------------------------
+Ran 67 tests in 0.143s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T00:55:47Z
+
+===== 2026-12-23T00:56:27Z  container=qwen-227  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 utils_tests.test_timesince template_tests.filter_tests.test_timesince utils_tests.test_timezone
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/testbed/django'
+Importing application utils_tests
+Importing application template_tests
+Found 68 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, sessions, staticfiles, template_tests, utils_tests
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table utils_tests_category
+    Creating table utils_tests_categoryinfo
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+test_both_date_objects (utils_tests.test_timesince.TimesinceTests)
+Timesince should work with both date objects (#9672) ... ok
+test_date_objects (utils_tests.test_timesince.TimesinceTests)
+Both timesince and timeuntil should work on date objects (#17937). ... ok
+test_depth (utils_tests.test_timesince.TimesinceTests) ... ok
+test_depth_invalid (utils_tests.test_timesince.TimesinceTests) ... ok
+test_different_timezones (utils_tests.test_timesince.TimesinceTests)
+When using two different timezones. ... ok
+test_display_first_unit (utils_tests.test_timesince.TimesinceTests)
+If the two differing units aren't adjacent, only the first unit is ... ok
+test_display_second_before_first (utils_tests.test_timesince.TimesinceTests)
+When the second date occurs before the first, we should always ... ok
+test_equal_datetimes (utils_tests.test_timesince.TimesinceTests)
+equal datetimes. ... ok
+test_ignore_microseconds_and_seconds (utils_tests.test_timesince.TimesinceTests)
+Microseconds and seconds are ignored. ... ok
+test_leap_year (utils_tests.test_timesince.TimesinceTests) ... ok
+test_leap_year_new_years_eve (utils_tests.test_timesince.TimesinceTests) ... ok
+test_long_interval_with_tz (utils_tests.test_timesince.TimesinceTests) ... ok
+test_months_edge (utils_tests.test_timesince.TimesinceTests) ... ok
+test_multiple_units (utils_tests.test_timesince.TimesinceTests)
+Test multiple units. ... ok
+test_naive_datetime_with_tzinfo_attribute (utils_tests.test_timesince.TimesinceTests) ... ok
+test_other_units (utils_tests.test_timesince.TimesinceTests)
+Test other units. ... ok
+test_second_before_equal_first_humanize_time_strings (utils_tests.test_timesince.TimesinceTests) ... ok
+test_thousand_years_ago (utils_tests.test_timesince.TimesinceTests) ... ok
+test_explicit_date (template_tests.filter_tests.test_timesince.FunctionTests) ... ok
+test_no_args (template_tests.filter_tests.test_timesince.FunctionTests) ... ok
+test_since_now (template_tests.filter_tests.test_timesince.FunctionTests) ... ok
+test_timesince01 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince02 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince03 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince04 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince05 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince06 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince07 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince08 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince09 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince10 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince11 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince12 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince13 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince14 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince15 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince16 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince17 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince18 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince19 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_timesince20 (template_tests.filter_tests.test_timesince.TimesinceTests) ... ok
+test_activate_invalid_timezone (utils_tests.test_timezone.TimezoneTests) ... ok
+test_default_timezone_is_zoneinfo (utils_tests.test_timezone.TimezoneTests) ... ok
+test_fixedoffset_negative_timedelta (utils_tests.test_timezone.TimezoneTests) ... ok
+test_fixedoffset_timedelta (utils_tests.test_timezone.TimezoneTests) ... ok
+test_get_default_timezone (utils_tests.test_timezone.TimezoneTests) ... ok
+test_get_timezone_name (utils_tests.test_timezone.TimezoneTests)
+The _get_timezone_name() helper must return the offset for fixed offset ... ok
+test_is_aware (utils_tests.test_timezone.TimezoneTests) ... ok
+test_is_naive (utils_tests.test_timezone.TimezoneTests) ... ok
+test_localdate (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware2 (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_is_dst_deprecation_warning (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_no_tz (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_pytz_ambiguous (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_pytz_non_existent (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_zoneinfo_ambiguous (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_aware_zoneinfo_non_existent (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_naive (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_naive_no_tz (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_naive_pytz (utils_tests.test_timezone.TimezoneTests) ... ok
+test_make_naive_zoneinfo (utils_tests.test_timezone.TimezoneTests) ... ok
+test_now (utils_tests.test_timezone.TimezoneTests) ... ok
+test_override (utils_tests.test_timezone.TimezoneTests) ... ok
+test_override_decorator (utils_tests.test_timezone.TimezoneTests) ... ok
+test_override_fixed_offset (utils_tests.test_timezone.TimezoneTests) ... ok
+test_override_string_tz (utils_tests.test_timezone.TimezoneTests) ... ok
+test_setting_allows_fallback_to_pytz (utils_tests.test_timezone.TimezoneTests) ... ok
+
+----------------------------------------------------------------------
+Ran 68 tests in 0.088s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+===== exit code 0 at 2026-12-23T00:56:28Z
