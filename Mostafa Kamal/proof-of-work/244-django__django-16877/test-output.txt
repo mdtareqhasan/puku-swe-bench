@@ -1,0 +1,503 @@
+
+===== 2026-12-23T04:48:48Z  container=qwen-244  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 template_tests.filter_tests.test_safeseq
+Testing against Django installed in '/testbed/django'
+Importing application template_tests
+Found 2 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_safeseq01 (template_tests.filter_tests.test_safeseq.SafeseqTests.test_safeseq01) ... ok
+test_safeseq02 (template_tests.filter_tests.test_safeseq.SafeseqTests.test_safeseq02) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.010s
+
+OK
+
+===== exit code 0 at 2026-12-23T04:48:50Z
+
+===== 2026-12-23T04:49:38Z  container=qwen-244  cmd: ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 template_tests.filter_tests.test_escapeseq template_tests.filter_tests.test_safeseq template_tests.filter_tests
+test_escapeseq01 (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_escapeseq01) ... Testing against Django installed in '/testbed/django'
+Importing application template_tests
+Found 452 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+ok
+test_escapeseq02 (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_escapeseq02) ... ok
+test_safeseq01 (template_tests.filter_tests.test_safeseq.SafeseqTests.test_safeseq01) ... ok
+test_safeseq02 (template_tests.filter_tests.test_safeseq.SafeseqTests.test_safeseq02) ... ok
+test_add01 (template_tests.filter_tests.test_add.AddTests.test_add01) ... ok
+test_add02 (template_tests.filter_tests.test_add.AddTests.test_add02) ... ok
+test_add03 (template_tests.filter_tests.test_add.AddTests.test_add03) ... ok
+test_add04 (template_tests.filter_tests.test_add.AddTests.test_add04) ... ok
+test_add05 (template_tests.filter_tests.test_add.AddTests.test_add05) ... ok
+test_add06 (template_tests.filter_tests.test_add.AddTests.test_add06) ... ok
+test_add07 (template_tests.filter_tests.test_add.AddTests.test_add07) ... ok
+test_add08 (template_tests.filter_tests.test_add.AddTests.test_add08) ... ok
+test_add09 (template_tests.filter_tests.test_add.AddTests.test_add09) ... ok
+test_add (template_tests.filter_tests.test_add.FunctionTests.test_add) ... ok
+test_addslashes01 (template_tests.filter_tests.test_addslashes.AddslashesTests.test_addslashes01) ... ok
+test_addslashes02 (template_tests.filter_tests.test_addslashes.AddslashesTests.test_addslashes02) ... ok
+test_backslashes (template_tests.filter_tests.test_addslashes.FunctionTests.test_backslashes) ... ok
+test_non_string_input (template_tests.filter_tests.test_addslashes.FunctionTests.test_non_string_input) ... ok
+test_quotes (template_tests.filter_tests.test_addslashes.FunctionTests.test_quotes) ... ok
+test_autoescape_stringfilter01 (template_tests.filter_tests.test_autoescape.AutoescapeStringfilterTests.test_autoescape_stringfilter01) ... ok
+test_autoescape_stringfilter02 (template_tests.filter_tests.test_autoescape.AutoescapeStringfilterTests.test_autoescape_stringfilter02) ... ok
+test_autoescape_stringfilter03 (template_tests.filter_tests.test_autoescape.AutoescapeStringfilterTests.test_autoescape_stringfilter03) ... ok
+test_autoescape_stringfilter04 (template_tests.filter_tests.test_autoescape.AutoescapeStringfilterTests.test_autoescape_stringfilter04) ... ok
+test_capfirst01 (template_tests.filter_tests.test_capfirst.CapfirstTests.test_capfirst01) ... ok
+test_capfirst02 (template_tests.filter_tests.test_capfirst.CapfirstTests.test_capfirst02) ... ok
+test_capfirst (template_tests.filter_tests.test_capfirst.FunctionTests.test_capfirst) ... ok
+test_center01 (template_tests.filter_tests.test_center.CenterTests.test_center01) ... ok
+test_center02 (template_tests.filter_tests.test_center.CenterTests.test_center02) ... ok
+test_center (template_tests.filter_tests.test_center.FunctionTests.test_center) ... ok
+test_non_string_input (template_tests.filter_tests.test_center.FunctionTests.test_non_string_input) ... ok
+test_chaining01 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining01) ... ok
+test_chaining02 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining02) ... ok
+test_chaining03 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining03) ... ok
+test_chaining04 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining04) ... ok
+test_chaining05 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining05) ... ok
+test_chaining06 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining06) ... ok
+test_chaining07 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining07) ... ok
+test_chaining08 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining08) ... ok
+test_chaining09 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining09) ... ok
+test_chaining10 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining10) ... ok
+test_chaining11 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining11) ... ok
+test_chaining12 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining12) ... ok
+test_chaining13 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining13) ... ok
+test_chaining14 (template_tests.filter_tests.test_chaining.ChainingTests.test_chaining14) ... ok
+test_cut01 (template_tests.filter_tests.test_cut.CutTests.test_cut01) ... ok
+test_cut02 (template_tests.filter_tests.test_cut.CutTests.test_cut02) ... ok
+test_cut03 (template_tests.filter_tests.test_cut.CutTests.test_cut03) ... ok
+test_cut04 (template_tests.filter_tests.test_cut.CutTests.test_cut04) ... ok
+test_cut05 (template_tests.filter_tests.test_cut.CutTests.test_cut05) ... ok
+test_cut06 (template_tests.filter_tests.test_cut.CutTests.test_cut06) ... ok
+test_character (template_tests.filter_tests.test_cut.FunctionTests.test_character) ... ok
+test_characters (template_tests.filter_tests.test_cut.FunctionTests.test_characters) ... ok
+test_non_matching_string (template_tests.filter_tests.test_cut.FunctionTests.test_non_matching_string) ... ok
+test_non_string_input (template_tests.filter_tests.test_cut.FunctionTests.test_non_string_input) ... ok
+test_date01 (template_tests.filter_tests.test_date.DateTests.test_date01) ... ok
+test_date02 (template_tests.filter_tests.test_date.DateTests.test_date02) ... ok
+test_date02_l10n (template_tests.filter_tests.test_date.DateTests.test_date02_l10n)
+Without arg, the active language's DATE_FORMAT is used. ... ok
+test_date03 (template_tests.filter_tests.test_date.DateTests.test_date03)
+#9520: Make sure |date doesn't blow up on non-dates ... ok
+test_date04 (template_tests.filter_tests.test_date.DateTests.test_date04) ... ok
+test_date05 (template_tests.filter_tests.test_date.DateTests.test_date05) ... ok
+test_date06 (template_tests.filter_tests.test_date.DateTests.test_date06) ... ok
+test_date07 (template_tests.filter_tests.test_date.DateTests.test_date07) ... ok
+test_date08 (template_tests.filter_tests.test_date.DateTests.test_date08) ... ok
+test_date09 (template_tests.filter_tests.test_date.DateTests.test_date09) ... ok
+test_date_lazy (template_tests.filter_tests.test_date.DateTests.test_date_lazy) ... ok
+test_date (template_tests.filter_tests.test_date.FunctionTests.test_date) ... ok
+test_escape_characters (template_tests.filter_tests.test_date.FunctionTests.test_escape_characters) ... ok
+test_no_args (template_tests.filter_tests.test_date.FunctionTests.test_no_args) ... ok
+test_default_if_none01 (template_tests.filter_tests.test_default.DefaultIfNoneTests.test_default_if_none01) ... ok
+test_default_if_none02 (template_tests.filter_tests.test_default.DefaultIfNoneTests.test_default_if_none02) ... ok
+test_default01 (template_tests.filter_tests.test_default.DefaultTests.test_default01) ... ok
+test_default02 (template_tests.filter_tests.test_default.DefaultTests.test_default02) ... ok
+test_default03 (template_tests.filter_tests.test_default.DefaultTests.test_default03) ... ok
+test_default04 (template_tests.filter_tests.test_default.DefaultTests.test_default04) ... ok
+test_empty_string (template_tests.filter_tests.test_default.FunctionTests.test_empty_string) ... ok
+test_none (template_tests.filter_tests.test_default.FunctionTests.test_none) ... ok
+test_value (template_tests.filter_tests.test_default.FunctionTests.test_value) ... ok
+test_empty_string (template_tests.filter_tests.test_default_if_none.FunctionTests.test_empty_string) ... ok
+test_none (template_tests.filter_tests.test_default_if_none.FunctionTests.test_none) ... ok
+test_value (template_tests.filter_tests.test_default_if_none.FunctionTests.test_value) ... ok
+test_dictsort_complex_sorting_key (template_tests.filter_tests.test_dictsort.FunctionTests.test_dictsort_complex_sorting_key)
+Since dictsort uses dict.get()/getattr() under the hood, it can sort ... ok
+test_invalid_args (template_tests.filter_tests.test_dictsort.FunctionTests.test_invalid_args)
+Fail silently if invalid lookups are passed. ... ok
+test_invalid_values (template_tests.filter_tests.test_dictsort.FunctionTests.test_invalid_values)
+If dictsort is passed something other than a list of dictionaries, ... ok
+test_property_resolver (template_tests.filter_tests.test_dictsort.FunctionTests.test_property_resolver) ... ok
+test_sort (template_tests.filter_tests.test_dictsort.FunctionTests.test_sort) ... ok
+test_sort_list_of_tuple_like_dicts (template_tests.filter_tests.test_dictsort.FunctionTests.test_sort_list_of_tuple_like_dicts) ... ok
+test_sort_list_of_tuples (template_tests.filter_tests.test_dictsort.FunctionTests.test_sort_list_of_tuples) ... ok
+test_invalid_args (template_tests.filter_tests.test_dictsortreversed.FunctionTests.test_invalid_args)
+Fail silently if invalid lookups are passed. ... ok
+test_invalid_values (template_tests.filter_tests.test_dictsortreversed.FunctionTests.test_invalid_values)
+If dictsortreversed is passed something other than a list of ... ok
+test_sort (template_tests.filter_tests.test_dictsortreversed.FunctionTests.test_sort) ... ok
+test_sort_list_of_tuple_like_dicts (template_tests.filter_tests.test_dictsortreversed.FunctionTests.test_sort_list_of_tuple_like_dicts) ... ok
+test_sort_list_of_tuples (template_tests.filter_tests.test_dictsortreversed.FunctionTests.test_sort_list_of_tuples) ... ok
+test_false (template_tests.filter_tests.test_divisibleby.FunctionTests.test_false) ... ok
+test_true (template_tests.filter_tests.test_divisibleby.FunctionTests.test_true) ... ok
+test_escape01 (template_tests.filter_tests.test_escape.EscapeTests.test_escape01) ... ok
+test_escape02 (template_tests.filter_tests.test_escape.EscapeTests.test_escape02) ... ok
+test_escape03 (template_tests.filter_tests.test_escape.EscapeTests.test_escape03) ... ok
+test_escape04 (template_tests.filter_tests.test_escape.EscapeTests.test_escape04) ... ok
+test_escape_lazy_string (template_tests.filter_tests.test_escape.EscapeTests.test_escape_lazy_string) ... ok
+test_non_string_input (template_tests.filter_tests.test_escape.FunctionTests.test_non_string_input) ... ok
+test_escapejs01 (template_tests.filter_tests.test_escapejs.EscapejsTests.test_escapejs01) ... ok
+test_escapejs02 (template_tests.filter_tests.test_escapejs.EscapejsTests.test_escapejs02) ... ok
+test_backslashes (template_tests.filter_tests.test_escapejs.FunctionTests.test_backslashes) ... ok
+test_lazy_string (template_tests.filter_tests.test_escapejs.FunctionTests.test_lazy_string) ... ok
+test_paragraph_separator (template_tests.filter_tests.test_escapejs.FunctionTests.test_paragraph_separator) ... ok
+test_quotes (template_tests.filter_tests.test_escapejs.FunctionTests.test_quotes) ... ok
+test_script (template_tests.filter_tests.test_escapejs.FunctionTests.test_script) ... ok
+test_whitespace (template_tests.filter_tests.test_escapejs.FunctionTests.test_whitespace) ... ok
+test_formats (template_tests.filter_tests.test_filesizeformat.FunctionTests.test_formats) ... ok
+test_localized_formats (template_tests.filter_tests.test_filesizeformat.FunctionTests.test_localized_formats) ... ok
+test_negative_numbers (template_tests.filter_tests.test_filesizeformat.FunctionTests.test_negative_numbers) ... ok
+test_first01 (template_tests.filter_tests.test_first.FirstTests.test_first01) ... ok
+test_first02 (template_tests.filter_tests.test_first.FirstTests.test_first02) ... ok
+test_empty_string (template_tests.filter_tests.test_first.FunctionTests.test_empty_string) ... ok
+test_list (template_tests.filter_tests.test_first.FunctionTests.test_list) ... ok
+test_string (template_tests.filter_tests.test_first.FunctionTests.test_string) ... ok
+test_floatformat01 (template_tests.filter_tests.test_floatformat.FloatformatTests.test_floatformat01) ... ok
+test_floatformat02 (template_tests.filter_tests.test_floatformat.FloatformatTests.test_floatformat02) ... ok
+test_float_dunder_method (template_tests.filter_tests.test_floatformat.FunctionTests.test_float_dunder_method) ... ok
+test_force_grouping (template_tests.filter_tests.test_floatformat.FunctionTests.test_force_grouping) ... ok
+test_infinity (template_tests.filter_tests.test_floatformat.FunctionTests.test_infinity) ... ok
+test_inputs (template_tests.filter_tests.test_floatformat.FunctionTests.test_inputs) ... ok
+test_low_decimal_precision (template_tests.filter_tests.test_floatformat.FunctionTests.test_low_decimal_precision)
+#15789 ... ok
+test_negative_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests.test_negative_zero_values) ... ok
+test_unlocalize (template_tests.filter_tests.test_floatformat.FunctionTests.test_unlocalize) ... ok
+test_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests.test_zero_values) ... ok
+test_force_escape01 (template_tests.filter_tests.test_force_escape.ForceEscapeTests.test_force_escape01) ... ok
+test_force_escape02 (template_tests.filter_tests.test_force_escape.ForceEscapeTests.test_force_escape02) ... ok
+test_force_escape03 (template_tests.filter_tests.test_force_escape.ForceEscapeTests.test_force_escape03) ... ok
+test_force_escape04 (template_tests.filter_tests.test_force_escape.ForceEscapeTests.test_force_escape04) ... ok
+test_force_escape05 (template_tests.filter_tests.test_force_escape.ForceEscapeTests.test_force_escape05) ... ok
+test_force_escape06 (template_tests.filter_tests.test_force_escape.ForceEscapeTests.test_force_escape06) ... ok
+test_force_escape07 (template_tests.filter_tests.test_force_escape.ForceEscapeTests.test_force_escape07) ... ok
+test_force_escape08 (template_tests.filter_tests.test_force_escape.ForceEscapeTests.test_force_escape08) ... ok
+test_escape (template_tests.filter_tests.test_force_escape.FunctionTests.test_escape) ... ok
+test_unicode (template_tests.filter_tests.test_force_escape.FunctionTests.test_unicode) ... ok
+test_string (template_tests.filter_tests.test_get_digit.FunctionTests.test_string) ... ok
+test_values (template_tests.filter_tests.test_get_digit.FunctionTests.test_values) ... ok
+test_unicode (template_tests.filter_tests.test_iriencode.FunctionTests.test_unicode) ... ok
+test_urlencoded (template_tests.filter_tests.test_iriencode.FunctionTests.test_urlencoded) ... ok
+test_iriencode01 (template_tests.filter_tests.test_iriencode.IriencodeTests.test_iriencode01) ... ok
+test_iriencode02 (template_tests.filter_tests.test_iriencode.IriencodeTests.test_iriencode02) ... ok
+test_iriencode03 (template_tests.filter_tests.test_iriencode.IriencodeTests.test_iriencode03) ... ok
+test_iriencode04 (template_tests.filter_tests.test_iriencode.IriencodeTests.test_iriencode04) ... ok
+test_autoescape (template_tests.filter_tests.test_join.FunctionTests.test_autoescape) ... ok
+test_autoescape_off (template_tests.filter_tests.test_join.FunctionTests.test_autoescape_off) ... ok
+test_list (template_tests.filter_tests.test_join.FunctionTests.test_list) ... ok
+test_noniterable_arg (template_tests.filter_tests.test_join.FunctionTests.test_noniterable_arg) ... ok
+test_noniterable_arg_autoescape_off (template_tests.filter_tests.test_join.FunctionTests.test_noniterable_arg_autoescape_off) ... ok
+test_join01 (template_tests.filter_tests.test_join.JoinTests.test_join01) ... ok
+test_join02 (template_tests.filter_tests.test_join.JoinTests.test_join02) ... ok
+test_join03 (template_tests.filter_tests.test_join.JoinTests.test_join03) ... ok
+test_join04 (template_tests.filter_tests.test_join.JoinTests.test_join04) ... ok
+test_join05 (template_tests.filter_tests.test_join.JoinTests.test_join05) ... ok
+test_join06 (template_tests.filter_tests.test_join.JoinTests.test_join06) ... ok
+test_join07 (template_tests.filter_tests.test_join.JoinTests.test_join07) ... ok
+test_join08 (template_tests.filter_tests.test_join.JoinTests.test_join08) ... ok
+test_join_autoescape_off (template_tests.filter_tests.test_join.JoinTests.test_join_autoescape_off) ... ok
+test_basic (template_tests.filter_tests.test_json_script.JsonScriptTests.test_basic) ... ok
+test_without_id (template_tests.filter_tests.test_json_script.JsonScriptTests.test_without_id) ... ok
+test_empty_list (template_tests.filter_tests.test_last.LastTests.test_empty_list) ... ok
+test_last01 (template_tests.filter_tests.test_last.LastTests.test_last01) ... ok
+test_last02 (template_tests.filter_tests.test_last.LastTests.test_last02) ... ok
+test_list (template_tests.filter_tests.test_length.FunctionTests.test_list) ... ok
+test_safestring (template_tests.filter_tests.test_length.FunctionTests.test_safestring) ... ok
+test_string (template_tests.filter_tests.test_length.FunctionTests.test_string) ... ok
+test_length01 (template_tests.filter_tests.test_length.LengthTests.test_length01) ... ok
+test_length02 (template_tests.filter_tests.test_length.LengthTests.test_length02) ... ok
+test_length03 (template_tests.filter_tests.test_length.LengthTests.test_length03) ... ok
+test_length04 (template_tests.filter_tests.test_length.LengthTests.test_length04) ... ok
+test_length05 (template_tests.filter_tests.test_length.LengthTests.test_length05) ... ok
+test_length06 (template_tests.filter_tests.test_length.LengthTests.test_length06) ... ok
+test_length07 (template_tests.filter_tests.test_length.LengthTests.test_length07) ... ok
+test_length_is_warning (template_tests.filter_tests.test_length_is.DeprecationTests.test_length_is_warning) ... ok
+test_empty_list (template_tests.filter_tests.test_length_is.FunctionTests.test_empty_list) ... ok
+test_string (template_tests.filter_tests.test_length_is.FunctionTests.test_string) ... ok
+test_length_is01 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is01) ... ok
+test_length_is02 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is02) ... ok
+test_length_is03 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is03) ... ok
+test_length_is04 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is04) ... ok
+test_length_is05 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is05) ... ok
+test_length_is06 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is06) ... ok
+test_length_is07 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is07) ... ok
+test_length_is08 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is08) ... ok
+test_length_is09 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is09) ... ok
+test_length_is10 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is10) ... ok
+test_length_is11 (template_tests.filter_tests.test_length_is.LengthIsTests.test_length_is11) ... ok
+test_autoescape (template_tests.filter_tests.test_linebreaks.FunctionTests.test_autoescape) ... ok
+test_autoescape_off (template_tests.filter_tests.test_linebreaks.FunctionTests.test_autoescape_off) ... ok
+test_carriage (template_tests.filter_tests.test_linebreaks.FunctionTests.test_carriage) ... ok
+test_carriage_newline (template_tests.filter_tests.test_linebreaks.FunctionTests.test_carriage_newline) ... ok
+test_lazy_string_input (template_tests.filter_tests.test_linebreaks.FunctionTests.test_lazy_string_input) ... ok
+test_line (template_tests.filter_tests.test_linebreaks.FunctionTests.test_line) ... ok
+test_newline (template_tests.filter_tests.test_linebreaks.FunctionTests.test_newline) ... ok
+test_non_string_input (template_tests.filter_tests.test_linebreaks.FunctionTests.test_non_string_input) ... ok
+test_linebreaks01 (template_tests.filter_tests.test_linebreaks.LinebreaksTests.test_linebreaks01) ... ok
+test_linebreaks02 (template_tests.filter_tests.test_linebreaks.LinebreaksTests.test_linebreaks02) ... ok
+test_autoescape (template_tests.filter_tests.test_linebreaksbr.FunctionTests.test_autoescape) ... ok
+test_autoescape_off (template_tests.filter_tests.test_linebreaksbr.FunctionTests.test_autoescape_off) ... ok
+test_carriage (template_tests.filter_tests.test_linebreaksbr.FunctionTests.test_carriage) ... ok
+test_carriage_newline (template_tests.filter_tests.test_linebreaksbr.FunctionTests.test_carriage_newline) ... ok
+test_newline (template_tests.filter_tests.test_linebreaksbr.FunctionTests.test_newline) ... ok
+test_non_string_input (template_tests.filter_tests.test_linebreaksbr.FunctionTests.test_non_string_input) ... ok
+test_linebreaksbr01 (template_tests.filter_tests.test_linebreaksbr.LinebreaksbrTests.test_linebreaksbr01) ... ok
+test_linebreaksbr02 (template_tests.filter_tests.test_linebreaksbr.LinebreaksbrTests.test_linebreaksbr02) ... ok
+test_autoescape (template_tests.filter_tests.test_linenumbers.FunctionTests.test_autoescape) ... ok
+test_autoescape_off (template_tests.filter_tests.test_linenumbers.FunctionTests.test_autoescape_off) ... ok
+test_linenumbers (template_tests.filter_tests.test_linenumbers.FunctionTests.test_linenumbers) ... ok
+test_linenumbers2 (template_tests.filter_tests.test_linenumbers.FunctionTests.test_linenumbers2) ... ok
+test_non_string_input (template_tests.filter_tests.test_linenumbers.FunctionTests.test_non_string_input) ... ok
+test_linenumbers01 (template_tests.filter_tests.test_linenumbers.LinenumbersTests.test_linenumbers01) ... ok
+test_linenumbers02 (template_tests.filter_tests.test_linenumbers.LinenumbersTests.test_linenumbers02) ... ok
+test_less_than_string_length (template_tests.filter_tests.test_ljust.FunctionTests.test_less_than_string_length) ... ok
+test_ljust (template_tests.filter_tests.test_ljust.FunctionTests.test_ljust) ... ok
+test_non_string_input (template_tests.filter_tests.test_ljust.FunctionTests.test_non_string_input) ... ok
+test_ljust01 (template_tests.filter_tests.test_ljust.LjustTests.test_ljust01) ... ok
+test_ljust02 (template_tests.filter_tests.test_ljust.LjustTests.test_ljust02) ... ok
+test_lower (template_tests.filter_tests.test_lower.FunctionTests.test_lower) ... ok
+test_non_string_input (template_tests.filter_tests.test_lower.FunctionTests.test_non_string_input) ... ok
+test_unicode (template_tests.filter_tests.test_lower.FunctionTests.test_unicode) ... ok
+test_lower01 (template_tests.filter_tests.test_lower.LowerTests.test_lower01) ... ok
+test_lower02 (template_tests.filter_tests.test_lower.LowerTests.test_lower02) ... ok
+test_integer (template_tests.filter_tests.test_make_list.FunctionTests.test_integer) ... ok
+test_string (template_tests.filter_tests.test_make_list.FunctionTests.test_string) ... ok
+test_make_list01 (template_tests.filter_tests.test_make_list.MakeListTests.test_make_list01) ... ok
+test_make_list02 (template_tests.filter_tests.test_make_list.MakeListTests.test_make_list02) ... ok
+test_make_list03 (template_tests.filter_tests.test_make_list.MakeListTests.test_make_list03) ... ok
+test_make_list04 (template_tests.filter_tests.test_make_list.MakeListTests.test_make_list04) ... ok
+test_phone2numeric (template_tests.filter_tests.test_phone2numeric.FunctionTests.test_phone2numeric) ... ok
+test_phone2numeric01 (template_tests.filter_tests.test_phone2numeric.Phone2numericTests.test_phone2numeric01) ... ok
+test_phone2numeric02 (template_tests.filter_tests.test_phone2numeric.Phone2numericTests.test_phone2numeric02) ... ok
+test_phone2numeric03 (template_tests.filter_tests.test_phone2numeric.Phone2numericTests.test_phone2numeric03) ... ok
+test_decimals (template_tests.filter_tests.test_pluralize.FunctionTests.test_decimals) ... ok
+test_floats (template_tests.filter_tests.test_pluralize.FunctionTests.test_floats) ... ok
+test_integers (template_tests.filter_tests.test_pluralize.FunctionTests.test_integers) ... ok
+test_lists (template_tests.filter_tests.test_pluralize.FunctionTests.test_lists) ... ok
+test_no_len_type (template_tests.filter_tests.test_pluralize.FunctionTests.test_no_len_type) ... ok
+test_suffixes (template_tests.filter_tests.test_pluralize.FunctionTests.test_suffixes) ... ok
+test_value_error (template_tests.filter_tests.test_pluralize.FunctionTests.test_value_error) ... ok
+test_no_arguments (template_tests.filter_tests.test_pluralize.PluralizeTests.test_no_arguments) ... ok
+test_singular_and_plural_suffix (template_tests.filter_tests.test_pluralize.PluralizeTests.test_singular_and_plural_suffix) ... ok
+test_suffix (template_tests.filter_tests.test_pluralize.PluralizeTests.test_suffix) ... ok
+test_empty_list (template_tests.filter_tests.test_random.RandomTests.test_empty_list) ... ok
+test_random01 (template_tests.filter_tests.test_random.RandomTests.test_random01) ... ok
+test_random02 (template_tests.filter_tests.test_random.RandomTests.test_random02) ... ok
+test_less_than_string_length (template_tests.filter_tests.test_rjust.FunctionTests.test_less_than_string_length) ... ok
+test_non_string_input (template_tests.filter_tests.test_rjust.FunctionTests.test_non_string_input) ... ok
+test_rjust (template_tests.filter_tests.test_rjust.FunctionTests.test_rjust) ... ok
+test_rjust01 (template_tests.filter_tests.test_rjust.RjustTests.test_rjust01) ... ok
+test_rjust02 (template_tests.filter_tests.test_rjust.RjustTests.test_rjust02) ... ok
+test_safe01 (template_tests.filter_tests.test_safe.SafeTests.test_safe01) ... ok
+test_safe02 (template_tests.filter_tests.test_safe.SafeTests.test_safe02) ... ok
+test_fail_silently (template_tests.filter_tests.test_slice.FunctionTests.test_fail_silently) ... ok
+test_index (template_tests.filter_tests.test_slice.FunctionTests.test_index) ... ok
+test_index_integer (template_tests.filter_tests.test_slice.FunctionTests.test_index_integer) ... ok
+test_negative_index (template_tests.filter_tests.test_slice.FunctionTests.test_negative_index) ... ok
+test_range (template_tests.filter_tests.test_slice.FunctionTests.test_range) ... ok
+test_range_multiple (template_tests.filter_tests.test_slice.FunctionTests.test_range_multiple) ... ok
+test_range_step (template_tests.filter_tests.test_slice.FunctionTests.test_range_step) ... ok
+test_zero_length (template_tests.filter_tests.test_slice.FunctionTests.test_zero_length) ... ok
+test_slice01 (template_tests.filter_tests.test_slice.SliceTests.test_slice01) ... ok
+test_slice02 (template_tests.filter_tests.test_slice.SliceTests.test_slice02) ... ok
+test_non_string_input (template_tests.filter_tests.test_slugify.FunctionTests.test_non_string_input) ... ok
+test_slugify (template_tests.filter_tests.test_slugify.FunctionTests.test_slugify) ... ok
+test_slugify_lazy_string (template_tests.filter_tests.test_slugify.FunctionTests.test_slugify_lazy_string) ... ok
+test_unicode (template_tests.filter_tests.test_slugify.FunctionTests.test_unicode) ... ok
+test_slugify01 (template_tests.filter_tests.test_slugify.SlugifyTests.test_slugify01) ... ok
+test_slugify02 (template_tests.filter_tests.test_slugify.SlugifyTests.test_slugify02) ... ok
+test_format (template_tests.filter_tests.test_stringformat.FunctionTests.test_format) ... ok
+test_invalid (template_tests.filter_tests.test_stringformat.FunctionTests.test_invalid) ... ok
+test_stringformat01 (template_tests.filter_tests.test_stringformat.StringformatTests.test_stringformat01) ... ok
+test_stringformat02 (template_tests.filter_tests.test_stringformat.StringformatTests.test_stringformat02) ... ok
+test_non_string_input (template_tests.filter_tests.test_striptags.FunctionTests.test_non_string_input) ... ok
+test_strip (template_tests.filter_tests.test_striptags.FunctionTests.test_strip) ... ok
+test_strip_lazy_string (template_tests.filter_tests.test_striptags.FunctionTests.test_strip_lazy_string) ... ok
+test_striptags01 (template_tests.filter_tests.test_striptags.StriptagsTests.test_striptags01) ... ok
+test_striptags02 (template_tests.filter_tests.test_striptags.StriptagsTests.test_striptags02) ... ok
+test_inputs (template_tests.filter_tests.test_time.FunctionTests.test_inputs) ... ok
+test_no_args (template_tests.filter_tests.test_time.FunctionTests.test_no_args) ... ok
+test_time00 (template_tests.filter_tests.test_time.TimeTests.test_time00) ... ok
+test_time00_l10n (template_tests.filter_tests.test_time.TimeTests.test_time00_l10n) ... ok
+test_time01 (template_tests.filter_tests.test_time.TimeTests.test_time01) ... ok
+test_time02 (template_tests.filter_tests.test_time.TimeTests.test_time02) ... ok
+test_time03 (template_tests.filter_tests.test_time.TimeTests.test_time03) ... ok
+test_time04 (template_tests.filter_tests.test_time.TimeTests.test_time04) ... ok
+test_time05 (template_tests.filter_tests.test_time.TimeTests.test_time05) ... ok
+test_time06 (template_tests.filter_tests.test_time.TimeTests.test_time06) ... ok
+test_explicit_date (template_tests.filter_tests.test_timesince.FunctionTests.test_explicit_date) ... ok
+test_no_args (template_tests.filter_tests.test_timesince.FunctionTests.test_no_args) ... ok
+test_since_now (template_tests.filter_tests.test_timesince.FunctionTests.test_since_now) ... ok
+test_timesince01 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince01) ... ok
+test_timesince02 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince02) ... ok
+test_timesince03 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince03) ... ok
+test_timesince04 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince04) ... ok
+test_timesince05 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince05) ... ok
+test_timesince06 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince06) ... ok
+test_timesince07 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince07) ... ok
+test_timesince08 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince08) ... ok
+test_timesince09 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince09) ... ok
+test_timesince10 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince10) ... ok
+test_timesince11 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince11) ... ok
+test_timesince12 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince12) ... ok
+test_timesince13 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince13) ... ok
+test_timesince14 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince14) ... ok
+test_timesince15 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince15) ... ok
+test_timesince16 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince16) ... ok
+test_timesince17 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince17) ... ok
+test_timesince18 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince18) ... ok
+test_timesince19 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince19) ... ok
+test_timesince20 (template_tests.filter_tests.test_timesince.TimesinceTests.test_timesince20) ... ok
+test_explicit_date (template_tests.filter_tests.test_timeuntil.FunctionTests.test_explicit_date) ... ok
+test_no_args (template_tests.filter_tests.test_timeuntil.FunctionTests.test_no_args) ... ok
+test_until_now (template_tests.filter_tests.test_timeuntil.FunctionTests.test_until_now) ... ok
+test_aware_naive_type_error (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_aware_naive_type_error) ... ok
+test_naive_aware_type_error (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_naive_aware_type_error) ... ok
+test_timeuntil01 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil01) ... ok
+test_timeuntil02 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil02) ... ok
+test_timeuntil03 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil03) ... ok
+test_timeuntil04 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil04) ... ok
+test_timeuntil05 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil05) ... ok
+test_timeuntil06 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil06) ... ok
+test_timeuntil07 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil07) ... ok
+test_timeuntil08 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil08) ... ok
+test_timeuntil09 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil09) ... ok
+test_timeuntil10 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil10) ... ok
+test_timeuntil11 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil11) ... ok
+test_timeuntil12 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil12) ... ok
+test_timeuntil13 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil13) ... ok
+test_timeuntil14 (template_tests.filter_tests.test_timeuntil.TimeuntilTests.test_timeuntil14) ... ok
+test_non_string_input (template_tests.filter_tests.test_title.FunctionTests.test_non_string_input) ... ok
+test_title (template_tests.filter_tests.test_title.FunctionTests.test_title) ... ok
+test_unicode (template_tests.filter_tests.test_title.FunctionTests.test_unicode) ... ok
+test_title1 (template_tests.filter_tests.test_title.TitleTests.test_title1) ... ok
+test_title2 (template_tests.filter_tests.test_title.TitleTests.test_title2) ... ok
+test_fail_silently_incorrect_arg (template_tests.filter_tests.test_truncatechars.TruncatecharsTests.test_fail_silently_incorrect_arg) ... ok
+test_truncatechars01 (template_tests.filter_tests.test_truncatechars.TruncatecharsTests.test_truncatechars01) ... ok
+test_truncatechars02 (template_tests.filter_tests.test_truncatechars.TruncatecharsTests.test_truncatechars02) ... ok
+test_invalid_arg (template_tests.filter_tests.test_truncatechars_html.FunctionTests.test_invalid_arg) ... ok
+test_truncate (template_tests.filter_tests.test_truncatechars_html.FunctionTests.test_truncate) ... ok
+test_truncate2 (template_tests.filter_tests.test_truncatechars_html.FunctionTests.test_truncate2) ... ok
+test_truncate3 (template_tests.filter_tests.test_truncatechars_html.FunctionTests.test_truncate3) ... ok
+test_truncate_something (template_tests.filter_tests.test_truncatechars_html.FunctionTests.test_truncate_something) ... ok
+test_truncate_unicode (template_tests.filter_tests.test_truncatechars_html.FunctionTests.test_truncate_unicode) ... ok
+test_truncate_zero (template_tests.filter_tests.test_truncatechars_html.FunctionTests.test_truncate_zero) ... ok
+test_invalid_number (template_tests.filter_tests.test_truncatewords.FunctionTests.test_invalid_number) ... ok
+test_non_string_input (template_tests.filter_tests.test_truncatewords.FunctionTests.test_non_string_input) ... ok
+test_overtruncate (template_tests.filter_tests.test_truncatewords.FunctionTests.test_overtruncate) ... ok
+test_truncate (template_tests.filter_tests.test_truncatewords.FunctionTests.test_truncate) ... ok
+test_truncate2 (template_tests.filter_tests.test_truncatewords.FunctionTests.test_truncate2) ... ok
+test_truncatewords01 (template_tests.filter_tests.test_truncatewords.TruncatewordsTests.test_truncatewords01) ... ok
+test_truncatewords02 (template_tests.filter_tests.test_truncatewords.TruncatewordsTests.test_truncatewords02) ... ok
+test_invalid_arg (template_tests.filter_tests.test_truncatewords_html.FunctionTests.test_invalid_arg) ... ok
+test_truncate (template_tests.filter_tests.test_truncatewords_html.FunctionTests.test_truncate) ... ok
+test_truncate2 (template_tests.filter_tests.test_truncatewords_html.FunctionTests.test_truncate2) ... ok
+test_truncate3 (template_tests.filter_tests.test_truncatewords_html.FunctionTests.test_truncate3) ... ok
+test_truncate4 (template_tests.filter_tests.test_truncatewords_html.FunctionTests.test_truncate4) ... ok
+test_truncate_complex (template_tests.filter_tests.test_truncatewords_html.FunctionTests.test_truncate_complex) ... ok
+test_truncate_unicode (template_tests.filter_tests.test_truncatewords_html.FunctionTests.test_truncate_unicode) ... ok
+test_truncate_zero (template_tests.filter_tests.test_truncatewords_html.FunctionTests.test_truncate_zero) ... ok
+test_autoescape (template_tests.filter_tests.test_unordered_list.FunctionTests.test_autoescape) ... ok
+test_autoescape_off (template_tests.filter_tests.test_unordered_list.FunctionTests.test_autoescape_off) ... ok
+test_list (template_tests.filter_tests.test_unordered_list.FunctionTests.test_list) ... ok
+test_list_gettext (template_tests.filter_tests.test_unordered_list.FunctionTests.test_list_gettext) ... ok
+test_nested (template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested) ... ok
+test_nested2 (template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested2) ... ok
+test_nested3 (template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested3) ... ok
+test_nested_generators (template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested_generators) ... ok
+test_nested_multiple (template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested_multiple) ... ok
+test_nested_multiple2 (template_tests.filter_tests.test_unordered_list.FunctionTests.test_nested_multiple2) ... ok
+test_ulitem (template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem) ... ok
+test_ulitem_autoescape_off (template_tests.filter_tests.test_unordered_list.FunctionTests.test_ulitem_autoescape_off) ... ok
+test_unordered_list01 (template_tests.filter_tests.test_unordered_list.UnorderedListTests.test_unordered_list01) ... ok
+test_unordered_list02 (template_tests.filter_tests.test_unordered_list.UnorderedListTests.test_unordered_list02) ... ok
+test_unordered_list03 (template_tests.filter_tests.test_unordered_list.UnorderedListTests.test_unordered_list03) ... ok
+test_unordered_list04 (template_tests.filter_tests.test_unordered_list.UnorderedListTests.test_unordered_list04) ... ok
+test_unordered_list05 (template_tests.filter_tests.test_unordered_list.UnorderedListTests.test_unordered_list05) ... ok
+test_non_string_input (template_tests.filter_tests.test_upper.FunctionTests.test_non_string_input) ... ok
+test_unicode (template_tests.filter_tests.test_upper.FunctionTests.test_unicode) ... ok
+test_upper (template_tests.filter_tests.test_upper.FunctionTests.test_upper) ... ok
+test_upper01 (template_tests.filter_tests.test_upper.UpperTests.test_upper01) ... ok
+test_upper02 (template_tests.filter_tests.test_upper.UpperTests.test_upper02) ... ok
+test_non_string_input (template_tests.filter_tests.test_urlencode.FunctionTests.test_non_string_input) ... ok
+test_urlencode (template_tests.filter_tests.test_urlencode.FunctionTests.test_urlencode) ... ok
+test_urlencode01 (template_tests.filter_tests.test_urlencode.UrlencodeTests.test_urlencode01) ... ok
+test_urlencode02 (template_tests.filter_tests.test_urlencode.UrlencodeTests.test_urlencode02) ... ok
+test_autoescape (template_tests.filter_tests.test_urlize.FunctionTests.test_autoescape) ... ok
+test_autoescape_off (template_tests.filter_tests.test_urlize.FunctionTests.test_autoescape_off) ... ok
+test_brackets (template_tests.filter_tests.test_urlize.FunctionTests.test_brackets)
+#19070 - Check urlize handles brackets properly ... ok
+test_email (template_tests.filter_tests.test_urlize.FunctionTests.test_email) ... ok
+test_exclamation_marks (template_tests.filter_tests.test_urlize.FunctionTests.test_exclamation_marks)
+#23715 - Check urlize correctly handles exclamation marks after TLDs ... ok
+test_https (template_tests.filter_tests.test_urlize.FunctionTests.test_https) ... ok
+test_idn (template_tests.filter_tests.test_urlize.FunctionTests.test_idn)
+#13704 - Check urlize handles IDN correctly ... ok
+test_invalid_email (template_tests.filter_tests.test_urlize.FunctionTests.test_invalid_email)
+#17592 - Check urlize don't crash on invalid email with dot-starting ... ok
+test_ipv4 (template_tests.filter_tests.test_urlize.FunctionTests.test_ipv4) ... ok
+test_ipv6 (template_tests.filter_tests.test_urlize.FunctionTests.test_ipv6) ... ok
+test_lazystring (template_tests.filter_tests.test_urlize.FunctionTests.test_lazystring) ... ok
+test_malformed (template_tests.filter_tests.test_urlize.FunctionTests.test_malformed)
+#16395 - Check urlize doesn't highlight malformed URIs ... ok
+test_nofollow (template_tests.filter_tests.test_urlize.FunctionTests.test_nofollow)
+#12183 - Check urlize adds nofollow properly - see #12183 ... ok
+test_non_string_input (template_tests.filter_tests.test_urlize.FunctionTests.test_non_string_input) ... ok
+test_parenthesis (template_tests.filter_tests.test_urlize.FunctionTests.test_parenthesis)
+#11911 - Check urlize keeps balanced parentheses ... ok
+test_quotation_marks (template_tests.filter_tests.test_urlize.FunctionTests.test_quotation_marks)
+#20364 - Check urlize correctly include quotation marks in links ... ok
+test_quote_commas (template_tests.filter_tests.test_urlize.FunctionTests.test_quote_commas)
+#20364 - Check urlize copes with commas following URLs in quotes ... ok
+test_quoting (template_tests.filter_tests.test_urlize.FunctionTests.test_quoting)
+#9655 - Check urlize doesn't overquote already quoted urls. The ... ok
+test_tlds (template_tests.filter_tests.test_urlize.FunctionTests.test_tlds)
+#16656 - Check urlize accepts more TLDs ... ok
+test_trailing_multiple_punctuation (template_tests.filter_tests.test_urlize.FunctionTests.test_trailing_multiple_punctuation) ... ok
+test_trailing_period (template_tests.filter_tests.test_urlize.FunctionTests.test_trailing_period)
+#18644 - Check urlize trims trailing period when followed by parenthesis ... ok
+test_unicode (template_tests.filter_tests.test_urlize.FunctionTests.test_unicode) ... ok
+test_uppercase (template_tests.filter_tests.test_urlize.FunctionTests.test_uppercase)
+#18071 - Check urlize accepts uppercased URL schemes ... ok
+test_url_split_chars (template_tests.filter_tests.test_urlize.FunctionTests.test_url_split_chars) ... ok
+test_urlencoded (template_tests.filter_tests.test_urlize.FunctionTests.test_urlencoded) ... ok
+test_urls (template_tests.filter_tests.test_urlize.FunctionTests.test_urls) ... ok
+test_word_with_dot (template_tests.filter_tests.test_urlize.FunctionTests.test_word_with_dot) ... ok
+test_wrapping_characters (template_tests.filter_tests.test_urlize.FunctionTests.test_wrapping_characters) ... ok
+test_urlize01 (template_tests.filter_tests.test_urlize.UrlizeTests.test_urlize01) ... ok
+test_urlize02 (template_tests.filter_tests.test_urlize.UrlizeTests.test_urlize02) ... ok
+test_urlize03 (template_tests.filter_tests.test_urlize.UrlizeTests.test_urlize03) ... ok
+test_urlize04 (template_tests.filter_tests.test_urlize.UrlizeTests.test_urlize04) ... ok
+test_urlize05 (template_tests.filter_tests.test_urlize.UrlizeTests.test_urlize05) ... ok
+test_urlize06 (template_tests.filter_tests.test_urlize.UrlizeTests.test_urlize06) ... ok
+test_urlize07 (template_tests.filter_tests.test_urlize.UrlizeTests.test_urlize07) ... ok
+test_urlize08 (template_tests.filter_tests.test_urlize.UrlizeTests.test_urlize08) ... ok
+test_urlize09 (template_tests.filter_tests.test_urlize.UrlizeTests.test_urlize09) ... ok
+test_autoescape (template_tests.filter_tests.test_urlizetrunc.FunctionTests.test_autoescape) ... ok
+test_autoescape_off (template_tests.filter_tests.test_urlizetrunc.FunctionTests.test_autoescape_off) ... ok
+test_non_string_input (template_tests.filter_tests.test_urlizetrunc.FunctionTests.test_non_string_input) ... ok
+test_overtruncate (template_tests.filter_tests.test_urlizetrunc.FunctionTests.test_overtruncate) ... ok
+test_query_string (template_tests.filter_tests.test_urlizetrunc.FunctionTests.test_query_string) ... ok
+test_truncate (template_tests.filter_tests.test_urlizetrunc.FunctionTests.test_truncate) ... ok
+test_urlizetrunc01 (template_tests.filter_tests.test_urlizetrunc.UrlizetruncTests.test_urlizetrunc01) ... ok
+test_urlizetrunc02 (template_tests.filter_tests.test_urlizetrunc.UrlizetruncTests.test_urlizetrunc02) ... ok
+test_count_multiple (template_tests.filter_tests.test_wordcount.FunctionTests.test_count_multiple) ... ok
+test_count_one (template_tests.filter_tests.test_wordcount.FunctionTests.test_count_one) ... ok
+test_empty_string (template_tests.filter_tests.test_wordcount.FunctionTests.test_empty_string) ... ok
+test_non_string_input (template_tests.filter_tests.test_wordcount.FunctionTests.test_non_string_input) ... ok
+test_wordcount01 (template_tests.filter_tests.test_wordcount.WordcountTests.test_wordcount01) ... ok
+test_wordcount02 (template_tests.filter_tests.test_wordcount.WordcountTests.test_wordcount02) ... ok
+test_indent (template_tests.filter_tests.test_wordwrap.FunctionTests.test_indent) ... ok
+test_indent2 (template_tests.filter_tests.test_wordwrap.FunctionTests.test_indent2) ... ok
+test_non_string_input (template_tests.filter_tests.test_wordwrap.FunctionTests.test_non_string_input) ... ok
+test_wrap (template_tests.filter_tests.test_wordwrap.FunctionTests.test_wrap) ... ok
+test_wrap_lazy_string (template_tests.filter_tests.test_wordwrap.FunctionTests.test_wrap_lazy_string) ... ok
+test_wordwrap01 (template_tests.filter_tests.test_wordwrap.WordwrapTests.test_wordwrap01) ... ok
+test_wordwrap02 (template_tests.filter_tests.test_wordwrap.WordwrapTests.test_wordwrap02) ... ok
+test_false (template_tests.filter_tests.test_yesno.FunctionTests.test_false) ... ok
+test_false_arguments (template_tests.filter_tests.test_yesno.FunctionTests.test_false_arguments) ... ok
+test_invalid_value (template_tests.filter_tests.test_yesno.FunctionTests.test_invalid_value) ... ok
+test_none (template_tests.filter_tests.test_yesno.FunctionTests.test_none) ... ok
+test_none_three_arguments (template_tests.filter_tests.test_yesno.FunctionTests.test_none_three_arguments) ... ok
+test_none_two_arguments (template_tests.filter_tests.test_yesno.FunctionTests.test_none_two_arguments) ... ok
+test_true (template_tests.filter_tests.test_yesno.FunctionTests.test_true) ... ok
+test_true_arguments (template_tests.filter_tests.test_yesno.FunctionTests.test_true_arguments) ... ok
+test_true (template_tests.filter_tests.test_yesno.YesNoTests.test_true) ... ok
+
+----------------------------------------------------------------------
+Ran 452 tests in 0.521s
+
+OK
+
+===== exit code 0 at 2026-12-23T04:49:39Z

@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "Django lacked a template filter to escape each element of a sequence, so constructs like {{ some_list|join:\",\" }} with autoescape off could not safely join items (the escape filter would first str() the whole sequence). The requested new escapeseq filter is the inverse of safeseq: apply django.utils.html.escape to every element of the input sequence.",
+  "solution_summary": "django/template/defaultfilters.py: added an escapeseq filter registered with is_safe=False that returns [escape(obj) for obj in value], placed right after safeseq; escape was already imported. docs/ref/templates/builtins.txt: added an 'escapeseq' templatefilter section (alphabetically before escapejs) documenting usage such as {{ some_list|escapeseq|join:\", \" }} in autoescape-off contexts. tests/template_tests/filter_tests/test_escapeseq.py: new regression test mirroring test_safeseq.py, checking escaped output both under normal autoescaping and with {% autoescape off %}.",
+  "tests_summary": "Baseline: python3 qwen_workflow.py test 244 'template_tests.filter_tests.test_safeseq' -> 2 tests OK (pre-fix sanity). After fix: python3 qwen_workflow.py test 244 'template_tests.filter_tests.test_escapeseq template_tests.filter_tests.test_safeseq template_tests.filter_tests' -> 452 tests, all OK (includes both new escapeseq tests and all existing filter tests).",
+  "error_message": "N/A",
+  "notes": "Working tree was clean at start. No interruptions or pre-existing failures observed."
+}
