@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): True
+- Fail-to-pass status: 1/1 passed
+- Pass-to-pass status: 46/46 passed
 - Lookup upstream fix: no
 - Notes: Lag()/Lead() with DecimalField sources produced invalid SQL on SQLite (CAST(LAG(col,1) AS NUMERIC) OVER ...). LagLeadFunction._resolve_output_field() now resolves AutoField/BigIntegerField/DecimalField sources to FloatField(). tests/runtests.py expressions_window Ran 51 OK (skipped=3). Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13449: expressions_window Ran 51 OK (skipped=3) | timing fields honestly N/A: the worker session that completed this task did not record per-task UTC timestamps; not invented retroactively
 
@@ -169,4 +169,4 @@ the three modified files plus this report.
 - Evidence ZIP / sandbox ID: evidence\\django__django-13449\\changes.zip (13,280,214 B; 6,409 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

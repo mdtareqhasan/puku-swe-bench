@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): True
+- Fail-to-pass status: 9/9 passed
+- Pass-to-pass status: 346/346 passed
 - Lookup upstream fix: no
 - Notes: sha1 transition: encode() delegates to new _legacy_encode() mirroring _legacy_decode; sessions_tests 375 OK, auth_tests 561 OK; official grading pending; see result-report.md Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13279: sessions_tests Ran 375 OK (skipped=2, expected failures=1) | timing computed from approximate start/finish recorded by the worker session (not a precise date -u measurement)
 
@@ -150,4 +150,4 @@ Environment: workspace `.venv` (CPython 3.10.21) with asgiref, sqlparse, pytz;
 - Evidence ZIP / sandbox ID: evidence\\django__django-13279\\changes.zip (13,222,037 B; 6,395 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

@@ -1,0 +1,65 @@
+diff --git a/django/core/servers/basehttp.py b/django/core/servers/basehttp.py
+index 14dab517c9..ec00c0d450 100644
+--- a/django/core/servers/basehttp.py
++++ b/django/core/servers/basehttp.py
+@@ -11,6 +11,7 @@ import logging
+ import socket
+ import socketserver
+ import sys
++import threading
+ from wsgiref import simple_server
+ 
+ from django.core.exceptions import ImproperlyConfigured
+@@ -81,6 +82,52 @@ class ThreadedWSGIServer(socketserver.ThreadingMixIn, WSGIServer):
+     """A threaded version of the WSGIServer"""
+     daemon_threads = True
+ 
++    def __init__(self, *args, **kwargs):
++        self._request_threads = set()
++        self._request_threads_lock = threading.Lock()
++        super().__init__(*args, **kwargs)
++
++    def process_request(self, request, client_address):
++        # Register the handler thread before starting it so no in-flight
++        # handler can be missed by a concurrent server_close(); the thread
++        # discards itself once the request finishes.
++        thread = threading.Thread(
++            target=self.process_request_thread,
++            args=(request, client_address),
++            daemon=self.daemon_threads,
++        )
++        with self._request_threads_lock:
++            self._request_threads.add(thread)
++        thread.start()
++
++    def process_request_thread(self, request, client_address):
++        try:
++            socketserver.ThreadingMixIn.process_request_thread(
++                self, request, client_address,
++            )
++        finally:
++            # Unregister once the request is fully served.
++            with self._request_threads_lock:
++                self._request_threads.discard(threading.current_thread())
++
++    def server_close(self):
++        super().server_close()
++        # Join the in-flight request handler threads so their database
++        # connections are closed before the server is torn down (avoids
++        # "database is being accessed by other users" races in tests, see
++        # #32411). ThreadingMixIn's own bookkeeping (_Threads) can't be
++        # relied on: _Threads.append() ignores daemon threads and
++        # daemon_threads is True on this server. Finished handlers unregister
++        # themselves, so many sequential requests don't accumulate entries;
++        # a zero-request close has an empty set; and a second server_close()
++        # is a no-op (the set is already empty and joins on dead threads
++        # return immediately).
++        with self._request_threads_lock:
++            threads = set(self._request_threads)
++        for thread in threads:
++            if thread is not threading.current_thread():
++                thread.join()
++
+ 
+ class ServerHandler(simple_server.ServerHandler):
+     http_version = '1.1'

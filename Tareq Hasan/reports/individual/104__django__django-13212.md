@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): False
+- Fail-to-pass status: 3/5 passed
+- Pass-to-pass status: 2/2 passed
 - Lookup upstream fix: no
 - Notes: validators pass params={'value': value} to ValidationError so %(value)s works in custom messages; validators/validation/model_fields/forms_tests 1148 tests with only 3 pre-existing URLValidator stdlib-drift failures identical to base; official F2P/P2P grading pending; see result-report.md Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13212: validators Ran 19 OK | timing computed from approximate start/finish recorded by the worker session (not a precise date -u measurement)
 
@@ -153,4 +153,4 @@ pytz. Tests via `tests\runtests.py` with PYTHONPATH set to the workspace root.
 - Evidence ZIP / sandbox ID: evidence\\django__django-13212\\changes.zip (12,897,790 B; 6,292 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): True
+- Fail-to-pass status: 1/1 passed
+- Pass-to-pass status: 29/29 passed
 - Lookup upstream fix: no
 - Notes: none() on combined querysets ignored empty marker; get_combinator_sql raises EmptyResultSet when query is_empty; queries.combinators/filtered_relation/model_fields/model_forms 873 tests OK; official F2P/P2P grading pending; see result-report.md Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13158: queries.test_qs_combinators filtered_relation model_forms Ran 239 OK (skipped=3); image deleted
 
@@ -163,4 +163,4 @@ workspace; deps asgiref/sqlparse/pytz already installed. Tests via
 - Evidence ZIP / sandbox ID: evidence\\django__django-13158\\changes.zip (12,881,076 B; 6,270 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

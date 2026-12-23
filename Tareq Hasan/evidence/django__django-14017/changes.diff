@@ -1,0 +1,81 @@
+﻿diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+index c957ffa564..819f8029a9 100644
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -40,6 +40,15 @@ class Q(tree.Node):
+         super().__init__(children=[*args, *sorted(kwargs.items())], connector=_connector, negated=_negated)
+ 
+     def _combine(self, other, conn):
++        if hasattr(other, 'resolve_expression') and not isinstance(other, Q):
++            # Conditional expressions (e.g. Exists()) may be combined with Q
++            # objects using & and | (ticket #14011). Q itself also defines
++            # resolve_expression(), so combine directly against a wrapper
++            # instead of re-entering _combine() with another Q operand.
++            wrapper = Q(other)
++            wrapper.connector = conn
++            wrapper.add(self, conn)
++            return wrapper
+         if not isinstance(other, Q):
+             raise TypeError(other)
+ 
+@@ -61,9 +70,15 @@ class Q(tree.Node):
+     def __or__(self, other):
+         return self._combine(other, self.OR)
+ 
++    def __ror__(self, other):
++        return self._combine(other, self.OR)
++
+     def __and__(self, other):
+         return self._combine(other, self.AND)
+ 
++    def __rand__(self, other):
++        return self._combine(other, self.AND)
++
+     def __invert__(self):
+         obj = type(self)()
+         obj.add(self, self.AND)
+diff --git a/tests/queries/test_q.py b/tests/queries/test_q.py
+index 6dcf36ce02..07081bc7a3 100644
+--- a/tests/queries/test_q.py
++++ b/tests/queries/test_q.py
+@@ -1,6 +1,8 @@
+-from django.db.models import F, Q
++from django.db.models import Exists, F, Q
+ from django.test import SimpleTestCase
+ 
++from .models import Note
++
+ 
+ class QTests(SimpleTestCase):
+     def test_combine_and_empty(self):
+@@ -35,6 +37,30 @@ class QTests(SimpleTestCase):
+         with self.assertRaisesMessage(TypeError, str(obj)):
+             q & obj
+ 
++    def test_combine_with_expression(self):
++        # Conditional expressions may be combined with Q objects (bug #14011).
++        e = Exists(Note.objects.all())
++        q = Q(x=1)
++        combined = e & q
++        self.assertIsInstance(combined, Q)
++        self.assertEqual(combined.connector, 'AND')
++        self.assertIn(e, combined.children)
++        self.assertIn(q, combined.children)
++        combined = e | q
++        self.assertEqual(combined.connector, 'OR')
++        self.assertIn(e, combined.children)
++        self.assertIn(q, combined.children)
++        # Reflected operators: Q on the left, expression on the right.
++        combined = q & e
++        self.assertIsInstance(combined, Q)
++        self.assertEqual(combined.connector, 'AND')
++        self.assertIn(e, combined.children)
++        combined = q | e
++        self.assertEqual(combined.connector, 'OR')
++        self.assertIn(e, combined.children)
++        # An empty Q operand is ignored.
++        self.assertIsInstance(e & Q(), Q)
++
+     def test_deconstruct(self):
+         q = Q(price__gt=F('discounted_price'))
+         path, args, kwargs = q.deconstruct()

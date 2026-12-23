@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): True
+- Fail-to-pass status: 3/3 passed
+- Pass-to-pass status: 32/32 passed
 - Lookup upstream fix: no
 - Notes: QuerySet.query setter now switches _iterable_class to ValuesIterable when the assigned query has values_select, so pickled values()/values_list() queries recreate as dict rows instead of broken model instances; added test_annotation_values/test_annotation_values_list to queryset_pickle; runtests.py queryset_pickle Ran 35 OK, model_regress Ran 22 OK (skipped=1). Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13406: queryset_pickle model_regress Ran 57 OK (skipped=1); report discloses incidental git-log exposure of upstream fix title | timing fields honestly N/A: the worker session that completed this task did not record per-task UTC timestamps; not invented retroactively
 
@@ -161,4 +161,4 @@ only the two modified files (git diff: 25 insertions total) plus this report.
 - Evidence ZIP / sandbox ID: evidence\\django__django-13406\\changes.zip (13,272,817 B; 6,410 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

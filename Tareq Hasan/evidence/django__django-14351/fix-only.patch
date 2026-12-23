@@ -1,0 +1,32 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 6629a1fd51..7def315893 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1327,6 +1327,27 @@ class Query(BaseExpression):
+             col = self._get_col(targets[0], join_info.final_field, alias)
+ 
+         condition = self.build_lookup(lookups, col, value)
++        if condition.lookup_name == 'in' and isinstance(condition.rhs, Query) \
++                and not condition.rhs.has_select_fields:
++            # An IN subquery must return a single column. Narrow the rhs
++            # select clause now, instead of leaving it to the compile-time
++            # mutation in RelatedIn/In.as_sql(): that mutation runs after
++            # the GROUP BY clause of an outer aggregate query has already
++            # been collected, so an OR'd Q branch combined with an
++            # annotation can still emit a multi-column sub-select
++            # ("sub-select returns N columns - expected 1").
++            condition.rhs.clear_select_clause()
++            field = condition.lhs.output_field if condition.lhs.output_field \
++                else condition.lhs.field
++            target = getattr(field, 'target_field', None) or field
++            if getattr(target, 'primary_key', False) and \
++                    target.model == condition.rhs.model:
++                # e.g. place__in=restaurant_qs for a OneToOneField whose
++                # target is the rhs model's own pk.
++                condition.rhs.add_fields([target.name], False)
++            else:
++                condition.rhs.add_fields([getattr(target, 'attname', 'pk')],
++                                         True)
+         lookup_type = condition.lookup_name
+         clause.add(condition, AND)
+ 

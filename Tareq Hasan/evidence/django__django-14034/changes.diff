@@ -1,0 +1,68 @@
+﻿diff --git a/django/forms/fields.py b/django/forms/fields.py
+index 65d6a9ec82..7186b6af97 100644
+--- a/django/forms/fields.py
++++ b/django/forms/fields.py
+@@ -1025,7 +1025,13 @@ class MultiValueField(Field):
+             if not value or not [v for v in value if v not in self.empty_values]:
+                 if self.required:
+                     raise ValidationError(self.error_messages['required'], code='required')
+-                else:
++                elif self.require_all_fields or not value:
++                    # Fully empty input (or the original require_all_fields
++                    # behaviour) compresses to the empty result. With
++                    # require_all_fields=False and a list of values, fall
++                    # through so a required sub field still reports an
++                    # 'incomplete' error instead of the whole value being
++                    # silently compressed away (ticket #14034).
+                     return self.compress([])
+         else:
+             raise ValidationError(self.error_messages['invalid'], code='invalid')
+diff --git a/tests/forms_tests/tests/test_forms.py b/tests/forms_tests/tests/test_forms.py
+index 0fe0749294..dbd7f20864 100644
+--- a/tests/forms_tests/tests/test_forms.py
++++ b/tests/forms_tests/tests/test_forms.py
+@@ -10,9 +10,10 @@ from django.forms import (
+     BooleanField, CharField, CheckboxSelectMultiple, ChoiceField, DateField,
+     DateTimeField, EmailField, FileField, FileInput, FloatField, Form,
+     HiddenInput, ImageField, IntegerField, MultipleChoiceField,
+-    MultipleHiddenInput, MultiValueField, NullBooleanField, PasswordInput,
+-    RadioSelect, Select, SplitDateTimeField, SplitHiddenDateTimeWidget,
+-    Textarea, TextInput, TimeField, ValidationError, forms,
++    MultipleHiddenInput, MultiValueField, MultiWidget, NullBooleanField,
++    PasswordInput, RadioSelect, Select, SplitDateTimeField,
++    SplitHiddenDateTimeWidget, Textarea, TextInput, TimeField, ValidationError,
++    forms,
+ )
+ from django.forms.renderers import DjangoTemplates, get_default_renderer
+ from django.forms.utils import ErrorList
+@@ -3102,6 +3103,30 @@ Good luck picking a username that doesn&#x27;t already exist.</p>
+         with self.assertRaisesMessage(ValidationError, "'Enter a valid country code.'"):
+             f.clean(['61', '287654321', '123', 'Home'])
+ 
++    def test_multivalue_required_subfield_empty_value(self):
++        # An optional MultiValueField with require_all_fields=False must not
++        # ignore a required sub field receiving an empty value (bug #14034).
++        class MF(MultiValueField):
++            def __init__(self):
++                fields = (CharField(required=False), CharField(required=True))
++                widget = MultiWidget(widgets=[f.widget for f in fields])
++                super().__init__(
++                    fields=fields, widget=widget,
++                    require_all_fields=False, required=False,
++                )
++
++            def compress(self, value):
++                return []
++
++        class MFForm(Form):
++            mf = MF()
++
++        form = MFForm({'mf_0': '', 'mf_1': ''})
++        self.assertFalse(form.is_valid())
++        self.assertEqual(
++            form.errors, {'mf': ['Enter a complete value.']}
++        )
++
+     def test_custom_empty_values(self):
+         """
+         Form fields can customize what is considered as an empty value

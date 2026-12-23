@@ -1,0 +1,75 @@
+﻿diff --git a/django/contrib/staticfiles/storage.py b/django/contrib/staticfiles/storage.py
+index 494890cc23..5880572bbc 100644
+--- a/django/contrib/staticfiles/storage.py
++++ b/django/contrib/staticfiles/storage.py
+@@ -227,17 +227,33 @@ class HashedFilesMixin:
+             if matches_patterns(path, self._patterns)
+         ]
+         # Do a single pass first. Post-process all files once, then repeat for
+-        # adjustable files.
++        # adjustable files. Only yield each original file once: repeated
++        # yields of the same name confuse collectstatic's stats and cause
++        # subclasses (e.g. WhiteNoise) to process the file multiple times
++        # (ticket #14053).
++        yielded = set()
++
++        def yield_once(name, hashed_name, processed):
++            if name not in yielded:
++                yielded.add(name)
++                return name, hashed_name, processed
++            return None
++
+         for name, hashed_name, processed, _ in self._post_process(paths, adjustable_paths, hashed_files):
+-            yield name, hashed_name, processed
++            item = yield_once(name, hashed_name, processed)
++            if item is not None:
++                yield item
+ 
+         paths = {path: paths[path] for path in adjustable_paths}
+ 
++        substitutions = False
+         for i in range(self.max_post_process_passes):
+             substitutions = False
+             for name, hashed_name, processed, subst in self._post_process(paths, adjustable_paths, hashed_files):
+-                yield name, hashed_name, processed
+                 substitutions = substitutions or subst
++                item = yield_once(name, hashed_name, processed)
++                if item is not None:
++                    yield item
+ 
+             if not substitutions:
+                 break
+diff --git a/tests/staticfiles_tests/test_storage.py b/tests/staticfiles_tests/test_storage.py
+index dc45a0b839..720e60cf23 100644
+--- a/tests/staticfiles_tests/test_storage.py
++++ b/tests/staticfiles_tests/test_storage.py
+@@ -205,6 +205,29 @@ class TestHashedFiles:
+         self.assertIn(os.path.join('test', 'nonascii.css'), stats['post_processed'])
+         self.assertPostCondition()
+ 
++    def test_post_processing_yields_each_file_once(self):
++        """
++        post_process() yields each original file only once, even when several
++        passes are required to resolve nested references (bug #14053).
++        """
++        from collections import Counter
++
++        paths = {}
++        for finder in finders.get_finders():
++            for path, source_storage in finder.list(ignore_patterns=[]):
++                if getattr(source_storage, 'prefix', None):
++                    prefixed_path = os.path.join(source_storage.prefix, path)
++                else:
++                    prefixed_path = path
++                if prefixed_path not in paths:
++                    paths[prefixed_path] = (source_storage, path)
++        test_storage = storage.staticfiles_storage.__class__()
++        test_storage.hashed_files = {}
++        yields = [item for item in test_storage.post_process(paths)]
++        names = Counter(item[0] for item in yields if item[0] != 'All')
++        duplicates = {name: count for name, count in names.items() if count > 1}
++        self.assertEqual(duplicates, {})
++
+     def test_css_import_case_insensitive(self):
+         relpath = self.hashed_file_path("cached/styles_insensitive.css")
+         self.assertEqual(relpath, "cached/styles_insensitive.3fa427592a53.css")

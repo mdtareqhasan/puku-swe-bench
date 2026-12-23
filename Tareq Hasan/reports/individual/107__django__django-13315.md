@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): True
+- Fail-to-pass status: 1/1 passed
+- Pass-to-pass status: 146/146 passed
 - Lookup upstream fix: no
 - Notes: apply_limit_choices_to_to_formfield adds .distinct() to complex-filtered queryset when filters present, fixing duplicate form choices from join-spanning Q objects; model_fields 408 OK(58 skip), model_forms 174 OK(1 skip), model_formsets 68 OK; official F2P/P2P grading pending; see result-report.md Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13315: model_fields model_forms model_formsets Ran 650 OK (skipped=10) | timing computed from approximate start/finish recorded by the worker session (not a precise date -u measurement)
 
@@ -160,4 +160,4 @@ Environment: workspace `.venv` (pre-existing, CPython 3.10),
 - Evidence ZIP / sandbox ID: evidence\\django__django-13315\\changes.zip (13,262,461 B; 6,414 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

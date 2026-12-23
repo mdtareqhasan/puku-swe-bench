@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): True
+- Fail-to-pass status: 1/1 passed
+- Pass-to-pass status: 130/130 passed
 - Lookup upstream fix: no
 - Notes: FileField keeps original storage arg in _original_storage; deconstruct() emits it so callable storage is not evaluated during deconstruction. Tests: file_uploads Ran 32 OK(1 skip); migrations+file_uploads Ran 592 OK(2 skips); field_deconstruction+files Ran 75 OK(7 skips); file_storage Ran 137 OK(17 skips). Official F2P/P2P grading pending; see result-report.md Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13343: file_uploads files migrations Ran 632 with 1 failure (test_readonly_root: PermissionError not raised - container runs as root; environment artifact, not fix-related) | timing computed from approximate start/finish recorded by the worker session (not a precise date -u measurement)
 
@@ -162,4 +162,4 @@ to the workspace root.
 - Evidence ZIP / sandbox ID: evidence\\django__django-13343\\changes.zip (13,268,448 B; 6,410 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

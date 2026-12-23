@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): True
+- Fail-to-pass status: 3/3 passed
+- Pass-to-pass status: 32/32 passed
 - Lookup upstream fix: no
 - Notes: Admin displayed JSONField unicode values as \uXXXX escapes. forms.JSONField.prepare_value()/has_changed() and db JSONField.get_prep_value() now pass ensure_ascii=False. forms_tests.field_tests.test_jsonfield Ran 12 OK; admin_utils Ran 36 OK; utils_tests.test_html Ran 16 with 1 pre-existing failure (test_strip_tags, also fails at base commit). Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13512: forms_tests.field_tests.test_jsonfield admin_utils Ran 48 OK | timing fields honestly N/A: the worker session that completed this task did not record per-task UTC timestamps; not invented retroactively
 
@@ -123,4 +123,4 @@ Commands (from `workspaces\django__django-13512`, `PYTHONPATH` set to workspace 
 - Evidence ZIP / sandbox ID: evidence\\django__django-13512\\changes.zip (13,284,615 B; 6,416 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

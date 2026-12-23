@@ -1,0 +1,166 @@
+diff --git a/django/forms/boundfield.py b/django/forms/boundfield.py
+index 88adadb37d..da1a783f54 100644
+--- a/django/forms/boundfield.py
++++ b/django/forms/boundfield.py
+@@ -1,6 +1,7 @@
+ import datetime
+ import re
+ 
++from django.core.exceptions import ValidationError
+ from django.forms.utils import flatatt, pretty_name
+ from django.forms.widgets import Textarea, TextInput
+ from django.utils.functional import cached_property
+@@ -219,6 +220,67 @@ class BoundField:
+             data = data.replace(microsecond=0)
+         return data
+ 
++    def clean(self):
++        """
++        Return the value of the field's cleaned data or raise a ValidationError.
++        """
++        from django.forms.fields import FileField
++        # Mirror original BaseForm._clean_fields(): reads values via this BoundField, stores only after success (no entry for failures), handles hooks that may mutate cleaned_data.
++        form = self.form
++        name = self.name
++        if self.field.disabled:
++            # Disabled fields use get_initial_for_field directly (NOT BoundField.initial)
++            # because .initial strips microseconds for widgets without microsecond support.
++            value = form.get_initial_for_field(self.field, self.name)
++        else:
++            value = self.data
++        try:
++            if isinstance(self.field, FileField):
++                initial = form.get_initial_for_field(self.field, self.name)
++                value = self.field.clean(value, initial)
++            else:
++                value = self.field.clean(value)
++            # Only store after success. Temporarily expose raw value to hooks that read it.
++            hook = 'clean_%s' % name
++            if hasattr(form, hook):
++                had_existing_entry = name in form.cleaned_data
++                pre_hook_value = None if had_existing_entry else value
++                # Temporarily expose raw value to hooks that read cleaned_data[name].
++                if not had_existing_entry:
++                    form.cleaned_data[name] = value
++                value = getattr(form, hook)()
++                if not had_existing_entry or value is not pre_hook_value:
++                    form.cleaned_data[name] = value
++            else:
++                form.cleaned_data[name] = value
++            return value
++        except ValidationError as e:
++            # Failed fields must NOT have ANY entry in cleaned_data (remove any temp).
++            for k in (name, self.html_name):
++                if k in form.cleaned_data:
++                    del form.cleaned_data[k]
++            form.add_error(name, e)
++
++    def did_change(self):
++        """Return True if the bound field's data differs from its initial."""
++        data_value = self.data
++        if not self.field.show_hidden_initial:
++            # Use the BoundField's initial as this is the value passed to
++            # the widget.
++            initial_value = self.initial
++        else:
++            hidden_widget = self.field.hidden_widget()
++            try:
++                initial_value = self.field.to_python(
++                    self.form._widget_data_value(
++                        hidden_widget, self.html_initial_name
++                    )
++                )
++            except ValidationError:
++                # Always assume data has changed if validation fails.
++                return True
++        return self.field.has_changed(initial_value, data_value)
++
+     def build_widget_attrs(self, attrs, widget=None):
+         widget = widget or self.field.widget
+         attrs = dict(attrs)  # Copy attrs to avoid modifying the argument.
+diff --git a/django/forms/forms.py b/django/forms/forms.py
+index d14037bfe9..b285244634 100644
+--- a/django/forms/forms.py
++++ b/django/forms/forms.py
+@@ -387,23 +387,12 @@ class BaseForm:
+         self._post_clean()
+ 
+     def _clean_fields(self):
+-        for name, field in self.fields.items():
+-            if field.disabled:
+-                value = self.get_initial_for_field(field, name)
+-            else:
+-                value = self._field_data_value(field, self.add_prefix(name))
+-            try:
+-                if isinstance(field, FileField):
+-                    initial = self.get_initial_for_field(field, name)
+-                    value = field.clean(value, initial)
+-                else:
+-                    value = field.clean(value)
+-                self.cleaned_data[name] = value
+-                if hasattr(self, 'clean_%s' % name):
+-                    value = getattr(self, 'clean_%s' % name)()
+-                    self.cleaned_data[name] = value
+-            except ValidationError as e:
+-                self.add_error(name, e)
++        for name in self.fields:
++            cleaned_data = self[name].clean()
++            # BoundField.clean() already stores into form.cleaned_data under the
++            # bare field name on success and removes any entry on failure, so
++            # never assign here (an unhandled ValidationError would otherwise
++            # store a None value for the failed field).
+ 
+     def _clean_form(self):
+         try:
+@@ -436,27 +425,7 @@ class BaseForm:
+ 
+     @cached_property
+     def changed_data(self):
+-        data = []
+-        for name, field in self.fields.items():
+-            data_value = self._field_data_value(field, self.add_prefix(name))
+-            if not field.show_hidden_initial:
+-                # Use the BoundField's initial as this is the value passed to
+-                # the widget.
+-                initial_value = self[name].initial
+-            else:
+-                initial_prefixed_name = self.add_initial_prefix(name)
+-                hidden_widget = field.hidden_widget()
+-                try:
+-                    initial_value = field.to_python(
+-                        self._widget_data_value(hidden_widget, initial_prefixed_name)
+-                    )
+-                except ValidationError:
+-                    # Always assume data has changed if validation fails.
+-                    data.append(name)
+-                    continue
+-            if field.has_changed(initial_value, data_value):
+-                data.append(name)
+-        return data
++        return [name for name in self.fields if self[name].did_change()]
+ 
+     @property
+     def media(self):
+diff --git a/django/forms/formsets.py b/django/forms/formsets.py
+index b8e0d62fd9..6dde81faa4 100644
+--- a/django/forms/formsets.py
++++ b/django/forms/formsets.py
+@@ -45,8 +45,16 @@ class ManagementForm(Form):
+         cleaned_data = super().clean()
+         # When the management form is invalid, we don't know how many forms
+         # were submitted.
+-        cleaned_data.setdefault(TOTAL_FORM_COUNT, 0)
+-        cleaned_data.setdefault(INITIAL_FORM_COUNT, 0)
++        # Only set defaults when the keys are absent (not when they're None from
++        # failed validation); otherwise keep existing values even if None.
++        if TOTAL_FORM_COUNT not in cleaned_data:
++            cleaned_data[TOTAL_FORM_COUNT] = 0
++        else:
++            cleaned_data[TOTAL_FORM_COUNT] = cleaned_data.get(TOTAL_FORM_COUNT) or 0
++        if INITIAL_FORM_COUNT not in cleaned_data:
++            cleaned_data[INITIAL_FORM_COUNT] = 0
++        else:
++            cleaned_data[INITIAL_FORM_COUNT] = cleaned_data.get(INITIAL_FORM_COUNT) or 0
+         return cleaned_data
+ 
+ 

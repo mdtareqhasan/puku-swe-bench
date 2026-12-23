@@ -1,0 +1,2540 @@
+
+===== 2026-12-22T20:38:08Z | docker exec qwen-django__django-14559 | labels: queries model_fields updates | exit=1 =====
+Testing against Django installed in '/testbed/django' with up to 12 processes
+Importing application model_fields
+Importing application queries
+Found 840 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, model_fields, queries, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table model_fields_foo
+    Creating table model_fields_bar
+    Creating table model_fields_whiz
+    Creating table model_fields_whizdelayed
+    Creating table model_fields_whiziter
+    Creating table model_fields_whiziterempty
+    Creating table model_fields_choiceful
+    Creating table model_fields_bigd
+    Creating table model_fields_floatmodel
+    Creating table model_fields_bigs
+    Creating table model_fields_unicodeslugfield
+    Creating table model_fields_automodel
+    Creating table model_fields_bigautomodel
+    Creating table model_fields_smallautomodel
+    Creating table model_fields_smallintegermodel
+    Creating table model_fields_integermodel
+    Creating table model_fields_bigintegermodel
+    Creating table model_fields_positivebigintegermodel
+    Creating table model_fields_positivesmallintegermodel
+    Creating table model_fields_positiveintegermodel
+    Creating table model_fields_post
+    Creating table model_fields_nullbooleanmodel
+    Creating table model_fields_booleanmodel
+    Creating table model_fields_datetimemodel
+    Creating table model_fields_durationmodel
+    Creating table model_fields_nulldurationmodel
+    Creating table model_fields_primarykeycharmodel
+    Creating table model_fields_fkstobooleans
+    Creating table model_fields_fktochar
+    Creating table model_fields_renamedfield
+    Creating table model_fields_verbosenamefield
+    Creating table model_fields_genericipaddress
+    Creating table model_fields_decimallessthanone
+    Creating table model_fields_fieldclassattributemodel
+    Creating table model_fields_datamodel
+    Creating table model_fields_document
+    Creating table model_fields_person
+    Creating table model_fields_personwithheight
+    Creating table model_fields_personwithheightandwidth
+    Creating table model_fields_persondimensionsfirst
+    Creating table model_fields_persontwoimages
+    Creating table model_fields_jsonmodel
+    Creating table model_fields_nullablejsonmodel
+    Creating table model_fields_relatedjsonmodel
+    Creating table model_fields_allfieldsmodel
+    Creating table model_fields_manytomany
+    Creating table model_fields_uuidmodel
+    Creating table model_fields_nullableuuidmodel
+    Creating table model_fields_primarykeyuuidmodel
+    Creating table model_fields_relatedtouuidmodel
+    Creating table model_fields_uuidchild
+    Creating table model_fields_uuidgrandchild
+    Creating table queries_dumbcategory
+    Creating table queries_namedcategory
+    Creating table queries_tag
+    Creating table queries_note
+    Creating table queries_annotation
+    Creating table queries_datetimepk
+    Creating table queries_extrainfo
+    Creating table queries_author
+    Creating table queries_item
+    Creating table queries_report
+    Creating table queries_reportcomment
+    Creating table queries_ranking
+    Creating table queries_cover
+    Creating table queries_number
+    Creating table queries_valid
+    Creating table queries_x
+    Creating table queries_y
+    Creating table queries_loopx
+    Creating table queries_loopy
+    Creating table queries_loopz
+    Creating table queries_managedmodel
+    Creating table queries_detail
+    Creating table queries_member
+    Creating table queries_child
+    Creating table queries_custompk
+    Creating table queries_related
+    Creating table queries_custompktag
+    Creating table queries_celebrity
+    Creating table queries_tvchef
+    Creating table queries_fan
+    Creating table queries_leafa
+    Creating table queries_leafb
+    Creating table queries_join
+    Creating table queries_reservedname
+    Creating table queries_sharedconnection
+    Creating table queries_pointera
+    Creating table queries_pointerb
+    Creating table queries_singleobject
+    Creating table queries_relatedobject
+    Creating table queries_plaything
+    Creating table queries_article
+    Creating table queries_food
+    Creating table queries_eaten
+    Creating table queries_node
+    Creating table queries_objecta
+    Creating table queries_childobjecta
+    Creating table queries_objectb
+    Creating table queries_objectc
+    Creating table queries_simplecategory
+    Creating table queries_specialcategory
+    Creating table queries_categoryitem
+    Creating table queries_mixedcasefieldcategoryitem
+    Creating table queries_mixedcasedbcolumncategoryitem
+    Creating table queries_onetoonecategory
+    Creating table queries_categoryrelationship
+    Creating table queries_commonmixedcaseforeignkeys
+    Creating table queries_nullablename
+    Creating table queries_modeld
+    Creating table queries_modelc
+    Creating table queries_modelb
+    Creating table queries_modela
+    Creating table queries_job
+    Creating table queries_jobresponsibilities
+    Creating table queries_responsibility
+    Creating table queries_fk1
+    Creating table queries_fk2
+    Creating table queries_fk3
+    Creating table queries_basea
+    Creating table queries_identifier
+    Creating table queries_program
+    Creating table queries_channel
+    Creating table queries_book
+    Creating table queries_chapter
+    Creating table queries_paragraph
+    Creating table queries_page
+    Creating table queries_myobject
+    Creating table queries_order
+    Creating table queries_orderitem
+    Creating table queries_baseuser
+    Creating table queries_task
+    Creating table queries_staff
+    Creating table queries_staffuser
+    Creating table queries_ticket21203parent
+    Creating table queries_ticket21203child
+    Creating table queries_person
+    Creating table queries_company
+    Creating table queries_employment
+    Creating table queries_school
+    Creating table queries_student
+    Creating table queries_classroom
+    Creating table queries_teacher
+    Creating table queries_ticket23605aparent
+    Creating table queries_ticket23605a
+    Creating table queries_ticket23605b
+    Creating table queries_ticket23605c
+    Creating table Individual
+    Creating table RelatedIndividual
+    Creating table queries_customdbcolumn
+    Creating table queries_returningmodel
+    Creating table queries_nonintegerpkreturningmodel
+    Creating table queries_jsonfieldnullable
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (1 silenced).
+
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_message (queries.test_explain.ExplainUnsupportedTests) ... skipped 'Database has feature(s) supports_explaining_query_execution'
+updates (unittest.loader._FailedTest) ... ERROR
+test_ticket7371 (queries.tests.CustomPkTests) ... ok
+test_no_extra_params (queries.tests.DefaultValuesInsertTest)
+Can create an instance of a model with only the PK field (#17056)." ... ok
+test_default_iterator_chunk_size (queries.test_iterator.QuerySetIteratorTests) ... ok
+test_iterator_chunk_size (queries.test_iterator.QuerySetIteratorTests) ... ok
+test_iterator_invalid_chunk_size (queries.test_iterator.QuerySetIteratorTests) ... ok
+test_no_chunked_reads (queries.test_iterator.QuerySetIteratorTests)
+If the database backend doesn't support chunked reads, then the ... ok
+test_bulk_insert (queries.test_db_returning.ReturningValuesTests) ... ok
+test_insert_returning (queries.test_db_returning.ReturningValuesTests) ... ok
+test_insert_returning_multiple (queries.test_db_returning.ReturningValuesTests) ... ok
+test_insert_returning_non_integer (queries.test_db_returning.ReturningValuesTests) ... ok
+test_ticket8597 (queries.tests.ComparisonTests) ... ok
+test_evaluated_queryset_as_argument (queries.tests.CloneTests)
+#13227 -- If a queryset is already evaluated, it can still be used as a query arg ... ok
+test_no_fields_cloning (queries.tests.CloneTests)
+Cloning a queryset does not get out of hand. While complete ... ok
+test_no_model_options_cloning (queries.tests.CloneTests)
+Cloning a queryset does not get out of hand. While complete ... ok
+test_in_list_limit (queries.tests.ConditionalTests) ... ok
+test_infinite_loop (queries.tests.ConditionalTests) ... ok
+test_null_ordering_added (queries.tests.ConditionalTests) ... skipped "Database doesn't support feature(s): requires_explicit_null_ordering_when_grouping"
+test_basic (queries.test_contains.ContainsTests) ... ok
+test_evaluated_queryset (queries.test_contains.ContainsTests) ... ok
+test_obj_type (queries.test_contains.ContainsTests) ... ok
+test_proxy_model (queries.test_contains.ContainsTests) ... ok
+test_unsaved_obj (queries.test_contains.ContainsTests) ... ok
+test_values (queries.test_contains.ContainsTests) ... ok
+test_wrong_model (queries.test_contains.ContainsTests) ... ok
+test_basic (queries.test_explain.ExplainTests) ... ok
+test_mysql_analyze (queries.test_explain.ExplainTests) ... skipped 'MariaDB and MySQL >= 8.0.18 specific.'
+test_mysql_text_to_traditional (queries.test_explain.ExplainTests) ... skipped 'MySQL specific'
+test_postgres_options (queries.test_explain.ExplainTests) ... skipped 'PostgreSQL specific'
+test_unknown_format (queries.test_explain.ExplainTests) ... ok
+test_unknown_options (queries.test_explain.ExplainTests) ... ok
+test_ticket_7302 (queries.tests.EscapingTests) ... ok
+test_ticket7872 (queries.tests.DisjunctiveFilterTests) ... ok
+test_ticket8283 (queries.tests.DisjunctiveFilterTests) ... ok
+test_21001 (queries.tests.EmptyStringsAsNullTest) ... ok
+test_direct_exclude (queries.tests.EmptyStringsAsNullTest) ... ok
+test_joined_exclude (queries.tests.EmptyStringsAsNullTest) ... ok
+test_double_subquery_in (queries.tests.DoubleInSubqueryTests) ... ok
+test_ticket15786 (queries.tests.Exclude15786) ... ok
+test_exists (queries.tests.ExistsSql) ... ok
+test_ticket_18414 (queries.tests.ExistsSql) ... ok
+test_ticket_18414_distinct_on (queries.tests.ExistsSql) ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_ticket_21787 (queries.tests.ForeignKeyToBaseExcludeTests) ... ok
+test_primary_key (queries.tests.IsNullTests) ... ok
+test_to_field (queries.tests.IsNullTests) ... ok
+test_join_already_in_query (queries.tests.NullableRelOrderingTests) ... ok
+test_ticket10028 (queries.tests.NullableRelOrderingTests) ... ok
+test_fk_reuse (queries.tests.JoinReuseTest) ... ok
+test_fk_reuse_annotation (queries.tests.JoinReuseTest) ... ok
+test_fk_reuse_disjunction (queries.tests.JoinReuseTest) ... ok
+test_fk_reuse_order_by (queries.tests.JoinReuseTest) ... ok
+test_fk_reuse_select_related (queries.tests.JoinReuseTest) ... ok
+test_inverted_q_across_relations (queries.tests.JoinReuseTest)
+When a trimmable join is specified in the query (here school__), the ... ok
+test_revfk_noreuse (queries.tests.JoinReuseTest) ... ok
+test_revo2o_reuse (queries.tests.JoinReuseTest) ... ok
+test_exclude_plain (queries.tests.ExcludeTest17600)
+This should exclude Orders which have some items with status 1 ... ok
+test_exclude_plain_distinct (queries.tests.ExcludeTest17600)
+This should exclude Orders which have some items with status 1 ... ok
+test_exclude_with_q_is_equal_to_plain_exclude (queries.tests.ExcludeTest17600)
+Using exclude(condition) and exclude(Q(condition)) should ... ok
+test_exclude_with_q_is_equal_to_plain_exclude_variation (queries.tests.ExcludeTest17600)
+Using exclude(condition) and exclude(Q(condition)) should ... ok
+test_exclude_with_q_object_distinct (queries.tests.ExcludeTest17600)
+This should exclude Orders which have some items with status 1 ... ok
+test_exclude_with_q_object_no_distinct (queries.tests.ExcludeTest17600)
+This should exclude Orders which have some items with status 1 ... ok
+test_only_orders_with_all_items_having_status_1 (queries.tests.ExcludeTest17600)
+This should only return orders having ALL items set to status 1, or ... expected failure
+test_evaluated_proxy_count (queries.tests.ProxyQueryCleanupTest)
+Generating the query string doesn't alter the query's state ... ok
+test_disjunction_promotion1 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion2 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion3 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion3_demote (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion4 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion4_demote (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion5_demote (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion6 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion7 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion_fexpression (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion_select_related (queries.tests.DisjunctionPromotionTests) ... ok
+test_col_not_in_list_containing_null (queries.tests.NullInExcludeTest)
+The following case is not handled properly because ... expected failure
+test_double_exclude (queries.tests.NullInExcludeTest) ... ok
+test_null_in_exclude_qs (queries.tests.NullInExcludeTest) ... ok
+test_exclude_many_to_many (queries.tests.ManyToManyExcludeTest) ... ok
+test_ticket_12823 (queries.tests.ManyToManyExcludeTest) ... ok
+test_ticket22023 (queries.tests.Queries3Tests) ... ok
+test_ticket7107 (queries.tests.Queries3Tests) ... ok
+test_ticket8683 (queries.tests.Queries3Tests) ... ok
+test_ticket12239 (queries.tests.Queries2Tests) ... ok
+test_ticket4289 (queries.tests.Queries2Tests) ... ok
+test_ticket7759 (queries.tests.Queries2Tests) ... ok
+test_batch_size (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_foreign_keys_do_not_lookup (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_functions (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_multiple_fields (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_set_field_to_null (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_set_mixed_fields_to_null (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_simple (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_unsaved_models (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_or_with_both_slice (queries.tests.QuerySetBitwiseOperationTests) ... ok
+test_or_with_both_slice_and_ordering (queries.tests.QuerySetBitwiseOperationTests) ... ok
+test_or_with_lhs_slice (queries.tests.QuerySetBitwiseOperationTests) ... ok
+test_or_with_rhs_slice (queries.tests.QuerySetBitwiseOperationTests) ... ok
+test_subquery_aliases (queries.tests.QuerySetBitwiseOperationTests) ... ok
+test_ticket14729 (queries.tests.RawQueriesTests) ... ok
+test_isnull_filter_promotion (queries.tests.NullJoinPromotionOrTest) ... ok
+test_null_join_demotion (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_17886 (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_21366 (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_21748 (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_21748_complex_filter (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_21748_double_negated_and (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_21748_double_negated_or (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_19964 (queries.tests.RelabelCloneTest) ... ok
+test_reverse_trimming (queries.tests.ReverseJoinTrimmingTest) ... ok
+test_tickets_3045_3288 (queries.tests.SelectRelatedTests) ... ok
+test_ticket_21879 (queries.tests.ReverseM2MCustomPkTests) ... ok
+test_can_combine_queries_using_and_and_or_operators (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_can_get_items_using_index_and_slice_notation (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_can_get_number_of_items_in_queryset_using_standard_len (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_invalid_index (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_can_slice_again_after_slicing (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_cannot_combine_queries_once_sliced (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_cannot_filter_queryset_once_sliced (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_cannot_reorder_queryset_once_sliced (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_negative_indexing_not_supported_for_range (queries.tests.QuerySetSupportsPythonIdioms)
+hint: inverting your ordering might do what you need ... ok
+test_slicing_negative_indexing_not_supported_for_single_element (queries.tests.QuerySetSupportsPythonIdioms)
+hint: inverting your ordering might do what you need ... ok
+test_slicing_with_steps_can_be_used (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_with_tests_is_not_lazy (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_without_step_is_lazy (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_ticket_24278 (queries.tests.TestTicket24279) ... ok
+test_extra_select_literal_percent_s (queries.tests.Queries5Tests) ... ok
+test_ordering (queries.tests.Queries5Tests) ... ok
+test_ticket5261 (queries.tests.Queries5Tests) ... ok
+test_ticket7045 (queries.tests.Queries5Tests) ... ok
+test_ticket7256 (queries.tests.Queries5Tests) ... ok
+test_ticket9848 (queries.tests.Queries5Tests) ... ok
+test_ticket7778 (queries.tests.SubclassFKTests) ... ok
+test_correct_lookup (queries.tests.RelatedLookupTypeTests)
+When passing proxy model objects, child objects, or parent objects, ... ok
+test_values_queryset_lookup (queries.tests.RelatedLookupTypeTests)
+#23396 - Ensure ValueQuerySets are not checked for compatibility with the lookup field ... ok
+test_wrong_backward_lookup (queries.tests.RelatedLookupTypeTests)
+A ValueError is raised when the incorrect object type is passed to a ... ok
+test_wrong_type_lookup (queries.tests.RelatedLookupTypeTests)
+A ValueError is raised when the incorrect object type is passed to a ... ok
+test_col_alias_quoted (queries.tests.Queries6Tests) ... ok
+test_distinct_ordered_sliced_subquery_aggregation (queries.tests.Queries6Tests) ... ok
+test_multiple_columns_with_the_same_name_slice (queries.tests.Queries6Tests) ... ok
+test_nested_queries_sql (queries.tests.Queries6Tests) ... ok
+test_parallel_iterators (queries.tests.Queries6Tests) ... ok
+test_ticket3739 (queries.tests.Queries6Tests) ... ok
+test_ticket_11320 (queries.tests.Queries6Tests) ... ok
+test_tickets_8921_9188 (queries.tests.Queries6Tests) ... ok
+test_ticket_12807 (queries.tests.Ticket12807Tests) ... ok
+test_exclude_multivalued_exists (queries.tests.ExcludeTests) ... ok
+test_exclude_nullable_fields (queries.tests.ExcludeTests) ... ok
+test_exclude_reverse_fk_field_ref (queries.tests.ExcludeTests) ... ok
+test_exclude_subquery (queries.tests.ExcludeTests) ... ok
+test_exclude_with_circular_fk_relation (queries.tests.ExcludeTests) ... ok
+test_subquery_exclude_outerref (queries.tests.ExcludeTests) ... ok
+test_ticket14511 (queries.tests.ExcludeTests) ... ok
+test_to_field (queries.tests.ExcludeTests) ... ok
+test_ticket_24605 (queries.tests.TestTicket24605)
+Subquery table names should be quoted. ... ok
+test_ticket_21203 (queries.tests.Ticket21203Tests) ... ok
+test_ticket_14056 (queries.tests.Ticket14056Tests) ... ok
+test_ticket_22429 (queries.tests.Ticket22429Tests) ... ok
+test_ticket_23622 (queries.tests.Ticket23622Tests)
+Make sure __pk__in and __in work the same for related fields when ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_ticket_20955 (queries.tests.Ticket20955Tests) ... ok
+test_ticket_20101 (queries.tests.Ticket20101Tests)
+Tests QuerySet ORed combining in exclude subquery case. ... ok
+test_ticket_20788 (queries.tests.Ticket20788Tests) ... ok
+test_values_in_subquery (queries.tests.ValuesSubqueryTests) ... ok
+test_ticket_23605 (queries.tests.Ticket23605Tests) ... ok
+test_non_nullable_fk_not_promoted (queries.tests.ValuesJoinPromotionTests) ... ok
+test_ticket_21376 (queries.tests.ValuesJoinPromotionTests) ... ok
+test_values_no_promotion_for_existing (queries.tests.ValuesJoinPromotionTests) ... ok
+test_empty_resultset_sql (queries.tests.WeirdQuerysetSlicingTests) ... ok
+test_empty_sliced_subquery (queries.tests.WeirdQuerysetSlicingTests) ... ok
+test_empty_sliced_subquery_exclude (queries.tests.WeirdQuerysetSlicingTests) ... ok
+test_tickets_7698_10202 (queries.tests.WeirdQuerysetSlicingTests) ... ok
+test_zero_length_values_slicing (queries.tests.WeirdQuerysetSlicingTests) ... ok
+test_combining_multiple_models (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_count_difference (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_count_intersection (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_count_union (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_count_union_empty_result (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_difference_with_empty_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_difference_with_values (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_empty_qs_union_with_ordered_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_exists_difference (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_exists_intersection (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_exists_union (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_exists_union_empty_result (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_get_difference (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_get_intersection (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_get_union (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_get_with_filters_unsupported_on_combined_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_intersection_with_empty_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_intersection_with_values (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_limits (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_order_by_same_type (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_order_raises_on_non_selected_column (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_ordering (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_ordering_by_alias (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_ordering_by_f_expression (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_ordering_by_f_expression_and_alias (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_ordering_subqueries (queries.test_qs_combinators.QuerySetSetOperationTests) ... skipped "Database doesn't support feature(s): supports_slicing_ordering_in_compound"
+test_qs_with_subcompound_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_simple_difference (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_simple_intersection (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_simple_union (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_distinct (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_multiple_models_with_values_list_and_order (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_multiple_models_with_values_list_and_order_by_extra_select (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_none (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_empty_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_extra_and_values_list (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_two_annotated_values_list (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_values (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_values_list_and_order (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_values_list_and_order_on_annotation (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_values_list_on_annotated_and_unannotated (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_unsupported_intersection_raises_db_error (queries.test_qs_combinators.QuerySetSetOperationTests) ... skipped 'Database has feature(s) supports_select_intersection'
+test_unsupported_operations_on_combined_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_unsupported_ordering_slicing_raises_db_error (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_distinct_ordered_sliced_subquery (queries.tests.SubqueryTests) ... ok
+test_ordered_subselect (queries.tests.SubqueryTests)
+Subselects honor any manual ordering ... ok
+test_related_sliced_subquery (queries.tests.SubqueryTests)
+Related objects constraints can safely contain sliced subqueries. ... ok
+test_slice_subquery_and_query (queries.tests.SubqueryTests)
+Slice a query that has a sliced subquery ... ok
+test_sliced_delete (queries.tests.SubqueryTests)
+Delete queries can safely contain sliced subqueries ... ok
+test_backend_range_save (model_fields.test_autofield.BigAutoFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_autofield.BigAutoFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_autofield.BigAutoFieldTests) ... ok
+test_documented_range (model_fields.test_autofield.BigAutoFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_autofield.BigAutoFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_autofield.BigAutoFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_autofield.BigAutoFieldTests) ... ok
+test_types (model_fields.test_autofield.BigAutoFieldTests) ... ok
+test_backend_range_save (model_fields.test_autofield.AutoFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_autofield.AutoFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_autofield.AutoFieldTests) ... ok
+test_documented_range (model_fields.test_autofield.AutoFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_autofield.AutoFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_autofield.AutoFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_autofield.AutoFieldTests) ... ok
+test_types (model_fields.test_autofield.AutoFieldTests) ... ok
+test_extra_multiple_select_params_values_order_by (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_select_params_values_order_in_extra (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_values (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_values_list (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_values_order_in_extra (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_values_order_multiple (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_values_order_twice (queries.tests.ValuesQuerysetTests) ... ok
+test_field_error_values_list (queries.tests.ValuesQuerysetTests) ... ok
+test_flat_extra_values_list (queries.tests.ValuesQuerysetTests) ... ok
+test_flat_values_list (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_bad_field_name (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_expression (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_expression_with_default_alias (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_flat (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_with_fields (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_without_fields (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_pickle (queries.tests.ValuesQuerysetTests) ... ok
+test_backend_range_save (model_fields.test_integerfield.BigIntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.BigIntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.BigIntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.BigIntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.BigIntegerFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_integerfield.BigIntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.BigIntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.BigIntegerFieldTests) ... ok
+test_backend_range_save (model_fields.test_integerfield.SmallIntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.SmallIntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.SmallIntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.SmallIntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.SmallIntegerFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_integerfield.SmallIntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.SmallIntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.SmallIntegerFieldTests) ... ok
+test_backend_range_save (model_fields.test_autofield.SmallAutoFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_autofield.SmallAutoFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_autofield.SmallAutoFieldTests) ... ok
+test_documented_range (model_fields.test_autofield.SmallAutoFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_autofield.SmallAutoFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_autofield.SmallAutoFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_autofield.SmallAutoFieldTests) ... ok
+test_types (model_fields.test_autofield.SmallAutoFieldTests) ... ok
+test_backend_range_save (model_fields.test_integerfield.IntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.IntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.IntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.IntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.IntegerFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_integerfield.IntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.IntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.IntegerFieldTests) ... ok
+test_in_query (queries.tests.ToFieldTests) ... ok
+test_in_subquery (queries.tests.ToFieldTests) ... ok
+test_nested_in_subquery (queries.tests.ToFieldTests) ... ok
+test_recursive_fk (queries.tests.ToFieldTests) ... ok
+test_recursive_fk_reverse (queries.tests.ToFieldTests) ... ok
+test_reverse_in (queries.tests.ToFieldTests) ... ok
+test_single_object (queries.tests.ToFieldTests) ... ok
+test_single_object_reverse (queries.tests.ToFieldTests) ... ok
+test_exact (model_fields.test_durationfield.TestQuerying) ... ok
+test_gt (model_fields.test_durationfield.TestQuerying) ... ok
+test_create_empty (model_fields.test_durationfield.TestSaveLoad) ... ok
+test_fractional_seconds (model_fields.test_durationfield.TestSaveLoad) ... ok
+test_simple_roundtrip (model_fields.test_durationfield.TestSaveLoad) ... ok
+test_assignment_from_choice_enum (model_fields.test_charfield.TestCharField) ... ok
+test_emoji (model_fields.test_charfield.TestCharField) ... ok
+test_lookup_integer_in_charfield (model_fields.test_charfield.TestCharField) ... ok
+test_max_length_passed_to_formfield (model_fields.test_charfield.TestCharField)
+CharField passes its max_length attribute to form fields created using ... ok
+test_booleanfield_choices_blank (model_fields.test_booleanfield.BooleanFieldTests)
+BooleanField with choices and defaults doesn't generate a formfield ... ok
+test_booleanfield_choices_blank_desired (model_fields.test_booleanfield.BooleanFieldTests)
+BooleanField with choices and no default should generated a formfield ... ok
+test_booleanfield_get_prep_value (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_booleanfield_to_python (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_null_default (model_fields.test_booleanfield.BooleanFieldTests)
+A BooleanField defaults to None, which isn't a valid value (#15124). ... ok
+test_nullbooleanfield_formfield (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_nullbooleanfield_get_prep_value (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_nullbooleanfield_to_python (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_return_type (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_select_related (model_fields.test_booleanfield.BooleanFieldTests)
+Boolean fields retrieved via select_related() should return booleans. ... ok
+test_float_validates_object (model_fields.test_floatfield.TestFloatField) ... ok
+test_invalid_value (model_fields.test_floatfield.TestFloatField) ... ok
+test_editable (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_filter (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_filter_bytearray (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_filter_memoryview (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_max_length (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_set_and_retrieve (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_combine_join_reuse (queries.tests.Queries4Tests) ... ok
+test_combine_or_filter_reuse (queries.tests.Queries4Tests) ... ok
+test_filter_reverse_non_integer_pk (queries.tests.Queries4Tests) ... ok
+test_join_reuse_order (queries.tests.Queries4Tests) ... ok
+test_order_by_resetting (queries.tests.Queries4Tests) ... ok
+test_order_by_reverse_fk (queries.tests.Queries4Tests) ... ok
+test_ticket10181 (queries.tests.Queries4Tests) ... ok
+test_ticket11811 (queries.tests.Queries4Tests) ... ok
+test_ticket14876 (queries.tests.Queries4Tests) ... ok
+test_ticket15316_exclude_false (queries.tests.Queries4Tests) ... ok
+test_ticket15316_exclude_true (queries.tests.Queries4Tests) ... ok
+test_ticket15316_filter_false (queries.tests.Queries4Tests) ... ok
+test_ticket15316_filter_true (queries.tests.Queries4Tests) ... ok
+test_ticket15316_one2one_exclude_false (queries.tests.Queries4Tests) ... ok
+test_ticket15316_one2one_exclude_true (queries.tests.Queries4Tests) ... ok
+test_ticket15316_one2one_filter_false (queries.tests.Queries4Tests) ... ok
+test_ticket15316_one2one_filter_true (queries.tests.Queries4Tests) ... ok
+test_ticket24525 (queries.tests.Queries4Tests) ... ok
+test_ticket7095 (queries.tests.Queries4Tests) ... ok
+test_blank_string_saved_as_null (model_fields.test_genericipaddressfield.GenericIPAddressFieldTests) ... ok
+test_genericipaddressfield_formfield_protocol (model_fields.test_genericipaddressfield.GenericIPAddressFieldTests)
+GenericIPAddressField with a specified protocol does not generate a ... ok
+test_null_value (model_fields.test_genericipaddressfield.GenericIPAddressFieldTests)
+Null values should be resolved to None. ... ok
+test_save_load (model_fields.test_genericipaddressfield.GenericIPAddressFieldTests) ... ok
+test_default (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_fetch_from_db_without_float_rounding (model_fields.test_decimalfield.DecimalFieldTests) ... skipped 'SQLite stores values rounded to 15 significant digits.'
+test_filter_with_strings (model_fields.test_decimalfield.DecimalFieldTests)
+Should be able to filter decimal fields using strings (#8023). ... ok
+test_get_prep_value (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_invalid_value (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_lookup_really_big_value (model_fields.test_decimalfield.DecimalFieldTests)
+Really big values can be used in a filter statement. ... ok
+test_max_decimal_places_validation (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_max_digits_validation (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_max_whole_digits_validation (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_roundtrip_with_trailing_zeros (model_fields.test_decimalfield.DecimalFieldTests)
+Trailing zeros in the fractional part aren't truncated. ... ok
+test_save_without_float_conversion (model_fields.test_decimalfield.DecimalFieldTests)
+Ensure decimals don't go through a corrupting float conversion during ... ok
+test_to_python (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_abstract_model_app_relative_foreign_key (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_abstract_model_pending_operations (model_fields.test_foreignkey.ForeignKeyTests)
+Foreign key fields declared on abstract models should not add lazy ... ok
+test_callable_default (model_fields.test_foreignkey.ForeignKeyTests)
+A lazy callable may be used for ForeignKey.default. ... ok
+test_empty_string_fk (model_fields.test_foreignkey.ForeignKeyTests)
+Empty strings foreign key values don't get converted to None (#19299). ... ok
+test_fk_to_fk_get_col_output_field (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_non_local_to_field (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_recursive_fks_get_col (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_related_name_converted_to_text (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_to_python (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_warning_when_unique_true_on_fk (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_abstract_filefield_model (model_fields.test_filefield.FileFieldTests)
+FileField.model returns the concrete model for fields defined in an ... ok
+test_changed (model_fields.test_filefield.FileFieldTests)
+FileField.save_form_data(), if passed a truthy value, updates its ... ok
+test_clearable (model_fields.test_filefield.FileFieldTests)
+FileField.save_form_data() will clear its instance attribute value if ... ok
+test_defer (model_fields.test_filefield.FileFieldTests) ... ok
+test_delete_when_file_unset (model_fields.test_filefield.FileFieldTests)
+Calling delete on an unset FileField should not call the file deletion ... ok
+test_media_root_pathlib (model_fields.test_filefield.FileFieldTests) ... ok
+test_move_temporary_file (model_fields.test_filefield.FileFieldTests)
+The temporary uploaded file is moved rather than copied to the ... ok
+test_open_returns_self (model_fields.test_filefield.FileFieldTests)
+FieldField.open() returns self so it can be used as a context manager. ... ok
+test_pickle (model_fields.test_filefield.FileFieldTests) ... ok
+test_refresh_from_db (model_fields.test_filefield.FileFieldTests) ... ok
+test_save_without_name (model_fields.test_filefield.FileFieldTests) ... ok
+test_unchanged (model_fields.test_filefield.FileFieldTests)
+FileField.save_form_data() considers None to mean "no change" rather ... ok
+test_unique_when_same_filename (model_fields.test_filefield.FileFieldTests)
+A FileField with unique=True shouldn't allow two instances with the ... ok
+test_backend_range_save (model_fields.test_integerfield.PositiveBigIntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.PositiveBigIntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.PositiveBigIntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.PositiveBigIntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.PositiveBigIntegerFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_integerfield.PositiveBigIntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.PositiveBigIntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.PositiveBigIntegerFieldTests) ... ok
+test_backend_range_save (model_fields.test_integerfield.PositiveIntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.PositiveIntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.PositiveIntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.PositiveIntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.PositiveIntegerFieldTests) ... ok
+test_negative_values (model_fields.test_integerfield.PositiveIntegerFieldTests) ... skipped "SQLite doesn't have a constraint."
+test_redundant_backend_range_validators (model_fields.test_integerfield.PositiveIntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.PositiveIntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.PositiveIntegerFieldTests) ... ok
+test_datetimefield_to_python_microseconds (model_fields.test_datetimefield.DateTimeFieldTests)
+DateTimeField.to_python() supports microseconds. ... ok
+test_datetimes_save_completely (model_fields.test_datetimefield.DateTimeFieldTests) ... ok
+test_lookup_date_with_use_tz (model_fields.test_datetimefield.DateTimeFieldTests) ... ok
+test_lookup_date_without_use_tz (model_fields.test_datetimefield.DateTimeFieldTests) ... ok
+test_timefield_to_python_microseconds (model_fields.test_datetimefield.DateTimeFieldTests)
+TimeField.to_python() supports microseconds. ... ok
+test_custom_encoder_decoder (model_fields.test_jsonfield.JSONFieldTests) ... ok
+test_db_check_constraints (model_fields.test_jsonfield.JSONFieldTests) ... ok
+test_invalid_value (model_fields.test_jsonfield.JSONFieldTests) ... ok
+test_backend_range_save (model_fields.test_integerfield.PositiveSmallIntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.PositiveSmallIntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.PositiveSmallIntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.PositiveSmallIntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.PositiveSmallIntegerFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_integerfield.PositiveSmallIntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.PositiveSmallIntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.PositiveSmallIntegerFieldTests) ... ok
+test_value_from_object_instance_with_pk (model_fields.test_manytomanyfield.ManyToManyFieldDBTests) ... ok
+test_value_from_object_instance_without_pk (model_fields.test_manytomanyfield.ManyToManyFieldDBTests) ... ok
+test_slugfield_max_length (model_fields.test_slugfield.SlugFieldTests)
+SlugField honors max_length. ... ok
+test_slugfield_unicode_max_length (model_fields.test_slugfield.SlugFieldTests)
+SlugField with allow_unicode=True honors max_length. ... ok
+test_choices_generates_select_widget (model_fields.test_textfield.TextFieldTests)
+A TextField with choices uses a Select widget. ... ok
+test_emoji (model_fields.test_textfield.TextFieldTests) ... ok
+test_lookup_integer_in_textfield (model_fields.test_textfield.TextFieldTests) ... ok
+test_max_length_passed_to_formfield (model_fields.test_textfield.TextFieldTests)
+TextField passes its max_length attribute to form fields created using ... ok
+test_to_python (model_fields.test_textfield.TextFieldTests)
+TextField.to_python() should return a string. ... ok
+test_dict (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_json_null_different_from_sql_null (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_list (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_null (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_primitives (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_realistic_object (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_creation (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_two_level_foreign_keys (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_underlying_field (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_update_with_related_model_id (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_update_with_related_model_instance (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_uuid_pk_on_bulk_create (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_uuid_pk_on_save (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_assignment_to_None (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Assigning ImageField to None clears dimensions. ... ok
+test_constructor (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Tests assigning an image field through the model's constructor. ... ok
+test_create (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Tests assigning an image in Manager.create(). ... ok
+test_default_value (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+The default value for an ImageField is an instance of ... ok
+test_dimensions (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Tests assignment using the field's save method and deletion using ... ok
+test_image_after_constructor (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Tests behavior when image is not passed in constructor. ... ok
+test_get_choices (model_fields.tests.GetChoicesLimitChoicesToTests) ... ok
+test_get_choices_reverse_related_field (model_fields.tests.GetChoicesLimitChoicesToTests) ... ok
+test_null_handling (model_fields.test_uuid.TestSaveLoad) ... ok
+test_pk_validated (model_fields.test_uuid.TestSaveLoad) ... ok
+test_str_instance_bad_hyphens (model_fields.test_uuid.TestSaveLoad) ... ok
+test_str_instance_hyphens (model_fields.test_uuid.TestSaveLoad) ... ok
+test_str_instance_no_hyphens (model_fields.test_uuid.TestSaveLoad) ... ok
+test_uuid_instance (model_fields.test_uuid.TestSaveLoad) ... ok
+test_wrong_value (model_fields.test_uuid.TestSaveLoad) ... ok
+test_contains (model_fields.test_uuid.TestQuerying) ... ok
+test_endswith (model_fields.test_uuid.TestQuerying) ... ok
+test_exact (model_fields.test_uuid.TestQuerying) ... ok
+test_filter_with_expr (model_fields.test_uuid.TestQuerying) ... ok
+test_icontains (model_fields.test_uuid.TestQuerying) ... ok
+test_iendswith (model_fields.test_uuid.TestQuerying) ... ok
+test_iexact (model_fields.test_uuid.TestQuerying) ... ok
+test_isnull (model_fields.test_uuid.TestQuerying) ... ok
+test_istartswith (model_fields.test_uuid.TestQuerying) ... ok
+test_startswith (model_fields.test_uuid.TestQuerying) ... ok
+test_combine_and_both_empty (queries.test_q.QTests) ... ok
+test_combine_and_empty (queries.test_q.QTests) ... ok
+test_combine_empty_copy (queries.test_q.QTests) ... ok
+test_combine_negated_boolean_expression (queries.test_q.QTests) ... ok
+test_combine_not_q_object (queries.test_q.QTests) ... ok
+test_combine_or_both_empty (queries.test_q.QTests) ... ok
+test_combine_or_empty (queries.test_q.QTests) ... ok
+test_deconstruct (queries.test_q.QTests) ... ok
+test_deconstruct_and (queries.test_q.QTests) ... ok
+test_deconstruct_boolean_expression (queries.test_q.QTests) ... ok
+test_deconstruct_multiple_kwargs (queries.test_q.QTests) ... ok
+test_deconstruct_negated (queries.test_q.QTests) ... ok
+test_deconstruct_nested (queries.test_q.QTests) ... ok
+test_deconstruct_or (queries.test_q.QTests) ... ok
+test_reconstruct (queries.test_q.QTests) ... ok
+test_reconstruct_and (queries.test_q.QTests) ... ok
+test_reconstruct_negated (queries.test_q.QTests) ... ok
+test_reconstruct_or (queries.test_q.QTests) ... ok
+test_clone_select_related (queries.test_query.TestQuery) ... ok
+test_complex_query (queries.test_query.TestQuery) ... ok
+test_filter_conditional (queries.test_query.TestQuery) ... ok
+test_filter_conditional_join (queries.test_query.TestQuery) ... ok
+test_filter_non_conditional (queries.test_query.TestQuery) ... ok
+test_foreign_key (queries.test_query.TestQuery) ... ok
+test_foreign_key_exclusive (queries.test_query.TestQuery) ... ok
+test_foreign_key_f (queries.test_query.TestQuery) ... ok
+test_iterable_lookup_value (queries.test_query.TestQuery) ... ok
+test_multiple_fields (queries.test_query.TestQuery) ... ok
+test_negated_nullable (queries.test_query.TestQuery) ... ok
+test_non_alias_cols_query (queries.test_query.TestQuery) ... ok
+test_simple_query (queries.test_query.TestQuery) ... ok
+test_transform (queries.test_query.TestQuery) ... ok
+test_get_choices (model_fields.tests.GetChoicesOrderingTests) ... ok
+test_get_choices_default_ordering (model_fields.tests.GetChoicesOrderingTests) ... ok
+test_get_choices_reverse_related_field (model_fields.tests.GetChoicesOrderingTests) ... ok
+test_get_choices_reverse_related_field_default_ordering (model_fields.tests.GetChoicesOrderingTests) ... ok
+test_empty_string_promotion (queries.tests.EmptyStringPromotionTests) ... ok
+test_emptyqueryset_values (queries.tests.EmptyQuerySetTests) ... ok
+test_ticket_19151 (queries.tests.EmptyQuerySetTests) ... ok
+test_values_subquery (queries.tests.EmptyQuerySetTests) ... ok
+test_ticket10432 (queries.tests.GeneratorExpressionTests) ... ok
+test_invalid_order_by (queries.tests.QuerySetExceptionTests) ... ok
+test_invalid_order_by_raw_column_alias (queries.tests.QuerySetExceptionTests) ... ok
+test_invalid_queryset_model (queries.tests.QuerySetExceptionTests) ... ok
+test_iter_exceptions (queries.tests.QuerySetExceptionTests) ... ok
+test_invalid_values (queries.tests.TestInvalidValuesRelation) ... ok
+test_empty_full_handling_conjunction (queries.tests.WhereNodeTest) ... ok
+test_empty_full_handling_disjunction (queries.tests.WhereNodeTest) ... ok
+test_empty_nodes (queries.tests.WhereNodeTest) ... ok
+test_isinstance_of_autofield (model_fields.test_autofield.AutoFieldInheritanceTests) ... ok
+test_issubclass_of_autofield (model_fields.test_autofield.AutoFieldInheritanceTests) ... ok
+test_ticket_18785 (queries.tests.Ticket18785Tests) ... ok
+test_boolean_field_doesnt_accept_empty_input (model_fields.test_booleanfield.ValidationTest) ... ok
+test_nullbooleanfield_blank (model_fields.test_booleanfield.ValidationTest)
+NullBooleanField shouldn't throw a validation error when given a value ... ok
+test_deconstruct (model_fields.test_charfield.TestMethods) ... ok
+test_datefield_cleans_date (model_fields.test_datetimefield.ValidationTest) ... ok
+test_charfield_cleans_empty_string_when_blank_true (model_fields.test_charfield.ValidationTests) ... ok
+test_charfield_raises_error_on_empty_input (model_fields.test_charfield.ValidationTests) ... ok
+test_charfield_raises_error_on_empty_string (model_fields.test_charfield.ValidationTests) ... ok
+test_charfield_with_choices_cleans_valid_choice (model_fields.test_charfield.ValidationTests) ... ok
+test_charfield_with_choices_raises_error_on_invalid_choice (model_fields.test_charfield.ValidationTests) ... ok
+test_enum_choices_cleans_valid_string (model_fields.test_charfield.ValidationTests) ... ok
+test_enum_choices_invalid_input (model_fields.test_charfield.ValidationTests) ... ok
+test_formfield (model_fields.test_durationfield.TestFormField) ... ok
+test_all_field_types_should_have_flags (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_cardinality_m2m (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_cardinality_m2o (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_cardinality_o2m (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_cardinality_o2o (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_each_field_should_have_a_concrete_attribute (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_each_field_should_have_a_has_rel_attribute (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_each_field_should_have_an_editable_attribute (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_each_object_should_have_auto_created (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_field_names_should_always_be_available (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_hidden_flag (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_model_and_reverse_model_should_equal_on_relations (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_non_concrete_fields (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_non_editable_fields (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_null (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_related_fields (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_invalid_string (model_fields.test_durationfield.TestValidation) ... ok
+test_choices_validation_supports_named_groups (model_fields.test_integerfield.ValidationTests) ... ok
+test_enum_choices_cleans_valid_string (model_fields.test_integerfield.ValidationTests) ... ok
+test_enum_choices_invalid_input (model_fields.test_integerfield.ValidationTests) ... ok
+test_integerfield_cleans_valid_string (model_fields.test_integerfield.ValidationTests) ... ok
+test_integerfield_raises_error_on_empty_input (model_fields.test_integerfield.ValidationTests) ... ok
+test_integerfield_raises_error_on_invalid_intput (model_fields.test_integerfield.ValidationTests) ... ok
+test_integerfield_validates_zero_against_choices (model_fields.test_integerfield.ValidationTests) ... ok
+test_nullable_integerfield_cleans_none_on_null_and_blank_true (model_fields.test_integerfield.ValidationTests) ... ok
+test_nullable_integerfield_raises_error_with_blank_false (model_fields.test_integerfield.ValidationTests) ... ok
+test_callable_path (model_fields.test_filepathfield.FilePathFieldTests) ... ok
+test_path (model_fields.test_filepathfield.FilePathFieldTests) ... ok
+test_formfield (model_fields.test_jsonfield.TestFormField) ... ok
+test_formfield_custom_encoder_decoder (model_fields.test_jsonfield.TestFormField) ... ok
+test_deconstruct (model_fields.test_jsonfield.TestMethods) ... ok
+test_deconstruct_custom_encoder_decoder (model_fields.test_jsonfield.TestMethods) ... ok
+test_get_transforms (model_fields.test_jsonfield.TestMethods) ... ok
+test_key_transform_text_lookup_mixin_non_key_transform (model_fields.test_jsonfield.TestMethods) ... ok
+test_custom_encoder (model_fields.test_jsonfield.TestValidation) ... ok
+test_invalid_decoder (model_fields.test_jsonfield.TestValidation) ... ok
+test_invalid_encoder (model_fields.test_jsonfield.TestValidation) ... ok
+test_validation_error (model_fields.test_jsonfield.TestValidation) ... ok
+test_abstract_model_app_relative_foreign_key (model_fields.test_manytomanyfield.ManyToManyFieldTests) ... ok
+test_abstract_model_pending_operations (model_fields.test_manytomanyfield.ManyToManyFieldTests)
+Many-to-many fields declared on abstract models should not add lazy ... ok
+test_AutoField (model_fields.test_promises.PromiseTest) ... ok
+test_BinaryField (model_fields.test_promises.PromiseTest) ... ok
+test_BooleanField (model_fields.test_promises.PromiseTest) ... ok
+test_CharField (model_fields.test_promises.PromiseTest) ... ok
+test_DateField (model_fields.test_promises.PromiseTest) ... ok
+test_DateTimeField (model_fields.test_promises.PromiseTest) ... ok
+test_DecimalField (model_fields.test_promises.PromiseTest) ... ok
+test_EmailField (model_fields.test_promises.PromiseTest) ... ok
+test_FileField (model_fields.test_promises.PromiseTest) ... ok
+test_FilePathField (model_fields.test_promises.PromiseTest) ... ok
+test_FloatField (model_fields.test_promises.PromiseTest) ... ok
+test_GenericIPAddressField (model_fields.test_promises.PromiseTest) ... ok
+test_IPAddressField (model_fields.test_promises.PromiseTest) ... ok
+test_ImageField (model_fields.test_promises.PromiseTest) ... ok
+test_IntegerField (model_fields.test_promises.PromiseTest) ... ok
+test_PositiveBigIntegerField (model_fields.test_promises.PromiseTest) ... ok
+test_PositiveIntegerField (model_fields.test_promises.PromiseTest) ... ok
+test_PositiveSmallIntegerField (model_fields.test_promises.PromiseTest) ... ok
+test_SlugField (model_fields.test_promises.PromiseTest) ... ok
+test_SmallIntegerField (model_fields.test_promises.PromiseTest) ... ok
+test_TextField (model_fields.test_promises.PromiseTest) ... ok
+test_TimeField (model_fields.test_promises.PromiseTest) ... ok
+test_URLField (model_fields.test_promises.PromiseTest) ... ok
+test_deconstruct (model_fields.test_textfield.TestMethods) ... ok
+test_assignment_to_None (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Assigning ImageField to None clears dimensions. ... ok
+test_constructor (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Tests assigning an image field through the model's constructor. ... ok
+test_create (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Tests assigning an image in Manager.create(). ... ok
+test_default_value (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+The default value for an ImageField is an instance of ... ok
+test_dimensions (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Tests assignment using the field's save method and deletion using ... ok
+test_image_after_constructor (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Tests behavior when image is not passed in constructor. ... ok
+test_deconstruct (model_fields.test_uuid.TestMethods) ... ok
+test_to_python (model_fields.test_uuid.TestMethods) ... ok
+test_to_python_int_too_large (model_fields.test_uuid.TestMethods) ... ok
+test_to_python_int_values (model_fields.test_uuid.TestMethods) ... ok
+test_array_key_contains (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_json_field_contains"
+test_contained_by (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_json_field_contains"
+test_contained_by_unsupported (model_fields.test_jsonfield.TestQuerying) ... ok
+test_contains (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_json_field_contains"
+test_contains_contained_by_with_key_transform (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_json_field_contains"
+test_contains_primitives (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_primitives_in_json_field, supports_json_field_contains"
+test_contains_unsupported (model_fields.test_jsonfield.TestQuerying) ... ok
+test_deep_distinct (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_deep_lookup_array (model_fields.test_jsonfield.TestQuerying) ... ok
+test_deep_lookup_mixed (model_fields.test_jsonfield.TestQuerying) ... ok
+test_deep_lookup_objs (model_fields.test_jsonfield.TestQuerying) ... ok
+test_deep_lookup_transform (model_fields.test_jsonfield.TestQuerying) ... ok
+test_deep_values (model_fields.test_jsonfield.TestQuerying) ... ok
+test_exact (model_fields.test_jsonfield.TestQuerying) ... ok
+test_exact_complex (model_fields.test_jsonfield.TestQuerying) ... ok
+test_expression_wrapper_key_transform (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_any_keys (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_key (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_key_deep (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_key_list (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_key_null_value (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_keys (model_fields.test_jsonfield.TestQuerying) ... ok
+test_icontains (model_fields.test_jsonfield.TestQuerying) ... ok
+test_isnull (model_fields.test_jsonfield.TestQuerying) ... ok
+test_isnull_key (model_fields.test_jsonfield.TestQuerying) ... ok
+test_isnull_key_or_none (model_fields.test_jsonfield.TestQuerying) ... ok
+test_join_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_contains (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_json_field_contains"
+test_key_endswith (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_escape (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_icontains (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_iendswith (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_iexact (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_in (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_iregex (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_istartswith (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_quoted_string (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_regex (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_sql_injection (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): has_json_operators"
+test_key_sql_injection_escape (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_startswith (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_transform_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_transform_raw_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_values (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_values_boolean (model_fields.test_jsonfield.TestQuerying) ... ok
+test_lookup_exclude (model_fields.test_jsonfield.TestQuerying) ... ok
+test_lookup_exclude_nonexistent_key (model_fields.test_jsonfield.TestQuerying) ... ok
+test_lookups_with_key_transform (model_fields.test_jsonfield.TestQuerying) ... ok
+test_nested_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_nested_key_transform_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_nested_key_transform_on_subquery (model_fields.test_jsonfield.TestQuerying) ... ok
+test_nested_key_transform_raw_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_none_key (model_fields.test_jsonfield.TestQuerying) ... ok
+test_none_key_and_exact_lookup (model_fields.test_jsonfield.TestQuerying) ... ok
+test_none_key_exclude (model_fields.test_jsonfield.TestQuerying) ... ok
+test_obj_subquery_lookup (model_fields.test_jsonfield.TestQuerying) ... ok
+test_order_grouping_custom_decoder (model_fields.test_jsonfield.TestQuerying) ... ok
+test_ordering_by_transform (model_fields.test_jsonfield.TestQuerying) ... ok
+test_ordering_grouping_by_count (model_fields.test_jsonfield.TestQuerying) ... ok
+test_ordering_grouping_by_key_transform (model_fields.test_jsonfield.TestQuerying) ... ok
+test_shallow_list_lookup (model_fields.test_jsonfield.TestQuerying) ... ok
+test_shallow_lookup_obj_target (model_fields.test_jsonfield.TestQuerying) ... ok
+test_shallow_obj_lookup (model_fields.test_jsonfield.TestQuerying) ... ok
+test_usage_in_subquery (model_fields.test_jsonfield.TestQuerying) ... ok
+test_invalid_uuid (model_fields.test_uuid.TestValidation) ... ok
+test_uuid_instance_ok (model_fields.test_uuid.TestValidation) ... ok
+test_abstract_inherited_fields (model_fields.tests.BasicFieldTests)
+Field instances from abstract models are not equal. ... ok
+test_choices_form_class (model_fields.tests.BasicFieldTests)
+Can supply a custom choices form class to Field.formfield() ... ok
+test_deconstruct_nested_field (model_fields.tests.BasicFieldTests)
+deconstruct() uses __qualname__ for nested class support. ... ok
+test_field_instance_is_picklable (model_fields.tests.BasicFieldTests)
+Field instances can be pickled. ... ok
+test_field_name (model_fields.tests.BasicFieldTests)
+A defined field name (name="fieldname") is used instead of the model ... ok
+test_field_ordering (model_fields.tests.BasicFieldTests)
+Fields are ordered based on their creation. ... ok
+test_field_repr (model_fields.tests.BasicFieldTests)
+__repr__() of a field displays its name. ... ok
+test_field_repr_nested (model_fields.tests.BasicFieldTests)
+__repr__() uses __qualname__ for nested class support. ... ok
+test_field_str (model_fields.tests.BasicFieldTests) ... ok
+test_field_verbose_name (model_fields.tests.BasicFieldTests) ... ok
+test_formfield_disabled (model_fields.tests.BasicFieldTests)
+Field.formfield() sets disabled for fields with choices. ... ok
+test_show_hidden_initial (model_fields.tests.BasicFieldTests)
+Fields with choices respect show_hidden_initial as a kwarg to ... ok
+test_check (model_fields.tests.ChoicesTests) ... ok
+test_choices (model_fields.tests.ChoicesTests) ... ok
+test_flatchoices (model_fields.tests.ChoicesTests) ... ok
+test_formfield (model_fields.tests.ChoicesTests) ... ok
+test_invalid_choice (model_fields.tests.ChoicesTests) ... ok
+test_blank_in_choices (model_fields.tests.GetChoicesTests) ... ok
+test_blank_in_grouped_choices (model_fields.tests.GetChoicesTests) ... ok
+test_empty_choices (model_fields.tests.GetChoicesTests) ... ok
+test_lazy_strings_not_evaluated (model_fields.tests.GetChoicesTests) ... ok
+test_choices_and_field_display (model_fields.tests.GetFieldDisplayTests)
+get_choices() interacts with get_FIELD_display() to return the expected ... ok
+test_empty_iterator_choices (model_fields.tests.GetFieldDisplayTests)
+get_choices() works with empty iterators. ... ok
+test_get_FIELD_display_translated (model_fields.tests.GetFieldDisplayTests)
+A translated display value is coerced to str. ... ok
+test_iterator_choices (model_fields.tests.GetFieldDisplayTests)
+get_choices() works with Iterators. ... ok
+test_overriding_FIELD_display (model_fields.tests.GetFieldDisplayTests) ... ok
+test_overriding_inherited_FIELD_display (model_fields.tests.GetFieldDisplayTests) ... ok
+test_dumping (model_fields.test_durationfield.TestSerialization) ... ok
+test_loading (model_fields.test_durationfield.TestSerialization) ... ok
+test_annotated_default_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_annotated_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_annotated_values_default_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_cleared_default_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_empty_queryset (queries.tests.QuerysetOrderedTests) ... ok
+test_explicit_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_no_default_or_explicit_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_order_by_extra (queries.tests.QuerysetOrderedTests) ... ok
+test_dumping (model_fields.test_uuid.TestSerialization) ... ok
+test_loading (model_fields.test_uuid.TestSerialization) ... ok
+test_nullable_loading (model_fields.test_uuid.TestSerialization) ... ok
+test_dumping (model_fields.test_jsonfield.TestSerialization) ... ok
+test_loading (model_fields.test_jsonfield.TestSerialization) ... ok
+test_xml_serialization (model_fields.test_jsonfield.TestSerialization) ... ok
+test_assignment_to_None (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Assigning ImageField to None clears dimensions. ... ok
+test_constructor (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Tests assigning an image field through the model's constructor. ... ok
+test_create (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Tests assigning an image in Manager.create(). ... ok
+test_default_value (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+The default value for an ImageField is an instance of ... ok
+test_dimensions (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Tests assignment using the field's save method and deletion using ... ok
+test_image_after_constructor (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Tests behavior when image is not passed in constructor. ... ok
+test_AB_ACB (queries.tests.UnionTests) ... ok
+test_A_AB (queries.tests.UnionTests) ... ok
+test_A_AB2 (queries.tests.UnionTests) ... ok
+test_BAB_BAC (queries.tests.UnionTests) ... ok
+test_BAB_BACB (queries.tests.UnionTests) ... ok
+test_BA_BCA__BAB_BAC_BCA (queries.tests.UnionTests) ... ok
+test_avoid_infinite_loop_on_too_many_subqueries (queries.tests.Queries1Tests) ... ok
+test_common_mixed_case_foreign_keys (queries.tests.Queries1Tests)
+Valid query should be generated when fields fetched from joined tables ... ok
+test_deferred_load_qs_pickling (queries.tests.Queries1Tests) ... ok
+test_double_exclude (queries.tests.Queries1Tests) ... ok
+test_error_raised_on_filter_with_dictionary (queries.tests.Queries1Tests) ... ok
+test_exclude (queries.tests.Queries1Tests) ... ok
+test_exclude_in (queries.tests.Queries1Tests) ... ok
+test_excluded_intermediary_m2m_table_joined (queries.tests.Queries1Tests) ... ok
+test_field_with_filterable (queries.tests.Queries1Tests) ... ok
+test_get_clears_ordering (queries.tests.Queries1Tests)
+get() should clear ordering for optimization purposes. ... ok
+test_heterogeneous_qs_combination (queries.tests.Queries1Tests) ... ok
+test_lookup_constraint_fielderror (queries.tests.Queries1Tests) ... ok
+test_negate_field (queries.tests.Queries1Tests) ... ok
+test_nested_exclude (queries.tests.Queries1Tests) ... ok
+test_order_by_join_unref (queries.tests.Queries1Tests)
+This test is related to the above one, testing that there aren't ... ok
+test_order_by_rawsql (queries.tests.Queries1Tests) ... ok
+test_order_by_tables (queries.tests.Queries1Tests) ... ok
+test_reasonable_number_of_subq_aliases (queries.tests.Queries1Tests) ... ok
+test_subquery_condition (queries.tests.Queries1Tests) ... ok
+test_ticket10205 (queries.tests.Queries1Tests) ... ok
+test_ticket10432 (queries.tests.Queries1Tests) ... ok
+test_ticket1050 (queries.tests.Queries1Tests) ... ok
+test_ticket10742 (queries.tests.Queries1Tests) ... ok
+test_ticket17429 (queries.tests.Queries1Tests)
+Meta.ordering=None works the same as Meta.ordering=[] ... ok
+test_ticket1801 (queries.tests.Queries1Tests) ... ok
+test_ticket19672 (queries.tests.Queries1Tests) ... ok
+test_ticket2091 (queries.tests.Queries1Tests) ... ok
+test_ticket2253 (queries.tests.Queries1Tests) ... ok
+test_ticket2306 (queries.tests.Queries1Tests) ... ok
+test_ticket2400 (queries.tests.Queries1Tests) ... ok
+test_ticket2496 (queries.tests.Queries1Tests) ... ok
+test_ticket3037 (queries.tests.Queries1Tests) ... ok
+test_ticket3141 (queries.tests.Queries1Tests) ... ok
+test_ticket4358 (queries.tests.Queries1Tests) ... ok
+test_ticket4464 (queries.tests.Queries1Tests) ... ok
+test_ticket4510 (queries.tests.Queries1Tests) ... ok
+test_ticket6074 (queries.tests.Queries1Tests) ... ok
+test_ticket6154 (queries.tests.Queries1Tests) ... ok
+test_ticket6981 (queries.tests.Queries1Tests) ... ok
+test_ticket7076 (queries.tests.Queries1Tests) ... ok
+test_ticket7096 (queries.tests.Queries1Tests) ... ok
+test_ticket7155 (queries.tests.Queries1Tests) ... ok
+test_ticket7181 (queries.tests.Queries1Tests) ... ok
+test_ticket7235 (queries.tests.Queries1Tests) ... ok
+test_ticket7277 (queries.tests.Queries1Tests) ... ok
+test_ticket7323 (queries.tests.Queries1Tests) ... ok
+test_ticket7378 (queries.tests.Queries1Tests) ... ok
+test_ticket7791 (queries.tests.Queries1Tests) ... ok
+test_ticket7813 (queries.tests.Queries1Tests) ... ok
+test_ticket8439 (queries.tests.Queries1Tests) ... ok
+test_ticket9926 (queries.tests.Queries1Tests) ... ok
+test_ticket9985 (queries.tests.Queries1Tests) ... ok
+test_ticket9997 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_1 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_2 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_3 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_4 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_5 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_6 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_7 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_8 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_combine (queries.tests.Queries1Tests) ... ok
+test_ticket_20250 (queries.tests.Queries1Tests) ... ok
+test_tickets_1878_2939 (queries.tests.Queries1Tests) ... ok
+test_tickets_2076_7256 (queries.tests.Queries1Tests) ... ok
+test_tickets_2080_3592 (queries.tests.Queries1Tests) ... ok
+test_tickets_2874_3002 (queries.tests.Queries1Tests) ... ok
+test_tickets_4088_4306 (queries.tests.Queries1Tests) ... ok
+test_tickets_5321_7070 (queries.tests.Queries1Tests) ... ok
+test_tickets_5324_6704 (queries.tests.Queries1Tests) ... ok
+test_tickets_6180_6203 (queries.tests.Queries1Tests) ... ok
+test_tickets_7087_12242 (queries.tests.Queries1Tests) ... ok
+test_tickets_7204_7506 (queries.tests.Queries1Tests) ... ok
+test_tickets_7448_7707 (queries.tests.Queries1Tests) ... ok
+test_assignment_to_None (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Assigning ImageField to None clears dimensions. ... ok
+test_constructor (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Tests assigning an image field through the model's constructor. ... ok
+test_create (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Tests assigning an image in Manager.create(). ... ok
+test_default_value (model_fields.test_imagefield.ImageFieldUsingFileTests)
+The default value for an ImageField is an instance of ... ok
+test_dimensions (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Tests assignment using the field's save method and deletion using ... ok
+test_image_after_constructor (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Tests behavior when image is not passed in constructor. ... ok
+test_unsaved_fk (model_fields.test_uuid.TestAsPrimaryKeyTransactionTests) ... ok
+test_booleanfield (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_custom_db_columns (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_custom_pk (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_datetime_field (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_empty_objects (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_falsey_pk_value (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_field_references (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_inherited_fields (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_invalid_batch_size (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_ipaddressfield (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_json_field (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_large_batch (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_no_fields (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_nonexistent_field (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_only_concrete_fields_allowed (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_returns_number_of_rows_updated (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_update_custom_primary_key (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_update_primary_key (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_defer (model_fields.test_imagefield.ImageFieldTests) ... ok
+test_delete_when_missing (model_fields.test_imagefield.ImageFieldTests)
+Bug #8175: correctly delete an object where the file no longer ... ok
+test_equal_notequal_hash (model_fields.test_imagefield.ImageFieldTests)
+Bug #9786: Ensure '==' and '!=' work correctly. ... ok
+test_instantiate_missing (model_fields.test_imagefield.ImageFieldTests)
+If the underlying file is unavailable, still create instantiate the ... ok
+test_pickle (model_fields.test_imagefield.ImageFieldTests)
+ImageField can be pickled, unpickled, and that the image of ... ok
+test_size_method (model_fields.test_imagefield.ImageFieldTests)
+Bug #8534: FileField.size should not leave the file open. ... ok
+test_assignment_to_None (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Assigning ImageField to None clears dimensions. ... ok
+test_constructor (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Tests assigning an image field through the model's constructor. ... ok
+test_create (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Tests assigning an image in Manager.create(). ... ok
+test_default_value (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+The default value for an ImageField is an instance of ... ok
+test_dimensions (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Tests assignment using the field's save method and deletion using ... ok
+test_image_after_constructor (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Tests behavior when image is not passed in constructor. ... ok
+test_assignment (model_fields.test_imagefield.TwoImageFieldTests) ... ok
+test_constructor (model_fields.test_imagefield.TwoImageFieldTests) ... ok
+test_create (model_fields.test_imagefield.TwoImageFieldTests) ... ok
+test_dimensions (model_fields.test_imagefield.TwoImageFieldTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.TwoImageFieldTests) ... ok
+
+======================================================================
+ERROR: updates (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.8/unittest/case.py", line 60, in testPartExecutor
+    yield
+  File "/opt/miniconda3/envs/testbed/lib/python3.8/unittest/case.py", line 676, in run
+    self._callTestMethod(testMethod)
+  File "/opt/miniconda3/envs/testbed/lib/python3.8/unittest/case.py", line 633, in _callTestMethod
+    method()
+  File "/opt/miniconda3/envs/testbed/lib/python3.8/unittest/loader.py", line 34, in testFailure
+    raise self._exception
+ImportError: Failed to import test module: updates
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/lib/python3.8/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'updates'
+
+
+----------------------------------------------------------------------
+Ran 840 tests in 1.895s
+
+FAILED (errors=1, skipped=19, expected failures=2)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+ERROR conda.cli.main_run:execute(124): `conda run python tests/runtests.py queries model_fields updates -v 2` failed. (See above for error)
+
+===== 2026-12-22T20:38:45Z | docker exec qwen-django__django-14559 | labels: queries model_fields update select_for_update | exit=0 =====
+Testing against Django installed in '/testbed/django' with up to 12 processes
+Importing application model_fields
+Importing application queries
+Importing application select_for_update
+Importing application update
+Found 896 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, model_fields, queries, select_for_update, sessions, staticfiles, update
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table model_fields_foo
+    Creating table model_fields_bar
+    Creating table model_fields_whiz
+    Creating table model_fields_whizdelayed
+    Creating table model_fields_whiziter
+    Creating table model_fields_whiziterempty
+    Creating table model_fields_choiceful
+    Creating table model_fields_bigd
+    Creating table model_fields_floatmodel
+    Creating table model_fields_bigs
+    Creating table model_fields_unicodeslugfield
+    Creating table model_fields_automodel
+    Creating table model_fields_bigautomodel
+    Creating table model_fields_smallautomodel
+    Creating table model_fields_smallintegermodel
+    Creating table model_fields_integermodel
+    Creating table model_fields_bigintegermodel
+    Creating table model_fields_positivebigintegermodel
+    Creating table model_fields_positivesmallintegermodel
+    Creating table model_fields_positiveintegermodel
+    Creating table model_fields_post
+    Creating table model_fields_nullbooleanmodel
+    Creating table model_fields_booleanmodel
+    Creating table model_fields_datetimemodel
+    Creating table model_fields_durationmodel
+    Creating table model_fields_nulldurationmodel
+    Creating table model_fields_primarykeycharmodel
+    Creating table model_fields_fkstobooleans
+    Creating table model_fields_fktochar
+    Creating table model_fields_renamedfield
+    Creating table model_fields_verbosenamefield
+    Creating table model_fields_genericipaddress
+    Creating table model_fields_decimallessthanone
+    Creating table model_fields_fieldclassattributemodel
+    Creating table model_fields_datamodel
+    Creating table model_fields_document
+    Creating table model_fields_person
+    Creating table model_fields_personwithheight
+    Creating table model_fields_personwithheightandwidth
+    Creating table model_fields_persondimensionsfirst
+    Creating table model_fields_persontwoimages
+    Creating table model_fields_jsonmodel
+    Creating table model_fields_nullablejsonmodel
+    Creating table model_fields_relatedjsonmodel
+    Creating table model_fields_allfieldsmodel
+    Creating table model_fields_manytomany
+    Creating table model_fields_uuidmodel
+    Creating table model_fields_nullableuuidmodel
+    Creating table model_fields_primarykeyuuidmodel
+    Creating table model_fields_relatedtouuidmodel
+    Creating table model_fields_uuidchild
+    Creating table model_fields_uuidgrandchild
+    Creating table queries_dumbcategory
+    Creating table queries_namedcategory
+    Creating table queries_tag
+    Creating table queries_note
+    Creating table queries_annotation
+    Creating table queries_datetimepk
+    Creating table queries_extrainfo
+    Creating table queries_author
+    Creating table queries_item
+    Creating table queries_report
+    Creating table queries_reportcomment
+    Creating table queries_ranking
+    Creating table queries_cover
+    Creating table queries_number
+    Creating table queries_valid
+    Creating table queries_x
+    Creating table queries_y
+    Creating table queries_loopx
+    Creating table queries_loopy
+    Creating table queries_loopz
+    Creating table queries_managedmodel
+    Creating table queries_detail
+    Creating table queries_member
+    Creating table queries_child
+    Creating table queries_custompk
+    Creating table queries_related
+    Creating table queries_custompktag
+    Creating table queries_celebrity
+    Creating table queries_tvchef
+    Creating table queries_fan
+    Creating table queries_leafa
+    Creating table queries_leafb
+    Creating table queries_join
+    Creating table queries_reservedname
+    Creating table queries_sharedconnection
+    Creating table queries_pointera
+    Creating table queries_pointerb
+    Creating table queries_singleobject
+    Creating table queries_relatedobject
+    Creating table queries_plaything
+    Creating table queries_article
+    Creating table queries_food
+    Creating table queries_eaten
+    Creating table queries_node
+    Creating table queries_objecta
+    Creating table queries_childobjecta
+    Creating table queries_objectb
+    Creating table queries_objectc
+    Creating table queries_simplecategory
+    Creating table queries_specialcategory
+    Creating table queries_categoryitem
+    Creating table queries_mixedcasefieldcategoryitem
+    Creating table queries_mixedcasedbcolumncategoryitem
+    Creating table queries_onetoonecategory
+    Creating table queries_categoryrelationship
+    Creating table queries_commonmixedcaseforeignkeys
+    Creating table queries_nullablename
+    Creating table queries_modeld
+    Creating table queries_modelc
+    Creating table queries_modelb
+    Creating table queries_modela
+    Creating table queries_job
+    Creating table queries_jobresponsibilities
+    Creating table queries_responsibility
+    Creating table queries_fk1
+    Creating table queries_fk2
+    Creating table queries_fk3
+    Creating table queries_basea
+    Creating table queries_identifier
+    Creating table queries_program
+    Creating table queries_channel
+    Creating table queries_book
+    Creating table queries_chapter
+    Creating table queries_paragraph
+    Creating table queries_page
+    Creating table queries_myobject
+    Creating table queries_order
+    Creating table queries_orderitem
+    Creating table queries_baseuser
+    Creating table queries_task
+    Creating table queries_staff
+    Creating table queries_staffuser
+    Creating table queries_ticket21203parent
+    Creating table queries_ticket21203child
+    Creating table queries_person
+    Creating table queries_company
+    Creating table queries_employment
+    Creating table queries_school
+    Creating table queries_student
+    Creating table queries_classroom
+    Creating table queries_teacher
+    Creating table queries_ticket23605aparent
+    Creating table queries_ticket23605a
+    Creating table queries_ticket23605b
+    Creating table queries_ticket23605c
+    Creating table Individual
+    Creating table RelatedIndividual
+    Creating table queries_customdbcolumn
+    Creating table queries_returningmodel
+    Creating table queries_nonintegerpkreturningmodel
+    Creating table queries_jsonfieldnullable
+    Creating table select_for_update_entity
+    Creating table select_for_update_country
+    Creating table select_for_update_eucountry
+    Creating table select_for_update_city
+    Creating table select_for_update_eucity
+    Creating table select_for_update_citycountryproxy
+    Creating table select_for_update_person
+    Creating table select_for_update_personprofile
+    Creating table update_datapoint
+    Creating table update_relatedpoint
+    Creating table update_a
+    Creating table update_b
+    Creating table update_c
+    Creating table update_d
+    Creating table update_foo
+    Creating table update_bar
+    Creating table update_uniquenumber
+    Creating table update_uniquenumberchild
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (1 silenced).
+
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_message (queries.test_explain.ExplainUnsupportedTests) ... skipped 'Database has feature(s) supports_explaining_query_execution'
+test_no_extra_params (queries.tests.DefaultValuesInsertTest)
+Can create an instance of a model with only the PK field (#17056)." ... ok
+test_in_list_limit (queries.tests.ConditionalTests) ... ok
+test_infinite_loop (queries.tests.ConditionalTests) ... ok
+test_null_ordering_added (queries.tests.ConditionalTests) ... skipped "Database doesn't support feature(s): requires_explicit_null_ordering_when_grouping"
+test_evaluated_queryset_as_argument (queries.tests.CloneTests)
+#13227 -- If a queryset is already evaluated, it can still be used as a query arg ... ok
+test_no_fields_cloning (queries.tests.CloneTests)
+Cloning a queryset does not get out of hand. While complete ... ok
+test_no_model_options_cloning (queries.tests.CloneTests)
+Cloning a queryset does not get out of hand. While complete ... ok
+test_default_iterator_chunk_size (queries.test_iterator.QuerySetIteratorTests) ... ok
+test_iterator_chunk_size (queries.test_iterator.QuerySetIteratorTests) ... ok
+test_iterator_invalid_chunk_size (queries.test_iterator.QuerySetIteratorTests) ... ok
+test_no_chunked_reads (queries.test_iterator.QuerySetIteratorTests)
+If the database backend doesn't support chunked reads, then the ... ok
+test_ticket8597 (queries.tests.ComparisonTests) ... ok
+test_basic (queries.test_explain.ExplainTests) ... ok
+test_mysql_analyze (queries.test_explain.ExplainTests) ... skipped 'MariaDB and MySQL >= 8.0.18 specific.'
+test_mysql_text_to_traditional (queries.test_explain.ExplainTests) ... skipped 'MySQL specific'
+test_postgres_options (queries.test_explain.ExplainTests) ... skipped 'PostgreSQL specific'
+test_unknown_format (queries.test_explain.ExplainTests) ... ok
+test_unknown_options (queries.test_explain.ExplainTests) ... ok
+test_basic (queries.test_contains.ContainsTests) ... ok
+test_evaluated_queryset (queries.test_contains.ContainsTests) ... ok
+test_obj_type (queries.test_contains.ContainsTests) ... ok
+test_proxy_model (queries.test_contains.ContainsTests) ... ok
+test_unsaved_obj (queries.test_contains.ContainsTests) ... ok
+test_values (queries.test_contains.ContainsTests) ... ok
+test_wrong_model (queries.test_contains.ContainsTests) ... ok
+test_ticket_7302 (queries.tests.EscapingTests) ... ok
+test_ticket7371 (queries.tests.CustomPkTests) ... ok
+test_double_subquery_in (queries.tests.DoubleInSubqueryTests) ... ok
+test_bulk_insert (queries.test_db_returning.ReturningValuesTests) ... ok
+test_insert_returning (queries.test_db_returning.ReturningValuesTests) ... ok
+test_insert_returning_multiple (queries.test_db_returning.ReturningValuesTests) ... ok
+test_insert_returning_non_integer (queries.test_db_returning.ReturningValuesTests) ... ok
+test_ticket7872 (queries.tests.DisjunctiveFilterTests) ... ok
+test_ticket8283 (queries.tests.DisjunctiveFilterTests) ... ok
+test_21001 (queries.tests.EmptyStringsAsNullTest) ... ok
+test_direct_exclude (queries.tests.EmptyStringsAsNullTest) ... ok
+test_joined_exclude (queries.tests.EmptyStringsAsNullTest) ... ok
+test_ticket15786 (queries.tests.Exclude15786) ... ok
+test_ticket_21787 (queries.tests.ForeignKeyToBaseExcludeTests) ... ok
+test_primary_key (queries.tests.IsNullTests) ... ok
+test_to_field (queries.tests.IsNullTests) ... ok
+test_exists (queries.tests.ExistsSql) ... ok
+test_ticket_18414 (queries.tests.ExistsSql) ... ok
+test_ticket_18414_distinct_on (queries.tests.ExistsSql) ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_col_not_in_list_containing_null (queries.tests.NullInExcludeTest)
+The following case is not handled properly because ... expected failure
+test_double_exclude (queries.tests.NullInExcludeTest) ... ok
+test_null_in_exclude_qs (queries.tests.NullInExcludeTest) ... ok
+test_evaluated_proxy_count (queries.tests.ProxyQueryCleanupTest)
+Generating the query string doesn't alter the query's state ... ok
+test_exclude_plain (queries.tests.ExcludeTest17600)
+This should exclude Orders which have some items with status 1 ... ok
+test_exclude_plain_distinct (queries.tests.ExcludeTest17600)
+This should exclude Orders which have some items with status 1 ... ok
+test_exclude_with_q_is_equal_to_plain_exclude (queries.tests.ExcludeTest17600)
+Using exclude(condition) and exclude(Q(condition)) should ... ok
+test_exclude_with_q_is_equal_to_plain_exclude_variation (queries.tests.ExcludeTest17600)
+Using exclude(condition) and exclude(Q(condition)) should ... ok
+test_exclude_with_q_object_distinct (queries.tests.ExcludeTest17600)
+This should exclude Orders which have some items with status 1 ... ok
+test_exclude_with_q_object_no_distinct (queries.tests.ExcludeTest17600)
+This should exclude Orders which have some items with status 1 ... ok
+test_only_orders_with_all_items_having_status_1 (queries.tests.ExcludeTest17600)
+This should only return orders having ALL items set to status 1, or ... expected failure
+test_join_already_in_query (queries.tests.NullableRelOrderingTests) ... ok
+test_ticket10028 (queries.tests.NullableRelOrderingTests) ... ok
+test_exclude_many_to_many (queries.tests.ManyToManyExcludeTest) ... ok
+test_ticket_12823 (queries.tests.ManyToManyExcludeTest) ... ok
+test_disjunction_promotion1 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion2 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion3 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion3_demote (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion4 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion4_demote (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion5_demote (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion6 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion7 (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion_fexpression (queries.tests.DisjunctionPromotionTests) ... ok
+test_disjunction_promotion_select_related (queries.tests.DisjunctionPromotionTests) ... ok
+test_fk_reuse (queries.tests.JoinReuseTest) ... ok
+test_fk_reuse_annotation (queries.tests.JoinReuseTest) ... ok
+test_fk_reuse_disjunction (queries.tests.JoinReuseTest) ... ok
+test_fk_reuse_order_by (queries.tests.JoinReuseTest) ... ok
+test_fk_reuse_select_related (queries.tests.JoinReuseTest) ... ok
+test_inverted_q_across_relations (queries.tests.JoinReuseTest)
+When a trimmable join is specified in the query (here school__), the ... ok
+test_revfk_noreuse (queries.tests.JoinReuseTest) ... ok
+test_revo2o_reuse (queries.tests.JoinReuseTest) ... ok
+test_ticket22023 (queries.tests.Queries3Tests) ... ok
+test_ticket7107 (queries.tests.Queries3Tests) ... ok
+test_ticket8683 (queries.tests.Queries3Tests) ... ok
+test_batch_size (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_foreign_keys_do_not_lookup (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_functions (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_multiple_fields (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_set_field_to_null (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_set_mixed_fields_to_null (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_simple (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_unsaved_models (queries.test_bulk_update.BulkUpdateNoteTests) ... ok
+test_ticket12239 (queries.tests.Queries2Tests) ... ok
+test_ticket4289 (queries.tests.Queries2Tests) ... ok
+test_ticket7759 (queries.tests.Queries2Tests) ... ok
+test_ticket14729 (queries.tests.RawQueriesTests) ... ok
+test_or_with_both_slice (queries.tests.QuerySetBitwiseOperationTests) ... ok
+test_or_with_both_slice_and_ordering (queries.tests.QuerySetBitwiseOperationTests) ... ok
+test_or_with_lhs_slice (queries.tests.QuerySetBitwiseOperationTests) ... ok
+test_or_with_rhs_slice (queries.tests.QuerySetBitwiseOperationTests) ... ok
+test_subquery_aliases (queries.tests.QuerySetBitwiseOperationTests) ... ok
+test_ticket_19964 (queries.tests.RelabelCloneTest) ... ok
+test_reverse_trimming (queries.tests.ReverseJoinTrimmingTest) ... ok
+test_isnull_filter_promotion (queries.tests.NullJoinPromotionOrTest) ... ok
+test_null_join_demotion (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_17886 (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_21366 (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_21748 (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_21748_complex_filter (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_21748_double_negated_and (queries.tests.NullJoinPromotionOrTest) ... ok
+test_ticket_21748_double_negated_or (queries.tests.NullJoinPromotionOrTest) ... ok
+test_exclude_multivalued_exists (queries.tests.ExcludeTests) ... ok
+test_exclude_nullable_fields (queries.tests.ExcludeTests) ... ok
+test_exclude_reverse_fk_field_ref (queries.tests.ExcludeTests) ... ok
+test_exclude_subquery (queries.tests.ExcludeTests) ... ok
+test_exclude_with_circular_fk_relation (queries.tests.ExcludeTests) ... ok
+test_subquery_exclude_outerref (queries.tests.ExcludeTests) ... ok
+test_ticket14511 (queries.tests.ExcludeTests) ... ok
+test_to_field (queries.tests.ExcludeTests) ... ok
+test_col_alias_quoted (queries.tests.Queries6Tests) ... ok
+test_distinct_ordered_sliced_subquery_aggregation (queries.tests.Queries6Tests) ... ok
+test_multiple_columns_with_the_same_name_slice (queries.tests.Queries6Tests) ... ok
+test_nested_queries_sql (queries.tests.Queries6Tests) ... ok
+test_parallel_iterators (queries.tests.Queries6Tests) ... ok
+test_ticket3739 (queries.tests.Queries6Tests) ... ok
+test_ticket_11320 (queries.tests.Queries6Tests) ... ok
+test_tickets_8921_9188 (queries.tests.Queries6Tests) ... ok
+test_ticket_21879 (queries.tests.ReverseM2MCustomPkTests) ... ok
+test_tickets_3045_3288 (queries.tests.SelectRelatedTests) ... ok
+test_ticket_24278 (queries.tests.TestTicket24279) ... ok
+test_ticket_12807 (queries.tests.Ticket12807Tests) ... ok
+test_extra_select_literal_percent_s (queries.tests.Queries5Tests) ... ok
+test_ordering (queries.tests.Queries5Tests) ... ok
+test_ticket5261 (queries.tests.Queries5Tests) ... ok
+test_ticket7045 (queries.tests.Queries5Tests) ... ok
+test_ticket7256 (queries.tests.Queries5Tests) ... ok
+test_ticket9848 (queries.tests.Queries5Tests) ... ok
+test_can_combine_queries_using_and_and_or_operators (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_can_get_items_using_index_and_slice_notation (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_can_get_number_of_items_in_queryset_using_standard_len (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_invalid_index (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_can_slice_again_after_slicing (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_cannot_combine_queries_once_sliced (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_cannot_filter_queryset_once_sliced (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_cannot_reorder_queryset_once_sliced (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_negative_indexing_not_supported_for_range (queries.tests.QuerySetSupportsPythonIdioms)
+hint: inverting your ordering might do what you need ... ok
+test_slicing_negative_indexing_not_supported_for_single_element (queries.tests.QuerySetSupportsPythonIdioms)
+hint: inverting your ordering might do what you need ... ok
+test_slicing_with_steps_can_be_used (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_with_tests_is_not_lazy (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_slicing_without_step_is_lazy (queries.tests.QuerySetSupportsPythonIdioms) ... ok
+test_ticket_24605 (queries.tests.TestTicket24605)
+Subquery table names should be quoted. ... ok
+test_correct_lookup (queries.tests.RelatedLookupTypeTests)
+When passing proxy model objects, child objects, or parent objects, ... ok
+test_values_queryset_lookup (queries.tests.RelatedLookupTypeTests)
+#23396 - Ensure ValueQuerySets are not checked for compatibility with the lookup field ... ok
+test_wrong_backward_lookup (queries.tests.RelatedLookupTypeTests)
+A ValueError is raised when the incorrect object type is passed to a ... ok
+test_wrong_type_lookup (queries.tests.RelatedLookupTypeTests)
+A ValueError is raised when the incorrect object type is passed to a ... ok
+test_ticket_14056 (queries.tests.Ticket14056Tests) ... ok
+test_ticket7778 (queries.tests.SubclassFKTests) ... ok
+test_ticket_21203 (queries.tests.Ticket21203Tests) ... ok
+test_ticket_20101 (queries.tests.Ticket20101Tests)
+Tests QuerySet ORed combining in exclude subquery case. ... ok
+test_ticket_20788 (queries.tests.Ticket20788Tests) ... ok
+test_ticket_23622 (queries.tests.Ticket23622Tests)
+Make sure __pk__in and __in work the same for related fields when ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_ticket_22429 (queries.tests.Ticket22429Tests) ... ok
+test_ticket_20955 (queries.tests.Ticket20955Tests) ... ok
+test_values_in_subquery (queries.tests.ValuesSubqueryTests) ... ok
+test_ticket_23605 (queries.tests.Ticket23605Tests) ... ok
+test_non_nullable_fk_not_promoted (queries.tests.ValuesJoinPromotionTests) ... ok
+test_ticket_21376 (queries.tests.ValuesJoinPromotionTests) ... ok
+test_values_no_promotion_for_existing (queries.tests.ValuesJoinPromotionTests) ... ok
+test_combining_multiple_models (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_count_difference (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_count_intersection (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_count_union (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_count_union_empty_result (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_difference_with_empty_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_difference_with_values (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_empty_qs_union_with_ordered_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_exists_difference (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_exists_intersection (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_exists_union (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_exists_union_empty_result (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_get_difference (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_get_intersection (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_get_union (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_get_with_filters_unsupported_on_combined_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_intersection_with_empty_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_intersection_with_values (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_limits (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_order_by_same_type (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_order_raises_on_non_selected_column (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_ordering (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_ordering_by_alias (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_ordering_by_f_expression (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_ordering_by_f_expression_and_alias (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_ordering_subqueries (queries.test_qs_combinators.QuerySetSetOperationTests) ... skipped "Database doesn't support feature(s): supports_slicing_ordering_in_compound"
+test_qs_with_subcompound_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_simple_difference (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_simple_intersection (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_simple_union (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_distinct (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_multiple_models_with_values_list_and_order (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_multiple_models_with_values_list_and_order_by_extra_select (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_none (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_empty_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_extra_and_values_list (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_two_annotated_values_list (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_values (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_values_list_and_order (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_values_list_and_order_on_annotation (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_union_with_values_list_on_annotated_and_unannotated (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_unsupported_intersection_raises_db_error (queries.test_qs_combinators.QuerySetSetOperationTests) ... skipped 'Database has feature(s) supports_select_intersection'
+test_unsupported_operations_on_combined_qs (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_unsupported_ordering_slicing_raises_db_error (queries.test_qs_combinators.QuerySetSetOperationTests) ... ok
+test_distinct_ordered_sliced_subquery (queries.tests.SubqueryTests) ... ok
+test_ordered_subselect (queries.tests.SubqueryTests)
+Subselects honor any manual ordering ... ok
+test_related_sliced_subquery (queries.tests.SubqueryTests)
+Related objects constraints can safely contain sliced subqueries. ... ok
+test_slice_subquery_and_query (queries.tests.SubqueryTests)
+Slice a query that has a sliced subquery ... ok
+test_sliced_delete (queries.tests.SubqueryTests)
+Delete queries can safely contain sliced subqueries ... ok
+test_empty_resultset_sql (queries.tests.WeirdQuerysetSlicingTests) ... ok
+test_empty_sliced_subquery (queries.tests.WeirdQuerysetSlicingTests) ... ok
+test_empty_sliced_subquery_exclude (queries.tests.WeirdQuerysetSlicingTests) ... ok
+test_tickets_7698_10202 (queries.tests.WeirdQuerysetSlicingTests) ... ok
+test_zero_length_values_slicing (queries.tests.WeirdQuerysetSlicingTests) ... ok
+test_backend_range_save (model_fields.test_integerfield.BigIntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.BigIntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.BigIntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.BigIntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.BigIntegerFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_integerfield.BigIntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.BigIntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.BigIntegerFieldTests) ... ok
+test_backend_range_save (model_fields.test_autofield.AutoFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_autofield.AutoFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_autofield.AutoFieldTests) ... ok
+test_documented_range (model_fields.test_autofield.AutoFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_autofield.AutoFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_autofield.AutoFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_autofield.AutoFieldTests) ... ok
+test_types (model_fields.test_autofield.AutoFieldTests) ... ok
+test_backend_range_save (model_fields.test_autofield.BigAutoFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_autofield.BigAutoFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_autofield.BigAutoFieldTests) ... ok
+test_documented_range (model_fields.test_autofield.BigAutoFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_autofield.BigAutoFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_autofield.BigAutoFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_autofield.BigAutoFieldTests) ... ok
+test_types (model_fields.test_autofield.BigAutoFieldTests) ... ok
+test_backend_range_save (model_fields.test_integerfield.IntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.IntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.IntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.IntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.IntegerFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_integerfield.IntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.IntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.IntegerFieldTests) ... ok
+test_in_query (queries.tests.ToFieldTests) ... ok
+test_in_subquery (queries.tests.ToFieldTests) ... ok
+test_nested_in_subquery (queries.tests.ToFieldTests) ... ok
+test_recursive_fk (queries.tests.ToFieldTests) ... ok
+test_recursive_fk_reverse (queries.tests.ToFieldTests) ... ok
+test_reverse_in (queries.tests.ToFieldTests) ... ok
+test_single_object (queries.tests.ToFieldTests) ... ok
+test_single_object_reverse (queries.tests.ToFieldTests) ... ok
+test_extra_multiple_select_params_values_order_by (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_select_params_values_order_in_extra (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_values (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_values_list (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_values_order_in_extra (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_values_order_multiple (queries.tests.ValuesQuerysetTests) ... ok
+test_extra_values_order_twice (queries.tests.ValuesQuerysetTests) ... ok
+test_field_error_values_list (queries.tests.ValuesQuerysetTests) ... ok
+test_flat_extra_values_list (queries.tests.ValuesQuerysetTests) ... ok
+test_flat_values_list (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_bad_field_name (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_expression (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_expression_with_default_alias (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_flat (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_with_fields (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_list_without_fields (queries.tests.ValuesQuerysetTests) ... ok
+test_named_values_pickle (queries.tests.ValuesQuerysetTests) ... ok
+test_backend_range_save (model_fields.test_autofield.SmallAutoFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_autofield.SmallAutoFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_autofield.SmallAutoFieldTests) ... ok
+test_documented_range (model_fields.test_autofield.SmallAutoFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_autofield.SmallAutoFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_autofield.SmallAutoFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_autofield.SmallAutoFieldTests) ... ok
+test_types (model_fields.test_autofield.SmallAutoFieldTests) ... ok
+test_exact (model_fields.test_durationfield.TestQuerying) ... ok
+test_gt (model_fields.test_durationfield.TestQuerying) ... ok
+test_assignment_from_choice_enum (model_fields.test_charfield.TestCharField) ... ok
+test_emoji (model_fields.test_charfield.TestCharField) ... ok
+test_lookup_integer_in_charfield (model_fields.test_charfield.TestCharField) ... ok
+test_max_length_passed_to_formfield (model_fields.test_charfield.TestCharField)
+CharField passes its max_length attribute to form fields created using ... ok
+test_create_empty (model_fields.test_durationfield.TestSaveLoad) ... ok
+test_fractional_seconds (model_fields.test_durationfield.TestSaveLoad) ... ok
+test_simple_roundtrip (model_fields.test_durationfield.TestSaveLoad) ... ok
+test_backend_range_save (model_fields.test_integerfield.SmallIntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.SmallIntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.SmallIntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.SmallIntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.SmallIntegerFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_integerfield.SmallIntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.SmallIntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.SmallIntegerFieldTests) ... ok
+test_float_validates_object (model_fields.test_floatfield.TestFloatField) ... ok
+test_invalid_value (model_fields.test_floatfield.TestFloatField) ... ok
+test_editable (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_filter (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_filter_bytearray (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_filter_memoryview (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_max_length (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_set_and_retrieve (model_fields.test_binaryfield.BinaryFieldTests) ... ok
+test_default (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_fetch_from_db_without_float_rounding (model_fields.test_decimalfield.DecimalFieldTests) ... skipped 'SQLite stores values rounded to 15 significant digits.'
+test_filter_with_strings (model_fields.test_decimalfield.DecimalFieldTests)
+Should be able to filter decimal fields using strings (#8023). ... ok
+test_get_prep_value (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_invalid_value (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_lookup_really_big_value (model_fields.test_decimalfield.DecimalFieldTests)
+Really big values can be used in a filter statement. ... ok
+test_max_decimal_places_validation (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_max_digits_validation (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_max_whole_digits_validation (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_roundtrip_with_trailing_zeros (model_fields.test_decimalfield.DecimalFieldTests)
+Trailing zeros in the fractional part aren't truncated. ... ok
+test_save_without_float_conversion (model_fields.test_decimalfield.DecimalFieldTests)
+Ensure decimals don't go through a corrupting float conversion during ... ok
+test_to_python (model_fields.test_decimalfield.DecimalFieldTests) ... ok
+test_blank_string_saved_as_null (model_fields.test_genericipaddressfield.GenericIPAddressFieldTests) ... ok
+test_genericipaddressfield_formfield_protocol (model_fields.test_genericipaddressfield.GenericIPAddressFieldTests)
+GenericIPAddressField with a specified protocol does not generate a ... ok
+test_null_value (model_fields.test_genericipaddressfield.GenericIPAddressFieldTests)
+Null values should be resolved to None. ... ok
+test_save_load (model_fields.test_genericipaddressfield.GenericIPAddressFieldTests) ... ok
+test_booleanfield_choices_blank (model_fields.test_booleanfield.BooleanFieldTests)
+BooleanField with choices and defaults doesn't generate a formfield ... ok
+test_booleanfield_choices_blank_desired (model_fields.test_booleanfield.BooleanFieldTests)
+BooleanField with choices and no default should generated a formfield ... ok
+test_booleanfield_get_prep_value (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_booleanfield_to_python (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_null_default (model_fields.test_booleanfield.BooleanFieldTests)
+A BooleanField defaults to None, which isn't a valid value (#15124). ... ok
+test_nullbooleanfield_formfield (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_nullbooleanfield_get_prep_value (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_nullbooleanfield_to_python (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_return_type (model_fields.test_booleanfield.BooleanFieldTests) ... ok
+test_select_related (model_fields.test_booleanfield.BooleanFieldTests)
+Boolean fields retrieved via select_related() should return booleans. ... ok
+test_combine_join_reuse (queries.tests.Queries4Tests) ... ok
+test_combine_or_filter_reuse (queries.tests.Queries4Tests) ... ok
+test_filter_reverse_non_integer_pk (queries.tests.Queries4Tests) ... ok
+test_join_reuse_order (queries.tests.Queries4Tests) ... ok
+test_order_by_resetting (queries.tests.Queries4Tests) ... ok
+test_order_by_reverse_fk (queries.tests.Queries4Tests) ... ok
+test_ticket10181 (queries.tests.Queries4Tests) ... ok
+test_ticket11811 (queries.tests.Queries4Tests) ... ok
+test_ticket14876 (queries.tests.Queries4Tests) ... ok
+test_ticket15316_exclude_false (queries.tests.Queries4Tests) ... ok
+test_ticket15316_exclude_true (queries.tests.Queries4Tests) ... ok
+test_ticket15316_filter_false (queries.tests.Queries4Tests) ... ok
+test_ticket15316_filter_true (queries.tests.Queries4Tests) ... ok
+test_ticket15316_one2one_exclude_false (queries.tests.Queries4Tests) ... ok
+test_ticket15316_one2one_exclude_true (queries.tests.Queries4Tests) ... ok
+test_ticket15316_one2one_filter_false (queries.tests.Queries4Tests) ... ok
+test_ticket15316_one2one_filter_true (queries.tests.Queries4Tests) ... ok
+test_ticket24525 (queries.tests.Queries4Tests) ... ok
+test_ticket7095 (queries.tests.Queries4Tests) ... ok
+test_datetimefield_to_python_microseconds (model_fields.test_datetimefield.DateTimeFieldTests)
+DateTimeField.to_python() supports microseconds. ... ok
+test_datetimes_save_completely (model_fields.test_datetimefield.DateTimeFieldTests) ... ok
+test_lookup_date_with_use_tz (model_fields.test_datetimefield.DateTimeFieldTests) ... ok
+test_lookup_date_without_use_tz (model_fields.test_datetimefield.DateTimeFieldTests) ... ok
+test_timefield_to_python_microseconds (model_fields.test_datetimefield.DateTimeFieldTests)
+TimeField.to_python() supports microseconds. ... ok
+test_abstract_model_app_relative_foreign_key (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_abstract_model_pending_operations (model_fields.test_foreignkey.ForeignKeyTests)
+Foreign key fields declared on abstract models should not add lazy ... ok
+test_callable_default (model_fields.test_foreignkey.ForeignKeyTests)
+A lazy callable may be used for ForeignKey.default. ... ok
+test_empty_string_fk (model_fields.test_foreignkey.ForeignKeyTests)
+Empty strings foreign key values don't get converted to None (#19299). ... ok
+test_fk_to_fk_get_col_output_field (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_non_local_to_field (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_recursive_fks_get_col (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_related_name_converted_to_text (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_to_python (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_warning_when_unique_true_on_fk (model_fields.test_foreignkey.ForeignKeyTests) ... ok
+test_abstract_filefield_model (model_fields.test_filefield.FileFieldTests)
+FileField.model returns the concrete model for fields defined in an ... ok
+test_changed (model_fields.test_filefield.FileFieldTests)
+FileField.save_form_data(), if passed a truthy value, updates its ... ok
+test_clearable (model_fields.test_filefield.FileFieldTests)
+FileField.save_form_data() will clear its instance attribute value if ... ok
+test_defer (model_fields.test_filefield.FileFieldTests) ... ok
+test_delete_when_file_unset (model_fields.test_filefield.FileFieldTests)
+Calling delete on an unset FileField should not call the file deletion ... ok
+test_media_root_pathlib (model_fields.test_filefield.FileFieldTests) ... ok
+test_move_temporary_file (model_fields.test_filefield.FileFieldTests)
+The temporary uploaded file is moved rather than copied to the ... ok
+test_open_returns_self (model_fields.test_filefield.FileFieldTests)
+FieldField.open() returns self so it can be used as a context manager. ... ok
+test_pickle (model_fields.test_filefield.FileFieldTests) ... ok
+test_refresh_from_db (model_fields.test_filefield.FileFieldTests) ... ok
+test_save_without_name (model_fields.test_filefield.FileFieldTests) ... ok
+test_unchanged (model_fields.test_filefield.FileFieldTests)
+FileField.save_form_data() considers None to mean "no change" rather ... ok
+test_unique_when_same_filename (model_fields.test_filefield.FileFieldTests)
+A FileField with unique=True shouldn't allow two instances with the ... ok
+test_backend_range_save (model_fields.test_integerfield.PositiveBigIntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.PositiveBigIntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.PositiveBigIntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.PositiveBigIntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.PositiveBigIntegerFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_integerfield.PositiveBigIntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.PositiveBigIntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.PositiveBigIntegerFieldTests) ... ok
+test_backend_range_save (model_fields.test_integerfield.PositiveIntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.PositiveIntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.PositiveIntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.PositiveIntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.PositiveIntegerFieldTests) ... ok
+test_negative_values (model_fields.test_integerfield.PositiveIntegerFieldTests) ... skipped "SQLite doesn't have a constraint."
+test_redundant_backend_range_validators (model_fields.test_integerfield.PositiveIntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.PositiveIntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.PositiveIntegerFieldTests) ... ok
+test_custom_encoder_decoder (model_fields.test_jsonfield.JSONFieldTests) ... ok
+test_db_check_constraints (model_fields.test_jsonfield.JSONFieldTests) ... ok
+test_invalid_value (model_fields.test_jsonfield.JSONFieldTests) ... ok
+test_backend_range_save (model_fields.test_integerfield.PositiveSmallIntegerFieldTests)
+Backend specific ranges can be saved without corruption. ... ok
+test_backend_range_validation (model_fields.test_integerfield.PositiveSmallIntegerFieldTests)
+Backend specific ranges are enforced at the model validation level ... ok
+test_coercing (model_fields.test_integerfield.PositiveSmallIntegerFieldTests) ... ok
+test_documented_range (model_fields.test_integerfield.PositiveSmallIntegerFieldTests)
+Values within the documented safe range pass validation, and can be ... ok
+test_invalid_value (model_fields.test_integerfield.PositiveSmallIntegerFieldTests) ... ok
+test_redundant_backend_range_validators (model_fields.test_integerfield.PositiveSmallIntegerFieldTests)
+If there are stricter validators than the ones from the database ... ok
+test_rel_db_type (model_fields.test_integerfield.PositiveSmallIntegerFieldTests) ... ok
+test_types (model_fields.test_integerfield.PositiveSmallIntegerFieldTests) ... ok
+test_value_from_object_instance_with_pk (model_fields.test_manytomanyfield.ManyToManyFieldDBTests) ... ok
+test_value_from_object_instance_without_pk (model_fields.test_manytomanyfield.ManyToManyFieldDBTests) ... ok
+test_slugfield_max_length (model_fields.test_slugfield.SlugFieldTests)
+SlugField honors max_length. ... ok
+test_slugfield_unicode_max_length (model_fields.test_slugfield.SlugFieldTests)
+SlugField with allow_unicode=True honors max_length. ... ok
+test_dict (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_json_null_different_from_sql_null (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_list (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_null (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_primitives (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_realistic_object (model_fields.test_jsonfield.TestSaveLoad) ... ok
+test_choices_generates_select_widget (model_fields.test_textfield.TextFieldTests)
+A TextField with choices uses a Select widget. ... ok
+test_emoji (model_fields.test_textfield.TextFieldTests) ... ok
+test_lookup_integer_in_textfield (model_fields.test_textfield.TextFieldTests) ... ok
+test_max_length_passed_to_formfield (model_fields.test_textfield.TextFieldTests)
+TextField passes its max_length attribute to form fields created using ... ok
+test_to_python (model_fields.test_textfield.TextFieldTests)
+TextField.to_python() should return a string. ... ok
+test_assignment_to_None (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Assigning ImageField to None clears dimensions. ... ok
+test_constructor (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Tests assigning an image field through the model's constructor. ... ok
+test_create (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Tests assigning an image in Manager.create(). ... ok
+test_default_value (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+The default value for an ImageField is an instance of ... ok
+test_dimensions (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Tests assignment using the field's save method and deletion using ... ok
+test_image_after_constructor (model_fields.test_imagefield.ImageFieldOneDimensionTests)
+Tests behavior when image is not passed in constructor. ... ok
+test_creation (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_two_level_foreign_keys (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_underlying_field (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_update_with_related_model_id (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_update_with_related_model_instance (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_uuid_pk_on_bulk_create (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_uuid_pk_on_save (model_fields.test_uuid.TestAsPrimaryKey) ... ok
+test_get_choices (model_fields.tests.GetChoicesLimitChoicesToTests) ... ok
+test_get_choices_reverse_related_field (model_fields.tests.GetChoicesLimitChoicesToTests) ... ok
+test_null_handling (model_fields.test_uuid.TestSaveLoad) ... ok
+test_pk_validated (model_fields.test_uuid.TestSaveLoad) ... ok
+test_str_instance_bad_hyphens (model_fields.test_uuid.TestSaveLoad) ... ok
+test_str_instance_hyphens (model_fields.test_uuid.TestSaveLoad) ... ok
+test_str_instance_no_hyphens (model_fields.test_uuid.TestSaveLoad) ... ok
+test_uuid_instance (model_fields.test_uuid.TestSaveLoad) ... ok
+test_wrong_value (model_fields.test_uuid.TestSaveLoad) ... ok
+test_contains (model_fields.test_uuid.TestQuerying) ... ok
+test_endswith (model_fields.test_uuid.TestQuerying) ... ok
+test_exact (model_fields.test_uuid.TestQuerying) ... ok
+test_filter_with_expr (model_fields.test_uuid.TestQuerying) ... ok
+test_icontains (model_fields.test_uuid.TestQuerying) ... ok
+test_iendswith (model_fields.test_uuid.TestQuerying) ... ok
+test_iexact (model_fields.test_uuid.TestQuerying) ... ok
+test_isnull (model_fields.test_uuid.TestQuerying) ... ok
+test_istartswith (model_fields.test_uuid.TestQuerying) ... ok
+test_startswith (model_fields.test_uuid.TestQuerying) ... ok
+test_order_by_update_on_parent_unique_constraint (update.tests.MySQLUpdateOrderByTest) ... skipped 'UPDATE...ORDER BY syntax is supported on MySQL/MariaDB'
+test_order_by_update_on_related_field (update.tests.MySQLUpdateOrderByTest) ... skipped 'UPDATE...ORDER BY syntax is supported on MySQL/MariaDB'
+test_order_by_update_on_unique_constraint (update.tests.MySQLUpdateOrderByTest) ... skipped 'UPDATE...ORDER BY syntax is supported on MySQL/MariaDB'
+test_order_by_update_on_unique_constraint_annotation (update.tests.MySQLUpdateOrderByTest) ... skipped 'UPDATE...ORDER BY syntax is supported on MySQL/MariaDB'
+test_get_choices (model_fields.tests.GetChoicesOrderingTests) ... ok
+test_get_choices_default_ordering (model_fields.tests.GetChoicesOrderingTests) ... ok
+test_get_choices_reverse_related_field (model_fields.tests.GetChoicesOrderingTests) ... ok
+test_get_choices_reverse_related_field_default_ordering (model_fields.tests.GetChoicesOrderingTests) ... ok
+test_combine_and_both_empty (queries.test_q.QTests) ... ok
+test_combine_and_empty (queries.test_q.QTests) ... ok
+test_combine_empty_copy (queries.test_q.QTests) ... ok
+test_combine_negated_boolean_expression (queries.test_q.QTests) ... ok
+test_combine_not_q_object (queries.test_q.QTests) ... ok
+test_combine_or_both_empty (queries.test_q.QTests) ... ok
+test_combine_or_empty (queries.test_q.QTests) ... ok
+test_deconstruct (queries.test_q.QTests) ... ok
+test_deconstruct_and (queries.test_q.QTests) ... ok
+test_deconstruct_boolean_expression (queries.test_q.QTests) ... ok
+test_deconstruct_multiple_kwargs (queries.test_q.QTests) ... ok
+test_deconstruct_negated (queries.test_q.QTests) ... ok
+test_deconstruct_nested (queries.test_q.QTests) ... ok
+test_deconstruct_or (queries.test_q.QTests) ... ok
+test_reconstruct (queries.test_q.QTests) ... ok
+test_reconstruct_and (queries.test_q.QTests) ... ok
+test_reconstruct_negated (queries.test_q.QTests) ... ok
+test_reconstruct_or (queries.test_q.QTests) ... ok
+test_clone_select_related (queries.test_query.TestQuery) ... ok
+test_complex_query (queries.test_query.TestQuery) ... ok
+test_filter_conditional (queries.test_query.TestQuery) ... ok
+test_filter_conditional_join (queries.test_query.TestQuery) ... ok
+test_filter_non_conditional (queries.test_query.TestQuery) ... ok
+test_foreign_key (queries.test_query.TestQuery) ... ok
+test_foreign_key_exclusive (queries.test_query.TestQuery) ... ok
+test_foreign_key_f (queries.test_query.TestQuery) ... ok
+test_iterable_lookup_value (queries.test_query.TestQuery) ... ok
+test_multiple_fields (queries.test_query.TestQuery) ... ok
+test_negated_nullable (queries.test_query.TestQuery) ... ok
+test_non_alias_cols_query (queries.test_query.TestQuery) ... ok
+test_simple_query (queries.test_query.TestQuery) ... ok
+test_transform (queries.test_query.TestQuery) ... ok
+test_emptyqueryset_values (queries.tests.EmptyQuerySetTests) ... ok
+test_ticket_19151 (queries.tests.EmptyQuerySetTests) ... ok
+test_values_subquery (queries.tests.EmptyQuerySetTests) ... ok
+test_empty_string_promotion (queries.tests.EmptyStringPromotionTests) ... ok
+test_ticket10432 (queries.tests.GeneratorExpressionTests) ... ok
+test_update (update.tests.AdvancedTests)
+Objects are updated by first filtering the candidates into a queryset ... ok
+test_update_all (update.tests.AdvancedTests)
+In the rare case you want to update every instance of a model, update() ... ok
+test_update_annotated_multi_table_queryset (update.tests.AdvancedTests)
+Update of a queryset that's been annotated and involves multiple tables. ... ok
+test_update_annotated_queryset (update.tests.AdvancedTests)
+Update of a queryset that's been annotated. ... ok
+test_update_fk (update.tests.AdvancedTests)
+Foreign key fields can also be updated, although you can only update ... ok
+test_update_m2m_field (update.tests.AdvancedTests) ... ok
+test_update_multiple_fields (update.tests.AdvancedTests)
+Multiple fields can be updated at once ... ok
+test_update_multiple_objects (update.tests.AdvancedTests)
+We can update multiple objects at once. ... ok
+test_update_respects_to_field (update.tests.AdvancedTests)
+Update of an FK field which specifies a to_field works. ... ok
+test_update_slice_fail (update.tests.AdvancedTests)
+We do not support update on already sliced query sets. ... ok
+test_update_transformed_field (update.tests.AdvancedTests) ... ok
+test_update_with_joined_field_annotation (update.tests.AdvancedTests) ... ok
+test_invalid_order_by (queries.tests.QuerySetExceptionTests) ... ok
+test_invalid_order_by_raw_column_alias (queries.tests.QuerySetExceptionTests) ... ok
+test_invalid_queryset_model (queries.tests.QuerySetExceptionTests) ... ok
+test_iter_exceptions (queries.tests.QuerySetExceptionTests) ... ok
+test_invalid_values (queries.tests.TestInvalidValuesRelation) ... ok
+test_empty_full_handling_conjunction (queries.tests.WhereNodeTest) ... ok
+test_empty_full_handling_disjunction (queries.tests.WhereNodeTest) ... ok
+test_empty_nodes (queries.tests.WhereNodeTest) ... ok
+test_ticket_18785 (queries.tests.Ticket18785Tests) ... ok
+test_isinstance_of_autofield (model_fields.test_autofield.AutoFieldInheritanceTests) ... ok
+test_issubclass_of_autofield (model_fields.test_autofield.AutoFieldInheritanceTests) ... ok
+test_deconstruct (model_fields.test_charfield.TestMethods) ... ok
+test_boolean_field_doesnt_accept_empty_input (model_fields.test_booleanfield.ValidationTest) ... ok
+test_nullbooleanfield_blank (model_fields.test_booleanfield.ValidationTest)
+NullBooleanField shouldn't throw a validation error when given a value ... ok
+test_empty_update (update.tests.SimpleTest)
+Update changes the right number of rows for an empty queryset ... ok
+test_empty_update_with_inheritance (update.tests.SimpleTest)
+Update changes the right number of rows for an empty queryset ... ok
+test_foreign_key_update_with_id (update.tests.SimpleTest)
+Update works using <field>_id for foreign keys ... ok
+test_nonempty_update (update.tests.SimpleTest)
+Update changes the right number of rows for a nonempty queryset ... ok
+test_nonempty_update_with_inheritance (update.tests.SimpleTest)
+Update changes the right number of rows for an empty queryset ... ok
+test_datefield_cleans_date (model_fields.test_datetimefield.ValidationTest) ... ok
+test_charfield_cleans_empty_string_when_blank_true (model_fields.test_charfield.ValidationTests) ... ok
+test_charfield_raises_error_on_empty_input (model_fields.test_charfield.ValidationTests) ... ok
+test_charfield_raises_error_on_empty_string (model_fields.test_charfield.ValidationTests) ... ok
+test_charfield_with_choices_cleans_valid_choice (model_fields.test_charfield.ValidationTests) ... ok
+test_charfield_with_choices_raises_error_on_invalid_choice (model_fields.test_charfield.ValidationTests) ... ok
+test_enum_choices_cleans_valid_string (model_fields.test_charfield.ValidationTests) ... ok
+test_enum_choices_invalid_input (model_fields.test_charfield.ValidationTests) ... ok
+test_formfield (model_fields.test_durationfield.TestFormField) ... ok
+test_invalid_string (model_fields.test_durationfield.TestValidation) ... ok
+test_all_field_types_should_have_flags (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_cardinality_m2m (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_cardinality_m2o (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_cardinality_o2m (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_cardinality_o2o (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_each_field_should_have_a_concrete_attribute (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_each_field_should_have_a_has_rel_attribute (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_each_field_should_have_an_editable_attribute (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_each_object_should_have_auto_created (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_field_names_should_always_be_available (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_hidden_flag (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_model_and_reverse_model_should_equal_on_relations (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_non_concrete_fields (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_non_editable_fields (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_null (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_related_fields (model_fields.test_field_flags.FieldFlagsTests) ... ok
+test_choices_validation_supports_named_groups (model_fields.test_integerfield.ValidationTests) ... ok
+test_enum_choices_cleans_valid_string (model_fields.test_integerfield.ValidationTests) ... ok
+test_enum_choices_invalid_input (model_fields.test_integerfield.ValidationTests) ... ok
+test_integerfield_cleans_valid_string (model_fields.test_integerfield.ValidationTests) ... ok
+test_integerfield_raises_error_on_empty_input (model_fields.test_integerfield.ValidationTests) ... ok
+test_integerfield_raises_error_on_invalid_intput (model_fields.test_integerfield.ValidationTests) ... ok
+test_integerfield_validates_zero_against_choices (model_fields.test_integerfield.ValidationTests) ... ok
+test_nullable_integerfield_cleans_none_on_null_and_blank_true (model_fields.test_integerfield.ValidationTests) ... ok
+test_nullable_integerfield_raises_error_with_blank_false (model_fields.test_integerfield.ValidationTests) ... ok
+test_formfield (model_fields.test_jsonfield.TestFormField) ... ok
+test_formfield_custom_encoder_decoder (model_fields.test_jsonfield.TestFormField) ... ok
+test_callable_path (model_fields.test_filepathfield.FilePathFieldTests) ... ok
+test_path (model_fields.test_filepathfield.FilePathFieldTests) ... ok
+test_deconstruct (model_fields.test_jsonfield.TestMethods) ... ok
+test_deconstruct_custom_encoder_decoder (model_fields.test_jsonfield.TestMethods) ... ok
+test_get_transforms (model_fields.test_jsonfield.TestMethods) ... ok
+test_key_transform_text_lookup_mixin_non_key_transform (model_fields.test_jsonfield.TestMethods) ... ok
+test_custom_encoder (model_fields.test_jsonfield.TestValidation) ... ok
+test_invalid_decoder (model_fields.test_jsonfield.TestValidation) ... ok
+test_invalid_encoder (model_fields.test_jsonfield.TestValidation) ... ok
+test_validation_error (model_fields.test_jsonfield.TestValidation) ... ok
+test_abstract_model_app_relative_foreign_key (model_fields.test_manytomanyfield.ManyToManyFieldTests) ... ok
+test_abstract_model_pending_operations (model_fields.test_manytomanyfield.ManyToManyFieldTests)
+Many-to-many fields declared on abstract models should not add lazy ... ok
+test_assignment_to_None (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Assigning ImageField to None clears dimensions. ... ok
+test_constructor (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Tests assigning an image field through the model's constructor. ... ok
+test_create (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Tests assigning an image in Manager.create(). ... ok
+test_default_value (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+The default value for an ImageField is an instance of ... ok
+test_dimensions (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Tests assignment using the field's save method and deletion using ... ok
+test_image_after_constructor (model_fields.test_imagefield.ImageFieldNoDimensionsTests)
+Tests behavior when image is not passed in constructor. ... ok
+test_AutoField (model_fields.test_promises.PromiseTest) ... ok
+test_BinaryField (model_fields.test_promises.PromiseTest) ... ok
+test_BooleanField (model_fields.test_promises.PromiseTest) ... ok
+test_CharField (model_fields.test_promises.PromiseTest) ... ok
+test_DateField (model_fields.test_promises.PromiseTest) ... ok
+test_DateTimeField (model_fields.test_promises.PromiseTest) ... ok
+test_DecimalField (model_fields.test_promises.PromiseTest) ... ok
+test_EmailField (model_fields.test_promises.PromiseTest) ... ok
+test_FileField (model_fields.test_promises.PromiseTest) ... ok
+test_FilePathField (model_fields.test_promises.PromiseTest) ... ok
+test_FloatField (model_fields.test_promises.PromiseTest) ... ok
+test_GenericIPAddressField (model_fields.test_promises.PromiseTest) ... ok
+test_IPAddressField (model_fields.test_promises.PromiseTest) ... ok
+test_ImageField (model_fields.test_promises.PromiseTest) ... ok
+test_IntegerField (model_fields.test_promises.PromiseTest) ... ok
+test_PositiveBigIntegerField (model_fields.test_promises.PromiseTest) ... ok
+test_PositiveIntegerField (model_fields.test_promises.PromiseTest) ... ok
+test_PositiveSmallIntegerField (model_fields.test_promises.PromiseTest) ... ok
+test_SlugField (model_fields.test_promises.PromiseTest) ... ok
+test_SmallIntegerField (model_fields.test_promises.PromiseTest) ... ok
+test_TextField (model_fields.test_promises.PromiseTest) ... ok
+test_TimeField (model_fields.test_promises.PromiseTest) ... ok
+test_URLField (model_fields.test_promises.PromiseTest) ... ok
+test_deconstruct (model_fields.test_textfield.TestMethods) ... ok
+test_deconstruct (model_fields.test_uuid.TestMethods) ... ok
+test_to_python (model_fields.test_uuid.TestMethods) ... ok
+test_to_python_int_too_large (model_fields.test_uuid.TestMethods) ... ok
+test_to_python_int_values (model_fields.test_uuid.TestMethods) ... ok
+test_dumping (model_fields.test_durationfield.TestSerialization) ... ok
+test_loading (model_fields.test_durationfield.TestSerialization) ... ok
+test_invalid_uuid (model_fields.test_uuid.TestValidation) ... ok
+test_uuid_instance_ok (model_fields.test_uuid.TestValidation) ... ok
+test_dumping (model_fields.test_jsonfield.TestSerialization) ... ok
+test_loading (model_fields.test_jsonfield.TestSerialization) ... ok
+test_xml_serialization (model_fields.test_jsonfield.TestSerialization) ... ok
+test_check (model_fields.tests.ChoicesTests) ... ok
+test_choices (model_fields.tests.ChoicesTests) ... ok
+test_flatchoices (model_fields.tests.ChoicesTests) ... ok
+test_formfield (model_fields.tests.ChoicesTests) ... ok
+test_invalid_choice (model_fields.tests.ChoicesTests) ... ok
+test_blank_in_choices (model_fields.tests.GetChoicesTests) ... ok
+test_blank_in_grouped_choices (model_fields.tests.GetChoicesTests) ... ok
+test_empty_choices (model_fields.tests.GetChoicesTests) ... ok
+test_lazy_strings_not_evaluated (model_fields.tests.GetChoicesTests) ... ok
+test_abstract_inherited_fields (model_fields.tests.BasicFieldTests)
+Field instances from abstract models are not equal. ... ok
+test_choices_form_class (model_fields.tests.BasicFieldTests)
+Can supply a custom choices form class to Field.formfield() ... ok
+test_deconstruct_nested_field (model_fields.tests.BasicFieldTests)
+deconstruct() uses __qualname__ for nested class support. ... ok
+test_field_instance_is_picklable (model_fields.tests.BasicFieldTests)
+Field instances can be pickled. ... ok
+test_field_name (model_fields.tests.BasicFieldTests)
+A defined field name (name="fieldname") is used instead of the model ... ok
+test_field_ordering (model_fields.tests.BasicFieldTests)
+Fields are ordered based on their creation. ... ok
+test_field_repr (model_fields.tests.BasicFieldTests)
+__repr__() of a field displays its name. ... ok
+test_field_repr_nested (model_fields.tests.BasicFieldTests)
+__repr__() uses __qualname__ for nested class support. ... ok
+test_field_str (model_fields.tests.BasicFieldTests) ... ok
+test_field_verbose_name (model_fields.tests.BasicFieldTests) ... ok
+test_formfield_disabled (model_fields.tests.BasicFieldTests)
+Field.formfield() sets disabled for fields with choices. ... ok
+test_show_hidden_initial (model_fields.tests.BasicFieldTests)
+Fields with choices respect show_hidden_initial as a kwarg to ... ok
+test_array_key_contains (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_json_field_contains"
+test_contained_by (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_json_field_contains"
+test_contained_by_unsupported (model_fields.test_jsonfield.TestQuerying) ... ok
+test_contains (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_json_field_contains"
+test_contains_contained_by_with_key_transform (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_json_field_contains"
+test_contains_primitives (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_primitives_in_json_field, supports_json_field_contains"
+test_contains_unsupported (model_fields.test_jsonfield.TestQuerying) ... ok
+test_deep_distinct (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): can_distinct_on_fields"
+test_deep_lookup_array (model_fields.test_jsonfield.TestQuerying) ... ok
+test_deep_lookup_mixed (model_fields.test_jsonfield.TestQuerying) ... ok
+test_deep_lookup_objs (model_fields.test_jsonfield.TestQuerying) ... ok
+test_deep_lookup_transform (model_fields.test_jsonfield.TestQuerying) ... ok
+test_deep_values (model_fields.test_jsonfield.TestQuerying) ... ok
+test_exact (model_fields.test_jsonfield.TestQuerying) ... ok
+test_exact_complex (model_fields.test_jsonfield.TestQuerying) ... ok
+test_expression_wrapper_key_transform (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_any_keys (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_key (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_key_deep (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_key_list (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_key_null_value (model_fields.test_jsonfield.TestQuerying) ... ok
+test_has_keys (model_fields.test_jsonfield.TestQuerying) ... ok
+test_icontains (model_fields.test_jsonfield.TestQuerying) ... ok
+test_isnull (model_fields.test_jsonfield.TestQuerying) ... ok
+test_isnull_key (model_fields.test_jsonfield.TestQuerying) ... ok
+test_isnull_key_or_none (model_fields.test_jsonfield.TestQuerying) ... ok
+test_join_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_contains (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): supports_json_field_contains"
+test_key_endswith (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_escape (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_icontains (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_iendswith (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_iexact (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_in (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_iregex (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_istartswith (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_quoted_string (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_regex (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_sql_injection (model_fields.test_jsonfield.TestQuerying) ... skipped "Database doesn't support feature(s): has_json_operators"
+test_key_sql_injection_escape (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_startswith (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_transform_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_transform_raw_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_values (model_fields.test_jsonfield.TestQuerying) ... ok
+test_key_values_boolean (model_fields.test_jsonfield.TestQuerying) ... ok
+test_lookup_exclude (model_fields.test_jsonfield.TestQuerying) ... ok
+test_lookup_exclude_nonexistent_key (model_fields.test_jsonfield.TestQuerying) ... ok
+test_lookups_with_key_transform (model_fields.test_jsonfield.TestQuerying) ... ok
+test_nested_key_transform_annotation_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_nested_key_transform_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_nested_key_transform_on_subquery (model_fields.test_jsonfield.TestQuerying) ... ok
+test_nested_key_transform_raw_expression (model_fields.test_jsonfield.TestQuerying) ... ok
+test_none_key (model_fields.test_jsonfield.TestQuerying) ... ok
+test_none_key_and_exact_lookup (model_fields.test_jsonfield.TestQuerying) ... ok
+test_none_key_exclude (model_fields.test_jsonfield.TestQuerying) ... ok
+test_obj_subquery_lookup (model_fields.test_jsonfield.TestQuerying) ... ok
+test_order_grouping_custom_decoder (model_fields.test_jsonfield.TestQuerying) ... ok
+test_ordering_by_transform (model_fields.test_jsonfield.TestQuerying) ... ok
+test_ordering_grouping_by_count (model_fields.test_jsonfield.TestQuerying) ... ok
+test_ordering_grouping_by_key_transform (model_fields.test_jsonfield.TestQuerying) ... ok
+test_shallow_list_lookup (model_fields.test_jsonfield.TestQuerying) ... ok
+test_shallow_lookup_obj_target (model_fields.test_jsonfield.TestQuerying) ... ok
+test_shallow_obj_lookup (model_fields.test_jsonfield.TestQuerying) ... ok
+test_usage_in_subquery (model_fields.test_jsonfield.TestQuerying) ... ok
+test_choices_and_field_display (model_fields.tests.GetFieldDisplayTests)
+get_choices() interacts with get_FIELD_display() to return the expected ... ok
+test_empty_iterator_choices (model_fields.tests.GetFieldDisplayTests)
+get_choices() works with empty iterators. ... ok
+test_get_FIELD_display_translated (model_fields.tests.GetFieldDisplayTests)
+A translated display value is coerced to str. ... ok
+test_iterator_choices (model_fields.tests.GetFieldDisplayTests)
+get_choices() works with Iterators. ... ok
+test_overriding_FIELD_display (model_fields.tests.GetFieldDisplayTests) ... ok
+test_overriding_inherited_FIELD_display (model_fields.tests.GetFieldDisplayTests) ... ok
+test_annotated_default_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_annotated_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_annotated_values_default_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_cleared_default_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_empty_queryset (queries.tests.QuerysetOrderedTests) ... ok
+test_explicit_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_no_default_or_explicit_ordering (queries.tests.QuerysetOrderedTests) ... ok
+test_order_by_extra (queries.tests.QuerysetOrderedTests) ... ok
+test_dumping (model_fields.test_uuid.TestSerialization) ... ok
+test_loading (model_fields.test_uuid.TestSerialization) ... ok
+test_nullable_loading (model_fields.test_uuid.TestSerialization) ... ok
+test_assignment_to_None (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Assigning ImageField to None clears dimensions. ... ok
+test_constructor (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Tests assigning an image field through the model's constructor. ... ok
+test_create (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Tests assigning an image in Manager.create(). ... ok
+test_default_value (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+The default value for an ImageField is an instance of ... ok
+test_dimensions (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Tests assignment using the field's save method and deletion using ... ok
+test_image_after_constructor (model_fields.test_imagefield.ImageFieldDimensionsFirstTests)
+Tests behavior when image is not passed in constructor. ... ok
+test_AB_ACB (queries.tests.UnionTests) ... ok
+test_A_AB (queries.tests.UnionTests) ... ok
+test_A_AB2 (queries.tests.UnionTests) ... ok
+test_BAB_BAC (queries.tests.UnionTests) ... ok
+test_BAB_BACB (queries.tests.UnionTests) ... ok
+test_BA_BCA__BAB_BAC_BCA (queries.tests.UnionTests) ... ok
+test_booleanfield (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_custom_db_columns (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_custom_pk (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_datetime_field (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_empty_objects (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_falsey_pk_value (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_field_references (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_inherited_fields (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_invalid_batch_size (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_ipaddressfield (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_json_field (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_large_batch (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_no_fields (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_nonexistent_field (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_only_concrete_fields_allowed (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_returns_number_of_rows_updated (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_update_custom_primary_key (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_update_primary_key (queries.test_bulk_update.BulkUpdateTests) ... ok
+test_avoid_infinite_loop_on_too_many_subqueries (queries.tests.Queries1Tests) ... ok
+test_common_mixed_case_foreign_keys (queries.tests.Queries1Tests)
+Valid query should be generated when fields fetched from joined tables ... ok
+test_deferred_load_qs_pickling (queries.tests.Queries1Tests) ... ok
+test_double_exclude (queries.tests.Queries1Tests) ... ok
+test_error_raised_on_filter_with_dictionary (queries.tests.Queries1Tests) ... ok
+test_exclude (queries.tests.Queries1Tests) ... ok
+test_exclude_in (queries.tests.Queries1Tests) ... ok
+test_excluded_intermediary_m2m_table_joined (queries.tests.Queries1Tests) ... ok
+test_field_with_filterable (queries.tests.Queries1Tests) ... ok
+test_get_clears_ordering (queries.tests.Queries1Tests)
+get() should clear ordering for optimization purposes. ... ok
+test_heterogeneous_qs_combination (queries.tests.Queries1Tests) ... ok
+test_lookup_constraint_fielderror (queries.tests.Queries1Tests) ... ok
+test_negate_field (queries.tests.Queries1Tests) ... ok
+test_nested_exclude (queries.tests.Queries1Tests) ... ok
+test_order_by_join_unref (queries.tests.Queries1Tests)
+This test is related to the above one, testing that there aren't ... ok
+test_order_by_rawsql (queries.tests.Queries1Tests) ... ok
+test_order_by_tables (queries.tests.Queries1Tests) ... ok
+test_reasonable_number_of_subq_aliases (queries.tests.Queries1Tests) ... ok
+test_subquery_condition (queries.tests.Queries1Tests) ... ok
+test_ticket10205 (queries.tests.Queries1Tests) ... ok
+test_ticket10432 (queries.tests.Queries1Tests) ... ok
+test_ticket1050 (queries.tests.Queries1Tests) ... ok
+test_ticket10742 (queries.tests.Queries1Tests) ... ok
+test_ticket17429 (queries.tests.Queries1Tests)
+Meta.ordering=None works the same as Meta.ordering=[] ... ok
+test_ticket1801 (queries.tests.Queries1Tests) ... ok
+test_ticket19672 (queries.tests.Queries1Tests) ... ok
+test_ticket2091 (queries.tests.Queries1Tests) ... ok
+test_ticket2253 (queries.tests.Queries1Tests) ... ok
+test_ticket2306 (queries.tests.Queries1Tests) ... ok
+test_ticket2400 (queries.tests.Queries1Tests) ... ok
+test_ticket2496 (queries.tests.Queries1Tests) ... ok
+test_ticket3037 (queries.tests.Queries1Tests) ... ok
+test_ticket3141 (queries.tests.Queries1Tests) ... ok
+test_ticket4358 (queries.tests.Queries1Tests) ... ok
+test_ticket4464 (queries.tests.Queries1Tests) ... ok
+test_ticket4510 (queries.tests.Queries1Tests) ... ok
+test_ticket6074 (queries.tests.Queries1Tests) ... ok
+test_ticket6154 (queries.tests.Queries1Tests) ... ok
+test_ticket6981 (queries.tests.Queries1Tests) ... ok
+test_ticket7076 (queries.tests.Queries1Tests) ... ok
+test_ticket7096 (queries.tests.Queries1Tests) ... ok
+test_ticket7155 (queries.tests.Queries1Tests) ... ok
+test_ticket7181 (queries.tests.Queries1Tests) ... ok
+test_ticket7235 (queries.tests.Queries1Tests) ... ok
+test_ticket7277 (queries.tests.Queries1Tests) ... ok
+test_ticket7323 (queries.tests.Queries1Tests) ... ok
+test_ticket7378 (queries.tests.Queries1Tests) ... ok
+test_ticket7791 (queries.tests.Queries1Tests) ... ok
+test_ticket7813 (queries.tests.Queries1Tests) ... ok
+test_ticket8439 (queries.tests.Queries1Tests) ... ok
+test_ticket9926 (queries.tests.Queries1Tests) ... ok
+test_ticket9985 (queries.tests.Queries1Tests) ... ok
+test_ticket9997 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_1 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_2 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_3 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_4 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_5 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_6 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_7 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_8 (queries.tests.Queries1Tests) ... ok
+test_ticket_10790_combine (queries.tests.Queries1Tests) ... ok
+test_ticket_20250 (queries.tests.Queries1Tests) ... ok
+test_tickets_1878_2939 (queries.tests.Queries1Tests) ... ok
+test_tickets_2076_7256 (queries.tests.Queries1Tests) ... ok
+test_tickets_2080_3592 (queries.tests.Queries1Tests) ... ok
+test_tickets_2874_3002 (queries.tests.Queries1Tests) ... ok
+test_tickets_4088_4306 (queries.tests.Queries1Tests) ... ok
+test_tickets_5321_7070 (queries.tests.Queries1Tests) ... ok
+test_tickets_5324_6704 (queries.tests.Queries1Tests) ... ok
+test_tickets_6180_6203 (queries.tests.Queries1Tests) ... ok
+test_tickets_7087_12242 (queries.tests.Queries1Tests) ... ok
+test_tickets_7204_7506 (queries.tests.Queries1Tests) ... ok
+test_tickets_7448_7707 (queries.tests.Queries1Tests) ... ok
+test_unsaved_fk (model_fields.test_uuid.TestAsPrimaryKeyTransactionTests) ... ok
+test_defer (model_fields.test_imagefield.ImageFieldTests) ... ok
+test_delete_when_missing (model_fields.test_imagefield.ImageFieldTests)
+Bug #8175: correctly delete an object where the file no longer ... ok
+test_equal_notequal_hash (model_fields.test_imagefield.ImageFieldTests)
+Bug #9786: Ensure '==' and '!=' work correctly. ... ok
+test_instantiate_missing (model_fields.test_imagefield.ImageFieldTests)
+If the underlying file is unavailable, still create instantiate the ... ok
+test_pickle (model_fields.test_imagefield.ImageFieldTests)
+ImageField can be pickled, unpickled, and that the image of ... ok
+test_size_method (model_fields.test_imagefield.ImageFieldTests)
+Bug #8534: FileField.size should not leave the file open. ... ok
+test_assignment_to_None (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Assigning ImageField to None clears dimensions. ... ok
+test_constructor (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Tests assigning an image field through the model's constructor. ... ok
+test_create (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Tests assigning an image in Manager.create(). ... ok
+test_default_value (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+The default value for an ImageField is an instance of ... ok
+test_dimensions (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Tests assignment using the field's save method and deletion using ... ok
+test_image_after_constructor (model_fields.test_imagefield.ImageFieldTwoDimensionsTests)
+Tests behavior when image is not passed in constructor. ... ok
+test_assignment_to_None (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Assigning ImageField to None clears dimensions. ... ok
+test_constructor (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Tests assigning an image field through the model's constructor. ... ok
+test_create (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Tests assigning an image in Manager.create(). ... ok
+test_default_value (model_fields.test_imagefield.ImageFieldUsingFileTests)
+The default value for an ImageField is an instance of ... ok
+test_dimensions (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Tests assignment using the field's save method and deletion using ... ok
+test_image_after_constructor (model_fields.test_imagefield.ImageFieldUsingFileTests)
+Tests behavior when image is not passed in constructor. ... ok
+test_assignment (model_fields.test_imagefield.TwoImageFieldTests) ... ok
+test_constructor (model_fields.test_imagefield.TwoImageFieldTests) ... ok
+test_create (model_fields.test_imagefield.TwoImageFieldTests) ... ok
+test_dimensions (model_fields.test_imagefield.TwoImageFieldTests)
+Dimensions are updated correctly in various situations. ... ok
+test_field_save_and_delete_methods (model_fields.test_imagefield.TwoImageFieldTests) ... ok
+test_block (select_for_update.tests.SelectForUpdateTests)
+A thread running a select_for_update that accesses rows being touched ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_for_update_after_from (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_for_update_of_followed_by_values (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update_of"
+test_for_update_of_followed_by_values_list (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update_of"
+test_for_update_of_self_when_self_is_not_selected (select_for_update.tests.SelectForUpdateTests)
+select_for_update(of=['self']) when the only columns selected are from ... skipped "Database doesn't support feature(s): has_select_for_update_of"
+test_for_update_requires_transaction (select_for_update.tests.SelectForUpdateTests)
+A TransactionManagementError is raised ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_for_update_requires_transaction_only_in_execution (select_for_update.tests.SelectForUpdateTests)
+No TransactionManagementError is raised ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_for_update_sql_generated (select_for_update.tests.SelectForUpdateTests)
+The backend's FOR UPDATE variant appears in ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_for_update_sql_generated_nowait (select_for_update.tests.SelectForUpdateTests)
+The backend's FOR UPDATE NOWAIT variant appears in ... skipped "Database doesn't support feature(s): has_select_for_update_nowait"
+test_for_update_sql_generated_of (select_for_update.tests.SelectForUpdateTests)
+The backend's FOR UPDATE OF variant appears in the generated SQL when ... skipped "Database doesn't support feature(s): has_select_for_update_of"
+test_for_update_sql_generated_skip_locked (select_for_update.tests.SelectForUpdateTests)
+The backend's FOR UPDATE SKIP LOCKED variant appears in ... skipped "Database doesn't support feature(s): has_select_for_update_skip_locked"
+test_for_update_sql_model_inheritance_generated_of (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update_of"
+test_for_update_sql_model_inheritance_nested_ptr_generated_of (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update_of"
+test_for_update_sql_model_inheritance_ptr_generated_of (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update_of"
+test_for_update_sql_model_proxy_generated_of (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update_of"
+test_for_update_sql_multilevel_model_inheritance_ptr_generated_of (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update_of"
+test_for_update_sql_related_model_inheritance_generated_of (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update_of"
+test_model_inheritance_of_argument_raises_error_ptr_in_choices (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update, has_select_for_update_of"
+test_model_proxy_of_argument_raises_error_proxy_field_in_choices (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update, has_select_for_update_of"
+test_nowait_and_skip_locked (select_for_update.tests.SelectForUpdateTests) ... ok
+test_nowait_raises_error_on_block (select_for_update.tests.SelectForUpdateTests)
+If nowait is specified, we expect an error to be raised rather ... skipped "Database doesn't support feature(s): has_select_for_update_nowait"
+test_ordered_select_for_update (select_for_update.tests.SelectForUpdateTests)
+Subqueries should respect ordering as an ORDER BY clause may be useful ... ok
+test_raw_lock_not_available (select_for_update.tests.SelectForUpdateTests)
+Running a raw query which can't obtain a FOR UPDATE lock raises ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_related_but_unselected_of_argument_raises_error (select_for_update.tests.SelectForUpdateTests)
+FieldError is raised if a relation field that is not followed in the ... skipped "Database doesn't support feature(s): has_select_for_update, has_select_for_update_of"
+test_reverse_one_to_one_of_arguments (select_for_update.tests.SelectForUpdateTests)
+Reverse OneToOneFields may be included in of=(...) as long as NULLs ... skipped "Database doesn't support feature(s): has_select_for_update, has_select_for_update_of"
+test_select_for_update_on_multidb (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_select_for_update_with_get (select_for_update.tests.SelectForUpdateTests) ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_select_for_update_with_limit (select_for_update.tests.SelectForUpdateTests) ... ok
+test_skip_locked_skips_locked_rows (select_for_update.tests.SelectForUpdateTests)
+If skip_locked is specified, the locked row is skipped resulting in ... skipped "Database doesn't support feature(s): has_select_for_update_skip_locked"
+test_unrelated_of_argument_raises_error (select_for_update.tests.SelectForUpdateTests)
+FieldError is raised if a non-relation field is specified in of=(...). ... skipped "Database doesn't support feature(s): has_select_for_update, has_select_for_update_of"
+test_unsuported_no_key_raises_error (select_for_update.tests.SelectForUpdateTests)
+NotSupportedError is raised if a SELECT...FOR NO KEY UPDATE... is run ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_unsupported_nowait_raises_error (select_for_update.tests.SelectForUpdateTests)
+NotSupportedError is raised if a SELECT...FOR UPDATE NOWAIT is run on ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_unsupported_of_raises_error (select_for_update.tests.SelectForUpdateTests)
+NotSupportedError is raised if a SELECT...FOR UPDATE OF... is run on ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_unsupported_select_for_update_with_limit (select_for_update.tests.SelectForUpdateTests) ... skipped 'Database has feature(s) supports_select_for_update_with_limit'
+test_unsupported_skip_locked_raises_error (select_for_update.tests.SelectForUpdateTests)
+NotSupportedError is raised if a SELECT...FOR UPDATE SKIP LOCKED is run ... skipped "Database doesn't support feature(s): has_select_for_update"
+test_update_sql_generated_no_key (select_for_update.tests.SelectForUpdateTests)
+The backend's FOR NO KEY UPDATE variant appears in generated SQL when ... skipped "Database doesn't support feature(s): has_select_for_no_key_update"
+
+----------------------------------------------------------------------
+Ran 896 tests in 2.999s
+
+OK (skipped=56, expected failures=2)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+

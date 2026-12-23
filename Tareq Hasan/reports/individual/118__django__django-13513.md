@@ -34,7 +34,7 @@
 - Fail-to-pass status: N/A (official evaluation only)
 - Pass-to-pass status: N/A (official evaluation only)
 - Lookup upstream fix: no
-- Notes: Already fixed at base commit (commit f36862b69c3325da8ba6892a6057bbd9470efd70, ancestor of base) makes the technical 500 debug page respect __suppress_context__; test_suppressed_context and view_tests.tests.test_debug suite pass at base; no code changes required Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13513: view_tests.tests.test_debug Ran 88 OK; fix already present at base commit | timing fields honestly N/A: the worker session that completed this task did not record per-task UTC timestamps; not invented retroactively
+- Notes: Already fixed at base commit (commit f36862b69c3325da8ba6892a6057bbd9470efd70, ancestor of base) makes the technical 500 debug page respect __suppress_context__; test_suppressed_context and view_tests.tests.test_debug suite pass at base; no code changes required Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13513: view_tests.tests.test_debug Ran 88 OK; fix already present at base commit | timing fields honestly N/A: the worker session that completed this task did not record per-task UTC timestamps; not invented retroactively | Official grading error (2026-12-23T08:28:08Z): no report.json found under logs/evaluation/official-13513/<model>/django__django-13513/ (harness exit 1)
 
 ## Detailed Execution Information
 - Execution state: Executed - see notes and task-workspace result-report.md.
@@ -136,4 +136,4 @@ root and workspace `tests` dir):
 - Evidence ZIP / sandbox ID: evidence\\django__django-13513\\changes.zip (13,285,759 B; 6,417 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

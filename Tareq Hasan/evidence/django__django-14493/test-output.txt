@@ -1,0 +1,286 @@
+
+===== 2026-12-22T20:21:33Z | docker exec qwen-django__django-14493 | labels: staticfiles_tests | exit=0 =====
+Testing against Django installed in '/testbed/django' with up to 12 processes
+Importing application staticfiles_tests
+Found 158 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, contenttypes, messages, sessions, staticfiles, staticfiles_tests
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Cloning test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_cache (staticfiles_tests.test_finders.TestMiscFinder) ... ok
+test_get_finder (staticfiles_tests.test_finders.TestMiscFinder) ... ok
+test_get_finder_bad_classname (staticfiles_tests.test_finders.TestMiscFinder) ... ok
+test_get_finder_bad_module (staticfiles_tests.test_finders.TestMiscFinder) ... ok
+test_location_empty (staticfiles_tests.test_finders.TestMiscFinder) ... ok
+test_searched_locations (staticfiles_tests.test_finders.TestMiscFinder) ... ok
+test_absolute_url (staticfiles_tests.test_forms.StaticFilesFormsMediaTestCase) ... ok
+test_find_all (staticfiles_tests.test_finders.TestFileSystemFinder) ... ok
+test_find_first (staticfiles_tests.test_finders.TestFileSystemFinder) ... ok
+test_find_all (staticfiles_tests.test_finders.TestDefaultStorageFinder) ... ok
+test_find_first (staticfiles_tests.test_finders.TestDefaultStorageFinder) ... ok
+test_find_all (staticfiles_tests.test_finders.TestAppDirectoriesFinder) ... ok
+test_find_first (staticfiles_tests.test_finders.TestAppDirectoriesFinder) ... ok
+test_base_finder_check_not_implemented (staticfiles_tests.test_checks.FindersCheckTests) ... ok
+test_check_finders (staticfiles_tests.test_checks.FindersCheckTests)
+check_finders() concatenates all errors. ... ok
+test_dirs_contains_static_root (staticfiles_tests.test_checks.FindersCheckTests) ... ok
+test_dirs_contains_static_root_in_tuple (staticfiles_tests.test_checks.FindersCheckTests) ... ok
+test_dirs_not_tuple_or_list (staticfiles_tests.test_checks.FindersCheckTests) ... ok
+test_no_errors_with_test_settings (staticfiles_tests.test_checks.FindersCheckTests) ... ok
+test_nonexistent_directories (staticfiles_tests.test_checks.FindersCheckTests) ... ok
+test_prefix_contains_trailing_slash (staticfiles_tests.test_checks.FindersCheckTests) ... ok
+test_test_test (staticfiles_tests.test_liveserver.StaticLiveServerChecks) ... ok
+test_no_files_created (staticfiles_tests.test_management.TestCollectionDryRunManifestStaticFilesStorage)
+Make sure no files were create in the destination directory. ... ok
+test_no_files_created (staticfiles_tests.test_management.TestCollectionDryRun)
+Make sure no files were create in the destination directory. ... ok
+test_collectstatic_emulation (staticfiles_tests.test_liveserver.StaticLiveServerView)
+StaticLiveServerTestCase use of staticfiles' serve() allows it ... ok
+test_custom_ignore_patterns (staticfiles_tests.test_management.TestCollectionCustomIgnorePatterns)
+A custom ignore_patterns list, ['*.css', '*/vendor/*.js'] in this case, ... ok
+test_get_async_response (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler) ... ok
+test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler) ... ok
+test_collectstatis_check (staticfiles_tests.test_management.TestConfiguration) ... ok
+test_local_storage_detection_helper (staticfiles_tests.test_management.TestConfiguration) ... ok
+test_location_empty (staticfiles_tests.test_management.TestConfiguration) ... ok
+test_ordering_override (staticfiles_tests.test_management.TestCollectionFilesOverride)
+Test if collectstatic takes files in proper order ... ok
+test_no_files_created (staticfiles_tests.test_management.TestCollectionNonLocalStorage)
+Make sure no files were create in the destination directory. ... ok
+test_storage_properties (staticfiles_tests.test_management.TestCollectionNonLocalStorage) ... ok
+test_skips_newer_files_in_remote_storage (staticfiles_tests.test_management.TestCollectionNeverCopyStorage)
+collectstatic skips newer files in a remote storage. ... ok
+test_no_warning (staticfiles_tests.test_management.TestCollectionOverwriteWarning)
+There isn't a warning if there isn't a duplicate destination. ... ok
+test_warning (staticfiles_tests.test_management.TestCollectionOverwriteWarning)
+There is a warning when there are duplicate destinations. ... ok
+test_404_response (staticfiles_tests.test_management.TestRunserver) ... ok
+test_middleware_loaded_only_once (staticfiles_tests.test_management.TestRunserver) ... ok
+test_cleared_not_found (staticfiles_tests.test_management.TestCollectionClear) ... ok
+test_dir_not_exists (staticfiles_tests.test_management.TestCollectionClear) ... ok
+test_handle_path_notimplemented (staticfiles_tests.test_management.TestCollectionClear) ... ok
+test_hashed_name (staticfiles_tests.test_storage.TestCollectionNoneHashStorage) ... ok
+test_multi_extension_patterns (staticfiles_tests.test_storage.TestExtraPatternsStorage)
+With storage classes having several file extension patterns, only the ... ok
+test_app_files (staticfiles_tests.test_management.TestCollection)
+Can find a file in an app static/ directory. ... ok
+test_camelcase_filenames (staticfiles_tests.test_management.TestCollection)
+Can find a file with capital letters. ... ok
+test_common_ignore_patterns (staticfiles_tests.test_management.TestCollection)
+Common ignore patterns (*~, .*, CVS) are ignored. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_management.TestCollection) ... ok
+test_ignore (staticfiles_tests.test_management.TestCollection)
+-i patterns are ignored. ... ok
+test_nonascii_filenames (staticfiles_tests.test_management.TestCollection)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_pathlib (staticfiles_tests.test_management.TestCollection) ... ok
+test_staticfiles_dirs (staticfiles_tests.test_management.TestCollection)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_management.TestCollection)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_management.TestCollection)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_template_tag_return (staticfiles_tests.test_storage.TestCollectionSimpleStorage) ... ok
+test_template_tag_simple_content (staticfiles_tests.test_storage.TestCollectionSimpleStorage) ... ok
+test_app_files (staticfiles_tests.test_management.TestCollectionExcludeNoDefaultIgnore)
+Can find a file in an app static/ directory. ... ok
+test_camelcase_filenames (staticfiles_tests.test_management.TestCollectionExcludeNoDefaultIgnore)
+Can find a file with capital letters. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_management.TestCollectionExcludeNoDefaultIgnore) ... ok
+test_no_common_ignore_patterns (staticfiles_tests.test_management.TestCollectionExcludeNoDefaultIgnore)
+With --no-default-ignore, common ignore patterns (*~, .*, CVS) ... ok
+test_nonascii_filenames (staticfiles_tests.test_management.TestCollectionExcludeNoDefaultIgnore)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_staticfiles_dirs (staticfiles_tests.test_management.TestCollectionExcludeNoDefaultIgnore)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_management.TestCollectionExcludeNoDefaultIgnore)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_management.TestCollectionExcludeNoDefaultIgnore)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_media_url_in_static_url (staticfiles_tests.test_utils.CheckSettingsTests) ... ok
+test_template_tag (staticfiles_tests.test_templatetags.TestTemplateTag) ... ok
+test_template_tag_escapes (staticfiles_tests.test_templatetags.TestTemplateTag)
+Storage.url() should return an encoded path and might be overridden ... ok
+test_file_change_after_collectstatic (staticfiles_tests.test_storage.TestCollectionHashedFilesCache) ... ok
+test_disabled_serving (staticfiles_tests.test_views.TestServeDisabled) ... ok
+test_app_files (staticfiles_tests.test_management.TestCollectionLinks)
+Can find a file in an app static/ directory. ... ok
+test_broken_symlink (staticfiles_tests.test_management.TestCollectionLinks)
+Test broken symlink gets deleted. ... ok
+test_camelcase_filenames (staticfiles_tests.test_management.TestCollectionLinks)
+Can find a file with capital letters. ... ok
+test_clear_broken_symlink (staticfiles_tests.test_management.TestCollectionLinks)
+With ``--clear``, broken symbolic links are deleted. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_management.TestCollectionLinks) ... ok
+test_links_created (staticfiles_tests.test_management.TestCollectionLinks)
+With ``--link``, symbolic links are created. ... ok
+test_no_remote_link (staticfiles_tests.test_management.TestCollectionLinks) ... ok
+test_nonascii_filenames (staticfiles_tests.test_management.TestCollectionLinks)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_staticfiles_dirs (staticfiles_tests.test_management.TestCollectionLinks)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_management.TestCollectionLinks)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_management.TestCollectionLinks)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_symlinks_and_files_replaced (staticfiles_tests.test_management.TestCollectionLinks)
+Running collectstatic in non-symlink mode replaces symlinks with files, ... ok
+test_app_files (staticfiles_tests.test_views.TestServeStaticWithDefaultURL)
+Can find a file in an app static/ directory. ... ok
+test_camelcase_filenames (staticfiles_tests.test_views.TestServeStaticWithDefaultURL)
+Can find a file with capital letters. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_views.TestServeStaticWithDefaultURL) ... ok
+test_nonascii_filenames (staticfiles_tests.test_views.TestServeStaticWithDefaultURL)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_staticfiles_dirs (staticfiles_tests.test_views.TestServeStaticWithDefaultURL)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_views.TestServeStaticWithDefaultURL)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_views.TestServeStaticWithDefaultURL)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_verbosity_0 (staticfiles_tests.test_management.TestCollectionVerbosity) ... ok
+test_verbosity_1 (staticfiles_tests.test_management.TestCollectionVerbosity) ... ok
+test_verbosity_1_with_post_process (staticfiles_tests.test_management.TestCollectionVerbosity) ... ok
+test_verbosity_2 (staticfiles_tests.test_management.TestCollectionVerbosity) ... ok
+test_verbosity_2_with_post_process (staticfiles_tests.test_management.TestCollectionVerbosity) ... ok
+test_app_files (staticfiles_tests.test_management.TestCollectionPathLib)
+Can find a file in an app static/ directory. ... ok
+test_camelcase_filenames (staticfiles_tests.test_management.TestCollectionPathLib)
+Can find a file with capital letters. ... ok
+test_common_ignore_patterns (staticfiles_tests.test_management.TestCollectionPathLib)
+Common ignore patterns (*~, .*, CVS) are ignored. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_management.TestCollectionPathLib) ... ok
+test_ignore (staticfiles_tests.test_management.TestCollectionPathLib)
+-i patterns are ignored. ... ok
+test_nonascii_filenames (staticfiles_tests.test_management.TestCollectionPathLib)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_pathlib (staticfiles_tests.test_management.TestCollectionPathLib) ... ok
+test_staticfiles_dirs (staticfiles_tests.test_management.TestCollectionPathLib)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_management.TestCollectionPathLib)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_management.TestCollectionPathLib)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_app_files (staticfiles_tests.test_views.TestServeStaticWithURLHelper)
+Can find a file in an app static/ directory. ... ok
+test_camelcase_filenames (staticfiles_tests.test_views.TestServeStaticWithURLHelper)
+Can find a file with capital letters. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_views.TestServeStaticWithURLHelper) ... ok
+test_nonascii_filenames (staticfiles_tests.test_views.TestServeStaticWithURLHelper)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_staticfiles_dirs (staticfiles_tests.test_views.TestServeStaticWithURLHelper)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_views.TestServeStaticWithURLHelper)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_views.TestServeStaticWithURLHelper)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_collectstatic_with_zero_passes (staticfiles_tests.test_storage.TestNoPostProcessPasses) ... ok
+test_collect_static_files_default_permissions (staticfiles_tests.test_storage.TestStaticFilePermissions) ... ok
+test_collect_static_files_permissions (staticfiles_tests.test_storage.TestStaticFilePermissions) ... ok
+test_collect_static_files_subclass_of_static_storage (staticfiles_tests.test_storage.TestStaticFilePermissions) ... ok
+test_cancelled (staticfiles_tests.test_management.TestInteractiveMessages) ... ok
+test_no_warning_for_empty_staticdir (staticfiles_tests.test_management.TestInteractiveMessages) ... ok
+test_no_warning_when_staticdir_does_not_exist (staticfiles_tests.test_management.TestInteractiveMessages) ... ok
+test_warning_when_clearing_staticdir (staticfiles_tests.test_management.TestInteractiveMessages) ... ok
+test_warning_when_overwriting_files_in_staticdir (staticfiles_tests.test_management.TestInteractiveMessages) ... ok
+test_all_files (staticfiles_tests.test_management.TestFindStatic)
+findstatic returns all candidate files if run without --first and -v1. ... ok
+test_all_files_less_verbose (staticfiles_tests.test_management.TestFindStatic)
+findstatic returns all candidate files if run without --first and -v0. ... ok
+test_all_files_more_verbose (staticfiles_tests.test_management.TestFindStatic)
+findstatic returns all candidate files if run without --first and -v2. ... ok
+test_app_files (staticfiles_tests.test_management.TestFindStatic)
+Can find a file in an app static/ directory. ... ok
+test_camelcase_filenames (staticfiles_tests.test_management.TestFindStatic)
+Can find a file with capital letters. ... ok
+test_filename_with_percent_sign (staticfiles_tests.test_management.TestFindStatic) ... ok
+test_nonascii_filenames (staticfiles_tests.test_management.TestFindStatic)
+Can find a file with non-ASCII character in an app static/ directory. ... ok
+test_staticfiles_dirs (staticfiles_tests.test_management.TestFindStatic)
+Can find a file in a STATICFILES_DIRS directory. ... ok
+test_staticfiles_dirs_priority (staticfiles_tests.test_management.TestFindStatic)
+File in STATICFILES_DIRS has priority over file in app. ... ok
+test_staticfiles_dirs_subdir (staticfiles_tests.test_management.TestFindStatic)
+Can find a file in a subdirectory of a STATICFILES_DIRS ... ok
+test_missing_settings_dont_prevent_help (staticfiles_tests.test_management.TestCollectionHelpSubcommand)
+Even if the STATIC_ROOT setting is not set, one can still call the ... ok
+test_aggregating_modules (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_clear_empties_manifest (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_css_import_case_insensitive (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_import_loop (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_import_replacement (staticfiles_tests.test_storage.TestCollectionManifestStorage)
+See #18050 ... ok
+test_intermediate_files (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_js_source_map (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_js_source_map_sensitive (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_loaded_cache (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_manifest_does_not_exist (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_manifest_does_not_ignore_permission_error (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_manifest_exists (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_missing_entry (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_module_import (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_parse_cache (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_path_ignored_completely (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_path_with_fragment (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_path_with_querystring (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_path_with_querystring_and_fragment (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_post_processing (staticfiles_tests.test_storage.TestCollectionManifestStorage)
+post_processing behaves correctly. ... ok
+test_post_processing_failure (staticfiles_tests.test_storage.TestCollectionManifestStorage)
+post_processing indicates the origin of the error when it fails. ... ok
+test_template_tag_absolute (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_template_tag_absolute_root (staticfiles_tests.test_storage.TestCollectionManifestStorage)
+Like test_template_tag_absolute, but for a file in STATIC_ROOT (#26249). ... ok
+test_template_tag_deep_relative (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_template_tag_relative (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_template_tag_return (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_template_tag_simple_content (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+test_template_tag_url (staticfiles_tests.test_storage.TestCollectionManifestStorage) ... ok
+
+----------------------------------------------------------------------
+Ran 158 tests in 56.208s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+

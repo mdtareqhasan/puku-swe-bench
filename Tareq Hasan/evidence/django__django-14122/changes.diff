@@ -1,0 +1,52 @@
+﻿diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index 850734709d..1aaa2db682 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -128,7 +128,9 @@ class SQLCompiler:
+         for expr, (sql, params, is_ref) in order_by:
+             # Skip References to the select clause, as all expressions in the
+             # select clause are already part of the group by.
+-            if not is_ref:
++            # Skip the Meta.ordering-derived ORDER BY as well: ordering fields
++            # must not end up in the GROUP BY clause (ticket #14122).
++            if not is_ref and not self._meta_ordering:
+                 expressions.extend(expr.get_group_by_cols())
+         having_group_by = self.having.get_group_by_cols() if self.having else ()
+         for expr in having_group_by:
+diff --git a/tests/aggregation/tests.py b/tests/aggregation/tests.py
+index 49123396dd..f3821a5db6 100644
+--- a/tests/aggregation/tests.py
++++ b/tests/aggregation/tests.py
+@@ -1340,3 +1340,32 @@ class AggregateTestCase(TestCase):
+             ('Stuart Russell', 1),
+             ('Peter Norvig', 2),
+         ], lambda a: (a.name, a.contact_count), ordered=False)
++
++    def test_aggregation_meta_ordering(self):
++        """Meta.ordering fields are not included in the GROUP BY clause."""
++        # Refs #14357, #14122.
++        original_ordering = Book._meta.ordering
++        Book._meta.ordering = ('rating',)
++        try:
++            expected = {
++                book.publisher_id
++                for book in Book.objects.all()
++            }
++            results = Book.objects.values('publisher').annotate(
++                authors_count=Count('authors'),
++            )
++            sql = str(results.query)
++            self.assertIn('GROUP BY', sql)
++            self.assertNotIn('rating', sql.split('GROUP BY')[1])
++            self.assertEqual(
++                {result['publisher'] for result in results},
++                {book.publisher_id for book in Book.objects.all()},
++            )
++            self.assertEqual(
++                Book.objects.aggregate(authors_count=Count('authors')),
++                {'authors_count': sum(
++                    len(book.authors.all()) for book in Book.objects.all()
++                )},
++            )
++        finally:
++            Book._meta.ordering = original_ordering

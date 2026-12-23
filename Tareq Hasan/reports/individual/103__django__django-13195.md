@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): False
+- Fail-to-pass status: 1/5 passed
+- Pass-to-pass status: 382/382 passed
 - Lookup upstream fix: no
 - Notes: delete_cookie() accepts optional samesite/secure kwargs forwarded to set_cookie, preserving cookie SameSite on deletion; responses/messages/csrf/sessions 605 tests OK; official F2P/P2P grading pending; see result-report.md Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13195: responses messages_tests csrf_tests sessions_tests Ran 572 OK (skipped=2, expected failures=1); image deleted
 
@@ -148,4 +148,4 @@ pytz. Tests via `tests\runtests.py` with PYTHONPATH set to the workspace root.
 - Evidence ZIP / sandbox ID: evidence\\django__django-13195\\changes.zip (12,888,438 B; 6,274 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): False
+- Fail-to-pass status: 0/2 passed
+- Pass-to-pass status: 356/356 passed
 - Lookup upstream fix: no
 - Notes: MiddlewareMixin.__call__ now uses the _is_coroutine marker to enter async mode, so the outermost sync middleware receives an HttpResponse instead of a coroutine under ASGI; asgi+handlers+middleware+middleware_exceptions+async 175 tests, 1 pre-existing win32 mimetypes failure; official F2P/P2P grading pending; see result-report.md Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13344: asgi middleware_exceptions Ran 41 OK | timing computed from approximate start/finish recorded by the worker session (not a precise date -u measurement)
 
@@ -173,4 +173,4 @@ HttpResponse. The repro file was deleted after use.
 - Evidence ZIP / sandbox ID: evidence\\django__django-13344\\changes.zip (13,264,749 B; 6,408 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

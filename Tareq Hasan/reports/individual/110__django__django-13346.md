@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): False
+- Fail-to-pass status: 0/2 passed
+- Pass-to-pass status: 65/65 passed
 - Lookup upstream fix: no
 - Notes: KeyTransformIn lookup registered on KeyTransform converts JSON-string params back to JSON values on non-native-JSON backends, fixing __in on key transforms; model_fields.test_jsonfield 74 OK(8 skip), queries 390 OK(13 skip, 2 xfail); scratch repro deleted; see result-report.md Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13346: model_fields.test_jsonfield queries Ran 464 OK (skipped=21, expected failures=2) | timing computed from approximate start/finish recorded by the worker session (not a precise date -u measurement)
 
@@ -158,4 +158,4 @@ deleted after use.
 - Evidence ZIP / sandbox ID: evidence\\django__django-13346\\changes.zip (13,264,125 B; 6,408 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

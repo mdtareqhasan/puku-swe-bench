@@ -1,0 +1,20 @@
+﻿diff --git a/django/db/migrations/loader.py b/django/db/migrations/loader.py
+index 95a5062ec9..29d09bf488 100644
+--- a/django/db/migrations/loader.py
++++ b/django/db/migrations/loader.py
+@@ -88,9 +88,13 @@ class MigrationLoader:
+                     continue
+                 raise
+             else:
+-                # Empty directories are namespaces.
++                # PEP 420 namespace packages use a custom __path__ iterable
++                # instead of the ordinary list used by regular packages; some
++                # frozen/embedded environments also leave __file__ unset on
++                # regular packages, so only treat a module as a namespace
++                # package when its __path__ is not a list.
+                 # getattr() needed on PY36 and older (replace w/attribute access).
+-                if getattr(module, '__file__', None) is None:
++                if not isinstance(getattr(module, '__path__', None), list):
+                     self.unmigrated_apps.add(app_config.label)
+                     continue
+                 # Module is not a package (e.g. migrations.py).

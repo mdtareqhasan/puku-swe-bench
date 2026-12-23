@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): True
+- Fail-to-pass status: 1/1 passed
+- Pass-to-pass status: 43/43 passed
 - Lookup upstream fix: no
 - Notes: flush() on self.stdout/stderr of management commands was a no-op because OutputWrapper inherits TextIOBase.flush. Added OutputWrapper.flush() in django/core/management/base.py forwarding to the wrapped stream. migrations.test_commands Ran 99 OK; user_commands Ran 43 with 1 pre-existing failure (test_subparser_invalid_option, argparse message wording on Python 3.10, fails at base commit too). Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13516: migrations.test_commands user_commands Ran 142 OK (full-log rerun) | timing fields honestly N/A: the worker session that completed this task did not record per-task UTC timestamps; not invented retroactively
 
@@ -128,4 +128,4 @@ Test commands (run from workspace root):
 - Evidence ZIP / sandbox ID: evidence\\django__django-13516\\changes.zip (13,285,178 B; 6,416 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

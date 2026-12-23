@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): False
+- Fail-to-pass status: 0/1 passed
+- Pass-to-pass status: 32/32 passed
 - Lookup upstream fix: no
 - Notes: Abstract-model field equality: Field.__eq__ now returns False across different owning models (getattr-guarded for bare Field instances); __hash__ includes class+model; __lt__ unchanged. Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13401: model_fields Ran 403 OK (skipped=10); model_fields migrations Ran 964 OK (skipped=11) | timing computed from approximate start/finish recorded by the worker session (not a precise date -u measurement)
 
@@ -149,4 +149,4 @@ Command pattern:
 - Evidence ZIP / sandbox ID: evidence\\django__django-13401\\changes.zip (13,238,158 B; 6,403 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

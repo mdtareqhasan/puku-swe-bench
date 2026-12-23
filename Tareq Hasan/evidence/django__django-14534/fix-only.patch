@@ -1,0 +1,15 @@
+diff --git a/django/forms/boundfield.py b/django/forms/boundfield.py
+index 2ff8b0ee26..ce3565d437 100644
+--- a/django/forms/boundfield.py
++++ b/django/forms/boundfield.py
+@@ -277,6 +277,10 @@ class BoundWidget:
+ 
+     @property
+     def id_for_label(self):
++        # ChoiceWidget.create_option() already resolved the id (including any
++        # custom auto_id and per-option suffix) into the subwidget attrs.
++        if 'id' in self.data['attrs']:
++            return self.data['attrs']['id']
+         return 'id_%s_%s' % (self.data['name'], self.data['index'])
+ 
+     @property

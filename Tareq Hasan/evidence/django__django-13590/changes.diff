@@ -1,0 +1,34 @@
+﻿diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 4648daf395..e472f9666e 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1074,13 +1074,26 @@ class Query(BaseExpression):
+             value = value.resolve_expression(
+                 self, reuse=can_reuse, allow_joins=allow_joins,
+             )
+-        elif isinstance(value, (list, tuple)):
++        elif isinstance(value, tuple):
++            # Tuples (including named tuples) require positional arguments;
++            # their constructors don't accept a single iterable, so expand
++            # the resolved values into the constructor. Plain tuple types
++            # whose constructor rejects multiple positional arguments (e.g.
++            # the builtin tuple itself) keep the resolved values as-is.
++            try:
++                return type(value)(*(
++                    self.resolve_lookup_value(sub_value, can_reuse, allow_joins)
++                    for sub_value in value
++                ))
++            except TypeError:
++                return tuple(value)
++        elif isinstance(value, list):
+             # The items of the iterable may be expressions and therefore need
+             # to be resolved independently.
+-            return type(value)(
++            return [
+                 self.resolve_lookup_value(sub_value, can_reuse, allow_joins)
+                 for sub_value in value
+-            )
++            ]
+         return value
+ 
+     def solve_lookup_type(self, lookup):

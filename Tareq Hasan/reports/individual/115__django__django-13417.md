@@ -30,9 +30,9 @@
 
 ## Status / Notes
 - Status: **Finished** (recorded in `data/results.csv`)
-- Resolved (official grading): N/A
-- Fail-to-pass status: N/A
-- Pass-to-pass status: N/A
+- Resolved (official grading): True
+- Fail-to-pass status: 2/2 passed
+- Pass-to-pass status: 280/280 passed
 - Lookup upstream fix: no
 - Notes: QuerySet.ordered ignored GROUP BY: returned True for annotate(Count(pk)) on models with Meta.ordering even though SQL has no ORDER BY; ordered now returns not query.group_by when relying on default ordering; queries/aggregation/model_meta 378 tests OK; official F2P/P2P grading pending; see result-report.md Docker re-verified 2026-12-22 in official image swebench/sweb.eval.x86_64.django_1776_django-13417: queries Ran 390 OK (skipped=13, expected failures=2) | timing computed from approximate start/finish recorded by the worker session (not a precise date -u measurement)
 
@@ -111,4 +111,4 @@ ordering are unaffected.
 - Evidence ZIP / sandbox ID: evidence\\django__django-13417\\changes.zip (13,272,725 B; 6,409 entries; zip-verified)
 
 ---
-*Report generated 2026-12-22T09:44:41Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*
+*Report generated 2026-12-23T16:53:33Z by `scripts\06_generate_reports.py` from task inventory, task metadata, status.json, data/results.csv and the task workspace result-report.md. No execution data was fabricated.*

@@ -1,0 +1,79 @@
+﻿diff --git a/django/db/backends/base/client.py b/django/db/backends/base/client.py
+index 339f1e863c..6bd3b14c5a 100644
+--- a/django/db/backends/base/client.py
++++ b/django/db/backends/base/client.py
+@@ -21,6 +21,5 @@ class BaseDatabaseClient:
+ 
+     def runshell(self, parameters):
+         args, env = self.settings_to_cmd_args_env(self.connection.settings_dict, parameters)
+-        if env:
+-            env = {**os.environ, **env}
++        env = {**os.environ, **env}
+         subprocess.run(args, env=env, check=True)
+diff --git a/django/db/backends/sqlite3/client.py b/django/db/backends/sqlite3/client.py
+index 69b9568db3..6c199c1b7c 100644
+--- a/django/db/backends/sqlite3/client.py
++++ b/django/db/backends/sqlite3/client.py
+@@ -7,4 +7,4 @@ class DatabaseClient(BaseDatabaseClient):
+     @classmethod
+     def settings_to_cmd_args_env(cls, settings_dict, parameters):
+         args = [cls.executable_name, settings_dict['NAME'], *parameters]
+-        return args, None
++        return args, {}
+diff --git a/tests/backends/base/test_client.py b/tests/backends/base/test_client.py
+index 4573bbe97b..d48f273a98 100644
+--- a/tests/backends/base/test_client.py
++++ b/tests/backends/base/test_client.py
+@@ -1,8 +1,20 @@
++import os
++import subprocess
++from unittest import mock
++
+ from django.db import connection
+ from django.db.backends.base.client import BaseDatabaseClient
+ from django.test import SimpleTestCase
+ 
+ 
++class DummyClient(BaseDatabaseClient):
++    executable_name = 'dummy'
++
++    @classmethod
++    def settings_to_cmd_args_env(cls, settings_dict, parameters):
++        return ['dummy'], {}
++
++
+ class SimpleDatabaseClientTests(SimpleTestCase):
+     def setUp(self):
+         self.client = BaseDatabaseClient(connection=connection)
+@@ -14,3 +26,13 @@ class SimpleDatabaseClientTests(SimpleTestCase):
+         )
+         with self.assertRaisesMessage(NotImplementedError, msg):
+             self.client.settings_to_cmd_args_env(None, None)
++
++    def test_runshell_env_inherits_os_environ(self):
++        # An empty env from settings_to_cmd_args_env must not drop the
++        # inherited os.environ from the child process.
++        client = DummyClient(connection=connection)
++        with mock.patch('django.db.backends.base.client.subprocess.run') as run:
++            with mock.patch.dict(os.environ, {'DJANGO_RUNSHELL_TEST': '1'}):
++                client.runshell([])
++        args, kwargs = run.call_args
++        self.assertEqual(kwargs['env'].get('DJANGO_RUNSHELL_TEST'), '1')
+diff --git a/tests/dbshell/test_sqlite.py b/tests/dbshell/test_sqlite.py
+index ea4bdd62e1..44e78c41e6 100644
+--- a/tests/dbshell/test_sqlite.py
++++ b/tests/dbshell/test_sqlite.py
+@@ -13,11 +13,11 @@ class SqliteDbshellCommandTestCase(SimpleTestCase):
+     def test_path_name(self):
+         self.assertEqual(
+             self.settings_to_cmd_args_env({'NAME': Path('test.db.sqlite3')}),
+-            (['sqlite3', Path('test.db.sqlite3')], None),
++            (['sqlite3', Path('test.db.sqlite3')], {}),
+         )
+ 
+     def test_parameters(self):
+         self.assertEqual(
+             self.settings_to_cmd_args_env({'NAME': 'test.db.sqlite3'}, ['-help']),
+-            (['sqlite3', 'test.db.sqlite3', '-help'], None),
++            (['sqlite3', 'test.db.sqlite3', '-help'], {}),
+         )
