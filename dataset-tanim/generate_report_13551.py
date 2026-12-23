@@ -66,7 +66,7 @@ story.append(kv_table([
 
 story.append(Paragraph("D. Agent Execution Record", H2))
 story.append(kv_table([
-    ["Puku Editor version", "1.151.1"],
+    ["Puku Editor version", "1.110.33"],
     ["Agent execution", "Solving performed in-session by the benchmarking agent (Puku Agent, this conversation). A separate fresh chat with a model picker cannot be spawned from this automation session — the standing recorded deviation."],
     ["Model / displayed effort", "puku-ai-2.8 (Qwen 4 High selection requested by the workflow; displayed effort not programmatically observable → recorded as N/A)"],
     ["Outcome", "Finished"],
@@ -150,7 +150,7 @@ print("WROTE", OUT)
 from pypdf import PdfReader
 r = PdfReader(OUT)
 text = "".join(p.extract_text() for p in r.pages)
-for needle in ["sympy__sympy-13551", "9476425b9e", "Finished", "N/A", "0 m 50 s", "1.151.1"]:
+for needle in ["sympy__sympy-13551", "9476425b9e", "Finished", "N/A", "0 m 50 s", "1.110.33"]:
     assert needle in text, f"missing {needle}"
-assert "1.110.33" not in text, "legacy version leaked"
+assert "1.151.1" not in text, "wrong version leaked"
 print("PAGES:", len(r.pages), "CONTENT CHECKS OK")
