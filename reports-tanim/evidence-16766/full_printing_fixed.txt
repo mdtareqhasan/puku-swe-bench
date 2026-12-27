@@ -1,0 +1,436 @@
+........................................x..............x................ [  9%]
+....................................................................x... [ 18%]
+...................................x..................................x. [ 27%]
+........................................................................ [ 36%]
+........................x......F.....F...................sssssssssssssss [ 45%]
+s................................................F..FF......F....FF..F.. [ 54%]
+...FF..F...F........F...............F...sssssssssssssss................. [ 64%]
+x....................................................x.................. [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 91%]
+.....................sss..ssssssssssssssssssssssssssssssssssssssss.      [100%]
+=================================== FAILURES ===================================
+_______________________________ test_issue_8470 ________________________________
+
+    def test_issue_8470():
+        from sympy.parsing.sympy_parser import parse_expr
+>       e = parse_expr("-B*A", evaluate=False)
+
+sympy/printing/tests/test_latex.py:1895: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = '-B*A', local_dict = {}
+transformations = (<function lambda_notation at 0x794235f63790>, <function auto_symbol at 0x794235f63700>, <function repeated_decimals at 0x794235f63940>, <function auto_number at 0x794235f639d0>, <function factorial_notation at 0x794235f63820>)
+global_dict = {'Abs': Abs, 'AccumBounds': <class 'sympy.calculus.util.AccumulationBounds'>, 'Add': <class 'sympy.core.add.Add'>, 'Adjoint': <class 'sympy.matrices.expressions.adjoint.Adjoint'>, ...}
+evaluate = False
+
+    def parse_expr(s, local_dict=None, transformations=standard_transformations,
+                   global_dict=None, evaluate=True):
+        """Converts the string ``s`` to a SymPy expression, in ``local_dict``
+    
+        Parameters
+        ==========
+    
+        s : str
+            The string to parse.
+    
+        local_dict : dict, optional
+            A dictionary of local variables to use when parsing.
+    
+        global_dict : dict, optional
+            A dictionary of global variables. By default, this is initialized
+            with ``from sympy import *``; provide this parameter to override
+            this behavior (for instance, to parse ``"Q & S"``).
+    
+        transformations : tuple, optional
+            A tuple of transformation functions used to modify the tokens of the
+            parsed expression before evaluation. The default transformations
+            convert numeric literals into their SymPy equivalents, convert
+            undefined variables into SymPy symbols, and allow the use of standard
+            mathematical factorial notation (e.g. ``x!``).
+    
+        evaluate : bool, optional
+            When False, the order of the arguments will remain as they were in the
+            string and automatic simplification that would normally occur is
+            suppressed. (see examples)
+    
+        Examples
+        ========
+    
+        >>> from sympy.parsing.sympy_parser import parse_expr
+        >>> parse_expr("1/2")
+        1/2
+        >>> type(_)
+        <class 'sympy.core.numbers.Half'>
+        >>> from sympy.parsing.sympy_parser import standard_transformations,\\
+        ... implicit_multiplication_application
+        >>> transformations = (standard_transformations +
+        ...     (implicit_multiplication_application,))
+        >>> parse_expr("2x", transformations=transformations)
+        2*x
+    
+        When evaluate=False, some automatic simplifications will not occur:
+    
+        >>> parse_expr("2**3"), parse_expr("2**3", evaluate=False)
+        (8, 2**3)
+    
+        In addition the order of the arguments will not be made canonical.
+        This feature allows one to tell exactly how the expression was entered:
+    
+        >>> a = parse_expr('1 + x', evaluate=False)
+        >>> b = parse_expr('x + 1', evaluate=0)
+        >>> a == b
+        False
+        >>> a.args
+        (1, x)
+        >>> b.args
+        (x, 1)
+    
+        See Also
+        ========
+    
+        stringify_expr, eval_expr, standard_transformations,
+        implicit_multiplication_application
+    
+        """
+    
+        if local_dict is None:
+            local_dict = {}
+        elif not isinstance(local_dict, dict):
+            raise TypeError('expecting local_dict to be a dict')
+    
+        if global_dict is None:
+            global_dict = {}
+            exec_('from sympy import *', global_dict)
+        elif not isinstance(global_dict, dict):
+            raise TypeError('expecting global_dict to be a dict')
+    
+        transformations = transformations or ()
+        if transformations:
+            if not iterable(transformations):
+                raise TypeError(
+                    '`transformations` should be a list of functions.')
+            for _ in transformations:
+                if not callable(_):
+                    raise TypeError(filldedent('''
+                        expected a function in `transformations`,
+                        not %s''' % func_name(_)))
+                if arity(_) != 3:
+                    raise TypeError(filldedent('''
+                        a transformation should be function that
+                        takes 3 arguments'''))
+        code = stringify_expr(s, local_dict, global_dict, transformations)
+    
+        if not evaluate:
+>           code = compile(evaluateFalse(code), '<string>', 'eval')
+E           ValueError: Name node can't be used with 'False' constant
+
+sympy/parsing/sympy_parser.py:1006: ValueError
+_______________________________ test_issue_13559 _______________________________
+
+    def test_issue_13559():
+        from sympy.parsing.sympy_parser import parse_expr
+>       expr = parse_expr('5/1', evaluate=False)
+
+sympy/printing/tests/test_latex.py:1937: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = '5/1', local_dict = {}
+transformations = (<function lambda_notation at 0x794235f63790>, <function auto_symbol at 0x794235f63700>, <function repeated_decimals at 0x794235f63940>, <function auto_number at 0x794235f639d0>, <function factorial_notation at 0x794235f63820>)
+global_dict = {'Abs': Abs, 'AccumBounds': <class 'sympy.calculus.util.AccumulationBounds'>, 'Add': <class 'sympy.core.add.Add'>, 'Adjoint': <class 'sympy.matrices.expressions.adjoint.Adjoint'>, ...}
+evaluate = False
+
+    def parse_expr(s, local_dict=None, transformations=standard_transformations,
+                   global_dict=None, evaluate=True):
+        """Converts the string ``s`` to a SymPy expression, in ``local_dict``
+    
+        Parameters
+        ==========
+    
+        s : str
+            The string to parse.
+    
+        local_dict : dict, optional
+            A dictionary of local variables to use when parsing.
+    
+        global_dict : dict, optional
+            A dictionary of global variables. By default, this is initialized
+            with ``from sympy import *``; provide this parameter to override
+            this behavior (for instance, to parse ``"Q & S"``).
+    
+        transformations : tuple, optional
+            A tuple of transformation functions used to modify the tokens of the
+            parsed expression before evaluation. The default transformations
+            convert numeric literals into their SymPy equivalents, convert
+            undefined variables into SymPy symbols, and allow the use of standard
+            mathematical factorial notation (e.g. ``x!``).
+    
+        evaluate : bool, optional
+            When False, the order of the arguments will remain as they were in the
+            string and automatic simplification that would normally occur is
+            suppressed. (see examples)
+    
+        Examples
+        ========
+    
+        >>> from sympy.parsing.sympy_parser import parse_expr
+        >>> parse_expr("1/2")
+        1/2
+        >>> type(_)
+        <class 'sympy.core.numbers.Half'>
+        >>> from sympy.parsing.sympy_parser import standard_transformations,\\
+        ... implicit_multiplication_application
+        >>> transformations = (standard_transformations +
+        ...     (implicit_multiplication_application,))
+        >>> parse_expr("2x", transformations=transformations)
+        2*x
+    
+        When evaluate=False, some automatic simplifications will not occur:
+    
+        >>> parse_expr("2**3"), parse_expr("2**3", evaluate=False)
+        (8, 2**3)
+    
+        In addition the order of the arguments will not be made canonical.
+        This feature allows one to tell exactly how the expression was entered:
+    
+        >>> a = parse_expr('1 + x', evaluate=False)
+        >>> b = parse_expr('x + 1', evaluate=0)
+        >>> a == b
+        False
+        >>> a.args
+        (1, x)
+        >>> b.args
+        (x, 1)
+    
+        See Also
+        ========
+    
+        stringify_expr, eval_expr, standard_transformations,
+        implicit_multiplication_application
+    
+        """
+    
+        if local_dict is None:
+            local_dict = {}
+        elif not isinstance(local_dict, dict):
+            raise TypeError('expecting local_dict to be a dict')
+    
+        if global_dict is None:
+            global_dict = {}
+            exec_('from sympy import *', global_dict)
+        elif not isinstance(global_dict, dict):
+            raise TypeError('expecting global_dict to be a dict')
+    
+        transformations = transformations or ()
+        if transformations:
+            if not iterable(transformations):
+                raise TypeError(
+                    '`transformations` should be a list of functions.')
+            for _ in transformations:
+                if not callable(_):
+                    raise TypeError(filldedent('''
+                        expected a function in `transformations`,
+                        not %s''' % func_name(_)))
+                if arity(_) != 3:
+                    raise TypeError(filldedent('''
+                        a transformation should be function that
+                        takes 3 arguments'''))
+        code = stringify_expr(s, local_dict, global_dict, transformations)
+    
+        if not evaluate:
+>           code = compile(evaluateFalse(code), '<string>', 'eval')
+E           ValueError: Name node can't be used with 'False' constant
+
+sympy/parsing/sympy_parser.py:1006: ValueError
+_____________________________ test_print_intervals _____________________________
+
+    def test_print_intervals():
+        a = Symbol('a', real=True)
+>       assert mpp.doprint(Interval(0, a)) == \
+            '<mrow><mfenced close="]" open="["><mn>0</mn><mi>a</mi></mfenced></mrow>'
+E       assert '<mrow><mfenc...enced></mrow>' == '<mrow><mfenc...enced></mrow>'
+E         - <mrow><mfenced close="]" open="["><mn>0</mn><mi>a</mi></mfenced></mrow>
+E         ?                        ---------
+E         + <mrow><mfenced open="[" close="]"><mn>0</mn><mi>a</mi></mfenced></mrow>
+E         ?                +++++++++
+
+sympy/printing/tests/test_mathml.py:961: AssertionError
+________________________________ test_print_Abs ________________________________
+
+    def test_print_Abs():
+>       assert mpp.doprint(Abs(x)) == \
+            '<mrow><mfenced close="|" open="|"><mi>x</mi></mfenced></mrow>'
+E       assert '<mrow><mfenc...enced></mrow>' == '<mrow><mfenc...enced></mrow>'
+E         - <mrow><mfenced close="|" open="|"><mi>x</mi></mfenced></mrow>
+E         ?                     ---------
+E         + <mrow><mfenced open="|" close="|"><mi>x</mi></mfenced></mrow>
+E         ?                +++++++++
+
+sympy/printing/tests/test_mathml.py:1000: AssertionError
+____________________________ test_print_Determinant ____________________________
+
+    def test_print_Determinant():
+>       assert mpp.doprint(Determinant(Matrix([[1, 2], [3, 4]]))) == \
+            '<mrow><mfenced close="|" open="|"><mfenced close="]" open="["><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></mfenced></mfenced></mrow>'
+E       assert '<mrow><mfenc...enced></mrow>' == '<mrow><mfenc...enced></mrow>'
+E         Skipping 143 identical trailing characters in diff, use -v to show
+E         - <mrow><mfenced close="|" open="|"><mfenced close="]" open="["><mtable
+E         + <mrow><mfenced open="|" close="|"><mfenced open="[" close="]"><mtable
+
+sympy/printing/tests/test_mathml.py:1007: AssertionError
+_____________________________ test_mat_delim_print _____________________________
+
+    def test_mat_delim_print():
+        expr = Matrix([[1, 2], [3, 4]])
+>       assert mathml(expr, printer='presentation', mat_delim='[') == \
+            '<mfenced close="]" open="["><mtable><mtr><mtd><mn>1</mn></mtd><mtd>'\
+            '<mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn>'\
+            '</mtd></mtr></mtable></mfenced>'
+E       assert '<mfenced ope...le></mfenced>' == '<mfenced clo...le></mfenced>'
+E         Skipping 126 identical trailing characters in diff, use -v to show
+E         - <mfenced close="]" open="["><mtable
+E         + <mfenced open="[" close="]"><mtable
+
+sympy/printing/tests/test_mathml.py:1073: AssertionError
+___________________________ test_print_set_frozenset ___________________________
+
+    def test_print_set_frozenset():
+        f = frozenset({1, 5, 3})
+>       assert mpp.doprint(f) == \
+            '<mfenced close="}" open="{"><mn>1</mn><mn>3</mn><mn>5</mn></mfenced>'
+E       assert '<mfenced ope...mn></mfenced>' == '<mfenced clo...mn></mfenced>'
+E         Skipping 33 identical trailing characters in diff, use -v to show
+E         - <mfenced close="}" open="{"><mn>1</
+E         + <mfenced open="{" close="}"><mn>1</
+
+sympy/printing/tests/test_mathml.py:1123: AssertionError
+_____________________________ test_print_FiniteSet _____________________________
+
+    def test_print_FiniteSet():
+        f1 = FiniteSet(x, 1, 3)
+>       assert mpp.doprint(f1) == \
+            '<mfenced close="}" open="{"><mn>1</mn><mn>3</mn><mi>x</mi></mfenced>'
+E       assert '<mfenced ope...mi></mfenced>' == '<mfenced clo...mi></mfenced>'
+E         Skipping 33 identical trailing characters in diff, use -v to show
+E         - <mfenced close="}" open="{"><mn>1</
+E         + <mfenced open="{" close="}"><mn>1</
+
+sympy/printing/tests/test_mathml.py:1132: AssertionError
+_______________________________ test_print_SetOp _______________________________
+
+    def test_print_SetOp():
+        f1 = FiniteSet(x, 1, 3)
+        f2 = FiniteSet(y, 2, 4)
+    
+>       assert mpp.doprint(Union(f1, f2, evaluate=False)) == \
+        '<mrow><mfenced close="}" open="{"><mn>1</mn><mn>3</mn><mi>x</mi>'\
+        '</mfenced><mo>&#x222A;</mo><mfenced close="}" open="{"><mn>2</mn>'\
+        '<mn>4</mn><mi>y</mi></mfenced></mrow>'
+E       assert '<mrow><mfenc...enced></mrow>' == '<mrow><mfenc...enced></mrow>'
+E         Skipping 40 identical trailing characters in diff, use -v to show
+E         - <mrow><mfenced close="}" open="{"><mn>1</mn><mn>3</mn><mi>x</mi></mfenced><mo>&#x222A;</mo><mfenced close="}" open="{"><mn>2</
+E         ?                        ---------                                                                             ---------
+E         + <mrow><mfenced open="{" close="}"><mn>1</mn><mn>3</mn><mi>x</mi></mfenced><mo>&#x222A;</mo><mfenced open="{" close="}"><mn>2</
+E         ?                +++++++++                                                                            +++++++++
+
+sympy/printing/tests/test_mathml.py:1148: AssertionError
+_______________________________ test_print_floor _______________________________
+
+    def test_print_floor():
+        expr = floor(x)
+>       assert mathml(expr, printer='presentation') == \
+            '<mrow><mfenced close="&#8971;" open="&#8970;"><mi>x</mi></mfenced></mrow>'
+E       assert '<mrow><mfenc...enced></mrow>' == '<mrow><mfenc...enced></mrow>'
+E         - <mrow><mfenced close="&#8971;" open="&#8970;"><mi>x</mi></mfenced></mrow>
+E         ?                             ---------------
+E         + <mrow><mfenced open="&#8970;" close="&#8971;"><mi>x</mi></mfenced></mrow>
+E         ?                +++++++++++++++
+
+sympy/printing/tests/test_mathml.py:1251: AssertionError
+______________________________ test_print_ceiling ______________________________
+
+    def test_print_ceiling():
+        expr = ceiling(x)
+>       assert mathml(expr, printer='presentation') == \
+            '<mrow><mfenced close="&#8969;" open="&#8968;"><mi>x</mi></mfenced></mrow>'
+E       assert '<mrow><mfenc...enced></mrow>' == '<mrow><mfenc...enced></mrow>'
+E         - <mrow><mfenced close="&#8969;" open="&#8968;"><mi>x</mi></mfenced></mrow>
+E         ?                             ---------------
+E         + <mrow><mfenced open="&#8968;" close="&#8969;"><mi>x</mi></mfenced></mrow>
+E         ?                +++++++++++++++
+
+sympy/printing/tests/test_mathml.py:1257: AssertionError
+____________________________ test_print_AccumBounds ____________________________
+
+    def test_print_AccumBounds():
+        a = Symbol('a', real=True)
+>       assert mpp.doprint(AccumBounds(0, 1)) == '<mfenced close="&#10217;" open="&#10216;"><mn>0</mn><mn>1</mn></mfenced>'
+E       assert '<mfenced ope...mn></mfenced>' == '<mfenced clo...mn></mfenced>'
+E         - <mfenced close="&#10217;" open="&#10216;"><mn>0</mn><mn>1</mn></mfenced>
+E         ?                        ----------------
+E         + <mfenced open="&#10216;" close="&#10217;"><mn>0</mn><mn>1</mn></mfenced>
+E         ?         ++++++++++++++++
+
+sympy/printing/tests/test_mathml.py:1281: AssertionError
+______________________________ test_mathml_Range _______________________________
+
+    def test_mathml_Range():
+>       assert mpp.doprint(Range(1, 51)) == \
+            '<mfenced close="}" open="{"><mn>1</mn><mn>2</mn><mi>&#8230;</mi><mn>50</mn></mfenced>'
+E       assert '<mfenced ope...mn></mfenced>' == '<mfenced clo...mn></mfenced>'
+E         Skipping 50 identical trailing characters in diff, use -v to show
+E         - <mfenced close="}" open="{"><mn>1</
+E         + <mfenced open="{" close="}"><mn>1</
+
+sympy/printing/tests/test_mathml.py:1318: AssertionError
+___________________________ test_print_MatrixElement ___________________________
+
+    def test_print_MatrixElement():
+        i, j = symbols('i j')
+        A = MatrixSymbol('A', i, j)
+>       assert mathml(A[0,0],printer = 'presentation') == \
+            '<msub><mi>A</mi><mfenced close="" open=""><mn>0</mn><mn>0</mn></mfenced></msub>'
+E       assert '<msub><mi>A<...enced></msub>' == '<msub><mi>A<...enced></msub>'
+E         - <msub><mi>A</mi><mfenced close="" open=""><mn>0</mn><mn>0</mn></mfenced></msub>
+E         ?                               --------
+E         + <msub><mi>A</mi><mfenced open="" close=""><mn>0</mn><mn>0</mn></mfenced></msub>
+E         ?                          ++++++++
+
+sympy/printing/tests/test_mathml.py:1449: AssertionError
+_______________________ test_mathml_SingularityFunction ________________________
+
+    def test_mathml_SingularityFunction():
+>       assert mathml(SingularityFunction(x, 4, 5), printer='presentation') == \
+            '<msup><mfenced close="&#10217;" open="&#10216;"><mrow><mi>x</mi>' \
+            '<mo>-</mo><mn>4</mn></mrow></mfenced><mn>5</mn></msup>'
+E       assert '<msup><mfenc...5</mn></msup>' == '<msup><mfenc...5</mn></msup>'
+E         Skipping 64 identical trailing characters in diff, use -v to show
+E         - <msup><mfenced close="&#10217;" open="&#10216;"><mrow>
+E         + <msup><mfenced open="&#10216;" close="&#10217;"><mrow>
+
+sympy/printing/tests/test_mathml.py:1674: AssertionError
+=============================== warnings summary ===============================
+../.venv-test/lib/python3.9/site-packages/_pytest/config/__init__.py:1373
+  /home/tanim-mahmud/Desktop/poridhi/Puku Editor Benchmarking/workspaces-tanim/task-457/.venv-test/lib/python3.9/site-packages/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: doctestplus
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/printing/tests/test_latex.py::test_issue_8470 - ValueError: Name...
+FAILED sympy/printing/tests/test_latex.py::test_issue_13559 - ValueError: Nam...
+FAILED sympy/printing/tests/test_mathml.py::test_print_intervals - assert '<m...
+FAILED sympy/printing/tests/test_mathml.py::test_print_Abs - assert '<mrow><m...
+FAILED sympy/printing/tests/test_mathml.py::test_print_Determinant - assert '...
+FAILED sympy/printing/tests/test_mathml.py::test_mat_delim_print - assert '<m...
+FAILED sympy/printing/tests/test_mathml.py::test_print_set_frozenset - assert...
+FAILED sympy/printing/tests/test_mathml.py::test_print_FiniteSet - assert '<m...
+FAILED sympy/printing/tests/test_mathml.py::test_print_SetOp - assert '<mrow>...
+FAILED sympy/printing/tests/test_mathml.py::test_print_floor - assert '<mrow>...
+FAILED sympy/printing/tests/test_mathml.py::test_print_ceiling - assert '<mro...
+FAILED sympy/printing/tests/test_mathml.py::test_print_AccumBounds - assert '...
+FAILED sympy/printing/tests/test_mathml.py::test_mathml_Range - assert '<mfen...
+FAILED sympy/printing/tests/test_mathml.py::test_print_MatrixElement - assert...
+FAILED sympy/printing/tests/test_mathml.py::test_mathml_SingularityFunction
+15 failed, 690 passed, 74 skipped, 8 xfailed, 1 warning in 11.02s
