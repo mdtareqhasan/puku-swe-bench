@@ -1,0 +1,25 @@
+diff --git a/sympy/simplify/simplify.py b/sympy/simplify/simplify.py
+index c6b511f206..fc234db3d5 100644
+--- a/sympy/simplify/simplify.py
++++ b/sympy/simplify/simplify.py
+@@ -251,8 +251,18 @@ def posify(eq):
+             eq[i] = e.subs(reps)
+         return f(eq), {r: s for s, r in reps.items()}
+ 
+-    reps = {s: Dummy(s.name, positive=True)
+-                 for s in eq.free_symbols if s.is_positive is None}
++    reps = {}
++    for s in eq.free_symbols:
++        if s.is_positive is not None:
++            continue
++        # Keep the assumptions the original symbol already carries (issue
++        # 16438): dropping them made a symbol declared e.g. finite=True lose
++        # that fact once it was replaced by a positive dummy. Only the
++        # positivity that posify adds is set explicitly, so a pre-existing
++        # 'positive' entry must not be passed twice.
++        assumptions = {k: v for k, v in s.assumptions0.items()
++                       if k != 'positive'}
++        reps[s] = Dummy(s.name, positive=True, **assumptions)
+     eq = eq.subs(reps)
+     return eq, {r: s for s, r in reps.items()}
+ 

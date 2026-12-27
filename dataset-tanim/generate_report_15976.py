@@ -82,7 +82,7 @@ story.append(Paragraph("D. Agent Execution Record", H2))
 story.append(kv_table([
     ["Puku Editor version", "1.110.29 (as recorded by the tester for this cycle)"],
     ["Agent execution", "Solving performed in-session by the benchmarking agent (Puku Agent, this conversation). A separate fresh chat with a visible model picker cannot be spawned from this automation session — the standing recorded deviation."],
-    ["Model / displayed effort", "Qwen 4 High (selection requested by the workflow and recorded by the tester); displayed effort not programmatically observable → recorded as N/A"],
+    ["Model / displayed effort", "Puku-ai 2.7 Auto (recorded by the tester for this cycle); displayed effort not programmatically observable → recorded as N/A"],
     ["Outcome", "Finished"],
     ["Start (UTC)", "2026-12-27T06:59:39Z"],
     ["End (UTC)", "2026-12-27T07:05:09Z"],
@@ -144,7 +144,7 @@ story.append(Paragraph(
     "resolves the benchmark instance. Limitations, disclosed honestly: (1) the separate fresh-chat Puku Agent "
     "launch with a visible model picker could not be performed from this automation session (standing "
     "deviation, recorded; solving was done by the in-session benchmarking agent); (2) the tester-supplied "
-    "editor version (1.110.29) and model/effort (Qwen 4 High) are recorded as supplied — displayed effort was "
+    "editor version (1.110.29) and model (Puku-ai 2.7 Auto) are recorded as supplied — displayed effort was "
     "not programmatically observable; (3) no screenshot tooling in-session, so visual evidence is absent and "
     "terminal/file evidence is used instead; (4) the browser rendering symptom itself (Safari dropping the "
     "nested mi) was not re-observed in a browser — the fix is verified at the MathML markup level and by the "
