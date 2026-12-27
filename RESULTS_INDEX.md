@@ -1,8 +1,8 @@
 # Results Index — SWE-bench Verified Allocation (Positions 401–500)
 
 Machine-friendly index of the full allocation: **42 executed tasks**
-(positions 401–445, results above) plus **55 newly allocated tasks**
-(positions 446–500; metadata only, listed in their own section).
+(positions 401–446, results above) plus **54 newly allocated tasks**
+(positions 447–500; metadata only, listed in their own section).
 Generated from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md) (the authoritative
 manifest) and the published report PDFs. CSV twin:
 [`results_index.csv`](results_index.csv).
@@ -64,14 +64,15 @@ Conventions:
 | 443 | sympy__sympy-13974 | [PDF](task-443-Report.pdf) | 2m33s | 2026-12-27T04:06:34Z | 2026-12-27T04:09:07Z | Finished | N/A |
 | 444 | sympy__sympy-14248 | [PDF](task-444-Report.pdf) | 12m31s | 2026-12-27T04:18:51Z | 2026-12-27T04:31:22Z | Finished | N/A |
 | 445 | sympy__sympy-14531 | [PDF](task-445-Report.pdf) | 1m51s | 2026-12-27T04:37:50Z | 2026-12-27T04:39:41Z | Finished | N/A |
+| 446 | sympy__sympy-14711 | [PDF](task-446-Report.pdf) | 1m0s | 2026-12-27T04:47:31Z | 2026-12-27T04:48:31Z | Finished | N/A |
 
-Summary of **executed** tasks (factual counts only): 45 tasks executed,
-42 Finished, 0 Error, 0 Timed out, 0 Blocked; official verifier verdicts:
-45 × N/A (harness unavailable). Position 424 elapsed time includes a host-reboot interruption (~04:13–11:13 UTC); active work before and after the reboot. Tasks 434–441 elapsed times are solve+verify spans recorded in `TASK_ALLOCATION.md`.
+Summary of **executed** tasks (factual counts only): 46 tasks executed,
+46 Finished, 0 Error, 0 Timed out, 0 Blocked; official verifier verdicts:
+46 × N/A (harness unavailable). Position 424 elapsed time includes a host-reboot interruption (~04:13–11:13 UTC); active work before and after the reboot. Tasks 434–441 elapsed times are solve+verify spans recorded in `TASK_ALLOCATION.md`.
 
-## Allocated but NOT started — positions 446–500
+## Allocated but NOT started — positions 447–500
 
-The following 55 tasks are allocated for future evaluation. They are listed
+The following 54 tasks are allocated for future evaluation. They are listed
 here so the index covers all 100 allocation positions, but they have **no
 execution results**: status Not Started, no report, verifier N/A. Their
 metadata lives in
@@ -81,6 +82,6 @@ and [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md); verbatim problem statements in
 
 | Range | Positions | Count | Repositories | Status |
 |---|---|---|---|---|
-| Block B (remaining) | 446–500 | 55 | sympy/sympy | Not Started — metadata collected & verified |
+| Block B (remaining) | 447–500 | 54 | sympy/sympy | Not Started — metadata collected & verified |
 
-Total allocation: **100 positions (401–500)** = 31 executed + 69 awaiting execution.
+Total allocation: **100 positions (401–500)** = 46 executed + 54 awaiting execution.
