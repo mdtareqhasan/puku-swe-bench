@@ -10,7 +10,7 @@ execution evidence, generate a professional PDF report, and publish that report
 to this repository.
 
 This repository contains the running results of the allocation covering dataset
-positions **401–448** of the official 500-task SWE-bench Verified dataset: the
+positions **401–449** of the official 500-task SWE-bench Verified dataset: the
 first 25 tasks were executed against the
 [`sphinx-doc/sphinx`](https://github.com/sphinx-doc/sphinx) repository and the
 next 16 against [`sympy/sympy`](https://github.com/sympy/sympy), each at its
@@ -65,9 +65,9 @@ The evaluation exercises:
 - File used: `data/test-00000-of-00001.parquet` (split `test`, 500 rows)
 - Allocation: positions **401–500** (1-based) of the dataset's `instance_id`
   sorted order — the final 100 tasks:
-  - **Positions 401–448 — executed and published** (48 tasks: 25 ×
-    `sphinx-doc/sphinx`, 23 × `sympy/sympy`; results below).
-  - **Positions 449–500 — newly allocated, NOT started** (52 tasks: 52 ×
+  - **Positions 401–449 — executed and published** (49 tasks: 25 ×
+    `sphinx-doc/sphinx`, 24 × `sympy/sympy`; results below).
+  - **Positions 450–500 — newly allocated, NOT started** (51 tasks: 51 ×
     `sympy/sympy`). Metadata only — collected,
     verified against the official dataset, and documented; no task in this
     block has been executed or solved. See
@@ -155,7 +155,7 @@ regression suites unchanged) is reported per task instead — it is *supporting
 evidence*, not the official verdict. No task is represented as an official
 "resolved" success.
 
-All 48 executed tasks (positions 401–448) finished; none errored, timed out, or
+All 49 executed tasks (positions 401–449) finished; none errored, timed out, or
 was blocked in the final recorded runs.
 
 ## G. Repository Structure
@@ -248,26 +248,27 @@ executed.
 | 446 | sympy__sympy-14711 | `c6753448b5c3` | Finished | N/A | [task-446-Report.pdf](task-446-Report.pdf) |
 | 447 | sympy__sympy-14976 | `9cbea134220b` | Finished | N/A | [task-447-Report.pdf](task-447-Report.pdf) |
 | 448 | sympy__sympy-15017 | `6810dee42694` | Finished | N/A | [task-448-Report.pdf](task-448-Report.pdf) |
+| 449 | sympy__sympy-15345 | `9ef28fba5b4d` | Finished | N/A | [task-449-Report.pdf](task-449-Report.pdf) |
 
 Execution times range from 0m16s (task-434) to 39m56s (task-442) excluding task-424
 (8h03m17s total, dominated by a host-reboot interruption ~04:13–11:13 UTC that wiped /tmp;
-active solve and verification before and after the reboot); tasks 434–448 record
+active solve and verification before and after the reboot); tasks 434–449 record
 solve+verify spans only. Full
 start/end timestamps per task are in [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
 and [`workspaces-tanim/`](workspaces-tanim/).
 
-### Allocated but not started (positions 449–500)
+### Allocated but not started (positions 450–500)
 
-52 additional tasks have been allocated and their metadata collected and
+51 additional tasks have been allocated and their metadata collected and
 verified against the official dataset, but **none has been executed**. They
-are documented as an allocation block — 52 × `sympy/sympy`
-(positions 449–500) — in
+are documented as an allocation block — 51 × `sympy/sympy`
+(positions 450–500) — in
 [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), with verbatim problem statements
 in [`dataset-tanim/PROBLEM_STATEMENTS_421_500.md`](dataset-tanim/PROBLEM_STATEMENTS_421_500.md)
 and machine-readable metadata in
 [`dataset-tanim/TASK_METADATA_421_500.json`](dataset-tanim/TASK_METADATA_421_500.json).
 All remaining entries carry execution status **Not Started**, verifier result **N/A**,
-report filename **Pending**, publication status **Not Started** (positions 421–448 are
+report filename **Pending**, publication status **Not Started** (positions 421–449 are
 excepted — executed and published above).
 
 ## I. Reproduction Guide
