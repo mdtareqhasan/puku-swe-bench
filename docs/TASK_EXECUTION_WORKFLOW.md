@@ -9,7 +9,7 @@ flowchart TD
   S3 --> S4["4. Give agent verbatim problem statement only"]
   S4 --> S5["5. Agent explores, implements, tests"]
   S5 --> S6["6. Save source-only patch + evidence"]
-  S6 --> S7["7. Record outcome; verifier = N/A (no harness)"]
+  S6 --> S7["7. Record outcome; verifier = official resolved value or N/A"]
   S7 --> S8["8. Generate PDF report"]
   S8 --> S9["9. Push report to tanim branch; verify remote"]
 ```
@@ -35,8 +35,9 @@ flowchart TD
    before saving), the change-set ZIP, and the A/B test evidence into the
    task's report content.
 7. **Classification.** Record the execution outcome. The official `resolved`
-   value is recorded as **N/A** because the SWE-bench Docker evaluation
-   harness was unavailable.
+   value is recorded from the SWE-bench Docker evaluation harness when it is
+   available (position 453 onward) and as **N/A** for the earlier cycles where
+   it was not — never fabricated.
 8. **Reporting.** Generate the task PDF from a
    `dataset-tanim/generate_report_<NNNN>.py` script; publish it at the
    repository root as `task-<NNN>-Report.pdf`.

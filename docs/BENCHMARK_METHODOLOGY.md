@@ -31,7 +31,9 @@ independent, evidence-preserving workflow.
      agent run.
    - The official SWE-bench `resolved` verdict comes only from the official
      Docker evaluation harness. That harness was **not available**, so the
-     `resolved` value is **N/A** for every task and is never fabricated.
+     `resolved` value is recorded per task and is never fabricated: **N/A**
+     where the harness was unavailable (positions 401–452) and the real
+     harness verdict from position 453 onward.
 
 ## Verification approach (in lieu of the official harness)
 

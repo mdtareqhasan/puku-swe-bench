@@ -1,0 +1,18 @@
+diff --git a/sympy/core/add.py b/sympy/core/add.py
+index 83a5f2aedc..737261eb9b 100644
+--- a/sympy/core/add.py
++++ b/sympy/core/add.py
+@@ -561,7 +561,12 @@ def _eval_is_zero(self):
+             if not im_or_z and not im:
+                 return True
+             if im and not im_or_z:
+-                return False
++                # The real part vanishes, so the sum is zero only if the
++                # imaginary terms cancel each other. The terms are only known
++                # to be imaginary, not whether they are nonzero or cancel, so
++                # claiming False here can be wrong (issue 15873). Decline to
++                # decide instead of returning a possibly incorrect answer.
++                return None
+         if b.is_zero is False:
+             return False
+ 

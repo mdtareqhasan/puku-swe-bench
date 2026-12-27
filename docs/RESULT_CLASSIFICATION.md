@@ -26,7 +26,9 @@ FAIL_TO_PASS tests pass and all PASS_TO_PASS tests still pass.
 
 **In this benchmark the official harness was not available.** Therefore:
 
-- `resolved = N/A` for **every** task in this allocation.
+- `resolved = N/A` for positions 401–452, where the official harness was
+  unavailable; position 453 onward carries the real harness verdict
+  (`resolved: true` for position 453).
 - N/A is never reported as success, failure, or "resolved".
 - No verifier result anywhere in this repository is fabricated.
 
