@@ -33,7 +33,7 @@ independent, evidence-preserving workflow.
      Docker evaluation harness. That harness was **not available**, so the
      `resolved` value is recorded per task and is never fabricated: **N/A**
      where the harness was unavailable (positions 401–452) and the real
-     harness verdict from position 453 onward (positions 453–455 so far).
+     harness verdict from position 453 onward (positions 453–456 so far).
 
 ## Verification approach (in lieu of the official harness)
 

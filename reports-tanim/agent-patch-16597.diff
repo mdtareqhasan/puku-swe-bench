@@ -1,0 +1,33 @@
+diff --git a/sympy/core/assumptions.py b/sympy/core/assumptions.py
+index ce4dd30f2e..448eae8035 100644
+--- a/sympy/core/assumptions.py
++++ b/sympy/core/assumptions.py
+@@ -176,7 +176,7 @@
+     'even           ==  integer & !odd',
+ 
+     'real           ==  negative | zero | positive',
+-    'transcendental ==  complex & !algebraic',
++    'transcendental ==  complex & !algebraic & finite',
+ 
+     'negative       ==  nonpositive & nonzero',
+     'positive       ==  nonnegative & nonzero',
+@@ -191,13 +191,18 @@
+     'composite      ->  integer & positive & !prime',
+     '!composite     ->  !positive | !even | prime',
+ 
+-    'irrational     ==  real & !rational',
++    'irrational     ==  real & !rational & finite',
+ 
+     'imaginary      ->  !real',
+ 
+     'infinite       ->  !finite',
+     'noninteger     ==  real & !integer',
+     'nonzero        ==  real & !zero',
++
++    # a number must be finite before it can belong to any of these sets
++    'integer        ->  finite',
++    'rational       ->  finite',
++    'algebraic      ->  finite',
+ ])
+ 
+ _assume_defined = _assume_rules.defined_facts.copy()
