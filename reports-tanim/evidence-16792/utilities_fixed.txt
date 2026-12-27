@@ -1,0 +1,51 @@
+........................................................................ [  9%]
+.......x.......x.......................x.......x.......................x [ 18%]
+.......x................................................................ [ 27%]
+........ssssss...........ssssss.ssssssssssssss.....................s.s.. [ 37%]
+.ssss....sss.....x..........x..........xx..x..........xxx............... [ 46%]
+.........F.F..........................x..x.x....xxxxxxxxx..xxx.....xx... [ 55%]
+.x.x............x....x.xx......xx..x.xx..xxxxx.sx..x...........xx.x..x.. [ 65%]
+..x......x.xxxx.x..xx.x.xx.xxx........xx...xxx......xxxxxxx.....x..x..x. [ 74%]
+x....x.....xx.........x.......xx.x..xxx.xx......xxxxx..x.xxxxxx...xxxx.. [ 83%]
+....xxxxx........xxxx.....x..x...xx.xxxx....xx.x..Xxx.xxxxxxxx.xxxx.x.x. [ 93%]
+..xx....xs......x......x.xs.xxxx.x....xxx..sxxx...xxx                    [100%]
+=================================== FAILURES ===================================
+______________________ test_ignore_allows_other_warnings _______________________
+
+    def test_ignore_allows_other_warnings():
+        with warnings.catch_warnings(record=True) as w:
+            with ignore_warnings(UserWarning):
+                warnings.warn('this is the warning message', UserWarning)
+                warnings.warn('this is the other message', RuntimeWarning)
+>           assert len(w) == 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+sympy/utilities/tests/test_pytest.py:202: AssertionError
+__________________________ test_ignore_many_warnings ___________________________
+
+    def test_ignore_many_warnings():
+        with warnings.catch_warnings(record=True) as w:
+            with ignore_warnings(UserWarning):
+                warnings.warn('this is the warning message', UserWarning)
+                warnings.warn('this is the other message', RuntimeWarning)
+                warnings.warn('this is the warning message', UserWarning)
+                warnings.warn('this is the other message', RuntimeWarning)
+                warnings.warn('this is the other message', RuntimeWarning)
+>           assert len(w) == 3
+E           assert 0 == 3
+E            +  where 0 = len([])
+
+sympy/utilities/tests/test_pytest.py:225: AssertionError
+=============================== warnings summary ===============================
+../.venv-test/lib/python3.9/site-packages/_pytest/config/__init__.py:1373
+  /home/tanim-mahmud/Desktop/poridhi/Puku Editor Benchmarking/workspaces-tanim/task-458/.venv-test/lib/python3.9/site-packages/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: doctestplus
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/utilities/tests/test_pytest.py::test_ignore_allows_other_warnings
+FAILED sympy/utilities/tests/test_pytest.py::test_ignore_many_warnings - asse...
+2 failed, 563 passed, 39 skipped, 168 xfailed, 1 xpassed, 1 warning in 339.66s (0:05:39)
