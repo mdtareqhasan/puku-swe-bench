@@ -1,24 +1,23 @@
 # reports-tanim — Supporting Evidence Artifacts
 
-This directory holds the per-task **supporting evidence** for the 20 benchmark
-reports published at the repository root (`task-401-Report.pdf` … `task-420-Report.pdf`).
+This directory holds the per-task **supporting evidence** for the benchmark
+reports published at the repository root (`task-401-Report.pdf` … `task-459-Report.pdf`).
 The PDF reports themselves live at the repository root and are preserved unchanged.
 
 ## Contents
 
 | File pattern | Purpose |
 |---|---|
-| `agent-patch-<instance>.diff` | The exact agent-produced source patch for each task (`git diff` at the end of that task's solving run, source files only — official test-patch changes, where applied for verification, were reverted before saving). 20 files, one per task. |
+| `agent-patch-<instance>.diff` | The exact agent-produced source patch for each task (`git diff` at the end of that task's solving run, source files only — official test-patch changes, where applied for verification, were reverted before saving). |
 | `sphinx-doc__sphinx-<instance>-changes.zip` | Lightweight ZIP of the changed source fixture/target files captured from the task workspace. |
 | `sandbox-changes-9461.zip`, `reports-sphinx-doc__sphinx-8120-workspace.zip` | Additional workspace snapshots kept for tasks 419 and 401 respectively. |
 
 ## Verifier note
 
-The official SWE-bench Docker evaluation harness was **not** available in the
-benchmarking environment. The `resolved` value recorded for every task in
-[`../TASK_ALLOCATION.md`](../TASK_ALLOCATION.md) is therefore **N/A**, with local
-pytest A/B evidence (and, where a local mirror existed, the official test patch)
-documented instead. No verifier result is fabricated anywhere in this repository.
+The official SWE-bench Docker evaluation harness was unavailable for positions
+401–452, so their `resolved` values are **N/A**. Positions 453–459 were run
+through the official harness and their actual reports are archived under
+`evidence-<instance>/`. No verifier result is fabricated anywhere in this repository.
 
 ## Reconstructing the full workspaces
 

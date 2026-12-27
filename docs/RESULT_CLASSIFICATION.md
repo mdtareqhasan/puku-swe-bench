@@ -14,7 +14,7 @@ Describes what happened during the Puku Agent run itself:
 | **Timed out** | The run exceeded its time budget without completing. |
 | **Blocked** | The task could not be attempted (e.g. environment, permissions, or infrastructure block). An earlier blocked cycle for task-401 was later superseded by a finished run; the manifest records the supersession. |
 
-For the 20-task allocation: **20 Finished, 0 Error, 0 Timed out, 0 Blocked**
+For the 59 executed tasks: **59 Finished, 0 Error, 0 Timed out, 0 Blocked**
 (final recorded runs).
 
 ## Axis 2 — Verifier result (official `resolved`)
@@ -24,11 +24,11 @@ harness**: apply the model patch to the base commit, apply the instance's test
 patch, run the evaluation script, and mark the instance resolved only if all
 FAIL_TO_PASS tests pass and all PASS_TO_PASS tests still pass.
 
-**In this benchmark the official harness was not available.** Therefore:
+**The official harness was unavailable for the earlier cycles.** Therefore:
 
 - `resolved = N/A` for positions 401–452, where the official harness was
   unavailable; position 453 onward carries the real harness verdict
-  (`resolved: true` for positions 453–458).
+  (`resolved: true` for positions 453–459).
 - N/A is never reported as success, failure, or "resolved".
 - No verifier result anywhere in this repository is fabricated.
 

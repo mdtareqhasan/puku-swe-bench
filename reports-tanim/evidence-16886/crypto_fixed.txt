@@ -1,0 +1,9 @@
+............................................                             [100%]
+=============================== warnings summary ===============================
+../.venv-test/lib/python3.9/site-packages/_pytest/config/__init__.py:1373
+  /home/tanim-mahmud/Desktop/poridhi/Puku Editor Benchmarking/workspaces-tanim/task-459/.venv-test/lib/python3.9/site-packages/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: doctestplus
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+44 passed, 1 warning in 0.64s

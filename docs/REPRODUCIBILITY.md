@@ -25,7 +25,7 @@ path = hf_hub_download(
 ```
 
 Rows are in lexicographic `instance_id` order; positions 401–500 (1-based)
-are this benchmark's allocation (positions 401–441 executed and published so far).
+are this benchmark's allocation (positions 401–459 executed so far).
 
 ## 3. Prepare a fresh task workspace
 
@@ -49,7 +49,7 @@ Install the project in editable mode plus test dependencies
 ## 4. Run the Puku Agent benchmark
 
 Open a fresh Puku Editor session. Give the agent **only** the verbatim
-`problem_statement` of the instance (mirrored locally for 10 tasks under
+`problem_statement` of the instance (mirrored locally for selected tasks under
 `dataset-tanim/problem_statement_<NNNN>.txt`; extract any instance verbatim
 from the dataset otherwise). Do not supply gold patches, hints, or upstream fix
 commits.
@@ -57,16 +57,17 @@ commits.
 ## 5. Execute relevant tests
 
 Run the instance's FAIL_TO_PASS / PASS_TO_PASS tests (official `test_patch`
-mirrors in `dataset-tanim/` for 10 tasks) plus the relevant project suites.
+mirrors in `dataset-tanim/` for selected tasks) plus the relevant project suites.
 Capture base-vs-fix A/B results using `git stash` to compare failure sets.
 
 ## 6. Run the authorized SWE-bench verifier (optional)
 
 Only the official Docker evaluation harness
 ([SWE-bench](https://github.com/SWE-bench/SWE-bench)) produces the official
-`resolved` verdict. It was not available during this benchmark, so all
-`resolved` values here are N/A. If you have the harness, run it per its
-official instructions and record its output verbatim.
+`resolved` verdict. It was unavailable for positions 401–452, whose values are
+N/A. Positions 453–459 were run through swebench 5.0.2 and carry actual harness
+verdicts. Run the harness per its official instructions and record its output
+verbatim for any new task.
 
 ## 7. Generate a report
 
