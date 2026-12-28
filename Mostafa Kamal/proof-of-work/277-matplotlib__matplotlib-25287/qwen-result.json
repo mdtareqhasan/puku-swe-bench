@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "In XAxis.get_offset_text and YAxis.get_offset_text (lib/matplotlib/axis.py), the offset/exponent text was always created with color from the xtick.color / ytick.color rcParams. When a user set xtick.labelcolor / ytick.labelcolor in rcParams or a style, tick labels changed color but the exponent label did not. Expected behavior is that the offset text follows the labelcolor rcParam, falling back to tick.color when labelcolor is 'inherit'.",
+  "solution_summary": "lib/matplotlib/axis.py: offsetText created in get_offset_text() for XAxis and YAxis now uses mpl.rcParams['xtick.labelcolor'] / ['ytick.labelcolor'] when not 'inherit', otherwise falls back to ['xtick.color'] / ['ytick.color'], matching how tick label colors resolve. lib/matplotlib/tests/test_axes.py: added one regression test test_offset_label_color_rcparams (under an rc_context setting both labelcolors) asserting the x/y offset text colors.",
+  "tests_summary": "Baseline attempt with path lib/matplotlib/tests/test_axis.py failed (no such file; collection error, 0 tests). After the fix: python3 /home/punisher/swe/pb/qwen_workflow.py test 277 \"lib/matplotlib/tests/test_axes.py::test_offset_label_color lib/matplotlib/tests/test_axes.py::test_offset_label_color_rcparams lib/matplotlib/tests/test_axes.py::test_offset_text_visible\" -> 3 passed. Related: ... test 277 \"lib/matplotlib/tests/test_subplots.py lib/matplotlib/tests/test_colorbar.py::test_offset_text_loc\" -> 41 passed, 1 skipped (Inkscape unavailable).",
+  "error_message": "N/A",
+  "notes": "Existing test_offset_label_color (set_tick_params path) still passes. git status was clean at start. A full test_axes.py run was not performed, only offset-text-related and neighboring suites."
+}

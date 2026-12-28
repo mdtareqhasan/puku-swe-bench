@@ -1,0 +1,45 @@
+diff --git a/lib/matplotlib/axis.py b/lib/matplotlib/axis.py
+index c0e706e..211af32 100644
+--- a/lib/matplotlib/axis.py
++++ b/lib/matplotlib/axis.py
+@@ -2255,7 +2255,9 @@ class XAxis(Axis):
+             transform=mtransforms.blended_transform_factory(
+                 self.axes.transAxes, mtransforms.IdentityTransform()),
+             fontsize=mpl.rcParams['xtick.labelsize'],
+-            color=mpl.rcParams['xtick.color'],
++            color=mpl.rcParams['xtick.labelcolor']
++            if mpl.rcParams['xtick.labelcolor'] != 'inherit'
++            else mpl.rcParams['xtick.color'],
+         )
+         self.offset_text_position = 'bottom'
+ 
+@@ -2515,7 +2517,9 @@ class YAxis(Axis):
+             transform=mtransforms.blended_transform_factory(
+                 self.axes.transAxes, mtransforms.IdentityTransform()),
+             fontsize=mpl.rcParams['ytick.labelsize'],
+-            color=mpl.rcParams['ytick.color'],
++            color=mpl.rcParams['ytick.labelcolor']
++            if mpl.rcParams['ytick.labelcolor'] != 'inherit'
++            else mpl.rcParams['ytick.color'],
+         )
+         self.offset_text_position = 'left'
+ 
+diff --git a/lib/matplotlib/tests/test_axes.py b/lib/matplotlib/tests/test_axes.py
+index 8483ed0..4d2ba3d 100644
+--- a/lib/matplotlib/tests/test_axes.py
++++ b/lib/matplotlib/tests/test_axes.py
+@@ -6801,6 +6801,14 @@ def test_offset_label_color():
+     assert ax.yaxis.get_offset_text().get_color() == 'red'
+ 
+ 
++@mpl.rc_context({'xtick.labelcolor': 'blue', 'ytick.labelcolor': 'red'})
++def test_offset_label_color_rcparams():
++    # The offset text should follow xtick/ytick.labelcolor from rcParams.
++    fig, ax = plt.subplots()
++    assert ax.xaxis.get_offset_text().get_color() == 'blue'
++    assert ax.yaxis.get_offset_text().get_color() == 'red'
++
++
+ def test_offset_text_visible():
+     fig, ax = plt.subplots()
+     ax.plot([1.01e9, 1.02e9, 1.03e9])
