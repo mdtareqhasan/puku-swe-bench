@@ -1,0 +1,9 @@
+{
+ "status": "Finished",
+ "lookup_upstream_fix": "no",
+ "problem_understood": "pyplot.set_cmap stored the resolved colormap's own name attribute into the image.cmap rcParam. When a colormap was registered under a different name (registered as my_cmap_name while cmap.name is some_cmap_name), later default-colormap lookups tried to resolve the unregistered attribute name and raised a confusing ValueError. The colormap-resolution helpers also assumed the rcParam value was always a string.",
+ "solution_summary": "lib/matplotlib/pyplot.py: set_cmap now stores the user-supplied registered name in image.cmap when a string is given, and falls back to the colormap instance itself (not its possibly-unregistered name) otherwise. lib/matplotlib/cm.py: ColormapRegistry.get_cmap and _ensure_cmap now accept a Colormap instance coming from the image.cmap rcParam instead of failing a string lookup. lib/matplotlib/tests/test_colors.py: added regression test test_set_cmap_registered_under_different_name covering register under a differing name, plt.set_cmap and plt.imshow.",
+ "tests_summary": "Baseline: qwen_workflow.py test 280 with 4 colormap registry labels -> 3 passed, 1 failed (test_double_register_builtin_cmap, pre-existing warning-type failure unrelated to this bug). After fix: same labels plus the new regression test -> 5 passed, same 1 pre-existing failure. Full lib/matplotlib/tests/test_colors.py -> 265 passed, 1 skipped, 1 pre-existing failure. lib/matplotlib/tests/test_image.py -> 132 passed, 19 skipped.",
+ "error_message": "N/A",
+ "notes": "The only failing test, test_double_register_builtin_cmap, fails identically before and after the change (it expects a UserWarning while the deprecated cm.register_cmap raises MatplotlibDeprecationWarning); it is unrelated to colormap name handling and was not modified. The workflow script printed 'error: unrecognized input' once for a multi-label argument but still ran the requested pytest selection."
+}

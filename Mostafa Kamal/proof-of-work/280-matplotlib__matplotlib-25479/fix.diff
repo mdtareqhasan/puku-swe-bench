@@ -1,0 +1,70 @@
+diff --git a/lib/matplotlib/cm.py b/lib/matplotlib/cm.py
+index 38158db..21b8292 100644
+--- a/lib/matplotlib/cm.py
++++ b/lib/matplotlib/cm.py
+@@ -197,7 +197,7 @@ class ColormapRegistry(Mapping):
+         """
+         # get the default color map
+         if cmap is None:
+-            return self[mpl.rcParams["image.cmap"]]
++            cmap = mpl.rcParams["image.cmap"]
+ 
+         # if the user passed in a Colormap, simply return it
+         if isinstance(cmap, colors.Colormap):
+@@ -717,6 +717,8 @@ def _ensure_cmap(cmap):
+     if isinstance(cmap, colors.Colormap):
+         return cmap
+     cmap_name = cmap if cmap is not None else mpl.rcParams["image.cmap"]
++    if isinstance(cmap_name, colors.Colormap):
++        return cmap_name
+     # use check_in_list to ensure type stability of the exception raised by
+     # the internal usage of this (ValueError vs KeyError)
+     _api.check_in_list(sorted(_colormaps), cmap=cmap_name)
+diff --git a/lib/matplotlib/pyplot.py b/lib/matplotlib/pyplot.py
+index 58ce4c0..92c05fe 100644
+--- a/lib/matplotlib/pyplot.py
++++ b/lib/matplotlib/pyplot.py
+@@ -2278,9 +2278,18 @@ def set_cmap(cmap: Colormap | str) -> None:
+     matplotlib.cm.register_cmap
+     matplotlib.cm.get_cmap
+     """
++    # A colormap may be registered under a name that differs from its
++    # ``cmap.name`` attribute; storing that attribute in the rcParam would then
++    # fail on the next lookup of :rc:`image.cmap`.  Prefer the registered name.
++    if isinstance(cmap, str):
++        rc_cmap = cmap
++    elif cmap.name in matplotlib.colormaps:
++        rc_cmap = cmap.name
++    else:
++        rc_cmap = cmap
+     cmap = get_cmap(cmap)
+ 
+-    rc('image', cmap=cmap.name)
++    rc('image', cmap=rc_cmap)
+     im = gci()
+ 
+     if im is not None:
+diff --git a/lib/matplotlib/tests/test_colors.py b/lib/matplotlib/tests/test_colors.py
+index 2e84169..b2bc8bb 100644
+--- a/lib/matplotlib/tests/test_colors.py
++++ b/lib/matplotlib/tests/test_colors.py
+@@ -1649,3 +1649,19 @@ def test_cm_set_cmap_error():
+     bad_cmap = 'AardvarksAreAwkward'
+     with pytest.raises(ValueError, match=bad_cmap):
+         sm.set_cmap(bad_cmap)
++
++
++def test_set_cmap_registered_under_different_name():
++    # A colormap registered under a name that differs from its own ``name``
++    # attribute must be usable through pyplot.set_cmap.
++    cmap = mcolors.LinearSegmentedColormap.from_list(
++        "some_cmap_name", [(0, 0, 0), (1, 1, 1)])
++    mpl.colormaps.register(cmap, name="my_cmap_name")
++    try:
++        plt.set_cmap("my_cmap_name")
++        assert mpl.rcParams["image.cmap"] == "my_cmap_name"
++        im = plt.imshow([[1, 1], [2, 2]])
++        assert im.get_cmap().name == "some_cmap_name"
++    finally:
++        mpl.colormaps.unregister("my_cmap_name")
++        plt.close("all")
