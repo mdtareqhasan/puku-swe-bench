@@ -1,0 +1,34 @@
+diff --git a/seaborn/_core/plot.py b/seaborn/_core/plot.py
+index 4f0290a..7cec1a7 100644
+--- a/seaborn/_core/plot.py
++++ b/seaborn/_core/plot.py
+@@ -25,7 +25,7 @@ from seaborn._marks.base import Mark
+ from seaborn._stats.base import Stat
+ from seaborn._core.data import PlotData
+ from seaborn._core.moves import Move
+-from seaborn._core.scales import Scale
++from seaborn._core.scales import Scale, Nominal
+ from seaborn._core.subplots import Subplots
+ from seaborn._core.groupby import GroupBy
+ from seaborn._core.properties import PROPERTIES, Property
+@@ -1632,6 +1632,20 @@ class Plotter:
+             for axis in "xy":
+                 axis_key = sub[axis]
+ 
++                # Nominal scales draw like the categorical axis in classic seaborn:
++                # no grid, limits at +/- .5 around the outer ticks, inverted y axis
++                if axis_key is not None and isinstance(
++                    self._scales.get(axis_key), Nominal
++                ):
++                    axis_obj = getattr(ax, f"{axis}axis")
++                    axis_obj.grid(False)
++                    n = len(getattr(ax, f"get_{axis}ticks")())
++                    if n:
++                        if axis == "x":
++                            ax.set_xlim(-.5, n - .5, auto=None)
++                        else:
++                            ax.set_ylim(n - .5, -.5, auto=None)
++
+                 # Axis limits
+                 if axis_key in p._limits:
+                     convert_units = getattr(ax, f"{axis}axis").convert_units
