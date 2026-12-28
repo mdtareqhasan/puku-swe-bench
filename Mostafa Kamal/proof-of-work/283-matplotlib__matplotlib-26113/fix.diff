@@ -1,0 +1,56 @@
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+index 5369ead..2165cf2 100644
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -4848,7 +4848,7 @@ default: :rc:`scatter.edgecolors`
+             Use a linear or log10 scale on the vertical axis.
+ 
+         mincnt : int > 0, default: *None*
+-            If not *None*, only display cells with more than *mincnt*
++            If not *None*, only display cells with at least *mincnt*
+             number of points in the cell.
+ 
+         marginals : bool, default: *False*
+@@ -5012,9 +5012,9 @@ default: :rc:`scatter.edgecolors`
+                 else:
+                     Cs_at_i2[i2[i]].append(C[i])
+             if mincnt is None:
+-                mincnt = 0
++                mincnt = 1
+             accum = np.array(
+-                [reduce_C_function(acc) if len(acc) > mincnt else np.nan
++                [reduce_C_function(acc) if len(acc) >= mincnt else np.nan
+                  for Cs_at_i in [Cs_at_i1, Cs_at_i2]
+                  for acc in Cs_at_i[1:]],  # [1:] drops out-of-range points.
+                 float)
+diff --git a/lib/matplotlib/tests/test_axes.py b/lib/matplotlib/tests/test_axes.py
+index 065d17f..195cb1d 100644
+--- a/lib/matplotlib/tests/test_axes.py
++++ b/lib/matplotlib/tests/test_axes.py
+@@ -999,6 +999,26 @@ def test_hexbin_log_clim():
+     assert h.get_clim() == (2, 100)
+ 
+ 
++def test_hexbin_mincnt():
++    # mincnt must be inclusive and behave the same with and without C.
++    x = np.array([0.0, 0.0, 1.0])
++    y = np.array([0.0, 0.0, 1.0])
++    c = np.ones_like(x)
++
++    fig, ax = plt.subplots()
++    h0 = ax.hexbin(x, y, C=c, reduce_C_function=np.sum, mincnt=1)
++    h1 = ax.hexbin(x, y, mincnt=1)
++    assert np.array_equal(np.isnan(h0.get_array()), np.isnan(h1.get_array()))
++
++    fig, ax = plt.subplots()
++    h2 = ax.hexbin(x, y, C=c, reduce_C_function=np.sum, mincnt=2)
++    assert np.count_nonzero(~np.isnan(h2.get_array())) == 1
++
++    fig, ax = plt.subplots()
++    h3 = ax.hexbin(x, y, C=c, reduce_C_function=np.sum, mincnt=3)
++    assert np.count_nonzero(~np.isnan(h3.get_array())) == 0
++
++
+ def test_inverted_limits():
+     # Test gh:1553
+     # Calling invert_xaxis prior to plotting should not disable autoscaling

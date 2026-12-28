@@ -1,0 +1,45 @@
+
+===== 2026-12-28T12:07:44Z  container=qwen-283  cmd: pytest -rA lib/matplotlib/tests/test_axes.py::test_hexbin_extent lib/matplotlib/tests/test_axes.py::test_hexbin_empty lib/matplotlib/tests/test_axes.py::test_hexbin_pickable lib/matplotlib/tests/test_axes.py::test_hexbin_log lib/matplotlib/tests/test_axes.py::test_hexbin_linear lib/matplotlib/tests/test_axes.py::test_hexbin_log_clim
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 6 items
+
+lib/matplotlib/tests/test_axes.py ......                                 [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_extent[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_empty[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_pickable
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_log[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_linear[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_log_clim
+============================== 6 passed in 8.42s ===============================
+
+===== exit code 0 at 2026-12-28T12:07:55Z
+
+===== 2026-12-28T12:08:22Z  container=qwen-283  cmd: pytest -rA lib/matplotlib/tests/test_axes.py::test_hexbin_extent lib/matplotlib/tests/test_axes.py::test_hexbin_empty lib/matplotlib/tests/test_axes.py::test_hexbin_pickable lib/matplotlib/tests/test_axes.py::test_hexbin_log lib/matplotlib/tests/test_axes.py::test_hexbin_linear lib/matplotlib/tests/test_axes.py::test_hexbin_log_clim lib/matplotlib/tests/test_axes.py::test_hexbin_mincnt
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 7 items
+
+lib/matplotlib/tests/test_axes.py .......                                [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_extent[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_empty[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_pickable
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_log[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_linear[png]
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_log_clim
+PASSED lib/matplotlib/tests/test_axes.py::test_hexbin_mincnt
+============================== 7 passed in 3.35s ===============================
+
+===== exit code 0 at 2026-12-28T12:08:27Z
