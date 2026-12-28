@@ -2,11 +2,11 @@
 <p align="center"><b>Mostafa Kamal</b> · tasks 201–300</p>
 
 <p align="center">
-  <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-68%25-orange?style=for-the-badge">
-  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-53%20of%2078-success?style=for-the-badge">
-  <img alt="Tested" src="https://img.shields.io/badge/Tested-78%20of%20100-blue?style=for-the-badge">
+  <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-67%25-orange?style=for-the-badge">
+  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-53%20of%2079-success?style=for-the-badge">
+  <img alt="Tested" src="https://img.shields.io/badge/Tested-79%20of%20100-blue?style=for-the-badge">
   <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-informational?style=for-the-badge">
-  <img alt="Model" src="https://img.shields.io/badge/Model-Puku--ai%202.8%20Auto%20+%20Qwen%204%20+%20puku--ai--2.8%20(chat%20log)%20--%20NOT%20Qwen%204-purple?style=for-the-badge">
+  <img alt="Model" src="https://img.shields.io/badge/Model-Opus%204.8%20+%20Puku--ai%202.8%20Auto%20+%20Qwen%204%20+%20puku--ai--2.8%20(chat%20log)%20--%20NOT%20Qwen%204-purple?style=for-the-badge">
 </p>
 
 > [!NOTE]
@@ -14,9 +14,9 @@
 
 ## Progress
 
-`▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱` **78 / 100** tested
+`▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱` **79 / 100** tested
 
-🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟥🟩🟩🟥🟩🟧🟩🟩🟩🟥🟥🟥🟩🟥🟩🟥🟥🟩🟩🟩🟥🟩🟩🟩🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟥🟩🟩🟥🟩🟧🟩🟩🟩🟥🟥🟥🟩🟥🟩🟥🟥🟩🟩🟩🟥🟩🟩🟩🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟩🟩🟩🟥🟥🟩🟩🟥🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
 
 🟩 resolved · 🟥 unresolved · 🟧 error / timed out / blocked · ⬜ not run yet (first 30 shown)
 
@@ -25,11 +25,11 @@
 | | Count |
 |---|---:|
 | ✅ Resolved | **53** |
-| ❌ Unresolved | **24** |
+| ❌ Unresolved | **25** |
 | ⚠️ Error / Timed out / Blocked | **1** |
 | 🚫 Invalid attempts (setup mistakes, not counted) | **1** |
-| 🧭 Unaided runs (no upstream-fix lookup) | **60** of 78 |
-| ⏱️ Average time per task | **8m 23s** |
+| 🧭 Unaided runs (no upstream-fix lookup) | **61** of 79 |
+| ⏱️ Average time per task | **8m 19s** |
 | ⚡ Fastest / slowest | 1m 16s / 30m 16s |
 
 ## Task board
@@ -109,6 +109,7 @@
 | 271 | `matplotlib__matplotlib-24570` | ✅ Resolved | 2/2 | 267/267 | 3m 6s | yes | [open](proof-of-work/271-matplotlib__matplotlib-24570/report.md) |
 | 272 | `matplotlib__matplotlib-24627` | ✅ Resolved | 1/1 | 776/776 | 9m 46s | yes | [open](proof-of-work/272-matplotlib__matplotlib-24627/report.md) |
 | 273 | `matplotlib__matplotlib-24637` | ✅ Resolved | 1/1 | 29/29 | 9m 26s | yes | [open](proof-of-work/273-matplotlib__matplotlib-24637/report.md) |
+| 274 | `matplotlib__matplotlib-24870` | ❌ Unresolved | 0/1 | 65/65 | 3m 54s | yes | [open](proof-of-work/274-matplotlib__matplotlib-24870/report.md) |
 | 296 | `psf__requests-2931` | ❌ Unresolved | 1/1 | 83/84 | 2m 56s | no | [open](proof-of-work/296-psf__requests-2931/report.md) |
 | 297 | `psf__requests-5414` | ✅ Resolved | 1/1 | 130/130 | 2m 16s | no | [open](proof-of-work/297-psf__requests-5414/report.md) |
 | 298 | `psf__requests-6028` | ✅ Resolved | 2/2 | 185/185 | 2m 46s | no | [open](proof-of-work/298-psf__requests-6028/report.md) |
@@ -120,7 +121,7 @@
 | Project | Tested | Resolved |
 |---|---:|---:|
 | `django/django` | 53 | 34 |
-| `matplotlib/matplotlib` | 20 | 16 |
+| `matplotlib/matplotlib` | 21 | 16 |
 | `psf/requests` | 3 | 2 |
 | `pydata/xarray` | 2 | 1 |
 
