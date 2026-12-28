@@ -1,0 +1,28 @@
+diff --git a/lib/matplotlib/cbook.py b/lib/matplotlib/cbook.py
+index c9699b2..88ad1dc 100644
+--- a/lib/matplotlib/cbook.py
++++ b/lib/matplotlib/cbook.py
+@@ -788,6 +788,23 @@ class Grouper:
+     def __init__(self, init=()):
+         self._mapping = {weakref.ref(x): [weakref.ref(x)] for x in init}
+ 
++    def __getstate__(self):
++        self.clean()
++        # Weak references cannot be pickled, so serialize the referents
++        # instead; group identity is preserved by the pickle memo.
++        groups = {id(group): [x() for x in group]
++                  for group in self._mapping.values()}
++        return [(key(), groups[id(group)])
++                for key, group in self._mapping.items()]
++
++    def __setstate__(self, state):
++        self._mapping = {}
++        shared_groups = {}
++        for key, group in state:
++            refs = shared_groups.setdefault(
++                id(group), [weakref.ref(x) for x in group])
++            self._mapping[weakref.ref(key)] = refs
++
+     def __contains__(self, item):
+         return weakref.ref(item) in self._mapping
+ 

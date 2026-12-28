@@ -1,0 +1,1105 @@
+
+===== 2026-12-28T11:18:00Z  container=qwen-279  cmd: pytest -rA lib/matplotlib/tests/test_cbook.py lib/matplotlib/tests/test_figure.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-8.3.3, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 207 items
+
+lib/matplotlib/tests/test_cbook.py ..................................... [ 17%]
+.........................s.s...............                              [ 38%]
+lib/matplotlib/tests/test_figure.py .s......s..s.....s...s.............. [ 56%]
+...........................ss........................................... [ 90%]
+...................                                                      [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_bad_first_arg
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_string_seq
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_datetime
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_rgba
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_form_main_list
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_form_each_dict
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_form_dict_keys
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_baseline
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_bootstrapped
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_whiskers_float
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_whiskers_range
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_whiskers_percentiles
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_withlabels
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_label_error
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_bad_dims
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_boxplot_stats_autorange_false
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_complete[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_complete[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_disconnect[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_disconnect[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_wrong_disconnect[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_wrong_disconnect[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_registration_on_non_empty_registry[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_registration_on_non_empty_registry[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_pickling
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_default_exception_handler
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_custom_exception_handler[cb0-RuntimeError]
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_custom_exception_handler[cb1-TestException]
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_custom_exception_handler[cb2-ValueError]
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_signals
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_blocking
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : no_comment-a : no_comment]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "quoted str"-a : "quoted str"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "quoted str" # comment-a : "quoted str"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "#000000"-a : "#000000"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "#000000" # comment-a : "#000000"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : ["#000000", "#FFFFFF"]-a : ["#000000", "#FFFFFF"]]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : ["#000000", "#FFFFFF"] # comment-a : ["#000000", "#FFFFFF"]]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : val  # a comment "with quotes"-a : val]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[# only comment "with quotes" xx-]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment_invalid
+PASSED lib/matplotlib/tests/test_cbook.py::test_sanitize_sequence
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_fail[inp0-kwargs_to_norm0]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_fail[inp1-kwargs_to_norm1]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_pass[None-expected0-kwargs_to_norm0]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_pass[inp1-expected1-kwargs_to_norm1]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_pass[inp2-expected2-kwargs_to_norm2]
+PASSED lib/matplotlib/tests/test_cbook.py::test_warn_external_frame_embedded_python
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_prestep
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_prestep_empty
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_poststep
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_poststep_empty
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_midstep
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_midstep_empty
+PASSED lib/matplotlib/tests/test_cbook.py::test_step_fails[args0]
+PASSED lib/matplotlib/tests/test_cbook.py::test_step_fails[args1]
+PASSED lib/matplotlib/tests/test_cbook.py::test_step_fails[args2]
+PASSED lib/matplotlib/tests/test_cbook.py::test_grouper
+PASSED lib/matplotlib/tests/test_cbook.py::test_grouper_private
+PASSED lib/matplotlib/tests/test_cbook.py::test_flatiter
+PASSED lib/matplotlib/tests/test_cbook.py::test_reshape2d
+PASSED lib/matplotlib/tests/test_cbook.py::test_reshape2d_pandas
+PASSED lib/matplotlib/tests/test_cbook.py::test_index_of_pandas
+PASSED lib/matplotlib/tests/test_cbook.py::test_contiguous_regions
+PASSED lib/matplotlib/tests/test_cbook.py::test_safe_first_element_pandas_series
+PASSED lib/matplotlib/tests/test_cbook.py::test_warn_external
+PASSED lib/matplotlib/tests/test_cbook.py::test_array_patch_perimeters
+PASSED lib/matplotlib/tests/test_cbook.py::test_setattr_cm
+PASSED lib/matplotlib/tests/test_cbook.py::test_format_approx
+PASSED lib/matplotlib/tests/test_cbook.py::test_safe_first_element_with_none
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[%.2f m-0.2-0.20 m]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{:.2f} m-0.2-0.20 m]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{} m-0.2-0.2 m]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[const-0.2-const]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[%d or {}-0.2-0 or {}]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{{{:,.0f}}}-200000.0-{200,000}]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{:.2%}-0.6666666666666666-66.67%]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[$%g-2.54-$2.54]
+PASSED lib/matplotlib/tests/test_figure.py::test_align_labels[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_align_labels_stray_axes
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_label
+PASSED lib/matplotlib/tests/test_figure.py::test_fignum_exists
+PASSED lib/matplotlib/tests/test_figure.py::test_clf_keyword
+PASSED lib/matplotlib/tests/test_figure.py::test_figure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_legend[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_legend[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_gca
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_subclass
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_invalid
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle_fontproperties
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle_subfigures
+PASSED lib/matplotlib/tests/test_figure.py::test_alpha[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_too_many_figures
+PASSED lib/matplotlib/tests/test_figure.py::test_iterability_axes_argument
+PASSED lib/matplotlib/tests/test_figure.py::test_set_fig_size
+PASSED lib/matplotlib/tests/test_figure.py::test_axes_remove
+PASSED lib/matplotlib/tests/test_figure.py::test_figaspect
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[both]
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[major]
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[minor]
+PASSED lib/matplotlib/tests/test_figure.py::test_change_dpi
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[1-nan]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[-1-1]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[inf-1]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_add_axes
+PASSED lib/matplotlib/tests/test_figure.py::test_subplots_shareax_loglabels
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_warns
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_backend
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_pixel_ratio[Agg]
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_pixel_ratio[Cairo]
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_preserve_layout_engine
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_transparent[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_repr
+PASSED lib/matplotlib/tests/test_figure.py::test_valid_layouts
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_layouts
+PASSED lib/matplotlib/tests/test_figure.py::test_layout_change_warning[constrained]
+PASSED lib/matplotlib/tests/test_figure.py::test_layout_change_warning[compressed]
+PASSED lib/matplotlib/tests/test_figure.py::test_add_artist[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_add_artist[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[ps]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[eps]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[svg]
+PASSED lib/matplotlib/tests/test_figure.py::test_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_axes_removal
+PASSED lib/matplotlib/tests/test_figure.py::test_removed_axis
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_clear[clear]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_clear[clf]
+PASSED lib/matplotlib/tests/test_figure.py::test_clf_not_redefined
+PASSED lib/matplotlib/tests/test_figure.py::test_picking_does_not_stale
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_twotuple
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[eps]
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x2-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x3-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_all_nested[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_tuple[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_width_ratios
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_height_ratios
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x0-None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x1-SKIP-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x2-0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x3-None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x4-SKIP-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x5-0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail_list_of_str
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[subplot_kw0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[subplot_kw1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_per_subplot_kw[BC-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_per_subplot_kw[multi_value1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_string_parser
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_per_subplot_kw_expander
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_extra_per_subplot_kw
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[AAA\nBBB-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[\nAAA\nBBB\n-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[ABC\nDEF-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x0-(?m)we found that the label .A. specifies a non-rectangular or non-contiguous area.]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x1-There are duplicate keys .* between the outer layout]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[AAA\nc\nBBB-All of the rows must be the same length]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x3-All of the rows must be the same length]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_hashable_keys[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[abc]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[cab]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[bca]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[cba]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[acb]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[bac]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_user_order
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_share_all
+PASSED lib/matplotlib/tests/test_figure.py::test_reused_gridspec
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_dpi
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ss[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_double[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_spanning
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ticks
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_scatter_size[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_pdf
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_kwargs
+PASSED lib/matplotlib/tests/test_figure.py::test_add_axes_kwargs
+PASSED lib/matplotlib/tests/test_figure.py::test_ginput
+PASSED lib/matplotlib/tests/test_figure.py::test_waitforbuttonpress
+PASSED lib/matplotlib/tests/test_figure.py::test_kwargs_pass
+PASSED lib/matplotlib/tests/test_figure.py::test_rcparams[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_deepcopy
+PASSED lib/matplotlib/tests/test_figure.py::test_unpickle_with_device_pixel_ratio
+PASSED lib/matplotlib/tests/test_figure.py::test_gridspec_no_mutate_input
+SKIPPED [1] lib/matplotlib/tests/test_cbook.py:705: could not import 'xarray': No module named 'xarray'
+SKIPPED [1] lib/matplotlib/tests/test_cbook.py:725: could not import 'xarray': No module named 'xarray'
+SKIPPED [6] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+SKIPPED [1] lib/matplotlib/testing/compare.py:285: Don't know how to convert .svg files to png
+======================= 198 passed, 9 skipped in 33.69s ========================
+
+===== exit code 0 at 2026-12-28T11:18:36Z
+
+===== 2026-12-28T11:19:39Z  container=qwen-279  cmd: pytest -rA lib/matplotlib/tests/test_cbook.py lib/matplotlib/tests/test_figure.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-8.3.3, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 208 items
+
+lib/matplotlib/tests/test_cbook.py ..................................... [ 17%]
+.........................s.s...............                              [ 38%]
+lib/matplotlib/tests/test_figure.py .s.F.....s..s.....s...s............. [ 55%]
+............................ss.......................................... [ 90%]
+....................                                                     [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_align_labels_pickle ___________________________
+
+    def test_align_labels_pickle():
+        fig, axs = plt.subplots(2, 1)
+        for ax in axs:
+            ax.set_xlabel('x')
+            ax.set_ylabel('y')
+        fig.align_labels()
+        fig2 = pickle.loads(pickle.dumps(fig))
+        for name in ('x', 'y'):
+            grouper = fig2._align_label_groups[name]
+            for ax in fig2.axes:
+>               assert set(grouper.get_siblings(ax)) == set(fig2.axes)
+E               AssertionError: assert {<Axes: xlabe..., ylabel='y'>} == {<Axes: xlabe..., ylabel='y'>}
+E                 
+E                 Extra items in the right set:
+E                 <Axes: xlabel='x', ylabel='y'>
+E                 Use -v to get more diff
+
+lib/matplotlib/tests/test_figure.py:112: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_bad_first_arg
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_string_seq
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_datetime
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_rgba
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_form_main_list
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_form_each_dict
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_form_dict_keys
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_baseline
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_bootstrapped
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_whiskers_float
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_whiskers_range
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_whiskers_percentiles
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_withlabels
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_label_error
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_bad_dims
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_boxplot_stats_autorange_false
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_complete[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_complete[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_disconnect[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_disconnect[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_wrong_disconnect[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_wrong_disconnect[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_registration_on_non_empty_registry[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_registration_on_non_empty_registry[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_pickling
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_default_exception_handler
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_custom_exception_handler[cb0-RuntimeError]
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_custom_exception_handler[cb1-TestException]
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_custom_exception_handler[cb2-ValueError]
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_signals
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_blocking
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : no_comment-a : no_comment]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "quoted str"-a : "quoted str"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "quoted str" # comment-a : "quoted str"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "#000000"-a : "#000000"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "#000000" # comment-a : "#000000"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : ["#000000", "#FFFFFF"]-a : ["#000000", "#FFFFFF"]]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : ["#000000", "#FFFFFF"] # comment-a : ["#000000", "#FFFFFF"]]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : val  # a comment "with quotes"-a : val]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[# only comment "with quotes" xx-]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment_invalid
+PASSED lib/matplotlib/tests/test_cbook.py::test_sanitize_sequence
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_fail[inp0-kwargs_to_norm0]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_fail[inp1-kwargs_to_norm1]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_pass[None-expected0-kwargs_to_norm0]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_pass[inp1-expected1-kwargs_to_norm1]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_pass[inp2-expected2-kwargs_to_norm2]
+PASSED lib/matplotlib/tests/test_cbook.py::test_warn_external_frame_embedded_python
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_prestep
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_prestep_empty
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_poststep
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_poststep_empty
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_midstep
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_midstep_empty
+PASSED lib/matplotlib/tests/test_cbook.py::test_step_fails[args0]
+PASSED lib/matplotlib/tests/test_cbook.py::test_step_fails[args1]
+PASSED lib/matplotlib/tests/test_cbook.py::test_step_fails[args2]
+PASSED lib/matplotlib/tests/test_cbook.py::test_grouper
+PASSED lib/matplotlib/tests/test_cbook.py::test_grouper_private
+PASSED lib/matplotlib/tests/test_cbook.py::test_flatiter
+PASSED lib/matplotlib/tests/test_cbook.py::test_reshape2d
+PASSED lib/matplotlib/tests/test_cbook.py::test_reshape2d_pandas
+PASSED lib/matplotlib/tests/test_cbook.py::test_index_of_pandas
+PASSED lib/matplotlib/tests/test_cbook.py::test_contiguous_regions
+PASSED lib/matplotlib/tests/test_cbook.py::test_safe_first_element_pandas_series
+PASSED lib/matplotlib/tests/test_cbook.py::test_warn_external
+PASSED lib/matplotlib/tests/test_cbook.py::test_array_patch_perimeters
+PASSED lib/matplotlib/tests/test_cbook.py::test_setattr_cm
+PASSED lib/matplotlib/tests/test_cbook.py::test_format_approx
+PASSED lib/matplotlib/tests/test_cbook.py::test_safe_first_element_with_none
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[%.2f m-0.2-0.20 m]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{:.2f} m-0.2-0.20 m]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{} m-0.2-0.2 m]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[const-0.2-const]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[%d or {}-0.2-0 or {}]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{{{:,.0f}}}-200000.0-{200,000}]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{:.2%}-0.6666666666666666-66.67%]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[$%g-2.54-$2.54]
+PASSED lib/matplotlib/tests/test_figure.py::test_align_labels[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_align_labels_stray_axes
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_label
+PASSED lib/matplotlib/tests/test_figure.py::test_fignum_exists
+PASSED lib/matplotlib/tests/test_figure.py::test_clf_keyword
+PASSED lib/matplotlib/tests/test_figure.py::test_figure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_legend[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_legend[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_gca
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_subclass
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_invalid
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle_fontproperties
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle_subfigures
+PASSED lib/matplotlib/tests/test_figure.py::test_alpha[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_too_many_figures
+PASSED lib/matplotlib/tests/test_figure.py::test_iterability_axes_argument
+PASSED lib/matplotlib/tests/test_figure.py::test_set_fig_size
+PASSED lib/matplotlib/tests/test_figure.py::test_axes_remove
+PASSED lib/matplotlib/tests/test_figure.py::test_figaspect
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[both]
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[major]
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[minor]
+PASSED lib/matplotlib/tests/test_figure.py::test_change_dpi
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[1-nan]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[-1-1]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[inf-1]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_add_axes
+PASSED lib/matplotlib/tests/test_figure.py::test_subplots_shareax_loglabels
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_warns
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_backend
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_pixel_ratio[Agg]
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_pixel_ratio[Cairo]
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_preserve_layout_engine
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_transparent[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_repr
+PASSED lib/matplotlib/tests/test_figure.py::test_valid_layouts
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_layouts
+PASSED lib/matplotlib/tests/test_figure.py::test_layout_change_warning[constrained]
+PASSED lib/matplotlib/tests/test_figure.py::test_layout_change_warning[compressed]
+PASSED lib/matplotlib/tests/test_figure.py::test_add_artist[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_add_artist[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[ps]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[eps]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[svg]
+PASSED lib/matplotlib/tests/test_figure.py::test_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_axes_removal
+PASSED lib/matplotlib/tests/test_figure.py::test_removed_axis
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_clear[clear]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_clear[clf]
+PASSED lib/matplotlib/tests/test_figure.py::test_clf_not_redefined
+PASSED lib/matplotlib/tests/test_figure.py::test_picking_does_not_stale
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_twotuple
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[eps]
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x2-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x3-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_all_nested[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_tuple[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_width_ratios
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_height_ratios
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x0-None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x1-SKIP-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x2-0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x3-None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x4-SKIP-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x5-0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail_list_of_str
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[subplot_kw0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[subplot_kw1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_per_subplot_kw[BC-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_per_subplot_kw[multi_value1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_string_parser
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_per_subplot_kw_expander
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_extra_per_subplot_kw
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[AAA\nBBB-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[\nAAA\nBBB\n-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[ABC\nDEF-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x0-(?m)we found that the label .A. specifies a non-rectangular or non-contiguous area.]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x1-There are duplicate keys .* between the outer layout]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[AAA\nc\nBBB-All of the rows must be the same length]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x3-All of the rows must be the same length]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_hashable_keys[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[abc]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[cab]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[bca]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[cba]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[acb]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[bac]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_user_order
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_share_all
+PASSED lib/matplotlib/tests/test_figure.py::test_reused_gridspec
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_dpi
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ss[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_double[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_spanning
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ticks
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_scatter_size[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_pdf
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_kwargs
+PASSED lib/matplotlib/tests/test_figure.py::test_add_axes_kwargs
+PASSED lib/matplotlib/tests/test_figure.py::test_ginput
+PASSED lib/matplotlib/tests/test_figure.py::test_waitforbuttonpress
+PASSED lib/matplotlib/tests/test_figure.py::test_kwargs_pass
+PASSED lib/matplotlib/tests/test_figure.py::test_rcparams[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_deepcopy
+PASSED lib/matplotlib/tests/test_figure.py::test_unpickle_with_device_pixel_ratio
+PASSED lib/matplotlib/tests/test_figure.py::test_gridspec_no_mutate_input
+SKIPPED [1] lib/matplotlib/tests/test_cbook.py:705: could not import 'xarray': No module named 'xarray'
+SKIPPED [1] lib/matplotlib/tests/test_cbook.py:725: could not import 'xarray': No module named 'xarray'
+SKIPPED [6] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+SKIPPED [1] lib/matplotlib/testing/compare.py:285: Don't know how to convert .svg files to png
+FAILED lib/matplotlib/tests/test_figure.py::test_align_labels_pickle - Assert...
+================== 1 failed, 198 passed, 9 skipped in 26.95s ===================
+
+===== exit code 1 at 2026-12-28T11:20:07Z
+
+===== 2026-12-28T11:20:44Z  container=qwen-279  cmd: pytest -rA lib/matplotlib/tests/test_zzdebug.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-8.3.3, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 1 item
+
+lib/matplotlib/tests/test_zzdebug.py F                                   [100%]
+
+=================================== FAILURES ===================================
+__________________________________ test_debug __________________________________
+
+    def test_debug():
+        fig, axs = plt.subplots(2, 1)
+        fig.align_labels()
+        fig2 = pickle.loads(pickle.dumps(fig))
+        g = fig2._align_label_groups['x']
+        print("MAPPING", g._mapping)
+        print("AXES", fig2.axes, id(fig2.axes[0]), id(fig2.axes[1]))
+        for ax in fig2.axes:
+            print("sib", ax, g.get_siblings(ax))
+>       assert False
+E       assert False
+
+lib/matplotlib/tests/test_zzdebug.py:14: AssertionError
+----------------------------- Captured stdout call -----------------------------
+MAPPING {<weakref at 0x7f9f989f0f40; to 'Axes' at 0x7f9f98b4f190>: [<weakref at 0x7f9f989f0f40; to 'Axes' at 0x7f9f98b4f190>], <weakref at 0x7f9f989f0f90; to 'Axes' at 0x7f9f98a06650>: [<weakref at 0x7f9f989f0f90; to 'Axes' at 0x7f9f98a06650>]}
+AXES [<Axes: >, <Axes: >] 140323438522768 140323437176400
+sib Axes(0.125,0.536364;0.775x0.363636) [<Axes: >]
+sib Axes(0.125,0.1;0.775x0.363636) [<Axes: >]
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_zzdebug.py::test_debug - assert False
+============================== 1 failed in 0.47s ===============================
+
+===== exit code 1 at 2026-12-28T11:20:46Z
+
+===== 2026-12-28T11:20:59Z  container=qwen-279  cmd: pytest -rA lib/matplotlib/tests/test_zzdebug.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-8.3.3, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 1 item
+
+lib/matplotlib/tests/test_zzdebug.py F                                   [100%]
+
+=================================== FAILURES ===================================
+__________________________________ test_debug __________________________________
+
+    def test_debug():
+        a, b = D(), D()
+        g = cbook.Grouper()
+        g.join(a, b)
+        g2 = pickle.loads(pickle.dumps(g))
+        print("M", g2._mapping)
+>       assert False
+E       assert False
+
+lib/matplotlib/tests/test_zzdebug.py:16: AssertionError
+----------------------------- Captured stdout call -----------------------------
+M {<weakref at 0x7f7c1fc3bce0; dead>: [<weakref at 0x7f7c1fc3bce0; dead>, <weakref at 0x7f7c1fc3bb00; dead>], <weakref at 0x7f7c1fc3bb00; dead>: [<weakref at 0x7f7c1fc3bce0; dead>, <weakref at 0x7f7c1fc3bb00; dead>]}
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_zzdebug.py::test_debug - assert False
+============================== 1 failed in 0.45s ===============================
+
+===== exit code 1 at 2026-12-28T11:21:01Z
+
+===== 2026-12-28T11:21:14Z  container=qwen-279  cmd: pytest -rA lib/matplotlib/tests/test_zzdebug.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-8.3.3, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 1 item
+
+lib/matplotlib/tests/test_zzdebug.py F                                   [100%]
+
+=================================== FAILURES ===================================
+__________________________________ test_debug __________________________________
+
+    def test_debug():
+        fig, axs = plt.subplots(2, 1)
+        fig.align_labels()
+        g = fig._align_label_groups['x']
+        print("STATE", g.__getstate__())
+        print("IDS", [id(x) for _, x in g.__getstate__()])
+        st = g.__getstate__()
+        print("same list?", st[0][1] is st[1][1])
+        b = pickle.dumps(st)
+        st2 = pickle.loads(b)
+        print("after pickle same list?", st2[0][1] is st2[1][1])
+>       assert False
+E       assert False
+
+lib/matplotlib/tests/test_zzdebug.py:16: AssertionError
+----------------------------- Captured stdout call -----------------------------
+STATE [(<Axes: >, [<Axes: >]), (<Axes: >, [<Axes: >])]
+IDS [140263605507968, 140263605452096]
+same list? False
+after pickle same list? False
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_zzdebug.py::test_debug - assert False
+============================== 1 failed in 0.47s ===============================
+
+===== exit code 1 at 2026-12-28T11:21:16Z
+
+===== 2026-12-28T11:21:30Z  container=qwen-279  cmd: pytest -rA lib/matplotlib/tests/test_cbook.py lib/matplotlib/tests/test_figure.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-8.3.3, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 208 items
+
+lib/matplotlib/tests/test_cbook.py ..................................... [ 17%]
+.........................s.s...............                              [ 38%]
+lib/matplotlib/tests/test_figure.py .s.......s..s.....s...s............. [ 55%]
+............................ss.......................................... [ 90%]
+....................                                                     [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_bad_first_arg
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_string_seq
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_datetime
+PASSED lib/matplotlib/tests/test_cbook.py::Test_delete_masked_points::test_rgba
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_form_main_list
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_form_each_dict
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_form_dict_keys
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_baseline
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_bootstrapped
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_whiskers_float
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_whiskers_range
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_whiskers_percentiles
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_results_withlabels
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_label_error
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_bad_dims
+PASSED lib/matplotlib/tests/test_cbook.py::Test_boxplot_stats::test_boxplot_stats_autorange_false
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_complete[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_complete[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_disconnect[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_disconnect[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_wrong_disconnect[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_callback_wrong_disconnect[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_registration_on_non_empty_registry[True]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_registration_on_non_empty_registry[False]
+PASSED lib/matplotlib/tests/test_cbook.py::Test_callback_registry::test_pickling
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_default_exception_handler
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_custom_exception_handler[cb0-RuntimeError]
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_custom_exception_handler[cb1-TestException]
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_custom_exception_handler[cb2-ValueError]
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_signals
+PASSED lib/matplotlib/tests/test_cbook.py::test_callbackregistry_blocking
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : no_comment-a : no_comment]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "quoted str"-a : "quoted str"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "quoted str" # comment-a : "quoted str"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "#000000"-a : "#000000"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : "#000000" # comment-a : "#000000"]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : ["#000000", "#FFFFFF"]-a : ["#000000", "#FFFFFF"]]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : ["#000000", "#FFFFFF"] # comment-a : ["#000000", "#FFFFFF"]]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[a : val  # a comment "with quotes"-a : val]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment[# only comment "with quotes" xx-]
+PASSED lib/matplotlib/tests/test_cbook.py::test_strip_comment_invalid
+PASSED lib/matplotlib/tests/test_cbook.py::test_sanitize_sequence
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_fail[inp0-kwargs_to_norm0]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_fail[inp1-kwargs_to_norm1]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_pass[None-expected0-kwargs_to_norm0]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_pass[inp1-expected1-kwargs_to_norm1]
+PASSED lib/matplotlib/tests/test_cbook.py::test_normalize_kwargs_pass[inp2-expected2-kwargs_to_norm2]
+PASSED lib/matplotlib/tests/test_cbook.py::test_warn_external_frame_embedded_python
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_prestep
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_prestep_empty
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_poststep
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_poststep_empty
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_midstep
+PASSED lib/matplotlib/tests/test_cbook.py::test_to_midstep_empty
+PASSED lib/matplotlib/tests/test_cbook.py::test_step_fails[args0]
+PASSED lib/matplotlib/tests/test_cbook.py::test_step_fails[args1]
+PASSED lib/matplotlib/tests/test_cbook.py::test_step_fails[args2]
+PASSED lib/matplotlib/tests/test_cbook.py::test_grouper
+PASSED lib/matplotlib/tests/test_cbook.py::test_grouper_private
+PASSED lib/matplotlib/tests/test_cbook.py::test_flatiter
+PASSED lib/matplotlib/tests/test_cbook.py::test_reshape2d
+PASSED lib/matplotlib/tests/test_cbook.py::test_reshape2d_pandas
+PASSED lib/matplotlib/tests/test_cbook.py::test_index_of_pandas
+PASSED lib/matplotlib/tests/test_cbook.py::test_contiguous_regions
+PASSED lib/matplotlib/tests/test_cbook.py::test_safe_first_element_pandas_series
+PASSED lib/matplotlib/tests/test_cbook.py::test_warn_external
+PASSED lib/matplotlib/tests/test_cbook.py::test_array_patch_perimeters
+PASSED lib/matplotlib/tests/test_cbook.py::test_setattr_cm
+PASSED lib/matplotlib/tests/test_cbook.py::test_format_approx
+PASSED lib/matplotlib/tests/test_cbook.py::test_safe_first_element_with_none
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[%.2f m-0.2-0.20 m]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{:.2f} m-0.2-0.20 m]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{} m-0.2-0.2 m]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[const-0.2-const]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[%d or {}-0.2-0 or {}]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{{{:,.0f}}}-200000.0-{200,000}]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[{:.2%}-0.6666666666666666-66.67%]
+PASSED lib/matplotlib/tests/test_cbook.py::test_auto_format_str[$%g-2.54-$2.54]
+PASSED lib/matplotlib/tests/test_figure.py::test_align_labels[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_align_labels_stray_axes
+PASSED lib/matplotlib/tests/test_figure.py::test_align_labels_pickle
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_label
+PASSED lib/matplotlib/tests/test_figure.py::test_fignum_exists
+PASSED lib/matplotlib/tests/test_figure.py::test_clf_keyword
+PASSED lib/matplotlib/tests/test_figure.py::test_figure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_legend[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_legend[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_gca
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_subclass
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_invalid
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle_fontproperties
+PASSED lib/matplotlib/tests/test_figure.py::test_suptitle_subfigures
+PASSED lib/matplotlib/tests/test_figure.py::test_alpha[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_too_many_figures
+PASSED lib/matplotlib/tests/test_figure.py::test_iterability_axes_argument
+PASSED lib/matplotlib/tests/test_figure.py::test_set_fig_size
+PASSED lib/matplotlib/tests/test_figure.py::test_axes_remove
+PASSED lib/matplotlib/tests/test_figure.py::test_figaspect
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[both]
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[major]
+PASSED lib/matplotlib/tests/test_figure.py::test_autofmt_xdate[minor]
+PASSED lib/matplotlib/tests/test_figure.py::test_change_dpi
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[1-nan]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[-1-1]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_size[inf-1]
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_figure_add_axes
+PASSED lib/matplotlib/tests/test_figure.py::test_subplots_shareax_loglabels
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_warns
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_backend
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_pixel_ratio[Agg]
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_pixel_ratio[Cairo]
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_preserve_layout_engine
+PASSED lib/matplotlib/tests/test_figure.py::test_savefig_transparent[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_repr
+PASSED lib/matplotlib/tests/test_figure.py::test_valid_layouts
+PASSED lib/matplotlib/tests/test_figure.py::test_invalid_layouts
+PASSED lib/matplotlib/tests/test_figure.py::test_layout_change_warning[constrained]
+PASSED lib/matplotlib/tests/test_figure.py::test_layout_change_warning[compressed]
+PASSED lib/matplotlib/tests/test_figure.py::test_add_artist[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_add_artist[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[ps]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[eps]
+PASSED lib/matplotlib/tests/test_figure.py::test_fspath[svg]
+PASSED lib/matplotlib/tests/test_figure.py::test_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_axes_removal
+PASSED lib/matplotlib/tests/test_figure.py::test_removed_axis
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_clear[clear]
+PASSED lib/matplotlib/tests/test_figure.py::test_figure_clear[clf]
+PASSED lib/matplotlib/tests/test_figure.py::test_clf_not_redefined
+PASSED lib/matplotlib/tests/test_figure.py::test_picking_does_not_stale
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_twotuple
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[pdf]
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[eps]
+PASSED lib/matplotlib/tests/test_figure.py::test_animated_with_canvas_change[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x2-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_basic[x3-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_all_nested[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_tuple[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_width_ratios
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_height_ratios
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x0-None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x1-SKIP-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x2-0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x3-None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x4-SKIP-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_empty[x5-0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail_list_of_str
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[subplot_kw0-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[subplot_kw1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_subplot_kw[None-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_per_subplot_kw[BC-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_per_subplot_kw[multi_value1-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_string_parser
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_per_subplot_kw_expander
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_extra_per_subplot_kw
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[AAA\nBBB-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[\nAAA\nBBB\n-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_single_str_input[ABC\nDEF-png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x0-(?m)we found that the label .A. specifies a non-rectangular or non-contiguous area.]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x1-There are duplicate keys .* between the outer layout]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[AAA\nc\nBBB-All of the rows must be the same length]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_fail[x3-All of the rows must be the same length]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_hashable_keys[png]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[abc]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[cab]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[bca]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[cba]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[acb]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_user_order[bac]
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_nested_user_order
+PASSED lib/matplotlib/tests/test_figure.py::TestSubplotMosaic::test_share_all
+PASSED lib/matplotlib/tests/test_figure.py::test_reused_gridspec
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_tightbbox
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_dpi
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ss[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_double[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_spanning
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_ticks
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_scatter_size[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_subfigure_pdf
+PASSED lib/matplotlib/tests/test_figure.py::test_add_subplot_kwargs
+PASSED lib/matplotlib/tests/test_figure.py::test_add_axes_kwargs
+PASSED lib/matplotlib/tests/test_figure.py::test_ginput
+PASSED lib/matplotlib/tests/test_figure.py::test_waitforbuttonpress
+PASSED lib/matplotlib/tests/test_figure.py::test_kwargs_pass
+PASSED lib/matplotlib/tests/test_figure.py::test_rcparams[png]
+PASSED lib/matplotlib/tests/test_figure.py::test_deepcopy
+PASSED lib/matplotlib/tests/test_figure.py::test_unpickle_with_device_pixel_ratio
+PASSED lib/matplotlib/tests/test_figure.py::test_gridspec_no_mutate_input
+SKIPPED [1] lib/matplotlib/tests/test_cbook.py:705: could not import 'xarray': No module named 'xarray'
+SKIPPED [1] lib/matplotlib/tests/test_cbook.py:725: could not import 'xarray': No module named 'xarray'
+SKIPPED [6] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+SKIPPED [1] lib/matplotlib/testing/compare.py:285: Don't know how to convert .svg files to png
+======================= 199 passed, 9 skipped in 26.81s ========================
+
+===== exit code 0 at 2026-12-28T11:21:58Z
+
+===== 2026-12-28T11:22:02Z  container=qwen-279  cmd: pytest -rA lib/matplotlib/tests/test_pickle.py lib/matplotlib/tests/test_constrainedlayout.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-8.3.3, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-5.0.0, rerunfailures-14.0
+collected 228 items
+
+lib/matplotlib/tests/test_pickle.py ..F................................. [ 15%]
+........................................................................ [ 47%]
+........................................................................ [ 78%]
+...                                                                      [ 80%]
+lib/matplotlib/tests/test_constrainedlayout.py ......................... [ 91%]
+....................                                                     [100%]
+
+=================================== FAILURES ===================================
+____________________ test_pickle_load_from_subprocess[png] _____________________
+
+ext = 'png'
+request = <FixtureRequest for <Function test_pickle_load_from_subprocess[png]>>
+args = ()
+kwargs = {'tmp_path': PosixPath('/tmp/pytest-of-root/pytest-3/test_pickle_load_from_subproce0')}
+file_name = 'test_pickle_load_from_subprocess[png]'
+fig_test = <Figure size 640x480 with 0 Axes>
+fig_ref = <Figure size 1000x600 with 10 Axes>, figs = []
+
+    @pytest.mark.parametrize("ext", extensions)
+    def wrapper(*args, ext, request, **kwargs):
+        if 'ext' in old_sig.parameters:
+            kwargs['ext'] = ext
+        if 'request' in old_sig.parameters:
+            kwargs['request'] = request
+    
+        file_name = "".join(c for c in request.node.name
+                            if c in ALLOWED_CHARS)
+        try:
+            fig_test = plt.figure("test")
+            fig_ref = plt.figure("reference")
+            with _collect_new_figures() as figs:
+>               func(*args, fig_test=fig_test, fig_ref=fig_ref, **kwargs)
+
+lib/matplotlib/testing/decorators.py:472: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/tests/test_pickle.py:139: in test_pickle_load_from_subprocess
+    loaded_fig = pickle.loads(ast.literal_eval(proc.stdout))
+lib/matplotlib/figure.py:3184: in __setstate__
+    _api.warn_external(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'This figure was saved with matplotlib version 3.8.0.dev453+g6c27723157.d19700101 and is unlikely to function correctly.'
+category = None
+
+    def warn_external(message, category=None):
+        """
+        `warnings.warn` wrapper that sets *stacklevel* to "outside Matplotlib".
+    
+        The original emitter of the warning can be obtained by patching this
+        function back to `warnings.warn`, i.e. ``_api.warn_external =
+        warnings.warn`` (or ``functools.partial(warnings.warn, stacklevel=2)``,
+        etc.).
+        """
+        frame = sys._getframe()
+        for stacklevel in itertools.count(1):  # lgtm[py/unused-loop-variable]
+            if frame is None:
+                # when called in embedded context may hit frame is None
+                break
+            if not re.match(r"\A(matplotlib|mpl_toolkits)(\Z|\.(?!tests\.))",
+                            # Work around sphinx-gallery not setting __name__.
+                            frame.f_globals.get("__name__", "")):
+                break
+            frame = frame.f_back
+>       warnings.warn(message, category, stacklevel)
+E       UserWarning: This figure was saved with matplotlib version 3.8.0.dev453+g6c27723157.d19700101 and is unlikely to function correctly.
+
+lib/matplotlib/_api/__init__.py:388: UserWarning
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_pickle.py::test_simple
+PASSED lib/matplotlib/tests/test_pickle.py::test_complete[png]
+PASSED lib/matplotlib/tests/test_pickle.py::test_gcf
+PASSED lib/matplotlib/tests/test_pickle.py::test_no_pyplot
+PASSED lib/matplotlib/tests/test_pickle.py::test_renderer
+PASSED lib/matplotlib/tests/test_pickle.py::test_image
+PASSED lib/matplotlib/tests/test_pickle.py::test_polar
+PASSED lib/matplotlib/tests/test_pickle.py::test_transform
+PASSED lib/matplotlib/tests/test_pickle.py::test_rrulewrapper
+PASSED lib/matplotlib/tests/test_pickle.py::test_shared
+PASSED lib/matplotlib/tests/test_pickle.py::test_inset_and_secondary
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap0]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap1]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap2]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap3]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap4]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap5]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap6]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap7]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap8]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap9]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap10]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap11]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap12]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap13]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap14]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap15]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap16]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap17]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap18]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap19]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap20]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap21]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap22]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap23]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap24]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap25]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap26]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap27]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap28]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap29]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap30]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap31]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap32]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap33]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap34]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap35]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap36]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap37]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap38]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap39]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap40]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap41]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap42]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap43]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap44]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap45]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap46]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap47]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap48]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap49]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap50]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap51]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap52]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap53]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap54]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap55]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap56]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap57]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap58]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap59]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap60]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap61]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap62]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap63]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap64]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap65]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap66]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap67]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap68]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap69]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap70]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap71]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap72]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap73]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap74]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap75]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap76]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap77]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap78]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap79]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap80]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap81]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap82]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap83]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap84]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap85]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap86]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap87]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap88]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap89]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap90]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap91]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap92]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap93]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap94]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap95]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap96]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap97]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap98]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap99]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap100]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap101]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap102]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap103]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap104]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap105]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap106]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap107]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap108]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap109]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap110]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap111]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap112]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap113]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap114]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap115]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap116]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap117]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap118]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap119]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap120]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap121]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap122]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap123]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap124]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap125]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap126]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap127]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap128]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap129]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap130]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap131]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap132]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap133]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap134]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap135]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap136]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap137]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap138]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap139]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap140]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap141]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap142]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap143]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap144]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap145]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap146]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap147]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap148]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap149]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap150]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap151]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap152]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap153]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap154]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap155]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap156]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap157]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap158]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap159]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap160]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap161]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap162]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap163]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap164]
+PASSED lib/matplotlib/tests/test_pickle.py::test_cmap[cmap165]
+PASSED lib/matplotlib/tests/test_pickle.py::test_unpickle_canvas
+PASSED lib/matplotlib/tests/test_pickle.py::test_mpl_toolkits
+PASSED lib/matplotlib/tests/test_pickle.py::test_standard_norm
+PASSED lib/matplotlib/tests/test_pickle.py::test_dynamic_norm
+PASSED lib/matplotlib/tests/test_pickle.py::test_vertexselector
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout1[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout2[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout3[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout4[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout5[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout6[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_identical_subgridspec
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout7
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout8[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout9[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout10[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout11[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout11rat[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout12[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout13[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout14[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout15[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout16[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout17[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout18
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout19
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout20
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout21
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout22
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_layout23
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_colorbar_location[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_hidden_axes
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_colorbar_align
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_colorbars_no_overlapV[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_colorbars_no_overlapH[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_manually_set_position
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_bboxtight[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_bbox[png]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_align_labels
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_suplabels
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_gridspec_addressing
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_discouraged_api
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_kwargs
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_rect
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_compressed1
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_set_constrained_layout[True-True]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_set_constrained_layout[False-False]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_set_constrained_layout[arg2-True]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_set_constrained_layout[arg3-True]
+PASSED lib/matplotlib/tests/test_constrainedlayout.py::test_constrained_toggle
+FAILED lib/matplotlib/tests/test_pickle.py::test_pickle_load_from_subprocess[png]
+======================== 1 failed, 227 passed in 24.49s ========================
+
+===== exit code 1 at 2026-12-28T11:22:28Z
