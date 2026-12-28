@@ -14,11 +14,7 @@ Active window in the log: about 1 min 39 s.
 
 ## Upstream-fix lookup check
 
-**1 indicator(s) found** - commands or tools that could fetch outside information. Review each:
-
-| Kind | What |
-|---|---|
-| shell command | `python3 - <<'PY' import json d={"status":"Finished","lookup_upstream_fix":"no","problem_understood":"HTTPDigestAuth.build_digest_header in requests/auth.py emitted the client-side qop directive unquoted (qop=auth). RFC 2617 specifies that qop-options is a quoted string, and some strict server implem` |
+**No indicators.** The chat log contains no web/fetch tool, no `curl`/`wget`, no `git log|show|fetch|clone|remote`, no `pip download`, no GitHub/PyPI URL and no reading of an installed copy of the project. The task container also ran with `--network none`.
 
 ## Tool calls
 
