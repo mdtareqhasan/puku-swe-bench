@@ -1,0 +1,59 @@
+diff --git a/lib/matplotlib/colors.py b/lib/matplotlib/colors.py
+index 2d3072d..fb9cf8f 100644
+--- a/lib/matplotlib/colors.py
++++ b/lib/matplotlib/colors.py
+@@ -725,10 +725,20 @@ class Colormap:
+                 # Avoid converting large positive values to negative integers.
+                 np.clip(xa, -1, self.N, out=xa)
+                 xa = xa.astype(int)
++        # Compute the over/under masks before casting, so that they are
++        # evaluated with the semantics of the input dtype.
++        mask_over = xa > self.N - 1
++        mask_under = xa < 0
++        if xa.dtype.kind == "u" or (
++                xa.dtype.kind == "i" and xa.dtype.itemsize < np.intp().itemsize):
++            # Narrow or unsigned integers cannot hold the special indices
++            # (N, N+1, N+2), so widen them first; assigning e.g. 257 into a
++            # uint8 array is deprecated (and will fail) in NumPy >= 1.24.
++            xa = xa.astype(np.intp)
+         # Set the over-range indices before the under-range;
+         # otherwise the under-range values get converted to over-range.
+-        xa[xa > self.N - 1] = self._i_over
+-        xa[xa < 0] = self._i_under
++        xa[mask_over] = self._i_over
++        xa[mask_under] = self._i_under
+         xa[mask_bad] = self._i_bad
+ 
+         lut = self._lut
+diff --git a/lib/matplotlib/tests/test_colors.py b/lib/matplotlib/tests/test_colors.py
+index ff893e7..c2fad46 100644
+--- a/lib/matplotlib/tests/test_colors.py
++++ b/lib/matplotlib/tests/test_colors.py
+@@ -1,6 +1,7 @@
+ import copy
+ import itertools
+ import unittest.mock
++import warnings
+ 
+ from io import BytesIO
+ import numpy as np
+@@ -246,6 +247,19 @@ def test_colormap_invalid():
+     assert_array_equal(cmap(np.nan), [0., 0., 0., 0.])
+ 
+ 
++def test_colormap_narrow_integer_input():
++    """
++    Small integer dtypes must not overflow when the special (over/under/bad)
++    indices are assigned into them.
++    """
++    cmap = mpl.colormaps["viridis"]
++    for dtype in [np.uint8, np.int8, np.uint16, np.int16]:
++        with warnings.catch_warnings():
++            warnings.simplefilter("error", DeprecationWarning)
++            cmap(np.empty((0,), dtype=dtype))
++            cmap(np.array([0, 1], dtype=dtype))
++
++
+ def test_colormap_return_types():
+     """
+     Make sure that tuples are returned for scalar input and
