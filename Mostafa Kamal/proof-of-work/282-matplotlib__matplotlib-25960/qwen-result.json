@@ -1,0 +1,9 @@
+{
+ "status": "Finished",
+ "lookup_upstream_fix": "no",
+ "problem_understood": "Figure.subfigures() forwards wspace/hspace to the GridSpec it creates, but SubFigure._redo_transform_rel_fig() computed each subfigure's bounding box purely from the gridspec width/height ratios, ignoring the gridspec spacing entirely. As a result every subfigure got an equal cell and the requested spacing had no visible effect.",
+ "solution_summary": "lib/matplotlib/figure.py: SubFigure._redo_transform_rel_fig() now computes cell positions with the same spacing arithmetic as GridSpec.get_grid_positions (cell size = total / (n + space*(n-1)), separator = space * cell size), using the wspace/hspace explicitly set on the gridspec (wspace/hspace on GridSpec, _wspace/_hspace on GridSpecFromSubplotSpec; unset means 0 so existing layout is unchanged). Span/offset come from the accumulated cell boundaries. lib/matplotlib/tests/test_figure.py: added test_subfigure_wspace_hspace regression test asserting zero spacing gives touching subfigures and non-zero spacing gives a gap equal to space * average cell width/height.",
+ "tests_summary": "Baseline: python3 /home/punisher/swe/pb/qwen_workflow.py test 282 lib/matplotlib/tests/test_figure.py -> 137 passed, 7 skipped. After fix: same plus lib/matplotlib/tests/test_gridspec.py -> 142 passed, 7 skipped (includes new regression test). Also ran lib/matplotlib/tests/test_constrainedlayout.py and lib/matplotlib/tests/test_tightlayout.py -> 81 passed, 10 skipped.",
+ "error_message": "N/A",
+ "notes": "An intermediate version using gs.get_subplot_params(self.figure) broke test_subfigure_spanning and image comparisons, because subfigures must not inherit the parent's default subplot margins/spacings; the final version only applies spacing explicitly set on the gridspec. No pre-existing failures. Skips are pre-existing (Inkscape/SVG unavailable)."
+}
