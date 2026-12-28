@@ -1,0 +1,45 @@
+diff --git a/requests/models.py b/requests/models.py
+index 9926045..0633034 100644
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -377,7 +377,10 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
+                     else:
+                         content_type = 'application/x-www-form-urlencoded'
+ 
+-            self.prepare_content_length(body)
++            # Only set Content-Length when there actually is a body, so that
++            # body-less requests (e.g. GET) don't gain a bogus header.
++            if body is not None:
++                self.prepare_content_length(body)
+ 
+             # Add content-type if it wasn't explicitly provided.
+             if (content_type) and (not 'content-type' in self.headers):
+@@ -408,7 +411,8 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
+             self.__dict__.update(r.__dict__)
+ 
+             # Recompute Content-Length
+-            self.prepare_content_length(self.body)
++            if self.body is not None:
++                self.prepare_content_length(self.body)
+ 
+     def prepare_cookies(self, cookies):
+         """Prepares the given HTTP cookie data."""
+diff --git a/test_requests.py b/test_requests.py
+index c974e98..79092b9 100644
+--- a/test_requests.py
++++ b/test_requests.py
+@@ -62,6 +62,14 @@ class RequestsTestCase(unittest.TestCase):
+         request = requests.Request('GET', "http://0.0.0.0/get/test case").prepare()
+ 
+         self.assertEqual(request.path_url, "/get/test%20case")
++    def test_no_content_length_header_for_bodyless_requests(self):
++        request = requests.Request('GET', 'http://example.com/').prepare()
++        self.assertNotIn('Content-Length', request.headers)
++
++        request = requests.Request('POST', 'http://example.com/',
++                                   data={'a': 'b'}).prepare()
++        self.assertIn('Content-Length', request.headers)
++
+ 
+     def test_params_are_added_before_fragment(self):
+         request = requests.Request('GET',
