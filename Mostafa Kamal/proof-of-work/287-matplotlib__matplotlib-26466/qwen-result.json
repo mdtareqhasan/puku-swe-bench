@@ -1,0 +1,9 @@
+{
+ "status": "Finished",
+ "lookup_upstream_fix": "no",
+ "problem_understood": "_AnnotationBase.__init__ in lib/matplotlib/text.py stored the caller xy object directly, so a mutable numpy array passed to annotate stayed aliased and later mutation moved the arrow. The annotation must snapshot the coordinates at construction time.",
+ "solution_summary": "lib/matplotlib/text.py: _AnnotationBase.__init__ now unpacks xy into x, y and stores a new tuple instead of the caller sequence. lib/matplotlib/tests/test_text.py: added regression test test_annotate_xy_array_copy asserting ann.xy is unchanged after mutating the input array.",
+ "tests_summary": "Baseline: python3 /home/punisher/swe/pb/qwen_workflow.py test 287 \"lib/matplotlib/tests/test_text.py\" -> 103 passed, 12 skipped. After fix (same command): 104 passed, 12 skipped including the new test. Related: python3 /home/punisher/swe/pb/qwen_workflow.py test 287 \"lib/matplotlib/tests/test_offsetbox.py\" -> 285 passed, 2 skipped.",
+ "error_message": "N/A",
+ "notes": "One intermediate run failed with a SyntaxError because the new test was inserted mid-assertion; it was relocated and the re-run passed. No pre-existing failures. Working tree was clean at start."
+}

@@ -1,0 +1,37 @@
+diff --git a/lib/matplotlib/tests/test_text.py b/lib/matplotlib/tests/test_text.py
+index 47121b7..8a105aa 100644
+--- a/lib/matplotlib/tests/test_text.py
++++ b/lib/matplotlib/tests/test_text.py
+@@ -664,6 +664,15 @@ def test_annotation_update():
+                            rtol=1e-6)
+ 
+ 
++def test_annotate_xy_array_copy():
++    fig, ax = plt.subplots()
++    xy = np.array((-4, 1))
++    ann = ax.annotate('', xy=xy, xytext=(-1, 1),
++                      arrowprops=dict(arrowstyle='<->'))
++    xy[1] = 3
++    assert tuple(ann.xy) == (-4, 1)
++
++
+ @check_figures_equal(extensions=["png"])
+ def test_annotation_units(fig_test, fig_ref):
+     ax = fig_test.add_subplot()
+diff --git a/lib/matplotlib/text.py b/lib/matplotlib/text.py
+index d4922fc..c00629b 100644
+--- a/lib/matplotlib/text.py
++++ b/lib/matplotlib/text.py
+@@ -1456,7 +1456,11 @@ class _AnnotationBase:
+                  xycoords='data',
+                  annotation_clip=None):
+ 
+-        self.xy = xy
++        # Store an immutable snapshot of *xy* so that later mutations of a
++        # mutable sequence (e.g. a numpy array) passed by the caller do not
++        # move the annotation.
++        x, y = xy
++        self.xy = (x, y)
+         self.xycoords = xycoords
+         self.set_annotation_clip(annotation_clip)
+ 

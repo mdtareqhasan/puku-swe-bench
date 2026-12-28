@@ -1,0 +1,615 @@
+
+===== 2026-12-28T12:54:05Z  container=qwen-287  cmd: pytest -rA lib/matplotlib/tests/test_text.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 115 items
+
+lib/matplotlib/tests/test_text.py ..s..s..s............s..s............. [ 33%]
+...............s.................ss................................s..s. [ 95%]
+.s..s                                                                    [100%]
+
+==================================== PASSES ====================================
+____________________________ test_font_styles[png] _____________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.font_manager:font_manager.py:1432 findfont: Font family ['Foo'] not found. Falling back to DejaVu Sans.
+_ test_annotate_errors[TypeError-print-xycoords callable must return a BboxBase or Transform, not a] _
+----------------------------- Captured stdout call -----------------------------
+<matplotlib.backends.backend_agg.RendererAgg object at 0x7f200b501810>
+______________________________ test_nonfinite_pos ______________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.text:text.py:757 posx and posy should be finite values
+WARNING  matplotlib.text:text.py:757 posx and posy should be finite values
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_text.py::test_font_styles[png]
+PASSED lib/matplotlib/tests/test_text.py::test_font_styles[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_multiline[png]
+PASSED lib/matplotlib/tests/test_text.py::test_multiline[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_multiline2[png]
+PASSED lib/matplotlib/tests/test_text.py::test_multiline2[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_antialiasing[png]
+PASSED lib/matplotlib/tests/test_text.py::test_afm_kerning
+PASSED lib/matplotlib/tests/test_text.py::test_contains[png]
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_contains
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[TypeError-print-xycoords callable must return a BboxBase or Transform, not a]
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[TypeError-xycoords1-'xycoords' must be an instance of str, tuple]
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[ValueError-foo-'foo' is not a valid coordinate]
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[ValueError-foo bar-'foo bar' is not a valid coordinate]
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[ValueError-offset foo-xycoords cannot be an offset coordinate]
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[ValueError-axes foo-'foo' is not a recognized unit]
+PASSED lib/matplotlib/tests/test_text.py::test_titles[png]
+PASSED lib/matplotlib/tests/test_text.py::test_titles[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_alignment[png]
+PASSED lib/matplotlib/tests/test_text.py::test_alignment[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_axes_titles[png]
+PASSED lib/matplotlib/tests/test_text.py::test_set_position
+PASSED lib/matplotlib/tests/test_text.py::test_char_index_at
+PASSED lib/matplotlib/tests/test_text.py::test_non_default_dpi[empty]
+PASSED lib/matplotlib/tests/test_text.py::test_non_default_dpi[non-empty]
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_string
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_float
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_int
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_raises
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_none
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_mod360
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center-center]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center-right]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center-left]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[top-center]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[top-right]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[top-left]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[bottom-center]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[bottom-right]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[bottom-left]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[baseline-center]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[baseline-right]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[baseline-left]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center_baseline-center]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center_baseline-right]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center_baseline-left]
+PASSED lib/matplotlib/tests/test_text.py::test_bbox_clipping[png]
+PASSED lib/matplotlib/tests/test_text.py::test_bbox_clipping[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_negative_ax_coords[png]
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_negative_fig_coords[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_stale
+PASSED lib/matplotlib/tests/test_text.py::test_agg_text_clip[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_size_binding
+PASSED lib/matplotlib/tests/test_text.py::test_font_scaling[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_two_2line_texts[0.4-2]
+PASSED lib/matplotlib/tests/test_text.py::test_two_2line_texts[2-0.4]
+PASSED lib/matplotlib/tests/test_text.py::test_two_2line_texts[2-2]
+PASSED lib/matplotlib/tests/test_text.py::test_validate_linespacing
+PASSED lib/matplotlib/tests/test_text.py::test_nonfinite_pos
+PASSED lib/matplotlib/tests/test_text.py::test_hinting_factor_backends
+PASSED lib/matplotlib/tests/test_text.py::test_usetex_is_copied
+PASSED lib/matplotlib/tests/test_text.py::test_single_artist_usetex
+PASSED lib/matplotlib/tests/test_text.py::test_single_artist_usenotex[png]
+PASSED lib/matplotlib/tests/test_text.py::test_single_artist_usenotex[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_single_artist_usenotex[svg]
+PASSED lib/matplotlib/tests/test_text.py::test_text_repr
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_update
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_units[png]
+PASSED lib/matplotlib/tests/test_text.py::test_large_subscript_title[png]
+PASSED lib/matplotlib/tests/test_text.py::test_wrap[0.7-0-left]
+PASSED lib/matplotlib/tests/test_text.py::test_wrap[0.5-95-left]
+PASSED lib/matplotlib/tests/test_text.py::test_wrap[0.3-0-right]
+PASSED lib/matplotlib/tests/test_text.py::test_wrap[0.3-185-left]
+PASSED lib/matplotlib/tests/test_text.py::test_mathwrap
+PASSED lib/matplotlib/tests/test_text.py::test_get_window_extent_wrapped
+PASSED lib/matplotlib/tests/test_text.py::test_long_word_wrap
+PASSED lib/matplotlib/tests/test_text.py::test_wrap_no_wrap
+PASSED lib/matplotlib/tests/test_text.py::test_buffer_size[png]
+PASSED lib/matplotlib/tests/test_text.py::test_fontproperties_kwarg_precedence
+PASSED lib/matplotlib/tests/test_text.py::test_transform_rotates_text
+PASSED lib/matplotlib/tests/test_text.py::test_update_mutate_input
+PASSED lib/matplotlib/tests/test_text.py::test_invalid_rotation_values[invalid string]
+PASSED lib/matplotlib/tests/test_text.py::test_invalid_rotation_values[rotation1]
+PASSED lib/matplotlib/tests/test_text.py::test_invalid_color
+PASSED lib/matplotlib/tests/test_text.py::test_pdf_kerning[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_unsupported_script
+PASSED lib/matplotlib/tests/test_text.py::test_parse_math
+PASSED lib/matplotlib/tests/test_text.py::test_parse_math_rcparams
+PASSED lib/matplotlib/tests/test_text.py::test_pdf_font42_kerning[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_pdf_chars_beyond_bmp[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_metrics_cache
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_offset_fontsize
+PASSED lib/matplotlib/tests/test_text.py::test_set_antialiased
+PASSED lib/matplotlib/tests/test_text.py::test_get_antialiased
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_antialiased
+PASSED lib/matplotlib/tests/test_text.py::test_text_antialiased_off_default_vs_manual[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_antialiased_off_default_vs_manual[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_text_antialiased_on_default_vs_manual[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_antialiased_on_default_vs_manual[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_text_math_antialiased_on_default_vs_manual[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_math_antialiased_on_default_vs_manual[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_text_math_antialiased_off_default_vs_manual[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_math_antialiased_off_default_vs_manual[pdf]
+SKIPPED [8] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+SKIPPED [4] lib/matplotlib/testing/compare.py:282: Don't know how to convert .svg files to png
+======================= 103 passed, 12 skipped in 23.28s =======================
+
+===== exit code 0 at 2026-12-28T12:54:30Z
+
+===== 2026-12-28T12:55:15Z  container=qwen-287  cmd: pytest -rA lib/matplotlib/tests/test_text.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+______________ ERROR collecting lib/matplotlib/tests/test_text.py ______________
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/python.py:493: in importtestmodule
+    mod = import_path(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/pathlib.py:587: in import_path
+    importlib.import_module(module_name)
+/opt/miniconda3/envs/testbed/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:690: in _load_unlocked
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/assertion/rewrite.py:175: in exec_module
+    source_stat, co = _rewrite_test(fn, self.config)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/assertion/rewrite.py:355: in _rewrite_test
+    tree = ast.parse(source, filename=strfn)
+/opt/miniconda3/envs/testbed/lib/python3.11/ast.py:50: in parse
+    return compile(source, filename, mode, flags,
+E     File "/testbed/lib/matplotlib/tests/test_text.py", line 664
+E       def test_annotate_xy_array_copy():
+E       ^^^
+E   SyntaxError: invalid syntax
+=========================== short test summary info ============================
+ERROR lib/matplotlib/tests/test_text.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.29s ===============================
+
+===== exit code 2 at 2026-12-28T12:55:17Z
+
+===== 2026-12-28T12:55:25Z  container=qwen-287  cmd: pytest -rA lib/matplotlib/tests/test_text.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 116 items
+
+lib/matplotlib/tests/test_text.py ..s..s..s............s..s............. [ 32%]
+...............s.................ss.................................s..s [ 94%]
+..s..s                                                                   [100%]
+
+==================================== PASSES ====================================
+____________________________ test_font_styles[png] _____________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.font_manager:font_manager.py:1432 findfont: Font family ['Foo'] not found. Falling back to DejaVu Sans.
+_ test_annotate_errors[TypeError-print-xycoords callable must return a BboxBase or Transform, not a] _
+----------------------------- Captured stdout call -----------------------------
+<matplotlib.backends.backend_agg.RendererAgg object at 0x7f819c2600d0>
+______________________________ test_nonfinite_pos ______________________________
+------------------------------ Captured log call -------------------------------
+WARNING  matplotlib.text:text.py:757 posx and posy should be finite values
+WARNING  matplotlib.text:text.py:757 posx and posy should be finite values
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_text.py::test_font_styles[png]
+PASSED lib/matplotlib/tests/test_text.py::test_font_styles[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_multiline[png]
+PASSED lib/matplotlib/tests/test_text.py::test_multiline[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_multiline2[png]
+PASSED lib/matplotlib/tests/test_text.py::test_multiline2[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_antialiasing[png]
+PASSED lib/matplotlib/tests/test_text.py::test_afm_kerning
+PASSED lib/matplotlib/tests/test_text.py::test_contains[png]
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_contains
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[TypeError-print-xycoords callable must return a BboxBase or Transform, not a]
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[TypeError-xycoords1-'xycoords' must be an instance of str, tuple]
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[ValueError-foo-'foo' is not a valid coordinate]
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[ValueError-foo bar-'foo bar' is not a valid coordinate]
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[ValueError-offset foo-xycoords cannot be an offset coordinate]
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_errors[ValueError-axes foo-'foo' is not a recognized unit]
+PASSED lib/matplotlib/tests/test_text.py::test_titles[png]
+PASSED lib/matplotlib/tests/test_text.py::test_titles[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_alignment[png]
+PASSED lib/matplotlib/tests/test_text.py::test_alignment[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_axes_titles[png]
+PASSED lib/matplotlib/tests/test_text.py::test_set_position
+PASSED lib/matplotlib/tests/test_text.py::test_char_index_at
+PASSED lib/matplotlib/tests/test_text.py::test_non_default_dpi[empty]
+PASSED lib/matplotlib/tests/test_text.py::test_non_default_dpi[non-empty]
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_string
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_float
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_int
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_raises
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_none
+PASSED lib/matplotlib/tests/test_text.py::test_get_rotation_mod360
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center-center]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center-right]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center-left]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[top-center]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[top-right]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[top-left]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[bottom-center]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[bottom-right]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[bottom-left]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[baseline-center]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[baseline-right]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[baseline-left]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center_baseline-center]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center_baseline-right]
+PASSED lib/matplotlib/tests/test_text.py::test_null_rotation_with_rotation_mode[center_baseline-left]
+PASSED lib/matplotlib/tests/test_text.py::test_bbox_clipping[png]
+PASSED lib/matplotlib/tests/test_text.py::test_bbox_clipping[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_negative_ax_coords[png]
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_negative_fig_coords[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_stale
+PASSED lib/matplotlib/tests/test_text.py::test_agg_text_clip[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_size_binding
+PASSED lib/matplotlib/tests/test_text.py::test_font_scaling[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_two_2line_texts[0.4-2]
+PASSED lib/matplotlib/tests/test_text.py::test_two_2line_texts[2-0.4]
+PASSED lib/matplotlib/tests/test_text.py::test_two_2line_texts[2-2]
+PASSED lib/matplotlib/tests/test_text.py::test_validate_linespacing
+PASSED lib/matplotlib/tests/test_text.py::test_nonfinite_pos
+PASSED lib/matplotlib/tests/test_text.py::test_hinting_factor_backends
+PASSED lib/matplotlib/tests/test_text.py::test_usetex_is_copied
+PASSED lib/matplotlib/tests/test_text.py::test_single_artist_usetex
+PASSED lib/matplotlib/tests/test_text.py::test_single_artist_usenotex[png]
+PASSED lib/matplotlib/tests/test_text.py::test_single_artist_usenotex[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_single_artist_usenotex[svg]
+PASSED lib/matplotlib/tests/test_text.py::test_text_repr
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_update
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_xy_array_copy
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_units[png]
+PASSED lib/matplotlib/tests/test_text.py::test_large_subscript_title[png]
+PASSED lib/matplotlib/tests/test_text.py::test_wrap[0.7-0-left]
+PASSED lib/matplotlib/tests/test_text.py::test_wrap[0.5-95-left]
+PASSED lib/matplotlib/tests/test_text.py::test_wrap[0.3-0-right]
+PASSED lib/matplotlib/tests/test_text.py::test_wrap[0.3-185-left]
+PASSED lib/matplotlib/tests/test_text.py::test_mathwrap
+PASSED lib/matplotlib/tests/test_text.py::test_get_window_extent_wrapped
+PASSED lib/matplotlib/tests/test_text.py::test_long_word_wrap
+PASSED lib/matplotlib/tests/test_text.py::test_wrap_no_wrap
+PASSED lib/matplotlib/tests/test_text.py::test_buffer_size[png]
+PASSED lib/matplotlib/tests/test_text.py::test_fontproperties_kwarg_precedence
+PASSED lib/matplotlib/tests/test_text.py::test_transform_rotates_text
+PASSED lib/matplotlib/tests/test_text.py::test_update_mutate_input
+PASSED lib/matplotlib/tests/test_text.py::test_invalid_rotation_values[invalid string]
+PASSED lib/matplotlib/tests/test_text.py::test_invalid_rotation_values[rotation1]
+PASSED lib/matplotlib/tests/test_text.py::test_invalid_color
+PASSED lib/matplotlib/tests/test_text.py::test_pdf_kerning[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_unsupported_script
+PASSED lib/matplotlib/tests/test_text.py::test_parse_math
+PASSED lib/matplotlib/tests/test_text.py::test_parse_math_rcparams
+PASSED lib/matplotlib/tests/test_text.py::test_pdf_font42_kerning[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_pdf_chars_beyond_bmp[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_metrics_cache
+PASSED lib/matplotlib/tests/test_text.py::test_annotate_offset_fontsize
+PASSED lib/matplotlib/tests/test_text.py::test_set_antialiased
+PASSED lib/matplotlib/tests/test_text.py::test_get_antialiased
+PASSED lib/matplotlib/tests/test_text.py::test_annotation_antialiased
+PASSED lib/matplotlib/tests/test_text.py::test_text_antialiased_off_default_vs_manual[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_antialiased_off_default_vs_manual[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_text_antialiased_on_default_vs_manual[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_antialiased_on_default_vs_manual[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_text_math_antialiased_on_default_vs_manual[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_math_antialiased_on_default_vs_manual[pdf]
+PASSED lib/matplotlib/tests/test_text.py::test_text_math_antialiased_off_default_vs_manual[png]
+PASSED lib/matplotlib/tests/test_text.py::test_text_math_antialiased_off_default_vs_manual[pdf]
+SKIPPED [8] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+SKIPPED [4] lib/matplotlib/testing/compare.py:282: Don't know how to convert .svg files to png
+======================= 104 passed, 12 skipped in 9.36s ========================
+
+===== exit code 0 at 2026-12-28T12:55:36Z
+
+===== 2026-12-28T12:55:39Z  container=qwen-287  cmd: pytest -rA lib/matplotlib/tests/test_offsetbox.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 287 items
+
+lib/matplotlib/tests/test_offsetbox.py ..s.............................. [ 11%]
+........................................................................ [ 36%]
+........................................................................ [ 61%]
+........................................................................ [ 86%]
+...................................s..                                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_offsetbox_clipping[png]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_offsetbox_clipping[pdf]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_offsetbox_clip_children
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_offsetbox_loc_codes
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_expand_with_tight_layout
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_fixed[widths0-None-1-expected0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_fixed[widths1-10-1-expected1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_fixed[widths2-5-1-expected2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_expand[widths0-None-None-expected0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_expand[widths1-10-1-expected1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_expand[widths2-5-1-expected2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_equal[widths0-6-None-expected0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_equal[widths1-2-None-expected1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_equal[widths2-None-1-expected2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_equal_total_none_sep_none
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes fraction-draw]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes fraction-image]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes fraction-text]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes pixels-draw]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes pixels-image]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes pixels-text]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes points-draw]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes points-image]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes points-text]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[data-draw]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[data-image]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[data-text]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_anchoredtext_horizontal_alignment[png]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_annotationbbox_extents[window_extent]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_annotationbbox_extents[tightbbox]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_zorder
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_arrowprops_copied
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[baseline]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[bottom]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[top]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[left]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[right]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[center]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_paddedbox_default_values
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_annotationbbox_properties
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_textarea_properties
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_textarea_set_text[png]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_textarea_set_text[pdf]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_paddedbox[png]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_remove_draggable
+SKIPPED [1] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+SKIPPED [1] lib/matplotlib/testing/compare.py:282: Don't know how to convert .svg files to png
+======================== 285 passed, 2 skipped in 5.19s ========================
+
+===== exit code 0 at 2026-12-28T12:55:45Z
