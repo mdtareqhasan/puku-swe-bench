@@ -10,10 +10,10 @@ execution evidence, generate a professional PDF report, and publish that report
 to this repository.
 
 This repository contains the running results of the allocation covering dataset
-positions **401–466** of the official 500-task SWE-bench Verified dataset: the
+positions **401–467** of the official 500-task SWE-bench Verified dataset: the
 first 25 tasks were executed against the
 [`sphinx-doc/sphinx`](https://github.com/sphinx-doc/sphinx) repository and the
-next 41 against [`sympy/sympy`](https://github.com/sympy/sympy), each at its
+next 42 against [`sympy/sympy`](https://github.com/sympy/sympy), each at its
 official base commit, with one per-task PDF report published here.
 
 ---
@@ -65,9 +65,9 @@ The evaluation exercises:
 - File used: `data/test-00000-of-00001.parquet` (split `test`, 500 rows)
 - Allocation: positions **401–500** (1-based) of the dataset's `instance_id`
   sorted order — the final 100 tasks:
-  - **Positions 401–466 — executed** (66 tasks: 25 ×
-    `sphinx-doc/sphinx`, 41 × `sympy/sympy`; results below).
-  - **Positions 467–500 — newly allocated, NOT started** (34 tasks: 34 ×
+  - **Positions 401–467 — executed** (67 tasks: 25 ×
+    `sphinx-doc/sphinx`, 42 × `sympy/sympy`; results below).
+  - **Positions 468–500 — newly allocated, NOT started** (33 tasks: 33 ×
     `sympy/sympy`). Metadata only — collected,
     verified against the official dataset, and documented; no task in this
     block has been executed or solved. See
@@ -129,7 +129,7 @@ The lifecycle followed for every task:
 7. **SWE-bench Verification** — the official `resolved` value is recorded
    per task and never fabricated: **N/A** for positions 401–452 (harness
    unavailable in those cycles) and a real `resolved: true` for positions
-   453–466, which were run through the official harness.
+   453–467, which were run through the official harness.
 8. **PDF Reporting** — a per-task PDF report is generated (generator scripts
    kept in `dataset-tanim/`).
 9. **GitHub Publication** — the report is pushed to the `tanim` branch of this
@@ -152,11 +152,11 @@ Two different things are recorded per task; they must not be conflated.
 official Docker evaluation harness (apply model patch + test patch, run the
 FAIL_TO_PASS/PASS_TO_PASS evaluation script). That harness was **not available**
 in this benchmarking environment for positions 401–452, so their official
-`resolved` value is **N/A**. For positions **453–466** the harness was available
+`resolved` value is **N/A**. For positions **453–467** the harness was available
 and was run (`swebench` 5.0.2, official eval images for `sympy-15875`,
-`sympy-15976`, `sympy-16450`, `sympy-16597`, `sympy-16766`, `sympy-16792`, `sympy-16886`, `sympy-17139`, `sympy-17318`, `sympy-17630`, `sympy-17655`, `sympy-18189`, `sympy-18199` and `sympy-18211`, run ids
-`puku453` / `puku454` / `puku455` / `puku456` / `puku457` / `puku458` / `puku459` / `puku460` / `puku461` / `puku462` / `puku463` / `puku464` / `puku465` / `puku466`), producing real
-official verdicts: **`resolved: true`** for all fourteen (position 453: FAIL_TO_PASS 1/1, PASS_TO_PASS 80/80; position 454:
+`sympy-15976`, `sympy-16450`, `sympy-16597`, `sympy-16766`, `sympy-16792`, `sympy-16886`, `sympy-17139`, `sympy-17318`, `sympy-17630`, `sympy-17655`, `sympy-18189`, `sympy-18199`, `sympy-18211` and `sympy-18698`, run ids
+`puku453` / `puku454` / `puku455` / `puku456` / `puku457` / `puku458` / `puku459` / `puku460` / `puku461` / `puku462` / `puku463` / `puku464` / `puku465` / `puku466` / `puku467`), producing real
+official verdicts: **`resolved: true`** for all fifteen (position 453: FAIL_TO_PASS 1/1, PASS_TO_PASS 80/80; position 454:
 FAIL_TO_PASS 1/1, PASS_TO_PASS 37/37; position 455: FAIL_TO_PASS 1/1,
 PASS_TO_PASS 38/38; position 456: FAIL_TO_PASS 3/3, PASS_TO_PASS 74/74;
 position 457: FAIL_TO_PASS 1/1, PASS_TO_PASS 7/7; position 458: FAIL_TO_PASS 1/1,
@@ -165,12 +165,12 @@ position 460: FAIL_TO_PASS 2/2, PASS_TO_PASS 67/67; position 461: FAIL_TO_PASS 1
 PASS_TO_PASS 10/10; position 462: FAIL_TO_PASS 2/2, PASS_TO_PASS 19/19; position 463:
 FAIL_TO_PASS 2/2, PASS_TO_PASS 9/9; position 464: FAIL_TO_PASS 1/1, PASS_TO_PASS 41/41;
 position 465: FAIL_TO_PASS 1/1, PASS_TO_PASS 113/113; position 466: FAIL_TO_PASS 1/1,
-PASS_TO_PASS 54/54). Local
+PASS_TO_PASS 54/54; position 467: FAIL_TO_PASS 1/1, PASS_TO_PASS 147/147). Local
 pytest evidence (F2P green with fix, red at base; P2P and regression suites
-unchanged) is reported for every task; for positions 453–466 it is *supporting
+unchanged) is reported for every task; for positions 453–467 it is *supporting
 evidence* alongside the official verdict.
 
-All 66 executed tasks (positions 401–466) finished; none errored, timed out, or
+All 67 executed tasks (positions 401–467) finished; none errored, timed out, or
 was blocked in the final recorded runs.
 
 ## G. Repository Structure
@@ -207,10 +207,10 @@ The task report PDFs live at the repository root with consistent names
 ## H. Completed Benchmark Reports
 
 All data below is taken verbatim from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
-and the published reports. All 66 executed tasks: repositories
+and the published reports. All 67 executed tasks: repositories
 `sphinx-doc/sphinx` and `sympy/sympy`, execution outcome **Finished**, official
 verifier result **N/A** for positions 401–452 (harness unavailable) and
-**`resolved: true`** for positions 453–466. These are the only benchmark *results* in this
+**`resolved: true`** for positions 453–467. These are the only benchmark *results* in this
 repository — remaining allocated positions are listed only as metadata until
 executed.
 
@@ -282,26 +282,27 @@ executed.
 | 464 | sympy__sympy-18189 | `1923822ddf82` | Finished | **true** | [task-464-Report.pdf](task-464-Report.pdf) |
 | 465 | sympy__sympy-18199 | `ba80d1e493f2` | Finished | **true** | [task-465-Report.pdf](task-465-Report.pdf) |
 | 466 | sympy__sympy-18211 | `b4f1aa3540fe` | Finished | **true** | [task-466-Report.pdf](task-466-Report.pdf) |
+| 467 | sympy__sympy-18698 | `3dff1b98a78f` | Finished | **true** | [task-467-Report.pdf](task-467-Report.pdf) |
 
 Execution times range from 0m16s (task-434) to 39m56s (task-442) excluding task-424
 (8h03m17s total, dominated by a host-reboot interruption ~04:13–11:13 UTC that wiped /tmp;
-active solve and verification before and after the reboot); tasks 434–466 record
-solve+verify spans only (positions 463, 464 and 465 include session interruptions). Full
+active solve and verification before and after the reboot); tasks 434–467 record
+solve+verify spans only (positions 463, 464, 465 and 467 include session interruptions). Full
 start/end timestamps per task are in [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
 and [`workspaces-tanim/`](workspaces-tanim/).
 
-### Allocated but not started (positions 467–500)
+### Allocated but not started (positions 468–500)
 
-34 additional tasks have been allocated and their metadata collected and
+33 additional tasks have been allocated and their metadata collected and
 verified against the official dataset, but **none has been executed**. They
-are documented as an allocation block — 35 × `sympy/sympy`
-(positions 467–500) — in
+are documented as an allocation block — 34 × `sympy/sympy`
+(positions 468–500) — in
 [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), with verbatim problem statements
 in [`dataset-tanim/PROBLEM_STATEMENTS_421_500.md`](dataset-tanim/PROBLEM_STATEMENTS_421_500.md)
 and machine-readable metadata in
 [`dataset-tanim/TASK_METADATA_421_500.json`](dataset-tanim/TASK_METADATA_421_500.json).
 All remaining entries carry execution status **Not Started**, verifier result **N/A**,
-report filename **Pending**, publication status **Not Started** (positions 421–466 are
+report filename **Pending**, publication status **Not Started** (positions 421–467 are
 excepted — executed and published above).
 
 ## I. Reproduction Guide
@@ -336,7 +337,7 @@ excepted — executed and published above).
 - **Official verifier not run for positions 401–452.** The SWE-bench Docker
   evaluation harness was unavailable in those cycles, so no official `resolved`
   verdict exists for them and their values are honestly recorded as N/A.
-  Positions 453–466 were run through the official harness and carry real
+  Positions 453–467 were run through the official harness and carry real
   `resolved: true` verdicts.
 - **Single-repository sample.** All 20 allocated tasks come from
   `sphinx-doc/sphinx`; results may not generalize across repositories.
