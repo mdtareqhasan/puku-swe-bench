@@ -1,0 +1,64 @@
+diff --git a/lib/matplotlib/offsetbox.py b/lib/matplotlib/offsetbox.py
+index 1dee8a2..0d749ef 100644
+--- a/lib/matplotlib/offsetbox.py
++++ b/lib/matplotlib/offsetbox.py
+@@ -1505,7 +1505,6 @@ class DraggableBase:
+         if not ref_artist.pickable():
+             ref_artist.set_picker(True)
+         self.got_artist = False
+-        self.canvas = self.ref_artist.figure.canvas
+         self._use_blit = use_blit and self.canvas.supports_blit
+         self.cids = [
+             self.canvas.callbacks._connect_picklable(
+@@ -1514,6 +1513,23 @@ class DraggableBase:
+                 'button_release_event', self.on_release),
+         ]
+ 
++    @property
++    def canvas(self):
++        # Resolve the canvas through the reference artist rather than storing
++        # it: the canvas of a figure is not pickled (a new one is created upon
++        # unpickling), and the callbacks registered below live on the figure
++        # (see `Figure._canvas_callbacks`), so they survive pickling.
++        return self.ref_artist.figure.canvas
++
++    def __getstate__(self):
++        # Drop transient state that only makes sense for the canvas the drag
++        # was started on.
++        state = self.__dict__.copy()
++        state.pop("_c1", None)
++        state.pop("background", None)
++        state["got_artist"] = False
++        return state
++
+     def on_motion(self, evt):
+         if self._check_still_parented() and self.got_artist:
+             dx = evt.x - self.mouse_x
+diff --git a/lib/matplotlib/tests/test_pickle.py b/lib/matplotlib/tests/test_pickle.py
+index ec6bdcc..557762f 100644
+--- a/lib/matplotlib/tests/test_pickle.py
++++ b/lib/matplotlib/tests/test_pickle.py
+@@ -282,3 +282,23 @@ def test_dynamic_norm():
+ def test_vertexselector():
+     line, = plt.plot([0, 1], picker=True)
+     pickle.loads(pickle.dumps(VertexSelector(line)))
++
++
++def test_draggable():
++    fig, ax = plt.subplots()
++    ax.plot([0, 1], [0, 1], label="line")
++    leg = ax.legend()
++    leg.set_draggable(True)
++    ann = ax.annotate("annotation", (0.5, 0.5))
++    ann.draggable(True)
++
++    fig2 = pickle.loads(pickle.dumps(fig))
++
++    leg2 = fig2.axes[0].get_legend()
++    ann2 = fig2.axes[0].texts[0]
++    assert leg2.get_draggable()
++    assert ann2._draggable is not None
++    # The canvas is recreated on unpickling, so the draggable helpers must
++    # have re-connected to it.
++    assert leg2._draggable.canvas is fig2.canvas
++    assert ann2._draggable.canvas is fig2.canvas
