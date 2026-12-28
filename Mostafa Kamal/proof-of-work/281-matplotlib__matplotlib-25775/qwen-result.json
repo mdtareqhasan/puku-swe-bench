@@ -1,0 +1,9 @@
+{
+ "status": "Finished",
+ "lookup_upstream_fix": "no",
+ "problem_understood": "Text objects had no per-artist antialiasing state; the agg and cairo backends read rcParams[\"text.antialiased\"] directly at draw time, and mathtext rasterization also read the rcParam, so a single Text could not opt in or out of antialiasing. The requested fix is to add an antialiased property (constructor kwarg plus getter/setter) on Text (inherited by Annotation) and to route it through the GraphicsContext used at draw time.",
+ "solution_summary": "lib/matplotlib/text.py: added antialiased=None kwarg to Text.__init__ and _reset_visual_defaults (defaulting to rcParams[\"text.antialiased\"]), new get_antialiased()/set_antialiased() methods, copy in update_from, and gc.set_antialiased(self._antialiased) in Text.draw. lib/matplotlib/mathtext.py + _mathtext.py: MathTextParser.parse accepts keyword-only antialiased (defaulting to the rcParam) and passes it through the lru_cache key to RasterParse.to_raster. lib/matplotlib/backends/backend_agg.py: plain text and mathtext use gc.get_antialiased(). lib/matplotlib/backends/backend_cairo.py: plain text and mathtext set cairo font antialias options from gc.get_antialiased(). Added lib/matplotlib/tests/test_text_antialiased.py regression test.",
+ "tests_summary": "Baseline: python3 /home/punisher/swe/pb/qwen_workflow.py test 281 \"lib/matplotlib/tests/test_text.py\" -> 92 passed, 8 skipped. After fix: same command -> 92 passed, 8 skipped. New regression test -> 2 passed. Related mathtext/agg/cairo suites -> 1114 passed, 522 skipped.",
+ "error_message": "N/A",
+ "notes": "No web, upstream repo, git history or gold patch was consulted. Cairo mathtext antialiasing was only verified via the existing backend_cairo test."
+}
