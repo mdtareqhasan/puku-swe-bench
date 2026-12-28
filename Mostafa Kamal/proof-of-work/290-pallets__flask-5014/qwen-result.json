@@ -1,0 +1,9 @@
+{
+ "status": "Finished",
+ "lookup_upstream_fix": "no",
+ "problem_understood": "Blueprint.__init__ accepted an empty name, which later breaks endpoint naming and registration (issue #4944) instead of failing early. The constructor already validated names containing dots but had no check for an empty name.",
+ "solution_summary": "src/flask/blueprints.py: added a guard in Blueprint.__init__ raising ValueError when name is empty, before the existing dot check. tests/test_blueprints.py: added regression test test_empty_name_not_allowed.",
+ "tests_summary": "Baseline: python3 /home/punisher/swe/pb/qwen_workflow.py test 290 \"tests/test_blueprints.py\" -> 59 passed. After fix: same command plus tests/test_basic.py -> tests/test_blueprints.py 60 passed including the new test; tests/test_basic.py had 3 pre-existing unrelated session cookie-domain failures.",
+ "error_message": "N/A",
+ "notes": "Working tree was clean at start. The 3 test_basic.py failures are environment/Werkzeug cookie-domain related and unrelated to this change."
+}

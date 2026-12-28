@@ -1,0 +1,636 @@
+
+===== 2026-12-28T13:36:49Z  container=qwen-290  cmd: pytest -rA tests/test_blueprints.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-7.3.0, pluggy-1.0.0
+rootdir: /testbed
+configfile: pyproject.toml
+collected 59 items
+
+tests/test_blueprints.py ............................................... [ 79%]
+............                                                             [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_blueprints.py::test_blueprint_specific_error_handling
+PASSED tests/test_blueprints.py::test_blueprint_specific_user_error_handling
+PASSED tests/test_blueprints.py::test_blueprint_app_error_handling
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/--/]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/-/-/]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo--/foo]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/--/foo/]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[-/bar-/bar]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/-/bar-/foo/bar]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/-bar-/foo/bar]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo-/bar-/foo/bar]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/-//bar-/foo/bar]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo//-/bar-/foo/bar]
+PASSED tests/test_blueprints.py::test_blueprint_url_defaults
+PASSED tests/test_blueprints.py::test_blueprint_url_processors
+PASSED tests/test_blueprints.py::test_templates_and_static
+PASSED tests/test_blueprints.py::test_default_static_max_age
+PASSED tests/test_blueprints.py::test_templates_list
+PASSED tests/test_blueprints.py::test_dotted_name_not_allowed
+PASSED tests/test_blueprints.py::test_dotted_names_from_app
+PASSED tests/test_blueprints.py::test_empty_url_defaults
+PASSED tests/test_blueprints.py::test_route_decorator_custom_endpoint
+PASSED tests/test_blueprints.py::test_route_decorator_custom_endpoint_with_dots
+PASSED tests/test_blueprints.py::test_endpoint_decorator
+PASSED tests/test_blueprints.py::test_template_filter
+PASSED tests/test_blueprints.py::test_add_template_filter
+PASSED tests/test_blueprints.py::test_template_filter_with_name
+PASSED tests/test_blueprints.py::test_add_template_filter_with_name
+PASSED tests/test_blueprints.py::test_template_filter_with_template
+PASSED tests/test_blueprints.py::test_template_filter_after_route_with_template
+PASSED tests/test_blueprints.py::test_add_template_filter_with_template
+PASSED tests/test_blueprints.py::test_template_filter_with_name_and_template
+PASSED tests/test_blueprints.py::test_add_template_filter_with_name_and_template
+PASSED tests/test_blueprints.py::test_template_test
+PASSED tests/test_blueprints.py::test_add_template_test
+PASSED tests/test_blueprints.py::test_template_test_with_name
+PASSED tests/test_blueprints.py::test_add_template_test_with_name
+PASSED tests/test_blueprints.py::test_template_test_with_template
+PASSED tests/test_blueprints.py::test_template_test_after_route_with_template
+PASSED tests/test_blueprints.py::test_add_template_test_with_template
+PASSED tests/test_blueprints.py::test_template_test_with_name_and_template
+PASSED tests/test_blueprints.py::test_add_template_test_with_name_and_template
+PASSED tests/test_blueprints.py::test_context_processing
+PASSED tests/test_blueprints.py::test_template_global
+PASSED tests/test_blueprints.py::test_request_processing
+PASSED tests/test_blueprints.py::test_app_request_processing
+PASSED tests/test_blueprints.py::test_app_url_processors
+PASSED tests/test_blueprints.py::test_nested_blueprint
+PASSED tests/test_blueprints.py::test_nested_callback_order
+PASSED tests/test_blueprints.py::test_nesting_url_prefixes[/parent-/child-None-None]
+PASSED tests/test_blueprints.py::test_nesting_url_prefixes[/parent-None-None-/child]
+PASSED tests/test_blueprints.py::test_nesting_url_prefixes[None-None-/parent-/child]
+PASSED tests/test_blueprints.py::test_nesting_url_prefixes[/other-/something-/parent-/child]
+PASSED tests/test_blueprints.py::test_nesting_subdomains
+PASSED tests/test_blueprints.py::test_child_and_parent_subdomain
+PASSED tests/test_blueprints.py::test_unique_blueprint_names
+PASSED tests/test_blueprints.py::test_self_registration
+PASSED tests/test_blueprints.py::test_blueprint_renaming
+============================== 59 passed in 0.40s ==============================
+
+===== exit code 0 at 2026-12-28T13:36:51Z
+
+===== 2026-12-28T13:37:08Z  container=qwen-290  cmd: pytest -rA tests/test_blueprints.py tests/test_basic.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-7.3.0, pluggy-1.0.0
+rootdir: /testbed
+configfile: pyproject.toml
+collected 190 items
+
+tests/test_blueprints.py ............................................... [ 24%]
+.............                                                            [ 31%]
+tests/test_basic.py ................FF..F............................... [ 58%]
+........................................................................ [ 96%]
+......                                                                   [100%]
+
+=================================== FAILURES ===================================
+________________________ test_session_using_server_name ________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_session_using_server_name(app, client):
+        app.config.update(SERVER_NAME="example.com")
+    
+        @app.route("/")
+        def index():
+            flask.session["testing"] = 42
+            return "Hello World"
+    
+        rv = client.get("/", "http://example.com/")
+>       assert "domain=.example.com" in rv.headers["set-cookie"].lower()
+E       AssertionError: assert 'domain=.example.com' in 'session=eyj0zxn0aw5nijo0mn0.azjmbq.iknbfdvihgjdeap7p3u5dcplfeq; domain=example.com; httponly; path=/'
+E        +  where 'session=eyj0zxn0aw5nijo0mn0.azjmbq.iknbfdvihgjdeap7p3u5dcplfeq; domain=example.com; httponly; path=/' = <built-in method lower of str object at 0x7f7b9a235cf0>()
+E        +    where <built-in method lower of str object at 0x7f7b9a235cf0> = 'session=eyJ0ZXN0aW5nIjo0Mn0.azJmBQ.IkNbfDVIHgJdEAp7P3U5dcplfeQ; Domain=example.com; HttpOnly; Path=/'.lower
+
+tests/test_basic.py:263: AssertionError
+___________________ test_session_using_server_name_and_port ____________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_session_using_server_name_and_port(app, client):
+        app.config.update(SERVER_NAME="example.com:8080")
+    
+        @app.route("/")
+        def index():
+            flask.session["testing"] = 42
+            return "Hello World"
+    
+        rv = client.get("/", "http://example.com:8080/")
+>       assert "domain=.example.com" in rv.headers["set-cookie"].lower()
+E       AssertionError: assert 'domain=.example.com' in 'session=eyj0zxn0aw5nijo0mn0.azjmbq.iknbfdvihgjdeap7p3u5dcplfeq; domain=example.com; httponly; path=/'
+E        +  where 'session=eyj0zxn0aw5nijo0mn0.azjmbq.iknbfdvihgjdeap7p3u5dcplfeq; domain=example.com; httponly; path=/' = <built-in method lower of str object at 0x7f7b9a2b4fd0>()
+E        +    where <built-in method lower of str object at 0x7f7b9a2b4fd0> = 'session=eyJ0ZXN0aW5nIjo0Mn0.azJmBQ.IkNbfDVIHgJdEAp7P3U5dcplfeQ; Domain=example.com; HttpOnly; Path=/'.lower
+
+tests/test_basic.py:276: AssertionError
+_____________________ test_session_using_session_settings ______________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_session_using_session_settings(app, client):
+        app.config.update(
+            SERVER_NAME="www.example.com:8080",
+            APPLICATION_ROOT="/test",
+            SESSION_COOKIE_DOMAIN=".example.com",
+            SESSION_COOKIE_HTTPONLY=False,
+            SESSION_COOKIE_SECURE=True,
+            SESSION_COOKIE_SAMESITE="Lax",
+            SESSION_COOKIE_PATH="/",
+        )
+    
+        @app.route("/")
+        def index():
+            flask.session["testing"] = 42
+            return "Hello World"
+    
+        @app.route("/clear")
+        def clear():
+            flask.session.pop("testing", None)
+            return "Goodbye World"
+    
+        rv = client.get("/", "http://www.example.com:8080/test/")
+        cookie = rv.headers["set-cookie"].lower()
+>       assert "domain=.example.com" in cookie
+E       AssertionError: assert 'domain=.example.com' in 'session=eyj0zxn0aw5nijo0mn0.azjmbq.iknbfdvihgjdeap7p3u5dcplfeq; domain=example.com; secure; path=/; samesite=lax'
+
+tests/test_basic.py:339: AssertionError
+==================================== PASSES ====================================
+_____________________ test_teardown_request_handler_error ______________________
+------------------------------ Captured log call -------------------------------
+ERROR    flask_test:app.py:1429 Exception on / [GET]
+Traceback (most recent call last):
+  File "/testbed/src/flask/app.py", line 2205, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1501, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1499, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1484, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/tests/test_basic.py", line 818, in fails
+    1 // 0
+    ~~^^~~
+ZeroDivisionError: integer division or modulo by zero
+_____________________________ test_error_handling ______________________________
+------------------------------ Captured log call -------------------------------
+ERROR    flask_test:app.py:1429 Exception on /error [GET]
+Traceback (most recent call last):
+  File "/testbed/src/flask/app.py", line 2205, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1501, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1499, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1484, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/tests/test_basic.py", line 885, in error
+    1 // 0
+    ~~^^~~
+ZeroDivisionError: integer division or modulo by zero
+________________________ test_error_handling_processing ________________________
+------------------------------ Captured log call -------------------------------
+ERROR    flask_test:app.py:1429 Exception on / [GET]
+Traceback (most recent call last):
+  File "/testbed/src/flask/app.py", line 2205, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1501, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1499, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1484, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/tests/test_basic.py", line 911, in broken_func
+    1 // 0
+    ~~^^~~
+ZeroDivisionError: integer division or modulo by zero
+___________________ test_error_handler_after_processor_error ___________________
+------------------------------ Captured log call -------------------------------
+ERROR    flask_test:app.py:1429 Exception on / [GET]
+Traceback (most recent call last):
+  File "/testbed/src/flask/app.py", line 2205, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1501, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1497, in full_dispatch_request
+    rv = self.preprocess_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1989, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/tests/test_basic.py", line 1081, in before_request
+    1 // 0
+    ~~^^~~
+ZeroDivisionError: integer division or modulo by zero
+ERROR    flask_test:app.py:1429 Exception on / [GET]
+Traceback (most recent call last):
+  File "/testbed/src/flask/app.py", line 2205, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1502, in full_dispatch_request
+    return self.finalize_request(rv)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1523, in finalize_request
+    response = self.process_response(response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 2017, in process_response
+    response = self.ensure_sync(func)(response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/tests/test_basic.py", line 1086, in after_request
+    1 // 0
+    ~~^^~~
+ZeroDivisionError: integer division or modulo by zero
+ERROR    flask_test:app.py:1528 Request finalizing failed with an error while handling an error
+Traceback (most recent call last):
+  File "/testbed/src/flask/app.py", line 2205, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1502, in full_dispatch_request
+    return self.finalize_request(rv)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1523, in finalize_request
+    response = self.process_response(response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 2017, in process_response
+    response = self.ensure_sync(func)(response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/tests/test_basic.py", line 1086, in after_request
+    1 // 0
+    ~~^^~~
+ZeroDivisionError: integer division or modulo by zero
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/src/flask/app.py", line 1523, in finalize_request
+    response = self.process_response(response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 2017, in process_response
+    response = self.ensure_sync(func)(response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/tests/test_basic.py", line 1086, in after_request
+    1 // 0
+    ~~^^~~
+ZeroDivisionError: integer division or modulo by zero
+_______________________ test_exception_propagation[None] _______________________
+------------------------------ Captured log call -------------------------------
+ERROR    flask_test:app.py:1429 Exception on / [GET]
+Traceback (most recent call last):
+  File "/testbed/src/flask/app.py", line 2205, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1501, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1499, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/src/flask/app.py", line 1484, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/tests/test_basic.py", line 1541, in index
+    1 // 0
+    ~~^^~~
+ZeroDivisionError: integer division or modulo by zero
+____________ test_werkzeug_passthrough_errors[None-True-True-True] _____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+____________ test_werkzeug_passthrough_errors[None-True-True-False] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+____________ test_werkzeug_passthrough_errors[None-True-False-True] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+___________ test_werkzeug_passthrough_errors[None-True-False-False] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+____________ test_werkzeug_passthrough_errors[None-False-True-True] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+___________ test_werkzeug_passthrough_errors[None-False-True-False] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+___________ test_werkzeug_passthrough_errors[None-False-False-True] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+___________ test_werkzeug_passthrough_errors[None-False-False-False] ___________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+____________ test_werkzeug_passthrough_errors[True-True-True-True] _____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+____________ test_werkzeug_passthrough_errors[True-True-True-False] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+____________ test_werkzeug_passthrough_errors[True-True-False-True] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+___________ test_werkzeug_passthrough_errors[True-True-False-False] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+____________ test_werkzeug_passthrough_errors[True-False-True-True] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+___________ test_werkzeug_passthrough_errors[True-False-True-False] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+___________ test_werkzeug_passthrough_errors[True-False-False-True] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+___________ test_werkzeug_passthrough_errors[True-False-False-False] ___________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+____________ test_werkzeug_passthrough_errors[False-True-True-True] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+___________ test_werkzeug_passthrough_errors[False-True-True-False] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+___________ test_werkzeug_passthrough_errors[False-True-False-True] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+___________ test_werkzeug_passthrough_errors[False-True-False-False] ___________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+___________ test_werkzeug_passthrough_errors[False-False-True-True] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+___________ test_werkzeug_passthrough_errors[False-False-True-False] ___________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+___________ test_werkzeug_passthrough_errors[False-False-False-True] ___________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+__________ test_werkzeug_passthrough_errors[False-False-False-False] ___________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+______________________________ test_run_defaults _______________________________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+_____________________________ test_run_server_port _____________________________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: on
+________ test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080] _________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+______ test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080] ______
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+__________ test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80] ___________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+________ test_run_from_config[localhost-80-pocoo.org:8080-localhost-80] ________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+_________ test_run_from_config[localhost-0-localhost:8080-localhost-0] _________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+________ test_run_from_config[None-None-localhost:8080-localhost-8080] _________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+___________ test_run_from_config[None-None-localhost:0-localhost-0] ____________
+----------------------------- Captured stdout call -----------------------------
+ * Serving Flask app 'flask_test'
+ * Debug mode: off
+=========================== short test summary info ============================
+PASSED tests/test_blueprints.py::test_blueprint_specific_error_handling
+PASSED tests/test_blueprints.py::test_blueprint_specific_user_error_handling
+PASSED tests/test_blueprints.py::test_blueprint_app_error_handling
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/--/]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/-/-/]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo--/foo]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/--/foo/]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[-/bar-/bar]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/-/bar-/foo/bar]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/-bar-/foo/bar]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo-/bar-/foo/bar]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/-//bar-/foo/bar]
+PASSED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo//-/bar-/foo/bar]
+PASSED tests/test_blueprints.py::test_blueprint_url_defaults
+PASSED tests/test_blueprints.py::test_blueprint_url_processors
+PASSED tests/test_blueprints.py::test_templates_and_static
+PASSED tests/test_blueprints.py::test_default_static_max_age
+PASSED tests/test_blueprints.py::test_templates_list
+PASSED tests/test_blueprints.py::test_dotted_name_not_allowed
+PASSED tests/test_blueprints.py::test_empty_name_not_allowed
+PASSED tests/test_blueprints.py::test_dotted_names_from_app
+PASSED tests/test_blueprints.py::test_empty_url_defaults
+PASSED tests/test_blueprints.py::test_route_decorator_custom_endpoint
+PASSED tests/test_blueprints.py::test_route_decorator_custom_endpoint_with_dots
+PASSED tests/test_blueprints.py::test_endpoint_decorator
+PASSED tests/test_blueprints.py::test_template_filter
+PASSED tests/test_blueprints.py::test_add_template_filter
+PASSED tests/test_blueprints.py::test_template_filter_with_name
+PASSED tests/test_blueprints.py::test_add_template_filter_with_name
+PASSED tests/test_blueprints.py::test_template_filter_with_template
+PASSED tests/test_blueprints.py::test_template_filter_after_route_with_template
+PASSED tests/test_blueprints.py::test_add_template_filter_with_template
+PASSED tests/test_blueprints.py::test_template_filter_with_name_and_template
+PASSED tests/test_blueprints.py::test_add_template_filter_with_name_and_template
+PASSED tests/test_blueprints.py::test_template_test
+PASSED tests/test_blueprints.py::test_add_template_test
+PASSED tests/test_blueprints.py::test_template_test_with_name
+PASSED tests/test_blueprints.py::test_add_template_test_with_name
+PASSED tests/test_blueprints.py::test_template_test_with_template
+PASSED tests/test_blueprints.py::test_template_test_after_route_with_template
+PASSED tests/test_blueprints.py::test_add_template_test_with_template
+PASSED tests/test_blueprints.py::test_template_test_with_name_and_template
+PASSED tests/test_blueprints.py::test_add_template_test_with_name_and_template
+PASSED tests/test_blueprints.py::test_context_processing
+PASSED tests/test_blueprints.py::test_template_global
+PASSED tests/test_blueprints.py::test_request_processing
+PASSED tests/test_blueprints.py::test_app_request_processing
+PASSED tests/test_blueprints.py::test_app_url_processors
+PASSED tests/test_blueprints.py::test_nested_blueprint
+PASSED tests/test_blueprints.py::test_nested_callback_order
+PASSED tests/test_blueprints.py::test_nesting_url_prefixes[/parent-/child-None-None]
+PASSED tests/test_blueprints.py::test_nesting_url_prefixes[/parent-None-None-/child]
+PASSED tests/test_blueprints.py::test_nesting_url_prefixes[None-None-/parent-/child]
+PASSED tests/test_blueprints.py::test_nesting_url_prefixes[/other-/something-/parent-/child]
+PASSED tests/test_blueprints.py::test_nesting_subdomains
+PASSED tests/test_blueprints.py::test_child_and_parent_subdomain
+PASSED tests/test_blueprints.py::test_unique_blueprint_names
+PASSED tests/test_blueprints.py::test_self_registration
+PASSED tests/test_blueprints.py::test_blueprint_renaming
+PASSED tests/test_basic.py::test_options_work
+PASSED tests/test_basic.py::test_options_on_multiple_rules
+PASSED tests/test_basic.py::test_method_route[get]
+PASSED tests/test_basic.py::test_method_route[post]
+PASSED tests/test_basic.py::test_method_route[put]
+PASSED tests/test_basic.py::test_method_route[delete]
+PASSED tests/test_basic.py::test_method_route[patch]
+PASSED tests/test_basic.py::test_method_route_no_methods
+PASSED tests/test_basic.py::test_provide_automatic_options_attr
+PASSED tests/test_basic.py::test_provide_automatic_options_kwarg
+PASSED tests/test_basic.py::test_request_dispatching
+PASSED tests/test_basic.py::test_disallow_string_for_allowed_methods
+PASSED tests/test_basic.py::test_url_mapping
+PASSED tests/test_basic.py::test_werkzeug_routing
+PASSED tests/test_basic.py::test_endpoint_decorator
+PASSED tests/test_basic.py::test_session
+PASSED tests/test_basic.py::test_session_using_server_name_port_and_path
+PASSED tests/test_basic.py::test_session_using_application_root
+PASSED tests/test_basic.py::test_session_using_samesite_attribute
+PASSED tests/test_basic.py::test_session_localhost_warning
+PASSED tests/test_basic.py::test_session_ip_warning
+PASSED tests/test_basic.py::test_missing_session
+PASSED tests/test_basic.py::test_session_expiration
+PASSED tests/test_basic.py::test_session_stored_last
+PASSED tests/test_basic.py::test_session_special_types
+PASSED tests/test_basic.py::test_session_cookie_setting
+PASSED tests/test_basic.py::test_session_vary_cookie
+PASSED tests/test_basic.py::test_flashes
+PASSED tests/test_basic.py::test_extended_flashing
+PASSED tests/test_basic.py::test_request_processing
+PASSED tests/test_basic.py::test_request_preprocessing_early_return
+PASSED tests/test_basic.py::test_after_request_processing
+PASSED tests/test_basic.py::test_teardown_request_handler
+PASSED tests/test_basic.py::test_teardown_request_handler_debug_mode
+PASSED tests/test_basic.py::test_teardown_request_handler_error
+PASSED tests/test_basic.py::test_before_after_request_order
+PASSED tests/test_basic.py::test_error_handling
+PASSED tests/test_basic.py::test_error_handling_processing
+PASSED tests/test_basic.py::test_baseexception_error_handling
+PASSED tests/test_basic.py::test_before_request_and_routing_errors
+PASSED tests/test_basic.py::test_user_error_handling
+PASSED tests/test_basic.py::test_http_error_subclass_handling
+PASSED tests/test_basic.py::test_errorhandler_precedence
+PASSED tests/test_basic.py::test_trap_bad_request_key_error[False-None-True-True]
+PASSED tests/test_basic.py::test_trap_bad_request_key_error[True-None-False-True]
+PASSED tests/test_basic.py::test_trap_bad_request_key_error[False-True-False-False]
+PASSED tests/test_basic.py::test_trapping_of_all_http_exceptions
+PASSED tests/test_basic.py::test_error_handler_after_processor_error
+PASSED tests/test_basic.py::test_enctype_debug_helper
+PASSED tests/test_basic.py::test_response_types
+PASSED tests/test_basic.py::test_response_type_errors
+PASSED tests/test_basic.py::test_make_response
+PASSED tests/test_basic.py::test_make_response_with_response_instance
+PASSED tests/test_basic.py::test_jsonify_no_prettyprint[True]
+PASSED tests/test_basic.py::test_jsonify_no_prettyprint[False]
+PASSED tests/test_basic.py::test_jsonify_mimetype
+PASSED tests/test_basic.py::test_json_dump_dataclass
+PASSED tests/test_basic.py::test_jsonify_args_and_kwargs_check
+PASSED tests/test_basic.py::test_url_generation
+PASSED tests/test_basic.py::test_build_error_handler
+PASSED tests/test_basic.py::test_build_error_handler_reraise
+PASSED tests/test_basic.py::test_url_for_passes_special_values_to_build_error_handler
+PASSED tests/test_basic.py::test_static_files
+PASSED tests/test_basic.py::test_static_url_path
+PASSED tests/test_basic.py::test_static_url_path_with_ending_slash
+PASSED tests/test_basic.py::test_static_url_empty_path
+PASSED tests/test_basic.py::test_static_url_empty_path_default
+PASSED tests/test_basic.py::test_static_folder_with_pathlib_path
+PASSED tests/test_basic.py::test_static_folder_with_ending_slash
+PASSED tests/test_basic.py::test_static_route_with_host_matching
+PASSED tests/test_basic.py::test_request_locals
+PASSED tests/test_basic.py::test_server_name_subdomain
+PASSED tests/test_basic.py::test_exception_propagation[TESTING]
+PASSED tests/test_basic.py::test_exception_propagation[PROPAGATE_EXCEPTIONS]
+PASSED tests/test_basic.py::test_exception_propagation[DEBUG]
+PASSED tests/test_basic.py::test_exception_propagation[None]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-True-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[None-True-False-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-True-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[None-False-False-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-True-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[True-True-False-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-True-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[True-False-False-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-True-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[False-True-False-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-True-False]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-True]
+PASSED tests/test_basic.py::test_werkzeug_passthrough_errors[False-False-False-False]
+PASSED tests/test_basic.py::test_max_content_length
+PASSED tests/test_basic.py::test_url_processors
+PASSED tests/test_basic.py::test_inject_blueprint_url_defaults
+PASSED tests/test_basic.py::test_nonascii_pathinfo
+PASSED tests/test_basic.py::test_no_setup_after_first_request
+PASSED tests/test_basic.py::test_routing_redirect_debugging
+PASSED tests/test_basic.py::test_route_decorator_custom_endpoint
+PASSED tests/test_basic.py::test_get_method_on_g
+PASSED tests/test_basic.py::test_g_iteration_protocol
+PASSED tests/test_basic.py::test_subdomain_basic_support
+PASSED tests/test_basic.py::test_subdomain_matching
+PASSED tests/test_basic.py::test_subdomain_matching_with_ports
+PASSED tests/test_basic.py::test_subdomain_matching_other_name[False]
+PASSED tests/test_basic.py::test_subdomain_matching_other_name[True]
+PASSED tests/test_basic.py::test_multi_route_rules
+PASSED tests/test_basic.py::test_multi_route_class_views
+PASSED tests/test_basic.py::test_run_defaults
+PASSED tests/test_basic.py::test_run_server_port
+PASSED tests/test_basic.py::test_run_from_config[None-None-pocoo.org:8080-pocoo.org-8080]
+PASSED tests/test_basic.py::test_run_from_config[localhost-None-pocoo.org:8080-localhost-8080]
+PASSED tests/test_basic.py::test_run_from_config[None-80-pocoo.org:8080-pocoo.org-80]
+PASSED tests/test_basic.py::test_run_from_config[localhost-80-pocoo.org:8080-localhost-80]
+PASSED tests/test_basic.py::test_run_from_config[localhost-0-localhost:8080-localhost-0]
+PASSED tests/test_basic.py::test_run_from_config[None-None-localhost:8080-localhost-8080]
+PASSED tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0]
+PASSED tests/test_basic.py::test_max_cookie_size
+PASSED tests/test_basic.py::test_app_freed_on_zero_refcount
+FAILED tests/test_basic.py::test_session_using_server_name - AssertionError: ...
+FAILED tests/test_basic.py::test_session_using_server_name_and_port - Asserti...
+FAILED tests/test_basic.py::test_session_using_session_settings - AssertionEr...
+======================== 3 failed, 187 passed in 1.31s =========================
+
+===== exit code 1 at 2026-12-28T13:37:10Z

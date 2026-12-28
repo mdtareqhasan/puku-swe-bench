@@ -3,8 +3,8 @@
 
 <p align="center">
   <img alt="Pass rate" src="https://img.shields.io/badge/Pass%20rate-68%25-orange?style=for-the-badge">
-  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-61%20of%2090-success?style=for-the-badge">
-  <img alt="Tested" src="https://img.shields.io/badge/Tested-90%20of%20100-blue?style=for-the-badge">
+  <img alt="Resolved" src="https://img.shields.io/badge/Resolved-62%20of%2091-success?style=for-the-badge">
+  <img alt="Tested" src="https://img.shields.io/badge/Tested-91%20of%20100-blue?style=for-the-badge">
   <img alt="Editor" src="https://img.shields.io/badge/Editor-Puku%201.110.33-informational?style=for-the-badge">
   <img alt="Model" src="https://img.shields.io/badge/Model-Opus%204.8%20+%20Puku--ai%202.8%20Auto%20+%20Qwen%204%20+%20puku--ai--2.8%20(chat%20log)%20--%20NOT%20Qwen%204-purple?style=for-the-badge">
 </p>
@@ -14,9 +14,9 @@
 
 ## Progress
 
-`▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱` **90 / 100** tested
+`▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱` **91 / 100** tested
 
-🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟥🟩🟩🟥🟩🟧🟩🟩🟩🟥🟥🟥🟩🟥🟩🟥🟥🟩🟩🟩🟥🟩🟩🟩🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟩🟩🟩🟥🟩🟥🟩🟩🟩🟥🟩🟩🟥🟩🟩🟥🟩🟩🟥🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+🟩🟩🟥🟩🟥🟩🟩🟩🟩🟥🟩🟥🟥🟥🟩🟩🟥🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟥🟩🟩🟥🟩🟧🟩🟩🟩🟥🟥🟥🟩🟥🟩🟥🟥🟩🟩🟩🟥🟩🟩🟩🟩🟩🟩🟩🟩🟥🟥🟩🟩🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟩🟩🟩🟥🟩🟥🟩🟩🟩🟥🟩🟩🟥🟩🟩🟩🟥🟩🟩🟥🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜
 
 🟩 resolved · 🟥 unresolved · 🟧 error / timed out / blocked · ⬜ not run yet (first 30 shown)
 
@@ -24,13 +24,13 @@
 
 | | Count |
 |---|---:|
-| ✅ Resolved | **61** |
+| ✅ Resolved | **62** |
 | ❌ Unresolved | **28** |
 | ⚠️ Error / Timed out / Blocked | **1** |
 | 🚫 Invalid attempts (setup mistakes, not counted) | **1** |
-| 🧭 Unaided runs (no upstream-fix lookup) | **72** of 90 |
-| ⏱️ Average time per task | **8m 2s** |
-| ⚡ Fastest / slowest | 1m 16s / 30m 16s |
+| 🧭 Unaided runs (no upstream-fix lookup) | **73** of 91 |
+| ⏱️ Average time per task | **7m 58s** |
+| ⚡ Fastest / slowest | 0m 54s / 30m 16s |
 
 ## Task board
 
@@ -121,6 +121,7 @@
 | 287 | `matplotlib__matplotlib-26466` | ❌ Unresolved | 0/1 | 100/100 | 2m 54s | yes | [open](proof-of-work/287-matplotlib__matplotlib-26466/report.md) |
 | 288 | `mwaskom__seaborn-3069` | ✅ Resolved | 2/2 | 94/94 | 7m 44s | yes | [open](proof-of-work/288-mwaskom__seaborn-3069/report.md) |
 | 289 | `mwaskom__seaborn-3187` | ✅ Resolved | 2/2 | 248/248 | 12m 6s | yes | [open](proof-of-work/289-mwaskom__seaborn-3187/report.md) |
+| 290 | `pallets__flask-5014` | ✅ Resolved | 1/1 | 59/59 | 0m 54s | yes | [open](proof-of-work/290-pallets__flask-5014/report.md) |
 | 296 | `psf__requests-2931` | ❌ Unresolved | 1/1 | 83/84 | 2m 56s | no | [open](proof-of-work/296-psf__requests-2931/report.md) |
 | 297 | `psf__requests-5414` | ✅ Resolved | 1/1 | 130/130 | 2m 16s | no | [open](proof-of-work/297-psf__requests-5414/report.md) |
 | 298 | `psf__requests-6028` | ✅ Resolved | 2/2 | 185/185 | 2m 46s | no | [open](proof-of-work/298-psf__requests-6028/report.md) |
@@ -134,6 +135,7 @@
 | `django/django` | 53 | 34 |
 | `matplotlib/matplotlib` | 30 | 22 |
 | `mwaskom/seaborn` | 2 | 2 |
+| `pallets/flask` | 1 | 1 |
 | `psf/requests` | 3 | 2 |
 | `pydata/xarray` | 2 | 1 |
 
