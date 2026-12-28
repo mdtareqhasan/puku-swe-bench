@@ -28,7 +28,7 @@ FAIL_TO_PASS tests pass and all PASS_TO_PASS tests still pass.
 
 - `resolved = N/A` for positions 401–452, where the official harness was
   unavailable; position 453 onward carries the real harness verdict
-  (`resolved: true` for positions 453–473).
+  (`resolved: true` for positions 453–474).
 - N/A is never reported as success, failure, or "resolved".
 - No verifier result anywhere in this repository is fabricated.
 
