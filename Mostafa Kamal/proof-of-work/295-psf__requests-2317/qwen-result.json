@@ -1,0 +1,9 @@
+{
+ "status": "Finished",
+ "lookup_upstream_fix": "no",
+ "problem_understood": "Session.request coerced the method with builtin_str(method), which on Python 3 turns b'GET' into the literal text \"b'GET'\" instead of decoding it. The prepared request then sent an invalid method token and servers answered 404. The coercion also bypassed PreparedRequest.prepare_method, the single place where the method is normalized.",
+ "solution_summary": "requests/sessions.py: removed method = builtin_str(method) (and the now-unused builtin_str import) from Session.request. requests/models.py: PreparedRequest.prepare_method now uses to_native_string(self.method.upper()), decoding bytes to native str on Python 3 and keeping bytes on Python 2, so b'GET' becomes 'GET'. test_requests.py: added regression test test_prepare_bytes_method.",
+ "tests_summary": "Baseline: python3 /home/punisher/swe/pb/qwen_workflow.py test 295 \"test_requests.py\" -> 142 collected, 61 failed, 81 passed (all failures pre-existing network/httpbin). After fix, same command -> 143 collected, 62 failed, 81 passed; the only new failure was my regression test missing a hooks argument, fixed afterwards. Then ... test 295 \"test_requests.py::test_prepare_bytes_method\" -> 1 passed.",
+ "error_message": "N/A",
+ "notes": "Pre-existing suite failures are httpbin/network dependent and identical before and after the change. The runner printed an unrecognized input line and mode warnings for requests/models.py and requests/sessions.py (files appear 100755); this did not affect execution and permissions were left unchanged."
+}
