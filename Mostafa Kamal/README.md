@@ -103,3 +103,13 @@ Mostafa Kamal/
 | Task | What happened | Handling |
 |---|---|---|
 | 202 `django__django-15629` | First attempt (2026-12-22, about 13:06–13:13 UTC) ran with Puku still open on the previous task's folder (`task201/repo`). The task's own repo was never modified, so the patch was empty, and the screenshots show the wrong folder in Puku's bottom bar. | **Invalid — wrong workspace**, not a model failure. Evidence kept in `invalid-attempts/`. The run script now warns on an empty patch and reminds the tester to check the folder name before Send. Re-run status is shown in the [summary](benchmark-summary.md). |
+
+## Models used
+
+| Tasks | Model | Effort | Why |
+|---|---|---|---|
+| 204–273, 296–300 | Qwen 4 | High | the assigned model; confirmed from the editor's own chat log (`or-qwen4-35b-a3b`) |
+| 274–295 | Opus 4.8 | Auto | Qwen 4 disappeared from Puku's model picker before these tasks could run; the picker then offered only Puku-ai 2.8, Puku-ai 2.7, Opus 4.8 and DeepSeek-Flash |
+| 201–203 | not verified as Qwen 4 | - | 202 and 203 ran on Puku-ai 2.8 per the chat log, 201 has no log; to be re-run with Qwen 4 |
+
+Runs from 204 on used an automated UI flow: the model is selected by clicking and then confirmed by image comparison of the chat box before the prompt is sent. Every task folder also holds `agent-trace.md`, read from the editor's chat log, which records the model id and flags any web/fetch or upstream-lookup activity.
