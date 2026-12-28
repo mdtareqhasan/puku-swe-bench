@@ -1,8 +1,8 @@
 # Results Index — SWE-bench Verified Allocation (Positions 401–500)
 
-Machine-friendly index of the full allocation: **60 executed tasks**
-(positions 401–460, results above) plus **40 newly allocated tasks**
-(positions 461–500; metadata only, listed in their own section).
+Machine-friendly index of the full allocation: **61 executed tasks**
+(positions 401–461, results above) plus **39 newly allocated tasks**
+(positions 462–500; metadata only, listed in their own section).
 Generated from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md) (the authoritative
 manifest) and the published report PDFs. CSV twin:
 [`results_index.csv`](results_index.csv).
@@ -15,7 +15,7 @@ Conventions:
 - **Verifier** = official SWE-bench `resolved` verdict. **N/A for positions
   401–452** — the official Docker evaluation harness was unavailable in the
   benchmarking environment for those cycles; no verifier result is fabricated.
-  Positions **453–460** were run through the official harness (`swebench`
+  Positions **453–461** were run through the official harness (`swebench`
   5.0.2, official eval images) and carry real `resolved: true` verdicts.
 - Elapsed time is derived from the recorded start/end timestamps.
 
@@ -81,15 +81,16 @@ Conventions:
 | 458 | sympy__sympy-16792 | [PDF](task-458-Report.pdf) | 21m32s | 2026-12-27T08:10:45Z | 2026-12-27T08:32:17Z | Finished | **true** |
 | 459 | sympy__sympy-16886 | [PDF](task-459-Report.pdf) | 4m49s | 2026-12-27T11:13:07Z | 2026-12-27T11:17:56Z | Finished | **true** |
 | 460 | sympy__sympy-17139 | [PDF](task-460-Report.pdf) | 1m43s | 2026-12-28T05:18:42Z | 2026-12-28T05:20:25Z | Finished | **true** |
+| 461 | sympy__sympy-17318 | [PDF](task-461-Report.pdf) | 5m32s | 2026-12-28T05:29:18Z | 2026-12-28T05:34:50Z | Finished | **true** |
 
-Summary of **executed** tasks (factual counts only): 60 tasks executed,
-60 Finished, 0 Error, 0 Timed out, 0 Blocked; official verifier verdicts:
-8 × `resolved: true` (positions 453–460) and 52 × N/A (harness unavailable in
+Summary of **executed** tasks (factual counts only): 61 tasks executed,
+61 Finished, 0 Error, 0 Timed out, 0 Blocked; official verifier verdicts:
+9 × `resolved: true` (positions 453–461) and 52 × N/A (harness unavailable in
 earlier cycles). Position 424 elapsed time includes a host-reboot interruption (~04:13–11:13 UTC); active work before and after the reboot. Tasks 434–441 elapsed times are solve+verify spans recorded in `TASK_ALLOCATION.md`.
 
-## Allocated but NOT started — positions 461–500
+## Allocated but NOT started — positions 462–500
 
-The following 40 tasks are allocated for future evaluation. They are listed
+The following 39 tasks are allocated for future evaluation. They are listed
 here so the index covers all 100 allocation positions, but they have **no
 execution results**: status Not Started, no report, verifier N/A. Their
 metadata lives in
@@ -99,6 +100,6 @@ and [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md); verbatim problem statements in
 
 | Range | Positions | Count | Repositories | Status |
 |---|---|---|---|---|
-| Block B (remaining) | 461–500 | 40 | sympy/sympy | Not Started — metadata collected & verified |
+| Block B (remaining) | 462–500 | 39 | sympy/sympy | Not Started — metadata collected & verified |
 
-Total allocation: **100 positions (401–500)** = 60 executed + 40 awaiting execution.
+Total allocation: **100 positions (401–500)** = 61 executed + 39 awaiting execution.
