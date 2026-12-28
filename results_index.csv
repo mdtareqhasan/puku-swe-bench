@@ -63,7 +63,7 @@ position,instance_id,report_file,start_utc,end_utc,elapsed,outcome,verifier_reso
 461,sympy__sympy-17318,task-461-Report.pdf,2026-12-28T05:29:18Z,2026-12-28T05:34:50Z,5m32s,Finished,true
 462,sympy__sympy-17630,task-462-Report.pdf,2026-12-28T05:41:27Z,2026-12-28T05:48:32Z,7m05s,Finished,true
 463,sympy__sympy-17655,task-463-Report.pdf,2026-12-28T05:56:11Z,2026-12-28T08:21:25Z,2h25m14s,Finished,true
-464,sympy__sympy-18189,Pending,,,,Not Started,N/A
+464,sympy__sympy-18189,task-464-Report.pdf,2026-12-28T08:40:02Z,2026-12-28T12:23:46Z,3h43m44s,Finished,true
 465,sympy__sympy-18199,Pending,,,,Not Started,N/A
 466,sympy__sympy-18211,Pending,,,,Not Started,N/A
 467,sympy__sympy-18698,Pending,,,,Not Started,N/A
