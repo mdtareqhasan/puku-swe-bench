@@ -1,0 +1,500 @@
+
+===== 2026-12-28T12:30:44Z  container=qwen-285  cmd: pytest -rA lib/mpl_toolkits/axes_grid1/tests/test_inset_locator.py
+ERROR: file or directory not found: lib/mpl_toolkits/axes_grid1/tests/test_inset_locator.py
+
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 0 items
+
+============================ no tests ran in 0.01s =============================
+
+===== exit code 4 at 2026-12-28T12:30:45Z
+
+===== 2026-12-28T12:30:56Z  container=qwen-285  cmd: pytest -rA lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 49 items
+
+lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py ................... [ 38%]
+..............................                                           [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_divider_append_axes
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_twin_axes_empty_and_removed[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_axesgrid_colorbar_log_smoketest
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_colorbar_tight_layout_smoketest
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_locator[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_axes[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_axes_complete
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_fill_facecolor[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_zooming_with_inverted_axes[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_direction_arrows[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_direction_arrows_many_args[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_axes_locatable_position
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_image_grid_each_left_label_mode_all[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_image_grid_single_bottom[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_image_grid_label_mode_deprecation_warning
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_image_grid[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_gettightbbox
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[gca-gca-big]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[gca-gca-small]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[host-host-big]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[host-host-small]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[host-parasite-big]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[host-parasite-small]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[parasite-host-big]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[parasite-host-small]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[parasite-parasite-big]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[parasite-parasite-small]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_artists[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_hbox_divider
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_vbox_divider
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_axes_class_tuple
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_axes_lists
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_axes_position[row]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_axes_position[column]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_errors[rect0-None-TypeError-Incorrect rect format]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_errors[111--1-ValueError-ngrids must be positive]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_errors[111-7-ValueError-ngrids must be positive]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_divider_errors[None-TypeError-anchor must be str]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_divider_errors[CC-ValueError-'CC' is not a valid value for anchor]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_divider_errors[anchor2-TypeError-anchor must be str]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_mark_inset_unstales_viewlim[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_auto_adjustable
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_rgb_axes[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_insetposition[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_imagegrid_cbar_mode_edge[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_imagegrid
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_removal
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_locator_base_call[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_with_axes_class_not_overriding_axis
+============================= 49 passed in 11.70s ==============================
+
+===== exit code 0 at 2026-12-28T12:31:13Z
+
+===== 2026-12-28T12:32:53Z  container=qwen-285  cmd: pytest -rA lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 50 items
+
+lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py ................... [ 38%]
+...............................                                          [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_divider_append_axes
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_twin_axes_empty_and_removed[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_axesgrid_colorbar_log_smoketest
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_colorbar_tight_layout_smoketest
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_locator[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_axes[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_axes_complete
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_axes_none_renderer
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_fill_facecolor[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_zooming_with_inverted_axes[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_direction_arrows[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_direction_arrows_many_args[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_axes_locatable_position
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_image_grid_each_left_label_mode_all[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_image_grid_single_bottom[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_image_grid_label_mode_deprecation_warning
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_image_grid[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_gettightbbox
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[gca-gca-big]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[gca-gca-small]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[host-host-big]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[host-host-small]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[host-parasite-big]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[host-parasite-small]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[parasite-host-big]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[parasite-host-small]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[parasite-parasite-big]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_picking_callbacks_overlap[parasite-parasite-small]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_artists[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_hbox_divider
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_vbox_divider
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_axes_class_tuple
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_axes_lists
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_axes_position[row]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_axes_position[column]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_errors[rect0-None-TypeError-Incorrect rect format]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_errors[111--1-ValueError-ngrids must be positive]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_errors[111-7-ValueError-ngrids must be positive]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_divider_errors[None-TypeError-anchor must be str]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_divider_errors[CC-ValueError-'CC' is not a valid value for anchor]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_divider_errors[anchor2-TypeError-anchor must be str]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_mark_inset_unstales_viewlim[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_auto_adjustable
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_rgb_axes[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_insetposition[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_imagegrid_cbar_mode_edge[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_imagegrid
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_removal
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_locator_base_call[png]
+PASSED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_grid_with_axes_class_not_overriding_axis
+============================= 50 passed in 10.45s ==============================
+
+===== exit code 0 at 2026-12-28T12:33:05Z
+
+===== 2026-12-28T12:33:08Z  container=qwen-285  cmd: pytest -rA lib/matplotlib/tests/test_offsetbox.py lib/matplotlib/tests/test_tightbbox.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 0 items
+
+============================ no tests ran in 0.01s =============================
+ERROR: file or directory not found: lib/matplotlib/tests/test_tightbbox.py
+
+
+===== exit code 4 at 2026-12-28T12:33:09Z
+
+===== 2026-12-28T12:33:16Z  container=qwen-285  cmd: pytest -rA lib/matplotlib/tests/test_offsetbox.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 287 items
+
+lib/matplotlib/tests/test_offsetbox.py ..s.............................. [ 11%]
+........................................................................ [ 36%]
+........................................................................ [ 61%]
+........................................................................ [ 86%]
+...................................s..                                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_offsetbox_clipping[png]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_offsetbox_clipping[pdf]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_offsetbox_clip_children
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_offsetbox_loc_codes
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_expand_with_tight_layout
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-250-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand-0-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[expand--1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-250-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed-0-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[fixed--1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-250-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal-0-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-250-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-250-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-250-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-250-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-100-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-100-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-100-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-100-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-0-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-0-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-0-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-0-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1--1-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1--1-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1--1-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1--1-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-None-widths0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-None-widths1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-None-widths2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets[equal--1-None-widths3]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_fixed[widths0-None-1-expected0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_fixed[widths1-10-1-expected1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_fixed[widths2-5-1-expected2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_expand[widths0-None-None-expected0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_expand[widths1-10-1-expected1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_expand[widths2-5-1-expected2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_equal[widths0-6-None-expected0]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_equal[widths1-2-None-expected1]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_equal[widths2-None-1-expected2]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_get_packed_offsets_equal_total_none_sep_none
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes fraction-draw]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes fraction-image]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes fraction-text]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes pixels-draw]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes pixels-image]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes pixels-text]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes points-draw]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes points-image]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[axes points-text]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[data-draw]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[data-image]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_picking[data-text]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_anchoredtext_horizontal_alignment[png]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_annotationbbox_extents[window_extent]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_annotationbbox_extents[tightbbox]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_zorder
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_arrowprops_copied
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[baseline]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[bottom]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[top]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[left]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[right]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_packers[center]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_paddedbox_default_values
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_annotationbbox_properties
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_textarea_properties
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_textarea_set_text[png]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_textarea_set_text[pdf]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_paddedbox[png]
+PASSED lib/matplotlib/tests/test_offsetbox.py::test_remove_draggable
+SKIPPED [1] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+SKIPPED [1] lib/matplotlib/testing/compare.py:285: Don't know how to convert .svg files to png
+======================== 285 passed, 2 skipped in 4.90s ========================
+
+===== exit code 0 at 2026-12-28T12:33:22Z
+
+===== 2026-12-28T12:33:28Z  container=qwen-285  cmd: pytest -rA lib/matplotlib/tests/test_bbox_tight.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.3.1, xdist-3.6.1, cov-6.0.0, rerunfailures-15.0
+collected 19 items
+
+lib/matplotlib/tests/test_bbox_tight.py ..s..s.....s..s....              [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight[png]
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight[pdf]
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight_suptile_legend[png]
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight_suptile_legend[pdf]
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight_suptitle_non_default[png]
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight_layout_constrained[png]
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight_layout_notconstrained
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight_clipping[png]
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight_clipping[pdf]
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight_raster[png]
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_tight_raster[pdf]
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_only_on_non_finite_bbox
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_tight_pcolorfast
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_noop_tight_bbox
+PASSED lib/matplotlib/tests/test_bbox_tight.py::test_bbox_inches_fixed_aspect[png]
+SKIPPED [4] ../opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: Cannot compare svg files because Inkscape is not installed
+======================== 15 passed, 4 skipped in 3.37s =========================
+
+===== exit code 0 at 2026-12-28T12:33:33Z
