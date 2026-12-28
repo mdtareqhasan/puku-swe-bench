@@ -1,0 +1,70 @@
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index 55874bf..4e37e00 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -378,7 +378,14 @@ class ContinuousBase(Scale):
+             axis.set_view_interval(vmin, vmax)
+             locs = axis.major.locator()
+             locs = locs[(vmin <= locs) & (locs <= vmax)]
+-            labels = axis.major.formatter.format_ticks(locs)
++            # Offset/scientific notation would be shown on an axis, but a legend
++            # has no place to display the offset, so the labels would be wrong.
++            formatter = axis.major.formatter
++            if isinstance(formatter, ScalarFormatter):
++                formatter = copy(formatter)
++                formatter.set_useOffset(False)
++                formatter.set_scientific(False)
++            labels = formatter.format_ticks(locs)
+             new._legend = list(locs), list(labels)
+ 
+         return new
+diff --git a/seaborn/utils.py b/seaborn/utils.py
+index 2407853..815e483 100644
+--- a/seaborn/utils.py
++++ b/seaborn/utils.py
+@@ -699,6 +699,9 @@ def locator_to_legend_entries(locator, limits, dtype):
+         formatter = mpl.ticker.LogFormatter()
+     else:
+         formatter = mpl.ticker.ScalarFormatter()
++        # Avoid an offset / scientific notation, which a legend cannot display
++        formatter.set_useOffset(False)
++        formatter.set_scientific(False)
+     formatter.axis = dummy_axis()
+ 
+     # TODO: The following two lines should be replaced
+diff --git a/tests/_core/test_legend_offset_regression.py b/tests/_core/test_legend_offset_regression.py
+new file mode 100644
+index 0000000..76fc73b
+--- /dev/null
++++ b/tests/_core/test_legend_offset_regression.py
+@@ -0,0 +1,30 @@
++"""Regression tests for legend labels of large numeric ranges."""
++
++import matplotlib as mpl
++import pandas as pd
++
++from seaborn._core.scales import Continuous
++from seaborn._core.properties import IntervalProperty
++from seaborn import utils
++
++
++def test_scale_legend_labels_include_full_values():
++
++    x = pd.Series([2.7e6, 4.0e6, 6.3e6], name="x", dtype=float)
++    s = Continuous()._setup(x, IntervalProperty())
++
++    locs, labels = s._legend
++    assert len(labels) == len(locs)
++    for loc, label in zip(locs, labels):
++        assert float(label.replace(",", "")) == float(loc)
++
++
++def test_locator_to_legend_entries_large_range():
++
++    locator = mpl.ticker.MaxNLocator(nbins=3)
++    limits = (2.7e6, 6.3e6)
++    levels, str_levels = utils.locator_to_legend_entries(locator, limits, float)
++
++    assert levels
++    for level, str_level in zip(levels, str_levels):
++        assert float(str_level) == float(level)

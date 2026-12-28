@@ -1,0 +1,9 @@
+{
+ "status": "Finished",
+ "lookup_upstream_fix": "no",
+ "problem_understood": "Legend labels for numeric semantics covering large ranges were produced with matplotlib's ScalarFormatter defaults, so the formatter factored out a multiplicative offset (e.g. 1e6) that an axis would show separately but a legend cannot. Legend entries such as 2.7/4.0/6.3 therefore described values of order 1e6 incorrectly. This affected both the objects interface (seaborn/_core/scales.py legend population) and classic relational plots via utils.locator_to_legend_entries.",
+ "solution_summary": "seaborn/_core/scales.py: in ContinuousBase._setup, when populating new._legend, a copy of a ScalarFormatter is made with set_useOffset(False) and set_scientific(False) before formatting legend tick labels, so the legend shows full values without mutating the axis formatter. seaborn/utils.py: locator_to_legend_entries now disables offset and scientific notation on the ScalarFormatter it builds for brief numeric legends. Added tests/_core/test_legend_offset_regression.py with two regression tests asserting legend label values equal the underlying numeric levels for a ~1e6 range in both code paths.",
+ "tests_summary": "Baseline before edits: python3 /home/punisher/swe/pb/qwen_workflow.py test 289 \"tests/_core/test_scales.py tests/test_utils.py\" -> 124 passed, 4 skipped, 1 xfailed. After fix: same labels plus tests/_core/test_plot.py -> 297 passed, 4 skipped, 6 xfailed. New regression + relational: python3 ... test 289 \"tests/_core/test_legend_offset_regression.py tests/test_relational.py\" -> 78 passed.",
+ "error_message": "N/A",
+ "notes": "Working tree was clean before starting. No upstream repository, web, or git history was consulted. The final verification note flagged that a tracked source file changed during the check window; the run itself passed all 78 tests and the full core run (297 passed) used the same source state."
+}
