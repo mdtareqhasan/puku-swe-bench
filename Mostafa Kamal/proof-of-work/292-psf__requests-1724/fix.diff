@@ -1,0 +1,31 @@
+diff --git a/requests/models.py b/requests/models.py
+index f82f56a..2d49061 100644
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -307,7 +307,7 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
+         """Prepares the given HTTP method."""
+         self.method = method
+         if self.method is not None:
+-            self.method = self.method.upper()
++            self.method = to_native_string(self.method.upper())
+ 
+     def prepare_url(self, url, params):
+         """Prepares the given HTTP URL."""
+diff --git a/test_requests.py b/test_requests.py
+index a593db3..5b1f00c 100755
+--- a/test_requests.py
++++ b/test_requests.py
+@@ -678,6 +678,13 @@ class RequestsTestCase(unittest.TestCase):
+ 
+         assert p.headers['Content-Length'] == length
+ 
++    def test_unicode_method_name(self):
++        req = requests.Request(u'POST', httpbin('post'))
++        p = req.prepare()
++
++        assert p.method == 'POST'
++        assert isinstance(p.method, type(''))
++
+ class TestContentEncodingDetection(unittest.TestCase):
+ 
+     def test_none(self):

@@ -1,0 +1,9 @@
+{
+  "status": "Finished",
+  "lookup_upstream_fix": "no",
+  "problem_understood": "In Python 2, PreparedRequest.prepare_method only called method.upper(), so a unicode method such as u'POST' stayed unicode. That unicode value flowed into httplib, which concatenates the request line with the bytes multipart body, triggering an implicit ASCII decode of binary data and raising UnicodeDecodeError. The method must be a native str before it reaches the transport.",
+  "solution_summary": "requests/models.py: in PreparedRequest.prepare_method, wrapped the uppercased method in the already-imported to_native_string() helper so unicode methods become native str on Python 2 (no-op for native str; correct on Python 3). test_requests.py: added one regression test, test_unicode_method_name, asserting that a u'POST' method prepares to a native str 'POST'.",
+  "tests_summary": "Baseline: python3 /home/punisher/swe/pb/qwen_workflow.py test 292 test_requests.py -> 42 failed, 45 passed (all failures are ConnectionError/socket.gaierror against httpbin.org; no network in the container). After fix: same command -> 42 failed, 46 passed (same pre-existing network failures, plus the new regression test passing). Focused: python3 /home/punisher/swe/pb/qwen_workflow.py test 292 test_requests.py::RequestsTestCase::test_unicode_method_name -> 1 passed.",
+  "error_message": "N/A",
+  "notes": "git status --porcelain was empty before starting. The 42 failures are pre-existing and environmental (httpbin.org unreachable). The new test initially used requests.compat.str (unicode on Python 2) for the isinstance check and was corrected to type(''). Nothing was looked up upstream."
+}
