@@ -36,7 +36,7 @@ flowchart TD
    task's report content.
 7. **Classification.** Record the execution outcome. The official `resolved`
    value is recorded from the SWE-bench Docker evaluation harness when it is
-   available (positions 453–483 onward) and as **N/A** for the earlier cycles where
+   available (positions 453–484 onward) and as **N/A** for the earlier cycles where
    it was not — never fabricated.
 8. **Reporting.** Generate the task PDF from a
    `dataset-tanim/generate_report_<NNNN>.py` script; publish it at the
