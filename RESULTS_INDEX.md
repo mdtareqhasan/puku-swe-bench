@@ -1,8 +1,8 @@
 # Results Index — SWE-bench Verified Allocation (Positions 401–500)
 
-Machine-friendly index of the full allocation: **93 executed tasks**
-(positions 401–493, results above) plus **7 newly allocated tasks**
-(positions 494–500; metadata only, listed in their own section).
+Machine-friendly index of the full allocation: **94 executed tasks**
+(positions 401–494, results above) plus **6 newly allocated tasks**
+(positions 495–500; metadata only, listed in their own section).
 Generated from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md) (the authoritative
 manifest) and the published report PDFs. CSV twin:
 [`results_index.csv`](results_index.csv).
@@ -15,7 +15,7 @@ Conventions:
 - **Verifier** = official SWE-bench `resolved` verdict. **N/A for positions
   401–452** — the official Docker evaluation harness was unavailable in the
   benchmarking environment for those cycles; no verifier result is fabricated.
-  Positions **453–493** were run through the official harness (`swebench`
+  Positions **453–494** were run through the official harness (`swebench`
   5.0.2, official eval images) and carry real `resolved: true` verdicts.
 - Elapsed time is derived from the recorded start/end timestamps.
 
@@ -114,15 +114,16 @@ Conventions:
 | 491 | sympy__sympy-23413 | [PDF](task-491-Report.pdf) | 9m03s | 2026-12-29T06:00:29Z | 2026-12-29T06:09:32Z | Finished | **true** |
 | 492 | sympy__sympy-23534 | [PDF](task-492-Report.pdf) | 4m10s | 2026-12-29T06:19:23Z | 2026-12-29T06:23:33Z | Finished | **true** |
 | 493 | sympy__sympy-23824 | [PDF](task-493-Report.pdf) | 4m23s | 2026-12-29T07:57:45Z | 2026-12-29T08:02:08Z | Finished | **true** |
+| 494 | sympy__sympy-23950 | [PDF](task-494-Report.pdf) | 3m06s | 2026-12-29T08:08:17Z | 2026-12-29T08:11:23Z | Finished | **true** |
 
-Summary of **executed** tasks (factual counts only): 93 tasks executed,
-93 Finished, 0 Error, 0 Timed out, 0 Blocked; official verifier verdicts:
-41 × `resolved: true` (positions 453–493) and 52 × N/A (harness unavailable in
+Summary of **executed** tasks (factual counts only): 94 tasks executed,
+94 Finished, 0 Error, 0 Timed out, 0 Blocked; official verifier verdicts:
+42 × `resolved: true` (positions 453–494) and 52 × N/A (harness unavailable in
 earlier cycles). Position 424 elapsed time includes a host-reboot interruption (~04:13–11:13 UTC); active work before and after the reboot. Position 463 records a wall-clock span that includes a session interruption, so its elapsed figure overstates the active solve time. Position 464's span likewise includes a session interruption and conversation compaction, so its elapsed figure also overstates the active solve time. Position 465's span includes a session interruption between the local test runs and the official verifier run, so its elapsed figure overstates the active solve time. Position 466's span covers the solve and local A/B verification only; the official verifier ran afterwards and is outside that span. Position 467's span includes a session interruption between the local test runs and the official verifier run, so its elapsed figure overstates the active solve time. Position 468's span covers issue reproduction, the fix, local A/B verification and the official verifier run. Position 469's span likewise covers reproduction, root-cause tracing, the fix, local A/B verification and the official verifier run, with no interruption. Position 470's span covers reproduction, the fix, local A/B verification and the official verifier run, with no interruption. Position 471's span covers reproduction, root-cause tracing, the fix, local A/B verification and the official verifier run, with no interruption. Position 472's span covers reproduction, root-cause tracing, the fix, local A/B verification and the official verifier run, with no interruption. Position 473's span covers reproduction, root-cause tracing, the fix, local A/B verification and the official verifier run, with no interruption. Position 474's span covers reproduction, root-cause tracing, the fix, local A/B verification and the official verifier run, with no interruption. Position 475's span covers reproduction, root-cause tracing, the fix, local A/B verification and the official verifier run, with no interruption. Position 476's span covers reproduction, root-cause tracing, the fix, local A/B verification and the official verifier run, with no interruption. Position 489's span covers issue reproduction, root-cause tracing, the fix, local A/B verification, the wider regression run and the official verifier run, with no interruption. Position 490's span covers issue reproduction, root-cause tracing, the fix, local A/B verification, the wider regression runs and the official verifier run, with no interruption. Position 491's span covers issue reproduction, root-cause tracing, the fix, local A/B verification, the wider regression runs and the official verifier run, with no interruption. Position 492's span covers issue reproduction, root-cause tracing, the fix, local A/B verification, the wider regression runs and the official verifier run, with no interruption. Tasks 434–441 elapsed times are solve+verify spans recorded in `TASK_ALLOCATION.md`.
 
-## Allocated but NOT started — positions 494–500
+## Allocated but NOT started — positions 495–500
 
-The following 7 tasks are allocated for future evaluation. They are listed
+The following 6 tasks are allocated for future evaluation. They are listed
 here so the index covers all 100 allocation positions, but they have **no
 execution results**: status Not Started, no report, verifier N/A. Their
 metadata lives in
@@ -132,6 +133,6 @@ and [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md); verbatim problem statements in
 
 | Range | Positions | Count | Repositories | Status |
 |---|---|---|---|---|
-| Block B (remaining) | 494–500 | 7 | sympy/sympy | Not Started — metadata collected & verified |
+| Block B (remaining) | 495–500 | 6 | sympy/sympy | Not Started — metadata collected & verified |
 
-Total allocation: **100 positions (401–500)** = 93 executed + 7 awaiting execution.
+Total allocation: **100 positions (401–500)** = 94 executed + 6 awaiting execution.
