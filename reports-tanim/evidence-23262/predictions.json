@@ -1,0 +1,8 @@
+[
+ {
+  "instance_id": "sympy__sympy-23262",
+  "model_name": "puku-agent",
+  "model_name_or_path": "puku-agent",
+  "model_patch": "diff --git a/sympy/utilities/lambdify.py b/sympy/utilities/lambdify.py\nindex da67263b19..e21b5d00de 100644\n--- a/sympy/utilities/lambdify.py\n+++ b/sympy/utilities/lambdify.py\n@@ -961,6 +961,10 @@ def _recursive_to_string(doprint, arg):\n             left, right = \"()\"\n         else:\n             raise NotImplementedError(\"unhandled type: %s, %s\" % (type(arg), arg))\n+        # A one-element tuple needs a trailing comma, otherwise Python\n+        # evaluates the parentheses as a grouping and not as a tuple.\n+        if isinstance(arg, tuple) and len(arg) == 1:\n+            return left + _recursive_to_string(doprint, arg[0]) + ',' + right\n         return left +', '.join(_recursive_to_string(doprint, e) for e in arg) + right\n     elif isinstance(arg, str):\n         return arg\n"
+ }
+]
