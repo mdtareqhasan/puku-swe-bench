@@ -1,7 +1,7 @@
 # reports-tanim — Supporting Evidence Artifacts
 
 This directory holds the per-task **supporting evidence** for the benchmark
-reports published at the repository root (`task-401-Report.pdf` … `task-495-Report.pdf`).
+reports published at the repository root (`task-401-Report.pdf` … `task-496-Report.pdf`).
 The PDF reports themselves live at the repository root and are preserved unchanged.
 
 ## Contents
@@ -16,7 +16,7 @@ The PDF reports themselves live at the repository root and are preserved unchang
 ## Verifier note
 
 The official SWE-bench Docker evaluation harness was unavailable for positions
-401–452, so their `resolved` values are **N/A**. Positions 453–495 were run
+401–452, so their `resolved` values are **N/A**. Positions 453–496 were run
 through the official harness and their actual reports are archived under
 `evidence-<instance>/`. No verifier result is fabricated anywhere in this repository.
 

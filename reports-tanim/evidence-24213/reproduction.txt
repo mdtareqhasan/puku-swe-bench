@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+  File "/home/tanim-mahmud/Desktop/poridhi/Puku Editor Benchmarking/workspaces-tanim/task-496/repo/sympy/physics/units/unitsystem.py", line 179, in _collect_factor_and_dimension
+    raise ValueError(
+ValueError: Dimension of "v1" is Dimension(velocity), but it should be Dimension(acceleration*time)
+EXIT=1

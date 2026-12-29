@@ -10,7 +10,7 @@ which `.gitignore` excludes.
 
 ## Task → Workspace mapping
 
-Each workspace directory is named `task-<NNN>` (NNN = dataset position 401–495).
+Each workspace directory is named `task-<NNN>` (NNN = dataset position 401–496).
 Execution start/end timestamps are captured in the workspace evidence and in
 [`../TASK_ALLOCATION.md`](../TASK_ALLOCATION.md) (UTC, ISO 8601).
 
@@ -38,6 +38,7 @@ Execution start/end timestamps are captured in the workspace evidence and in
 | task-420 | sphinx-doc__sphinx-9591 | `9ed054279aeffd5b1d0642e2d24a8800389de29f` | sphinx-doc#9591 |
 | task-459 | sympy__sympy-16886 | `c50643a49811e9fe2f4851adff4313ad46f7325e` | sympy/sympy#16886 |
 | task-495 | sympy__sympy-24066 | `514579c655bf22e2af14f0743376ae1d7befe345` | sympy/sympy#24066 |
+| task-496 | sympy__sympy-24213 | `e8c22f6eac7314be8d92590bfff92ced79ee03e2` | sympy/sympy#24213 |
 
 ## Reconstructing any workspace
 
