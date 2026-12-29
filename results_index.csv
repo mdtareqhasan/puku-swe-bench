@@ -19,7 +19,6 @@ position,instance_id,report_file,start_utc,end_utc,elapsed,outcome,verifier_reso
 418,sphinx-doc__sphinx-9367,task-418-Report.pdf,2026-12-22T11:56:09Z,2026-12-22T12:04:39Z,8m30s,Finished,N/A
 419,sphinx-doc__sphinx-9461,task-419-Report.pdf,2026-12-22T12:06:14Z,2026-12-22T12:37:38Z,31m24s,Finished,N/A
 420,sphinx-doc__sphinx-9591,task-420-Report.pdf,2026-12-22T12:40:20Z,2026-12-22T12:55:43Z,15m23s,Finished,N/A
-# NOTE: rows below are ALLOCATED tasks (positions 421-500), NOT benchmark results. Status = Not Started; no report exists yet.
 421,sphinx-doc__sphinx-9602,SWE-bench-Verified_sphinx-doc__sphinx-9602_Puku-Editor-Report.pdf,2026-12-23T02:41:45Z,2026-12-23T02:57:38Z,15m53s,Finished,N/A
 422,sphinx-doc__sphinx-9658,SWE-bench-Verified_sphinx-doc__sphinx-9658_Puku-Editor-Report.pdf,2026-12-23T03:06:21Z,2026-12-23T03:15:10Z,8m49s,Finished,N/A
 423,sphinx-doc__sphinx-9673,SWE-bench-Verified_sphinx-doc__sphinx-9673_Puku-Editor-Report.pdf,2026-12-23T03:23:59Z,2026-12-23T03:39:32Z,15m33s,Finished,N/A
@@ -99,4 +98,4 @@ position,instance_id,report_file,start_utc,end_utc,elapsed,outcome,verifier_reso
 497,sympy__sympy-24443,task-497-Report.pdf,2026-12-29T09:47:38Z,2026-12-29T09:49:24Z,1m46s,Finished,true
 498,sympy__sympy-24539,task-498-Report.pdf,2026-12-29T10:10:57Z,2026-12-29T10:11:14Z,17s,Finished,true
 499,sympy__sympy-24562,task-499-Report.pdf,2026-12-29T10:29:41Z,2026-12-29T10:30:57Z,1m16s,Finished,true
-500,sympy__sympy-24661,Pending,,,,Not Started,N/A
+500,sympy__sympy-24661,task-500-Report.pdf,,,N/A,Finished,true

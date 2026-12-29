@@ -20,8 +20,7 @@ benchmark, plus the per-task extracts actually submitted to the agent.
 
 The official dataset rows are stored sorted by `instance_id` (verified: the raw row
 order equals lexicographic instance_id order across all 500 unique IDs). Allocation
-positions 401–499 therefore correspond to executed instances, and position
-500 to the remaining allocated (Not Started) instances listed in
+positions 401–500 therefore correspond to executed instances listed in
 [`../TASK_ALLOCATION.md`](../TASK_ALLOCATION.md).
 
 ## Contents of this directory
@@ -31,7 +30,7 @@ positions 401–499 therefore correspond to executed instances, and position
 | `problem_statement_<NNNN>.txt` | Verbatim original problem statement extracted from the official dataset for tasks whose statement was mirrored locally. For every task the complete statement was taken verbatim from the dataset; the full 500-row source is reproducible from the official dataset. |
 | `test_patch_<NNNN>.diff` | Official `test_patch` field extracted verbatim from the dataset for tasks where the test patch was mirrored locally. Used to run the official FAIL_TO_PASS / PASS_TO_PASS tests where noted in the reports. |
 | `generate_report_<NNNN>.py` | The reportlab generator script used to produce each task's PDF report, kept for reproducibility of the report documents. |
-| `TASK_METADATA_421_500.json` | Machine-readable metadata for the newly allocated positions 421–500 (80 tasks): instance ID, repository, issue number, base commit, verbatim problem statement (+ sha256), FAIL_TO_PASS / PASS_TO_PASS identifiers, test-patch presence flag, and per-task verification notes. Allocation metadata; execution status for each position is authoritative in [`../TASK_ALLOCATION.md`](../TASK_ALLOCATION.md). |
+| `TASK_METADATA_421_500.json` | Machine-readable metadata for positions 421–500 (80 tasks): instance ID, repository, issue number, base commit, verbatim problem statement (+ sha256), FAIL_TO_PASS / PASS_TO_PASS identifiers, test-patch presence flag, and per-task verification notes. Allocation metadata; execution status for each position is authoritative in [`../TASK_ALLOCATION.md`](../TASK_ALLOCATION.md). |
 | `PROBLEM_STATEMENTS_421_500.md` | Human-readable verbatim problem statements for positions 421–500, delimited per instance ID. Byte-exact copies of the official dataset values (including original line endings). |
 
 ## Extraction method
