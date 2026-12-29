@@ -1,0 +1,14 @@
+Fresh-clone publication verification for position 494
+
+Repository: https://github.com/mdtareqhasan/puku-swe-bench
+Branch: tanim
+Verified remote records revision: 75a004161167fb5a415aa633b3869b3c5785240c
+Verification method: fresh single-branch clone; clean working tree; git fsck completed
+PDF: task-494-Report.pdf
+PDF MD5: ad8e9b91ba3804acf5d3e9c3dacca03f
+Source patch: reports-tanim/agent-patch-23950.diff
+Source patch MD5: a3d8167965b901510f41cabed2cafbb0
+CSV record: 494,sympy__sympy-23950,task-494-Report.pdf,2026-12-29T08:08:17Z,2026-12-29T08:11:23Z,3m06s,Finished,true
+TASK_ALLOCATION position 494 entries: 1
+Archived evidence files before this verification note: 11
+Recorded totals: 94 executed, 42 official resolved:true, positions 495-500 not started
