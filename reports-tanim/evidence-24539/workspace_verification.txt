@@ -1,0 +1,2 @@
+repo=sympy/sympy
+base_commit=193e3825645d93c73e31cdceb6d742cc6919624d
