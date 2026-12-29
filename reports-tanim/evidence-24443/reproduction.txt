@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/tanim-mahmud/Desktop/poridhi/Puku Editor Benchmarking/workspaces-tanim/task-497/repo/sympy/combinatorics/homomorphisms.py", line 307, in homomorphism
+    raise ValueError("The given images do not define a homomorphism")
+ValueError: The given images do not define a homomorphism
