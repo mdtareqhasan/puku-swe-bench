@@ -108,7 +108,7 @@ story = [
         ["Checkout", "514579c655bf22e2af14f0743376ae1d7befe345; project root and commit verified; working tree clean at checkout"],
         ["Environment", "Python 3.9.25 venv, SymPy 1.12.dev, pytest 7.4.4, hypothesis 6.82.0, mpmath 1.1.0"],
         ["Puku Editor version", "1.110.29 (tester-recorded for this cycle)"],
-        ["Model / effort", "Puku-ai 2.7 Auto (tester-recorded); displayed effort was not programmatically observable"],
+        ["Model / effort", "puku-ai-2.8 (actual active model); displayed effort was not programmatically observable. The requested Puku-ai 2.7 Auto selection was not available or verified in this execution session."],
         ["Agent execution", "Solved in-session by the Puku Agent. A separate fresh chat and visible model picker could not be spawned from this automation session."],
         ["Outcome", "Finished"],
         ["Start (UTC)", "2026-12-29T09:08:33Z"],
@@ -161,7 +161,8 @@ story = [
         "Outcome: Finished. The official SWE-bench verifier reports resolved: true. Limitations: "
         "no separate fresh agent chat or visible model picker was available; displayed effort was "
         "not observable; no screenshot tooling was available; editor version and model are "
-        "tester-recorded; no browser journey was requested or performed. The verifier retained "
+        "tester-recorded; the requested Puku-ai 2.7 Auto selection was not available or verified; "
+        "no browser journey was requested or performed. The verifier retained "
         "its Docker evaluation image, which did not affect the result. No interruption occurred "
         "during the timed span.", SMALL),
 ]
@@ -189,7 +190,7 @@ for needle in [
     "resolved: true",
     "4m56s",
     "1.110.29",
-    "Puku-ai 2.7 Auto",
+    "puku-ai-2.8",
     "puku495",
     "test_issue_24062",
     "71 passed",
