@@ -14,7 +14,7 @@ independent, evidence-preserving workflow.
   against the parquet row order, 500 unique IDs).
 - Allocation under test: positions **401–500** (1-based): positions 401–425
   belong to `sphinx-doc/sphinx`, positions 426–500 to `sympy/sympy`. Positions
-  401–494 have been executed; 495–500 are metadata-only.
+  401–495 have been executed; 496–500 are metadata-only.
 
 ## Integrity rules
 
@@ -30,10 +30,10 @@ independent, evidence-preserving workflow.
    - Execution outcomes (Finished / Error / Timed out / Blocked) describe the
      agent run.
    - The official SWE-bench `resolved` verdict comes only from the official
-     Docker evaluation harness. That harness was **not available**, so the
-     `resolved` value is recorded per task and is never fabricated: **N/A**
-     where the harness was unavailable (positions 401–452) and the real
-     harness verdict from position 453 onward (positions 453–494 so far).
+     Docker evaluation harness. The `resolved` value is recorded per task and
+     is never fabricated: **N/A** where the harness was unavailable (positions
+     401–452) and the real harness verdict from position 453 onward (positions
+     453–495 so far).
 
 ## Verification approach (in lieu of the official harness)
 
@@ -49,8 +49,8 @@ For each task the agent performed a local A/B verification:
    except for the intended flips. Network-flaky suites (linkcheck/extlinks)
    were excluded; pre-existing Python-version failures were documented.
 
-Where a local mirror of the official `test_patch` existed (all executed tasks
-from position 427 onward; earlier sphinx tasks varied as noted per task),
-the official FAIL_TO_PASS/PASS_TO_PASS test IDs were used directly; otherwise
+Where the official `test_patch` was available (all executed tasks from
+position 427 onward; earlier sphinx tasks varied as noted per task), the
+official FAIL_TO_PASS/PASS_TO_PASS test IDs were used directly; otherwise
 equivalent-shape tests derived from the verbatim bug report were used, and
 this is stated explicitly in each task's manifest entry and report.

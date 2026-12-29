@@ -25,14 +25,14 @@ path = hf_hub_download(
 ```
 
 Rows are in lexicographic `instance_id` order; positions 401–500 (1-based)
-are this benchmark's allocation (positions 401–494 executed so far).
+are this benchmark's allocation (positions 401–495 executed so far).
 
 ## 3. Prepare a fresh task workspace
 
 ```bash
-git clone https://github.com/sphinx-doc/sphinx.git task-<NNN>
+git clone <repository-url> task-<NNN>
 cd task-<NNN>
-git checkout <base_commit>   # full SHA table: workspaces-tanim/README.md
+git checkout <base_commit>   # repository and full SHA: TASK_ALLOCATION.md
 ```
 
 Environment per task block:
@@ -56,16 +56,18 @@ commits.
 
 ## 5. Execute relevant tests
 
-Run the instance's FAIL_TO_PASS / PASS_TO_PASS tests (official `test_patch`
-mirrors in `dataset-tanim/` for selected tasks) plus the relevant project suites.
-Capture base-vs-fix A/B results using `git stash` to compare failure sets.
+Run the instance's FAIL_TO_PASS / PASS_TO_PASS tests. The official `test_patch`
+used for each executed task is preserved under
+`reports-tanim/evidence-<instance>/`; selected historical mirrors also remain
+in `dataset-tanim/`. Run the relevant project suites and capture base-vs-fix
+A/B results using `git stash` to compare failure sets.
 
 ## 6. Run the authorized SWE-bench verifier (optional)
 
 Only the official Docker evaluation harness
 ([SWE-bench](https://github.com/SWE-bench/SWE-bench)) produces the official
 `resolved` verdict. It was unavailable for positions 401–452, whose values are
-N/A. Positions 453–494 were run through swebench 5.0.2 and carry actual harness
+N/A. Positions 453–495 were run through swebench 5.0.2 and carry actual harness
 verdicts. Run the harness per its official instructions and record its output
 verbatim for any new task.
 

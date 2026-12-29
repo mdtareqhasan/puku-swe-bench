@@ -1,7 +1,7 @@
 # workspaces-tanim — Workspace Index & Reconstruction Guide
 
-The benchmark was executed in fresh, per-task workspaces: a full clone of
-`sphinx-doc/sphinx` checked out at the official base commit for each instance.
+The benchmark was executed in fresh, per-task workspaces: a full clone of the
+instance repository checked out at its official base commit.
 The complete workspaces (including virtual environments and full test logs,
 ~4.7 GB total) are kept **locally** in the benchmarking machine under
 `workspaces-tanim/task-<NNN>/` and are intentionally **not committed** to this
@@ -10,9 +10,9 @@ which `.gitignore` excludes.
 
 ## Task → Workspace mapping
 
-Each workspace directory is named `task-<NNN>` (NNN = dataset position 401–459).
-Execution start/end timestamps were captured as `task-<NNN>-START.txt` /
-`task-<NNN>-END.txt` (UTC, ISO 8601) alongside each workspace.
+Each workspace directory is named `task-<NNN>` (NNN = dataset position 401–495).
+Execution start/end timestamps are captured in the workspace evidence and in
+[`../TASK_ALLOCATION.md`](../TASK_ALLOCATION.md) (UTC, ISO 8601).
 
 | Task | Instance ID | Base commit | Instance issue |
 |---|---|---|---|
@@ -37,20 +37,21 @@ Execution start/end timestamps were captured as `task-<NNN>-START.txt` /
 | task-419 | sphinx-doc__sphinx-9461 | `939c7bb7ff7c53a4d27df067cea637540f0e1dad` | sphinx-doc#9461 |
 | task-420 | sphinx-doc__sphinx-9591 | `9ed054279aeffd5b1d0642e2d24a8800389de29f` | sphinx-doc#9591 |
 | task-459 | sympy__sympy-16886 | `c50643a49811e9fe2f4851adff4313ad46f7325e` | sympy/sympy#16886 |
+| task-495 | sympy__sympy-24066 | `514579c655bf22e2af14f0743376ae1d7befe345` | sympy/sympy#24066 |
 
 ## Reconstructing any workspace
 
 Every workspace is reconstructible from public information:
 
 ```bash
-git clone https://github.com/sphinx-doc/sphinx.git task-<NNN>
+git clone <repository-url> task-<NNN>
 cd task-<NNN>
-git checkout <base-commit>   # exact SHA from the table above or TASK_ALLOCATION.md
+git checkout <base-commit>   # exact repository and SHA from TASK_ALLOCATION.md
 python -m venv .venv         # or: uv venv (tasks 413–420 used Python 3.9.25)
 .venv/bin/pip install -e .   # plus py39-compatible pins for sphinx test deps
 ```
 
 Lightweight per-task artifacts that are committed instead of the full
 workspaces live in [`../reports-tanim/`](../reports-tanim/): the exact
-agent-produced source patch (`agent-patch-<NNNN>.diff`) and change-set ZIPs
-for each task.
+agent-produced source patch (`agent-patch-<NNNN>.diff`), per-task evidence,
+and change-set ZIPs for each task.

@@ -1,0 +1,3 @@
+expression dimension: Dimension(time/(capacitance*impedance))
+dimensionless: True
+reported expression: (E + 100, Dimension(1))

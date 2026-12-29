@@ -1,0 +1,69 @@
+..................x...........F..                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_issue_24062 _______________________________
+
+    def test_issue_24062():
+        from sympy.core.numbers import E
+        from sympy.physics.units import impedance, capacitance, time, ohm, farad, second
+    
+        R = Quantity('R')
+        C = Quantity('C')
+        T = Quantity('T')
+        SI.set_quantity_dimension(R, impedance)
+        SI.set_quantity_dimension(C, capacitance)
+        SI.set_quantity_dimension(T, time)
+        R.set_global_relative_scale_factor(1, ohm)
+        C.set_global_relative_scale_factor(1, farad)
+        T.set_global_relative_scale_factor(1, second)
+        expr = T / (R * C)
+        dim = SI._collect_factor_and_dimension(expr)[1]
+        assert SI.get_dimension_system().is_dimensionless(dim)
+    
+        exp_expr = 1 + exp(expr)
+>       assert SI._collect_factor_and_dimension(exp_expr) == (1 + E, Dimension(1))
+
+sympy/physics/units/tests/test_quantities.py:562: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <UnitSystem: (meter, kilogram, second, ampere, mole, candela, kelvin)>
+expr = exp(T/(C*R)) + 1
+
+    def _collect_factor_and_dimension(self, expr):
+        """
+        Return tuple with scale factor expression and dimension expression.
+        """
+        from sympy.physics.units import Quantity
+        if isinstance(expr, Quantity):
+            return expr.scale_factor, expr.dimension
+        elif isinstance(expr, Mul):
+            factor = 1
+            dimension = Dimension(1)
+            for arg in expr.args:
+                arg_factor, arg_dim = self._collect_factor_and_dimension(arg)
+                factor *= arg_factor
+                dimension *= arg_dim
+            return factor, dimension
+        elif isinstance(expr, Pow):
+            factor, dim = self._collect_factor_and_dimension(expr.base)
+            exp_factor, exp_dim = self._collect_factor_and_dimension(expr.exp)
+            if self.get_dimension_system().is_dimensionless(exp_dim):
+                exp_dim = 1
+            return factor ** exp_factor, dim ** (exp_factor * exp_dim)
+        elif isinstance(expr, Add):
+            factor, dim = self._collect_factor_and_dimension(expr.args[0])
+            for addend in expr.args[1:]:
+                addend_factor, addend_dim = \
+                    self._collect_factor_and_dimension(addend)
+                if dim != addend_dim:
+>                   raise ValueError(
+                        'Dimension of "{}" is {}, '
+                        'but it should be {}'.format(
+                            addend, addend_dim, dim))
+E                   ValueError: Dimension of "exp(T/(C*R))" is Dimension(time/(capacitance*impedance)), but it should be Dimension(1)
+
+sympy/physics/units/unitsystem.py:179: ValueError
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/physics/units/tests/test_quantities.py::test_issue_24062 - Value...
+1 failed, 31 passed, 1 xfailed in 0.39s
+EXIT=1

@@ -10,10 +10,10 @@ execution evidence, generate a professional PDF report, and publish that report
 to this repository.
 
 This repository contains the running results of the allocation covering dataset
-positions **401–485** of the official 500-task SWE-bench Verified dataset: the
+positions **401–495** of the official 500-task SWE-bench Verified dataset: the
 first 25 tasks were executed against the
 [`sphinx-doc/sphinx`](https://github.com/sphinx-doc/sphinx) repository and the
-next 60 against [`sympy/sympy`](https://github.com/sympy/sympy), each at its
+next 70 against [`sympy/sympy`](https://github.com/sympy/sympy), each at its
 official base commit, with one per-task PDF report published here.
 
 ---
@@ -65,9 +65,9 @@ The evaluation exercises:
 - File used: `data/test-00000-of-00001.parquet` (split `test`, 500 rows)
 - Allocation: positions **401–500** (1-based) of the dataset's `instance_id`
   sorted order — the final 100 tasks:
-  - **Positions 401–494 — executed** (94 tasks: 25 ×
-    `sphinx-doc/sphinx`, 69 × `sympy/sympy`; results below).
-  - **Positions 495–500 — newly allocated, NOT started** (6 tasks: 6 ×
+  - **Positions 401–495 — executed** (95 tasks: 25 ×
+    `sphinx-doc/sphinx`, 70 × `sympy/sympy`; results below).
+  - **Positions 496–500 — newly allocated, NOT started** (5 tasks: 5 ×
     `sympy/sympy`). Metadata only — collected,
     verified against the official dataset, and documented; no task in this
     block has been executed or solved. See
@@ -152,11 +152,11 @@ Two different things are recorded per task; they must not be conflated.
 official Docker evaluation harness (apply model patch + test patch, run the
 FAIL_TO_PASS/PASS_TO_PASS evaluation script). That harness was **not available**
 in this benchmarking environment for positions 401–452, so their official
-`resolved` value is **N/A**. For positions **453–494** the harness was available
+`resolved` value is **N/A**. For positions **453–495** the harness was available
 and was run (`swebench` 5.0.2, official eval images for `sympy-15875`,
-`sympy-15976`, `sympy-16450`, `sympy-16597`, `sympy-16766`, `sympy-16792`, `sympy-16886`, `sympy-17139`, `sympy-17318`, `sympy-17630`, `sympy-17655`, `sympy-18189`, `sympy-18199`, `sympy-18211`, `sympy-18698`, `sympy-18763`, `sympy-19040`, `sympy-19346`, `sympy-19495`, `sympy-19637`, `sympy-19783`, `sympy-19954`, `sympy-20154`, `sympy-20428`, `sympy-20438`, `sympy-20590`, `sympy-20801`, `sympy-20916`, `sympy-21379`, `sympy-21596`, `sympy-21612`, `sympy-21847`, `sympy-21930`, `sympy-22080`, `sympy-22456`, `sympy-22714`, `sympy-22914`, `sympy-23262`, `sympy-23413`, `sympy-23534`, `sympy-23824` and `sympy-23950`, run ids
-`puku453` / `puku454` / `puku455` / `puku456` / `puku457` / `puku458` / `puku459` / `puku460` / `puku461` / `puku462` / `puku463` / `puku464` / `puku465` / `puku466` / `puku467` / `puku468` / `puku469` / `puku470` / `puku471` / `puku472` / `puku473` / `puku474` / `puku475` / `puku476` / `puku477` / `puku478` / `puku479` / `puku480` / `puku481` / `puku482` / `puku483` / `puku484` / `puku485` / `puku486` / `puku487` / `puku488` / `puku489` / `puku490` / `puku491` / `puku492` / `puku493` / `puku494`), producing real
-official verdicts: **`resolved: true`** for all forty-two (position 453: FAIL_TO_PASS 1/1, PASS_TO_PASS 80/80; position 454:
+`sympy-15976`, `sympy-16450`, `sympy-16597`, `sympy-16766`, `sympy-16792`, `sympy-16886`, `sympy-17139`, `sympy-17318`, `sympy-17630`, `sympy-17655`, `sympy-18189`, `sympy-18199`, `sympy-18211`, `sympy-18698`, `sympy-18763`, `sympy-19040`, `sympy-19346`, `sympy-19495`, `sympy-19637`, `sympy-19783`, `sympy-19954`, `sympy-20154`, `sympy-20428`, `sympy-20438`, `sympy-20590`, `sympy-20801`, `sympy-20916`, `sympy-21379`, `sympy-21596`, `sympy-21612`, `sympy-21847`, `sympy-21930`, `sympy-22080`, `sympy-22456`, `sympy-22714`, `sympy-22914`, `sympy-23262`, `sympy-23413`, `sympy-23534`, `sympy-23824`, `sympy-23950` and `sympy-24066`, run ids
+`puku453` / `puku454` / `puku455` / `puku456` / `puku457` / `puku458` / `puku459` / `puku460` / `puku461` / `puku462` / `puku463` / `puku464` / `puku465` / `puku466` / `puku467` / `puku468` / `puku469` / `puku470` / `puku471` / `puku472` / `puku473` / `puku474` / `puku475` / `puku476` / `puku477` / `puku478` / `puku479` / `puku480` / `puku481` / `puku482` / `puku483` / `puku484` / `puku485` / `puku486` / `puku487` / `puku488` / `puku489` / `puku490` / `puku491` / `puku492` / `puku493` / `puku494` / `puku495`), producing real
+official verdicts: **`resolved: true`** for all forty-three (position 453: FAIL_TO_PASS 1/1, PASS_TO_PASS 80/80; position 454:
 FAIL_TO_PASS 1/1, PASS_TO_PASS 37/37; position 455: FAIL_TO_PASS 1/1,
 PASS_TO_PASS 38/38; position 456: FAIL_TO_PASS 3/3, PASS_TO_PASS 74/74;
 position 457: FAIL_TO_PASS 1/1, PASS_TO_PASS 7/7; position 458: FAIL_TO_PASS 1/1,
@@ -166,12 +166,12 @@ PASS_TO_PASS 10/10; position 462: FAIL_TO_PASS 2/2, PASS_TO_PASS 19/19; position
 FAIL_TO_PASS 2/2, PASS_TO_PASS 9/9; position 464: FAIL_TO_PASS 1/1, PASS_TO_PASS 41/41;
 position 465: FAIL_TO_PASS 1/1, PASS_TO_PASS 113/113; position 466: FAIL_TO_PASS 1/1,
 PASS_TO_PASS 54/54; position 467: FAIL_TO_PASS 1/1, PASS_TO_PASS 147/147; position 468: FAIL_TO_PASS 1/1, PASS_TO_PASS 141/141; position 469: FAIL_TO_PASS 1/1, PASS_TO_PASS 148/148; position 470: FAIL_TO_PASS 1/1, PASS_TO_PASS 40/40; position 471: FAIL_TO_PASS 1/1, PASS_TO_PASS 8/8; position 472: FAIL_TO_PASS 1/1, PASS_TO_PASS 40/40; position 473: FAIL_TO_PASS 2/2, PASS_TO_PASS 9/9; position 474: FAIL_TO_PASS 1/1, PASS_TO_PASS 56/56; position 475: FAIL_TO_PASS 2/2, PASS_TO_PASS 40/40; position 476: FAIL_TO_PASS 1/1, PASS_TO_PASS 154/154; position 477: FAIL_TO_PASS 2/2, PASS_TO_PASS 93/93; position 478: FAIL_TO_PASS 1/1, PASS_TO_PASS 21/21; position 479: FAIL_TO_PASS 1/1, PASS_TO_PASS 96/96; position 480: FAIL_TO_PASS 1/1, PASS_TO_PASS 1/1; position 481: FAIL_TO_PASS 1/1, PASS_TO_PASS 91/91; position 482: FAIL_TO_PASS 1/1, PASS_TO_PASS 46/46; position 483: FAIL_TO_PASS 1/1, PASS_TO_PASS 98/98; position 484: FAIL_TO_PASS 1/1, PASS_TO_PASS 9/9; position 485: FAIL_TO_PASS 6/6, PASS_TO_PASS 45/45; position 486: FAIL_TO_PASS 3/3, PASS_TO_PASS 91/91; position 487: FAIL_TO_PASS 1/1, PASS_TO_PASS 29/29; position 488: FAIL_TO_PASS 1/1, PASS_TO_PASS 11/11; position 489: FAIL_TO_PASS 1/1, PASS_TO_PASS 17/17; position 490: FAIL_TO_PASS 1/1, PASS_TO_PASS 61/61; position 491: FAIL_TO_PASS 1/1, PASS_TO_PASS 2/2; position 492: FAIL_TO_PASS 1/1, PASS_TO_PASS 11/11; position 493: FAIL_TO_PASS
-1/1, PASS_TO_PASS 2/2; position 494: FAIL_TO_PASS 1/1, PASS_TO_PASS 4/4). Local
+1/1, PASS_TO_PASS 2/2; position 494: FAIL_TO_PASS 1/1, PASS_TO_PASS 4/4; position 495: FAIL_TO_PASS 1/1, PASS_TO_PASS 30/30). Local
 pytest evidence (F2P green with fix, red at base; P2P and regression suites
-unchanged) is reported for every task; for positions 453–494 it is *supporting
+unchanged) is reported for every task; for positions 453–495 it is *supporting
 evidence* alongside the official verdict.
 
-All 94 executed tasks (positions 401–494) finished; none errored, timed out, or
+All 95 executed tasks (positions 401–495) finished; none errored, timed out, or
 was blocked in the final recorded runs.
 
 ## G. Repository Structure
@@ -208,10 +208,10 @@ The task report PDFs live at the repository root with consistent names
 ## H. Completed Benchmark Reports
 
 All data below is taken verbatim from [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
-and the published reports. All 94 executed tasks: repositories
+and the published reports. All 95 executed tasks: repositories
 `sphinx-doc/sphinx` and `sympy/sympy`, execution outcome **Finished**, official
 verifier result **N/A** for positions 401–452 (harness unavailable) and
-**`resolved: true`** for positions 453–494. These are the only benchmark *results* in this
+**`resolved: true`** for positions 453–495. These are the only benchmark *results* in this
 repository — remaining allocated positions are listed only as metadata until
 executed.
 
@@ -311,26 +311,27 @@ executed.
 | 492 | sympy__sympy-23534 | `832c24fec104` | Finished | **true** | [task-492-Report.pdf](task-492-Report.pdf) |
 | 493 | sympy__sympy-23824 | `39de9a2698ad` | Finished | **true** | [task-493-Report.pdf](task-493-Report.pdf) |
 | 494 | sympy__sympy-23950 | `88664e6e0b78` | Finished | **true** | [task-494-Report.pdf](task-494-Report.pdf) |
+| 495 | sympy__sympy-24066 | `514579c655bf` | Finished | **true** | [task-495-Report.pdf](task-495-Report.pdf) |
 
 Execution times range from 0m16s (task-434) to 39m56s (task-442) excluding task-424
 (8h03m17s total, dominated by a host-reboot interruption ~04:13–11:13 UTC that wiped /tmp;
-active solve and verification before and after the reboot); tasks 434–489 record
+active solve and verification before and after the reboot); tasks 434–495 record
 solve+verify spans only (positions 463, 464, 465 and 467 include session interruptions). Full
 start/end timestamps per task are in [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md)
 and [`workspaces-tanim/`](workspaces-tanim/).
 
-### Allocated but not started (positions 495–500)
+### Allocated but not started (positions 496–500)
 
-6 additional tasks have been allocated and their metadata collected and
+5 additional tasks have been allocated and their metadata collected and
 verified against the official dataset, but **none has been executed**. They
-are documented as an allocation block — 8 × `sympy/sympy`
-(positions 495–500) — in
+are documented as an allocation block — 5 × `sympy/sympy`
+(positions 496–500) — in
 [`TASK_ALLOCATION.md`](TASK_ALLOCATION.md), with verbatim problem statements
 in [`dataset-tanim/PROBLEM_STATEMENTS_421_500.md`](dataset-tanim/PROBLEM_STATEMENTS_421_500.md)
 and machine-readable metadata in
 [`dataset-tanim/TASK_METADATA_421_500.json`](dataset-tanim/TASK_METADATA_421_500.json).
 All remaining entries carry execution status **Not Started**, verifier result **N/A**,
-report filename **Pending**, publication status **Not Started** (positions 421–494 are
+report filename **Pending**, publication status **Not Started** (positions 421–495 are
 excepted — executed and published above).
 
 ## I. Reproduction Guide
@@ -349,8 +350,9 @@ excepted — executed and published above).
    [`dataset-tanim/`](dataset-tanim/) (or the dataset row). Do not provide
    gold patches or hints.
 5. **Execute relevant tests:** run the instance's FAIL_TO_PASS / PASS_TO_PASS
-   tests (mirrors in `dataset-tanim/` for 10 tasks) plus the relevant project
-   suites; capture base-vs-fix A/B results.
+   tests (the official test patches used for each execution are preserved in
+   `reports-tanim/evidence-<instance>/`) plus the relevant project suites;
+   capture base-vs-fix A/B results.
 6. **Run the authorized SWE-bench verifier (optional):** if you have the
    official harness available, run it exactly as documented in
    [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md); its verdict is the
@@ -365,10 +367,11 @@ excepted — executed and published above).
 - **Official verifier not run for positions 401–452.** The SWE-bench Docker
   evaluation harness was unavailable in those cycles, so no official `resolved`
   verdict exists for them and their values are honestly recorded as N/A.
-  Positions 453–494 were run through the official harness and carry real
+  Positions 453–495 were run through the official harness and carry real
   `resolved: true` verdicts.
-- **Single-repository sample.** All 20 allocated tasks come from
-  `sphinx-doc/sphinx`; results may not generalize across repositories.
+- **Repository sample.** The 95 executed tasks comprise 25
+  `sphinx-doc/sphinx` and 70 `sympy/sympy` instances; results may not
+  generalize to other repositories.
 - **Python-version drift.** Several Sphinx suites carry pre-existing failures
   on newer Python versions; A/B comparison against the base commit was used to
   separate pre-existing failures from regressions.
@@ -380,8 +383,8 @@ excepted — executed and published above).
 
 ## K. Future Work
 
-- Execute the already-allocated positions 421–500 (80 tasks across
-  `sphinx-doc/sphinx` and `sympy/sympy`) with Puku Agent.
+- Execute the remaining allocated positions 496–500 (5 `sympy/sympy` tasks)
+  with Puku Agent.
 - After reaching 100 tasks, extend toward earlier dataset blocks for broader
   repository coverage.
 - Extend the official SWE-bench Docker harness usage (first used at position
@@ -396,7 +399,8 @@ excepted — executed and published above).
 - **SWE-bench framework:** [github.com/SWE-bench/SWE-bench](https://github.com/SWE-bench/SWE-bench)
 - **Official dataset:**
   [princeton-nlp/SWE-bench_Verified](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified)
-- **Benchmarked repository:** [sphinx-doc/sphinx](https://github.com/sphinx-doc/sphinx)
+- **Benchmarked repositories:** [sphinx-doc/sphinx](https://github.com/sphinx-doc/sphinx)
+  and [sympy/sympy](https://github.com/sympy/sympy)
 
 This is an independent evaluation project. It is not affiliated with,
 endorsed by, or reviewed by the SWE-bench maintainers or Princeton University.

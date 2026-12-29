@@ -1,0 +1,8 @@
+dim: Dimension(time/(capacitance*impedance))
+dimensionless: True
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/home/tanim-mahmud/Desktop/poridhi/Puku Editor Benchmarking/workspaces-tanim/task-495/repo/sympy/physics/units/unitsystem.py", line 179, in _collect_factor_and_dimension
+    raise ValueError(
+ValueError: Dimension of "exp(second/(farad*ohm))" is Dimension(time/(capacitance*impedance)), but it should be Dimension(1)
+EXIT=1
