@@ -25,7 +25,7 @@ path = hf_hub_download(
 ```
 
 Rows are in lexicographic `instance_id` order; positions 401–500 (1-based)
-are this benchmark's allocation (positions 401–484 executed so far).
+are this benchmark's allocation (positions 401–485 executed so far).
 
 ## 3. Prepare a fresh task workspace
 
@@ -65,7 +65,7 @@ Capture base-vs-fix A/B results using `git stash` to compare failure sets.
 Only the official Docker evaluation harness
 ([SWE-bench](https://github.com/SWE-bench/SWE-bench)) produces the official
 `resolved` verdict. It was unavailable for positions 401–452, whose values are
-N/A. Positions 453–484 were run through swebench 5.0.2 and carry actual harness
+N/A. Positions 453–485 were run through swebench 5.0.2 and carry actual harness
 verdicts. Run the harness per its official instructions and record its output
 verbatim for any new task.
 
