@@ -1,0 +1,8 @@
+[
+  {
+    "instance_id": "sympy__sympy-24562",
+    "model_name": "puku-agent",
+    "model_name_or_path": "puku-agent",
+    "model_patch": "diff --git a/sympy/core/numbers.py b/sympy/core/numbers.py\nindex 52f7ea45ad..95d0c0c941 100644\n--- a/sympy/core/numbers.py\n+++ b/sympy/core/numbers.py\n@@ -1625,6 +1625,9 @@ def __new__(cls, p, q=None, gcd=None):\n             q = 1\n             gcd = 1\n \n+        if not isinstance(q, SYMPY_INTS):\n+            q = Rational(q)\n+\n         if not isinstance(p, SYMPY_INTS):\n             p = Rational(p)\n             q *= p.q\n"
+  }
+]
