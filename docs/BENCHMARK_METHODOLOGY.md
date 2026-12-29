@@ -14,7 +14,7 @@ independent, evidence-preserving workflow.
   against the parquet row order, 500 unique IDs).
 - Allocation under test: positions **401–500** (1-based): positions 401–425
   belong to `sphinx-doc/sphinx`, positions 426–500 to `sympy/sympy`. Positions
-  401–488 have been executed; 489–500 are metadata-only.
+  401–489 have been executed; 490–500 are metadata-only.
 
 ## Integrity rules
 
@@ -33,7 +33,7 @@ independent, evidence-preserving workflow.
      Docker evaluation harness. That harness was **not available**, so the
      `resolved` value is recorded per task and is never fabricated: **N/A**
      where the harness was unavailable (positions 401–452) and the real
-     harness verdict from position 453 onward (positions 453–488 so far).
+     harness verdict from position 453 onward (positions 453–489 so far).
 
 ## Verification approach (in lieu of the official harness)
 
